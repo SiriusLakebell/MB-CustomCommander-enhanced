@@ -716,5 +716,6 @@ script_get_num_mercenary_of_party = 714
 script_update_mercenary_units_of_reserves_party = 715
 script_get_special_troop_of_culture = 716
 script_init_keys_array = 717
+script_cc_player_skips_issue = 718
 
 

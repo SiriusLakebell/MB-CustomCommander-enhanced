@@ -4409,6 +4409,9 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("hint_16", "You can leave any location instantly by pressing the tab key."),
   ("hint_17", "You can hold down the shift key to zoom-in while aiming at distant enemies."),
   ("cc_skip_marshal_election", "Do not stand for marshal:"),
+  ("cc_skip_village", "Decline grants of villages:"),
+  ("cc_skip_castle", "Decline grants of castles:"),
+  ("cc_skip_town", "Decline grants of towns:"),
   ("strings_end", "Strings end"),
 ## CC
 ]

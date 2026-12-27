@@ -3455,6 +3455,9 @@ str_hint_15 = 3453
 str_hint_16 = 3454
 str_hint_17 = 3455
 str_cc_skip_marshal_election = 3456
-str_strings_end = 3457
+str_cc_skip_village = 3457
+str_cc_skip_castle = 3458
+str_cc_skip_town = 3459
+str_strings_end = 3460
 
 

@@ -1,5 +1,5 @@
 stringsfile version 1
-3458
+3461
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3457,4 +3457,7 @@ str_hint_15 You_will_pay_half_wages_to_your_troops_while_you_are_staying_in_a_to
 str_hint_16 You_can_leave_any_location_instantly_by_pressing_the_tab_key.
 str_hint_17 You_can_hold_down_the_shift_key_to_zoom-in_while_aiming_at_distant_enemies.
 str_cc_skip_marshal_election Do_not_stand_for_marshal:
+str_cc_skip_village Decline_grants_of_villages:
+str_cc_skip_castle Decline_grants_of_castles:
+str_cc_skip_town Decline_grants_of_towns:
 str_strings_end Strings_end

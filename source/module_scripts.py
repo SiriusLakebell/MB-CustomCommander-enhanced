@@ -33033,6 +33033,8 @@ scripts = [
         (try_begin),
           (eq, "$players_kingdom", ":center_faction"),
           (eq, "$player_has_homage", 1),
+          (call_script, "script_cc_player_skips_issue", ":cur_center"),
+          (eq, reg0, 0),
           (assign, ":best_lord", stl_reserved_for_player),
           (call_script, "script_calculate_troop_score_for_center", "trp_player", ":cur_center"),
           (assign, ":best_lord_score", reg0),
@@ -48436,7 +48438,9 @@ scripts = [
     (assign, ":result", -1),
     (faction_get_slot, ":faction_issue", ":troop_faction", slot_faction_political_issue),
     
-    (assign, ":player_declines_honor", 0),
+    (call_script, "script_cc_player_skips_issue", ":faction_issue"),
+    (assign, ":skip_issue", reg0),
+    (assign, ":player_declines_honor", ":skip_issue"),
     (try_begin),
         (is_between, ":faction_issue", centers_begin, centers_end),
         (gt, "$g_dont_give_fief_to_player_days", 1),
@@ -48444,7 +48448,6 @@ scripts = [
     (else_try),
         # Marshal cooldown and opt-out must never exclude a fief candidate.
         (eq, ":faction_issue", 1),
-        (this_or_next|eq, "$cc_skip_marshal_election", 1),
         (gt, "$g_dont_give_marshalship_to_player_days", 1),
         (assign, ":player_declines_honor", 1),    
     (try_end),
@@ -48576,6 +48579,8 @@ scripts = [
                     (assign, ":last_taken_by_troop", -1),
                 (try_end),
             (try_end),    
+            (this_or_next|neq, ":last_taken_by_troop", "trp_player"),
+            (eq, ":skip_issue", 0),
             (gt, ":last_taken_by_troop", -1),
 
             (try_begin),
@@ -58924,6 +58929,30 @@ scripts = [
   # ]),
   
   ("init_keys_array", keys_array()),
+  # reg0: standing preference for this issue, separate from temporary cooldowns.
+  ("cc_player_skips_issue", [
+    (store_script_param_1, ":issue"),
+    (assign, reg0, 0),
+    (try_begin),
+      (eq, ":issue", 1),
+      (assign, reg0, "$cc_skip_marshal_election"),
+    (else_try),
+      (is_between, ":issue", walled_centers_begin, walled_centers_end),
+      (eq, ":issue", "$g_castle_requested_by_player"),
+      (eq, "$g_castle_requested_for_troop", "trp_player"),
+      (party_slot_eq, ":issue", slot_center_last_taken_by_troop, "trp_player"),
+      (assign, reg0, 0), # explicit personal siege claim
+    (else_try),
+      (is_between, ":issue", villages_begin, villages_end),
+      (assign, reg0, "$cc_skip_village"),
+    (else_try),
+      (is_between, ":issue", castles_begin, castles_end),
+      (assign, reg0, "$cc_skip_castle"),
+    (else_try),
+      (is_between, ":issue", towns_begin, towns_end),
+      (assign, reg0, "$cc_skip_town"),
+    (try_end),
+  ]),
   #("init_item_data", set_item_data()),
   #("init_derivative_troops", set_derivative_troops()),
   

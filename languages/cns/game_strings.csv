@@ -3077,4 +3077,7 @@ str_hint_15|当 你 呆 在 一 个 城 镇 或 者 城 堡 的 时 候 ， 你 
 str_hint_16|按 Tab键 ， 你 就 能 直 接 离 开 任 何 地 方 。 
 str_hint_17|按 住 Shift键 可 以 放 大 视 线 以 瞄 准 远 处 的 敌 人 。 
 str_cc_skip_marshal_election|不 参 与 元 帅 选 举 ：
+str_cc_skip_village|不 接 受 村 庄 分 封 ：
+str_cc_skip_castle|不 接 受 城 堡 分 封 ：
+str_cc_skip_town|不 接 受 城 市 分 封 ：
 str_strings_end|Strings end

@@ -1125,3 +1125,9 @@ g_cur_kill_message_slot
 g_also_recruit_mercenary
 cc_skip_marshal_election
 cc_skip_marshal_checkbox
+cc_skip_village
+cc_skip_village_checkbox
+cc_skip_castle
+cc_skip_castle_checkbox
+cc_skip_town
+cc_skip_town_checkbox
