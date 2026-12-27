@@ -8897,6 +8897,8 @@ dialogs = [
    ]],   
    
    [anyone|plyr,"lord_internal_politics_plyr_choose_candidate_select", [
+  (this_or_next|eq, "$cc_skip_marshal_election", 0),
+  (neg|faction_slot_eq, "$players_kingdom", slot_faction_political_issue, 1),
    ],
    "I would like to nominate myself for that honor", "lord_internal_politics_pretalk",
    [
@@ -9037,6 +9039,8 @@ dialogs = [
    
   [anyone|plyr,"lord_internal_politics_cur_stance_plyr_response", [
   (eq, "$player_has_homage" ,1),
+  (this_or_next|eq, "$cc_skip_marshal_election", 0),
+  (neg|faction_slot_eq, "$players_kingdom", slot_faction_political_issue, 1),
   (neg|troop_slot_eq, "$g_talk_troop", slot_troop_stance_on_faction_issue, "$g_talk_troop"),	
   (neg|troop_slot_ge, "trp_player", slot_troop_stance_on_faction_issue, active_npcs_begin),	
   (neg|troop_slot_eq, "$g_talk_troop", slot_troop_stance_on_faction_issue, "trp_player"),

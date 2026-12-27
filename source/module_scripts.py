@@ -48442,6 +48442,9 @@ scripts = [
         (gt, "$g_dont_give_fief_to_player_days", 1),
         (assign, ":player_declines_honor", 1),
     (else_try),
+        # Marshal cooldown and opt-out must never exclude a fief candidate.
+        (eq, ":faction_issue", 1),
+        (this_or_next|eq, "$cc_skip_marshal_election", 1),
         (gt, "$g_dont_give_marshalship_to_player_days", 1),
         (assign, ":player_declines_honor", 1),    
     (try_end),

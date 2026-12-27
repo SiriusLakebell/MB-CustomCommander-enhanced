@@ -1123,3 +1123,5 @@ qst_train_peasants_against_bandits_num_hours_trained
 g_last_report_control_day
 g_cur_kill_message_slot
 g_also_recruit_mercenary
+cc_skip_marshal_election
+cc_skip_marshal_checkbox

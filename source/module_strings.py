@@ -4408,6 +4408,7 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("hint_15", "You will pay half wages to your troops while you are staying in a town or castle. Similarly, you will pay half wages to troops you garrison in a castle."),
   ("hint_16", "You can leave any location instantly by pressing the tab key."),
   ("hint_17", "You can hold down the shift key to zoom-in while aiming at distant enemies."),
+  ("cc_skip_marshal_election", "Do not stand for marshal:"),
   ("strings_end", "Strings end"),
 ## CC
 ]

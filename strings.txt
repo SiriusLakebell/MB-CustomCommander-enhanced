@@ -1,5 +1,5 @@
 stringsfile version 1
-3457
+3458
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3456,4 +3456,5 @@ str_hint_14 You_can_press_Backspace_key_during_battle_to_bring_the_command_inter
 str_hint_15 You_will_pay_half_wages_to_your_troops_while_you_are_staying_in_a_town_or_castle._Similarly,_you_will_pay_half_wages_to_troops_you_garrison_in_a_castle.
 str_hint_16 You_can_leave_any_location_instantly_by_pressing_the_tab_key.
 str_hint_17 You_can_hold_down_the_shift_key_to_zoom-in_while_aiming_at_distant_enemies.
+str_cc_skip_marshal_election Do_not_stand_for_marshal:
 str_strings_end Strings_end
