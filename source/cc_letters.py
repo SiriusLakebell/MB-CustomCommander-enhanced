@@ -27,6 +27,7 @@ letter_scripts = [
         (ge, ":age", 20), (lt, ":age", 60),
         (neg|faction_slot_eq, ":reb", CHECKED, ":start"),
         (troop_get_slot, ":state", P, STATE),
+        (try_begin,), (eq, ":state", CROWNED), is_p(TARGET,0), (assign, ":state", CLOSED), (try_end,),
         (this_or_next|eq, ":state", IDLE), (eq, ":state", CLOSED),
         (assign, ":allowed", 1),
       (try_end,),
@@ -64,14 +65,21 @@ letter_scripts = [
           (neg|party_slot_eq, ":center", slot_town_lord, P),
           (assign, ":target", ":center"), (val_add, ":chance", 35),
         (try_end,),
+        (troop_get_slot, ":trust", ":heir", PRESTIGE), (val_sub, ":trust", 80),
+        (val_div, ":trust", 2), (val_add, ":chance", ":trust"),
         (val_add, ":chance", ":value"), (val_clamp, ":chance", 5, 96),
         (store_random_in_range, ":roll", 0, 100),
         (this_or_next|eq, ":force", 1), (lt, ":roll", ":chance"),
         (troop_get_slot, ":budget", ":heir", TRAITS+5),
         (troop_get_slot, ":central", ":heir", TRAITS+3),
+        (troop_get_slot, ":martial", ":heir", TRAITS+4), (val_mul, ":martial", ":service"),
+        (val_div, ":martial", 100), (val_add, ":budget", ":martial"),
         (val_sub, ":budget", ":central"), (val_add, ":budget", ":value"),
         (store_skill_level, ":speech", "skl_speechcraft", P), (val_mul, ":speech", 6),
         (val_add, ":budget", ":speech"),
+        (try_begin,), (gt, ":target", 0),
+          (troop_get_slot, ":fair", ":heir", TRAITS), (val_div, ":fair", 5), (val_add, ":budget", ":fair"),
+        (try_end,),
         (assign, ":gift", PAY),
         (try_begin,), (ge, ":budget", 45), (assign, ":gift", TAX),
         (else_try,), (lt, ":budget", 0), (assign, ":gift", PRIORITY), (try_end,),
@@ -170,7 +178,7 @@ choices = [
  ("cc_leave",[(neg|troop_slot_eq,P,STATE,LETTER)],"Leave.",[(change_screen_return,)]),
 ]
 contract_menus.extend([
- ("cc_letter",0,"{s1} | {s2} ({reg40})^Keep your fiefs. Coronation pledge: {s3}.^Disputed holding: {s4}.^Backers {reg41}, fort points {reg42}, days {reg43}.^{s5}","none",[
+ ("cc_letter",0,"{s1} - {s2} ({reg40})^Keep your fiefs. Coronation pledge: {s3}.^Disputed holding: {s4}.^Backers {reg41}, fort points {reg42}, days {reg43}.^{s5}^Active: {s6}, expiry {reg46} (-1: reign).","none",[
     setp(NOTICE, 0), (troop_get_slot, ":heir", P, HEIR), (str_store_troop_name, s2, ":heir"),
     (troop_get_slot, reg(40), ":heir", PRESTIGE),
     (troop_get_slot, ":reb", P, SIDE), (faction_get_slot, reg(41), ":reb", SUPPORT),
@@ -178,7 +186,8 @@ contract_menus.extend([
     (str_store_string, s4, "str_cc_gift0"), (troop_get_slot, ":p", P, TARGET),
     (try_begin,), (is_between, ":p", walled_centers_begin, walled_centers_end),
       (str_store_party_name, s4, ":p"), (try_end,),
- ]+label("pact",STATE,s1)+label("gift",OFFER,s3)+label("answer",RESPONSE,s5),choices),
+    (troop_get_slot, reg(46), P, EXPIRY), (try_begin,), is_p(GRANT,0), (assign, reg(46),0), (try_end,),
+ ]+label("gift",GRANT,s6)+label("pact",STATE,s1)+label("gift",OFFER,s3)+label("answer",RESPONSE,s5),choices),
  ("cc_terms",0,"One counteroffer. A refusal leaves the original offer in place.","none",[],[
     ("cc_terms_tax",[(neg|troop_slot_eq,P,OFFER,TAX)],"Tax relief.",reply(TAX)),
     ("cc_terms_pay",[(neg|troop_slot_eq,P,OFFER,PAY)],"Payroll subsidy.",reply(PAY)),

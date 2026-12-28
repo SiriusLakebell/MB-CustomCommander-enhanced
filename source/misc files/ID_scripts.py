@@ -748,5 +748,13 @@ script_cc_contact = 746
 script_cc_correspondence = 747
 script_cc_reply = 748
 script_cc_lab_letter = 749
+script_cc_join_rising = 750
+script_cc_decide = 751
+script_cc_crown = 752
+script_cc_land_due = 753
+script_cc_review_oath = 754
+script_cc_relief = 755
+script_cc_lab_rise = 756
+script_cc_lab_win = 757
 
 

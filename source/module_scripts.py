@@ -22699,6 +22699,11 @@ scripts = [
        (is_between, "$g_last_rest_center", walled_centers_begin, walled_centers_end),
        (val_div, ":nongarrison_wages", 2),#Half payment for nongarrisons
      (try_end),
+     (try_begin,),
+       (troop_slot_eq, "trp_player", 1561, 2),
+       (store_mul, ":saving", ":nongarrison_wages", 15), (val_div, ":saving", 100),
+       (val_min, ":saving", 1000), (val_sub, ":nongarrison_wages", ":saving"),
+     (try_end,),
      (store_add, reg0, ":nongarrison_wages", ":garrison_wages"),
     ]),
   
@@ -33366,6 +33371,8 @@ scripts = [
       (call_script, "script_check_and_finish_active_army_quests_for_faction", "$players_kingdom"),
       (assign, ":old_kingdom", "$players_kingdom"),
       (assign, ":old_has_homage", "$player_has_homage"),
+      (troop_set_slot, "trp_player", 1561, 0),
+      (troop_set_slot, "trp_player", 1571, 0),
       (assign, "$players_kingdom", 0),
       (troop_set_slot, "trp_player", 1361, 0), # unredeemed service belongs to the old realm
       (assign, "$player_has_homage", 0),
@@ -58702,3 +58709,6 @@ scripts.extend(contract_scripts)
 
 from cc_letters import letter_scripts
 scripts.extend(letter_scripts)
+
+from cc_oath import oath_scripts
+scripts.extend(oath_scripts)

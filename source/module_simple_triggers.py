@@ -7192,7 +7192,7 @@ simple_triggers.extend([
 ])
 
 simple_triggers.extend([
-  (24, [(call_script, "script_cc_correspondence")]),
+  (24, [(call_script, "script_cc_review_oath"), (call_script, "script_cc_correspondence")]),
   (0, [(troop_slot_eq, "trp_player", 1560, 1), (eq, "$g_infinite_camping", 0),
        (eq, "$g_player_is_captive", 0), (map_free,), (jump_to_menu, "mnu_cc_letter")]),
 ])

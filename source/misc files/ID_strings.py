@@ -3555,6 +3555,13 @@ str_cc_answer6 = 3553
 str_cc_answer7 = 3554
 str_cc_answer8 = 3555
 str_cc_answer9 = 3556
-str_strings_end = 3557
+str_cc_answer10 = 3557
+str_cc_answer11 = 3558
+str_cc_answer12 = 3559
+str_cc_answer13 = 3560
+str_cc_answer14 = 3561
+str_cc_answer15 = 3562
+str_cc_answer16 = 3563
+str_strings_end = 3564
 
 

@@ -11442,6 +11442,10 @@ presentations = [
         (assign, ":tax_efficiency_loss_ratio_per_center", 3),
       (try_end),  
 
+      (try_begin,),
+        (troop_slot_eq, "trp_player", 1561, 1),
+        (val_add, ":num_centers_needed_for_efficiency_loss", 1),
+      (try_end,),
       (assign, ":num_lines", 0),
       (assign, ":num_owned_center_values_for_tax_efficiency", 0),
       (assign, ":all_centers_accumulated_total", 0),

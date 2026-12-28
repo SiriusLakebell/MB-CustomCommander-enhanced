@@ -625,7 +625,7 @@ mno_cc_join5|成 为 {s1} 的 封 臣
 mno_cc_join6|成 为 {s1} 的 封 臣
 mno_cc_read|王 室 密 信 与 契 约
 mno_cc_force_letter|模 拟 秘 密 结 盟 并 立 即 收 信
-menu_cc_letter|{s1} 　 　 {s2} （ 信 誉 {reg40} ）^原 有 封 地 保 留 。 加 冕 承 诺 ： {s3} 。^约 定 收 复 的 领 地 ： {s4} 。^国 内 支 持 者 {reg41} 人 ， 据 点 {reg42} 分 ， 筹 备 {reg43} 天 。^^ {s5}
+menu_cc_letter|{s1} 　 　 {s2} （ 信 誉 {reg40} ）^原 有 封 地 保 留 。 加 冕 承 诺 ： {s3} 。^约 定 收 复 的 领 地 ： {s4} 。^国 内 支 持 者 {reg41} 人 ， 据 点 {reg42} 分 ， 筹 备 {reg43} 天 。^^ {s5}^生 效 中 ： {s6} ， 到 期 日 {reg46} （ -1 表 示 任 期 内 ）
 mno_cc_accept|起 事 时 我 将 作 为 封 臣 加 入 。
 mno_cc_ask|我 希 望 修 改 条 件 （ 限 一 次 ） 。
 mno_cc_decline|我 不 会 背 弃 君 主 。
@@ -639,3 +639,19 @@ mno_cc_terms_tax|要 求 税 收 特 权
 mno_cc_terms_pay|要 求 军 饷 补 贴
 mno_cc_terms_rank|要 求 一 次 优 先 分 封
 mno_cc_terms_back|返 回
+mno_cc_rise|立 即 起 兵 （ 征 召 五 名 当 地 封 臣 ）
+mno_cc_win_honour|模 拟 加 冕 并 强 制 履 约
+mno_cc_win_break|模 拟 加 冕 并 强 制 违 约
+mno_cc_due|模 拟 收 复 约 定 领 地
+mno_cc_land|测 试 用 ： 取 得 君 主 的 一 处 据 点
+mno_cc_waive|接 受 结 果 ， 放 弃 追 索 。
+mno_cc_compensate|要 求 一 次 优 先 分 封 作 为 补 偿 。
+mno_cc_free|保 留 封 地 解 除 效 忠 （ 不 损 失 荣 誉 ） 。
+mno_cc_abandon|主 动 放 弃 对 约 定 领 地 的 要 求 。
+mno_cc_perks|测 试 授 予 王 室 特 权
+menu_cc_perks|替 换 当 前 特 权 ， 有 效 期 180 天 。
+mno_cc_set0|移 除 特 权
+mno_cc_set1|税 收 特 权
+mno_cc_set2|军 饷 补 贴
+mno_cc_set3|优 先 分 封
+mno_cc_perks_back|返 回 测 试 菜 单

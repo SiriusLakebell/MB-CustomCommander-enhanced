@@ -34,6 +34,23 @@ def run(name,*args):
     if name == 'troop_get_relation_with_troop':
         g[1<<56] = 0  # neutral fixture
         return
+    if name == 'player_join_faction':
+        g[global_id('players_kingdom')] = args[0]
+        for p in range(21,287):
+            if party[p,7] == 0: sides[p] = args[0]
+        return
+    if name == 'player_leave_faction':
+        assert args == (0,)
+        g[global_id('player_has_homage')] = 0
+        g[global_id('players_kingdom')] = 0
+        return
+    if name == 'give_center_to_lord':
+        party[args[0],7] = args[1]
+        return
+    if name in ('check_and_finish_active_army_quests_for_faction','troop_change_relation_with_troop',
+                'troop_set_title_according_to_faction','set_player_relation_with_faction',
+                'give_center_to_faction_while_maintaining_lord','activate_player_faction'):
+        return
     if name == 'change_player_relation_with_troop':
         slots[args[0],22] += args[1]
         return
@@ -63,19 +80,20 @@ def run(name,*args):
             dest = a[0] if a else None
             x = value(dest) if dest is not None and (dest>>56 != 17 or dest in loc) else None
             y,z = ([value(t) for t in a[1:]]+[0,0])[:2]
-            if op in (4,6):
+            if op in (4,6,11):
                 block = jump[i]
                 if op == 4:
                     for left,right in zip(block,block[1:]):
                         if execute(left+1,right): break
                 else:
-                    for loc[dest] in range(y,z): execute(i+1,block[-1])
+                    for loc[dest] in (list(sides) if op == 11 else range(y,z)): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
-            if op in (30,31,32,33,132,540,541,542,560):
+            if op in (30,31,32,33,132,540,541,542,560,561):
                 if op == 132: ok = x in sides
                 if op == 32: ok = x > y
                 if op == 30: ok = x >= y
+                if op == 561: ok = party[x,y] >= z
                 if op == 560: ok = slots[x,y] >= z
                 if op == 31: ok = x == y
                 if op == 33: ok = y <= x < z
@@ -90,7 +108,9 @@ def run(name,*args):
             elif op == 1030: stops.append(day)
             elif op == 501: party[x,y] = z
             elif op == 502: fac[x,y] = z
-            elif op == 1270: pass
+            elif op in (1270,1604): pass
+            elif op == 1550: realm[x] = y
+            elif op == 1620: sides[x] = y
             elif op == 500: slots[x,y] = z
             elif op == 1: run(names[x], *[value(t) for t in a[1:]])
             elif op in (729,730,925,926,2124,2320,2322,2335,900,902):
@@ -518,3 +538,76 @@ fac[17,316] = 0
 run('cc_correspondence')
 assert slots[0,1551] == 6 and slots[0,1560] == 0
 print('Contact window, terms, withdrawal, bargaining, exposure and dissolution passed')
+
+for verdict in (1,2):
+    day += 1
+    fac[17,11],fac[23,11],fac[17,21],fac[23,21],fac[23,8] = 381,255,2,0,-1
+    slots[381,1550] = 80
+    for t in range(261,281):
+        realm[t] = slots[t,1210] = 23
+    for p in range(21,287):
+        sides[p],party[p,7] = 23,-1
+    party[21,7],party[22,7],party[23,7],party[124,7] = 280,261,0,0
+    g[global_id('players_kingdom')],g[global_id('player_has_homage')] = 23,1
+    run('cc_lab_letter')
+    run('cc_reply',4)
+    run('cc_lab_rise')
+    assert slots[0,1551] == 3 and g[global_id('players_kingdom')] == 17
+    assert g[global_id('player_has_homage')] == 1 and g[global_id('supported_pretender')] == 0
+    assert sides[23] == sides[124] == 17 and party[124,7] == 0
+    run('cc_lab_win',verdict)
+    assert fac[23,11] == 381 and g[global_id('players_kingdom')] == 23
+    assert slots[0,1551] == 3+verdict
+    if verdict == 1:
+        assert slots[0,1561] == slots[0,1556] and slots[0,1563] == -1
+        sides[21] = 24
+        run('cc_review_oath')
+        assert slots[0,1557] == 21 and slots[0,1570] == 0
+        sides[21] = 23
+        run('cc_review_oath')
+        assert slots[0,1570] == 1 and party[21,7] == 280
+        run('cc_relief',2)
+        assert slots[0,1571] == 1 and slots[0,1557] == 0
+        run('cc_redeem',0,25)
+        assert slots[0,1571] == 0
+        slots[0,1557],party[21,7] = 21,-1
+        run('cc_land_due')
+        assert party[21,7] == 0 and slots[0,1557] == 0
+    else:
+        run('cc_decide')
+        assert slots[381,1550] == 20
+        g[global_id('player_honor')] = 37
+        run('cc_relief',3)
+        assert g[global_id('player_honor')] == 37 and party[23,7] == party[124,7] == 0
+        assert g[global_id('player_has_homage')] == 0
+print('Ordinary vassal, civil war, succession, fief conflict, remedy and breach passed')
+
+g[global_id('players_kingdom')],g[global_id('player_has_homage')] = 23,1
+fac[17,11],fac[23,11],fac[17,21],fac[23,21] = 381,255,2,0
+slots[0,1551],slots[381,1550],slots[381,22],slots[255,22] = 0,80,100,-100
+rng = Random(1)
+fac[17,316] = day-20
+run('cc_correspondence')
+assert slots[0,1551] == slots[0,1560] == 1
+slots[0,1561],slots[0,1562],slots[0,1563] = 1,255,day+180
+day += 179
+run('cc_review_oath')
+assert slots[0,1561] == 1
+day += 1
+run('cc_review_oath')
+assert slots[0,1561] == 0
+slots[0,1561],slots[0,1562],slots[0,1563] = 2,255,-1
+day += 1000
+run('cc_review_oath')
+assert slots[0,1561] == 2
+fac[23,11] = 381
+run('cc_review_oath')
+assert slots[0,1561] == 0
+import re
+menus = Path('menus.txt').read_text(encoding='latin1')
+keys = set(re.findall(r'\b(?:menu|mno)_cc_\w+',menus))
+assert {'mno_cc_win_break','mno_cc_rise','mno_cc_set3','mno_cc_skip_test','menu_cc_letter'} <= keys
+for lang in ('cns','cnt'):
+    catalog = (Path('languages')/lang/'game_menus.csv').read_text(encoding='utf8')
+    for k in keys: assert catalog.count(k+'|') == 1, k
+print('Natural invitation, grant expiry, succession and both menu translations passed')

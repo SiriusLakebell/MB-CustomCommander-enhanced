@@ -4499,7 +4499,7 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_gift1", "Tax relief"),
   ("cc_gift2", "Payroll subsidy"),
   ("cc_gift3", "Award priority"),
-  ("cc_answer0", "Join me at the rising. I will honour your claim upon recapture."),
+  ("cc_answer0", "Stand with me when the banners rise. I pledge to honour your claim upon recapture."),
   ("cc_answer1", "Counteroffer accepted."),
   ("cc_answer2", "Original terms stand."),
   ("cc_answer3", "Await the signal."),
@@ -4509,6 +4509,13 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_answer7", "Tax relief granted for 180 days."),
   ("cc_answer8", "The king suspects blackmail."),
   ("cc_answer9", "No further concessions."),
+  ("cc_answer10", "Fighting for the claimant. Your old holdings are protected."),
+  ("cc_answer11", "The sovereign broke the compact. You may leave with your lands and honour."),
+  ("cc_answer12", "The crown has granted your privilege."),
+  ("cc_answer13", "An ally holds the promised fief. Choose compensation or waive the claim."),
+  ("cc_answer14", "The promised fief has been delivered."),
+  ("cc_answer15", "The dispute is closed."),
+  ("cc_answer16", "Priority granted for one award."),
   ("strings_end", "Strings end"),
 ## CC
 ]

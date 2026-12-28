@@ -16871,5 +16871,5 @@ game_menus = [
   
  ]
 
-from cc_letters import contract_menus
+from cc_oath import contract_menus
 game_menus.extend(contract_menus)

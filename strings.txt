@@ -1,5 +1,5 @@
 stringsfile version 1
-3558
+3565
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3547,7 +3547,7 @@ str_cc_gift0 None
 str_cc_gift1 Tax_relief
 str_cc_gift2 Payroll_subsidy
 str_cc_gift3 Award_priority
-str_cc_answer0 Join_me_at_the_rising._I_will_honour_your_claim_upon_recapture.
+str_cc_answer0 Stand_with_me_when_the_banners_rise._I_pledge_to_honour_your_claim_upon_recapture.
 str_cc_answer1 Counteroffer_accepted.
 str_cc_answer2 Original_terms_stand.
 str_cc_answer3 Await_the_signal.
@@ -3557,4 +3557,11 @@ str_cc_answer6 The_league_dissolved.
 str_cc_answer7 Tax_relief_granted_for_180_days.
 str_cc_answer8 The_king_suspects_blackmail.
 str_cc_answer9 No_further_concessions.
+str_cc_answer10 Fighting_for_the_claimant._Your_old_holdings_are_protected.
+str_cc_answer11 The_sovereign_broke_the_compact._You_may_leave_with_your_lands_and_honour.
+str_cc_answer12 The_crown_has_granted_your_privilege.
+str_cc_answer13 An_ally_holds_the_promised_fief._Choose_compensation_or_waive_the_claim.
+str_cc_answer14 The_promised_fief_has_been_delivered.
+str_cc_answer15 The_dispute_is_closed.
+str_cc_answer16 Priority_granted_for_one_award.
 str_strings_end Strings_end

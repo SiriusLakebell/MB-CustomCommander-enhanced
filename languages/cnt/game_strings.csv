@@ -3168,7 +3168,7 @@ str_cc_gift0|無
 str_cc_gift1|稅 收 特 權
 str_cc_gift2|軍 餉 補 貼
 str_cc_gift3|一 次 優 先 分 封
-str_cc_answer0|請 在 起 事 時 助 我 一 臂 之 力 。 若 有 爭 議 領 地 ， 待 收 復 后 我 將 履 約 。
+str_cc_answer0|當 我 們 舉 起 旗 幟 ， 請 與 我 并 肩 。 我 以 名 譽 起 誓 ， 收 復 信 中 所 列 領 地 后 ， 必 將 它 交 予 你 。
 str_cc_answer1|我 同 意 你 的 條 件 。
 str_cc_answer2|我 只 能 維 持 原 來 的 條 件 。
 str_cc_answer3|靜 候 起 事 ， 屆 時 以 普 通 封 臣 身 份 加 入 。
@@ -3178,3 +3178,10 @@ str_cc_answer6|結 盟 已 中 斷 或 身 份 已 變 ， 約 定 失 效 。
 str_cc_answer7|君 主 答 應 給 予 你 一 百 八 十 天 稅 收 特 權 。
 str_cc_answer8|君 主 懷 疑 你 借 此 要 挾 ， 關 系 惡 化 。
 str_cc_answer9|君 主 收 下 密 信 ， 拒 絕 給 予 額 外 待 遇 。
+str_cc_answer10|你 已 作 為 普 通 封 臣 起 兵 ， 原 有 封 地 保 留 。
+str_cc_answer11|君 主 違 約 ， 你 可 以 保 留 封 地 解 除 效 忠 ， 不 損 失 榮 譽 。
+str_cc_answer12|新 君 已 兌 現 加 冕 特 權 。
+str_cc_answer13|約 定 領 地 已 有 合 法 主 人 ， 請 選 擇 補 償 或 放 棄 索 取 。
+str_cc_answer14|約 定 領 地 已 交 付 。
+str_cc_answer15|爭 議 已 結 束 。
+str_cc_answer16|你 獲 得 一 次 優 先 分 封 補 償 。
