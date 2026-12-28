@@ -1,0 +1,167 @@
+"""Run with Python 3 from the module directory. Interpret the compiled tracking scripts."""
+from collections import defaultdict
+from pathlib import Path
+from random import Random
+
+lines = Path('scripts.txt').read_bytes().decode('latin1').splitlines()
+names = [s.split()[0] for s in lines[2::2]]
+rng = Random(445)
+realm = {i: 23+(i-261)//20 for i in range(261,381)}
+slots = defaultdict(int)
+fac = defaultdict(int, {(i,11): i+232 for i in range(23,29)})
+g = defaultdict(int)
+day = 0
+
+def parse(line):
+    it = iter(map(int,line.split()))
+    ops = [(next(it), [next(it) for _ in range(next(it))]) for _ in range(next(it))]
+    stack, jump = [], {}
+    for i,(op,_) in enumerate(ops):
+        if op in (4,6):
+            stack.append([i])
+        elif op == 5:
+            stack[-1].append(i)
+        elif op == 3:
+            block = stack.pop()
+            jump[block[0]] = block+[i]
+    assert not stack
+    return ops,jump
+
+scripts = {n:parse(lines[lines.index(n+' -1')+1]) for n in ('cc_init_politics','cc_record_transfer','cc_sync_politics')}
+
+def run(name,*args):
+    ops,jump = scripts[name]
+    loc = {}
+    def value(x):
+        if x>>56 == 17: return loc[x]
+        if x>>56 in (1,2): return g[x]
+        if x>>56 in (3,5,6,13): return x % (1<<56)
+        return x
+    def execute(i,end):
+        pending = False
+        while i < end:
+            raw,a = ops[i]
+            op = raw & 0x3fffffff
+            dest = a[0] if a else None
+            x = value(dest) if dest is not None and (dest>>56 != 17 or dest in loc) else None
+            y,z = ([value(t) for t in a[1:]]+[0,0])[:2]
+            if op in (4,6):
+                block = jump[i]
+                if op == 4:
+                    for left,right in zip(block,block[1:]):
+                        if execute(left+1,right): break
+                else:
+                    for loc[dest] in range(y,z): execute(i+1,block[-1])
+                i = block[-1]+1
+                continue
+            if op in (30,31,33,540,542,560):
+                if op == 30: ok = x >= y
+                if op == 560: ok = slots[x,y] >= z
+                if op == 31: ok = x == y
+                if op == 33: ok = y <= x < z
+                if op == 540: ok = slots[x,y] == z
+                if op == 542: ok = fac[x,y] == z
+                pending |= ok ^ bool(raw & 0x80000000)
+                if not raw & 0x40000000:
+                    if not pending: return False
+                    pending = False
+            elif op == 500: slots[x,y] = z
+            elif op == 1: run(names[x], *[value(t) for t in a[1:]])
+            elif op in (729,730,925,926,2124,2320,2322,2335,900,902):
+                pass  # skip rendering and presentation transitions
+            else:
+                if op in (910,912): overlays.append((op,y))
+                v = {910:lambda:len(overlays), 912:lambda:len(overlays),
+                     2071:lambda:args[0], 2106:lambda:x-y, 2122:lambda:y*z,
+                     23:lambda:args[y-1], 520:lambda:slots[y,z], 522:lambda:fac[y,z],
+                     2272:lambda:day, 2173:lambda:realm[y], 2136:lambda:rng.randrange(y,z),
+                     2133:lambda:y, 2105:lambda:x+y, 2107:lambda:x*y,
+                     2108:lambda:x//y, 2109:lambda:x%y, 2120:lambda:y+z,
+                     2121:lambda:y-z}[op]()
+                (g if dest>>56 in (1,2) else loc)[dest] = v
+            i += 1
+        return True
+    if name == 'click':
+        # Closing deliberately fails the final guard against reopening.
+        assert execute(0,len(ops)) == (args[0] != g[var('close')])
+    else:
+        assert execute(0,len(ops))
+
+for _ in range(100):
+    slots.clear()
+    g.clear()
+    run('cc_init_politics')
+    for king in [*range(255,261),*range(381,387)]:
+        values = [slots[king,i] for i in range(1200,1206)]
+        assert all(5<=v<=95 for v in values)
+        assert sum(v<=20 or v>=80 for v in values)>=1
+        assert sum(v<20 or v>80 for v in values)<=2
+    for lord,f in realm.items():
+        assert 0 <= slots[lord,1207] <= 100
+        assert [slots[lord,i] for i in (1206,1208,1209,1210,1211)] == [f,70,80,f,0]
+    before = slots.copy()
+    run('cc_sync_politics')
+    assert before == slots
+
+for day,(target,reason,expected) in enumerate([(24,1,1),(25,2,2),(17,2,6),
+        (23,7,7),(17,4,4),(23,5,5),(26,3,3),(2,1,1)],1):
+    run('cc_record_transfer',261,target,reason)
+    run('cc_record_transfer',261,target,0)
+    realm[261] = target
+    run('cc_sync_politics')
+    assert slots[261,1273] == expected and slots[261,1211] == day
+    assert sum(slots[0,i] for i in range(1220,1228)) == day
+assert slots[261,1253] == 256 and slots[261,1256] == 259
+assert [slots[261,i] for i in range(1270,1295,5)] == [8,7,6,5,4]
+assert [slots[261,i] for i in range(1220,1228)] == [0,2,1,1,1,1,1,1]
+fac[23,21] = 1
+realm[262] = 24
+run('cc_sync_politics')
+assert slots[262,1223] == 1
+print('100 starts, duplicate hooks, exile by ruler, event counts, log rotation and daily sync passed')
+
+ui = Path('presentations.txt').read_text(encoding='latin1').splitlines()
+start = next(i for i,s in enumerate(ui) if s.startswith('prsnt_cc_politics '))
+for i,key in enumerate(('load','click'),1):
+    scripts[key] = parse(ui[start+i].split(maxsplit=1)[1])
+variables = Path('variables.txt').read_text().splitlines()
+def var(key):
+    return (2<<56)+variables.index('cc_'+key)
+
+def show(tab):
+    assert g[var('tab')] == tab
+    overlays.clear()
+    run('load')
+
+def click(key):
+    obj = g[var(key)]
+    assert overlays[obj-1][0] == 912
+    run('click',obj)
+
+overlays = []
+show(0)
+assert len(overlays) == 5+8+12*8+1
+click('lords')
+for page in range(10):
+    show(1)
+    assert g[var('page')] == page
+    for lord in range(261+page*12,273+page*12):
+        obj = slots[lord,1212]
+        assert overlays[obj-1][0] == 912
+        run('click',obj)
+        show(3)
+        assert g[var('person')] == lord
+        click('prev')
+        show(1)
+    click('next')
+show(1)
+assert g[var('page')] == 0
+click('prev')
+show(1)
+assert g[var('page')] == 9
+click('stats')
+show(2)
+click('rulers')
+show(0)
+click('close')
+print('Compiled report navigation passed for all 120 lords (rendering skipped)')

@@ -10454,6 +10454,8 @@ dialogs = [
         (assign, "$lord_expects_fief", 1),
       (try_end),
             
+      (assign, ":cc_reason", 2), (try_begin,), (is_between, ":recruitment_candidate", pretenders_begin, pretenders_end), (assign, ":cc_reason", 6), (try_end,),
+      (call_script, "script_cc_record_transfer", "$g_talk_troop", "$players_kingdom", ":cc_reason"),
       (call_script, "script_change_troop_faction", "$g_talk_troop", "$players_kingdom"),
       
       (try_begin), #Actually, perhaps do provocation rather than war

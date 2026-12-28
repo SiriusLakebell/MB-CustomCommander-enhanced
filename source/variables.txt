@@ -1131,3 +1131,13 @@ cc_skip_castle
 cc_skip_castle_checkbox
 cc_skip_town
 cc_skip_town_checkbox
+cc_initialized
+cc_page
+cc_tab
+cc_person
+cc_rulers
+cc_lords
+cc_stats
+cc_prev
+cc_next
+cc_close

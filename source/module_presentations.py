@@ -23158,3 +23158,6 @@ presentations = [
     
 ## CC
   ]
+
+from cc_politics import politics_report
+presentations.append(politics_report)

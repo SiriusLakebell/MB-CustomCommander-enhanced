@@ -1264,6 +1264,7 @@ scripts = [
         (call_script, "script_sort_party_by_troop_level", ":reserves_party"),
       (try_end),
       ## CC
+      (call_script, "script_cc_init_politics"),
     ]),
 
   #script_game_get_use_string
@@ -21846,6 +21847,7 @@ scripts = [
 			(display_message, "@{!}DEBUG - {s4} faction changed in normal faction change"), 
 		(try_end),
 	  
+      (call_script, "script_cc_record_transfer", ":troop_no", ":faction_no", 0),
       (troop_set_faction, ":troop_no", ":faction_no"),
       (troop_set_slot, ":troop_no", slot_troop_recruitment_random, 0),
       (troop_set_slot, ":troop_no", slot_lord_recruitment_argument, 0),
@@ -42063,6 +42065,7 @@ scripts = [
 				(display_message, "@{!}DEBUG - {s4} faction changed in subornment"), 
 			(try_end),
 			
+            (call_script, "script_cc_record_transfer", ":lord_2", ":lord_1_faction", 2),
             (call_script, "script_change_troop_faction", ":lord_2", ":lord_1_faction"),        
         (try_end),
     (try_end),
@@ -50579,6 +50582,7 @@ scripts = [
           (display_message, "@{!}DEBUG - {s4} faction changed in indictment"), 
         (try_end),		
         
+        (call_script, "script_cc_record_transfer", ":troop_no", ":new_faction", 1),
         (call_script, "script_change_troop_faction", ":troop_no", ":new_faction"),
         (try_begin), #new-begin
           (neq, ":new_faction", "fac_player_supporters_faction"),
@@ -50589,6 +50593,7 @@ scripts = [
         (str_store_string, s11, "str_with_the_s10"),        
       (else_try),
         (neq, ":troop_no", "trp_player"),
+        (call_script, "script_cc_record_transfer", ":troop_no", "fac_outlaws", 1),
         (call_script, "script_change_troop_faction", ":troop_no", "fac_outlaws"),
         (str_store_string, s11, "str_outside_calradia"),
       (else_try),
@@ -58957,3 +58962,6 @@ scripts = [
   #("init_derivative_troops", set_derivative_troops()),
   
 ]
+
+from cc_politics import politics_scripts
+scripts.extend(politics_scripts)

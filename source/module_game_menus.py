@@ -710,6 +710,7 @@ game_menus = [
 #NPC companion changes end
 
       ## CC
+      ("cc_politics", [], "Political report.", [(assign, "$cc_page", 0), (assign, "$cc_tab", 0), (start_presentation, "prsnt_cc_politics")]),
       ("view_relations_report",[],"View relations with factions and lords.",
        [(start_presentation, "prsnt_relations_with_factions"),
         ]
@@ -15140,6 +15141,7 @@ game_menus = [
               (troop_slot_eq, ":cur_troop", slot_troop_occupation, slto_kingdom_hero),
               (store_troop_faction, ":cur_faction", ":cur_troop"),
               (eq, ":cur_faction", ":rebel_faction"),
+              (call_script, "script_cc_record_transfer", ":cur_troop", ":original_faction", 7),
               (troop_set_faction, ":cur_troop", ":original_faction"),
               (call_script, "script_troop_set_title_according_to_faction", ":cur_troop", ":original_faction"),
             (try_end),
@@ -15190,6 +15192,7 @@ game_menus = [
               (troop_slot_eq, ":cur_troop", slot_troop_occupation, slto_kingdom_hero),
               (store_troop_faction, ":cur_faction", ":cur_troop"),
               (eq, ":cur_faction", ":rebel_faction"),
+              (call_script, "script_cc_record_transfer", ":cur_troop", ":original_faction", 7),
               (troop_set_faction, ":cur_troop", ":original_faction"),
               (call_script, "script_troop_set_title_according_to_faction", ":cur_troop", ":original_faction"),
             (try_end),
@@ -15240,6 +15243,7 @@ game_menus = [
             (troop_slot_eq, ":cur_troop", slot_troop_occupation, slto_kingdom_hero),
             (store_troop_faction, ":cur_faction", ":cur_troop"),
             (eq, ":cur_faction", "fac_player_supporters_faction"),
+            (call_script, "script_cc_record_transfer", ":cur_troop", "$g_notification_menu_var1", 7),
             (troop_set_faction, ":cur_troop", "$g_notification_menu_var1"),
             (call_script, "script_troop_set_title_according_to_faction", ":cur_troop", "$g_notification_menu_var1"),
             (try_begin),
@@ -15335,6 +15339,7 @@ game_menus = [
         (this_or_next|eq, ":troop_cur_faction", "$g_notification_menu_var1"),
         (this_or_next|eq, ":troop_cur_faction", "fac_outlaws"),
         (lt, ":cur_relation", 0),
+        (call_script, "script_cc_record_transfer", ":cur_troop", "$g_notification_menu_var1", 5),
         (call_script, "script_change_troop_faction", ":cur_troop", "$g_notification_menu_var1"),
         (troop_set_slot, ":cur_troop", slot_troop_occupation, slto_kingdom_hero),
         
@@ -15401,6 +15406,7 @@ game_menus = [
       (assign, ":num_lords_sub_one", -1),
       (try_for_range, ":cur_troop", lords_begin, lords_end),
         (troop_slot_eq, ":cur_troop", slot_troop_temp_slot, "$g_notification_menu_var1"),
+        (call_script, "script_cc_record_transfer", ":cur_troop", "$g_notification_menu_var1", 4),
         (call_script, "script_change_troop_faction", ":cur_troop", "$g_notification_menu_var1"),
         (troop_set_slot, ":cur_troop", slot_troop_occupation, slto_kingdom_hero),
         

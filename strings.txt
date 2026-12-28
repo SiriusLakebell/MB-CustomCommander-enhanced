@@ -1,5 +1,5 @@
 stringsfile version 1
-3461
+3505
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3460,4 +3460,48 @@ str_cc_skip_marshal_election Do_not_stand_for_marshal:
 str_cc_skip_village Decline_grants_of_villages:
 str_cc_skip_castle Decline_grants_of_castles:
 str_cc_skip_town Decline_grants_of_towns:
+str_cc_title Political_report
+str_cc_rulers Rulers_and_claimants
+str_cc_lords Lords
+str_cc_stats Statistics
+str_cc_name Name
+str_cc_role Origin
+str_cc_fair Fairness
+str_cc_tolerant Tolerance
+str_cc_suspicious Suspicion
+str_cc_central Control
+str_cc_martial Martial
+str_cc_generous Generosity
+str_cc_king Monarch
+str_cc_claimant Claimant
+str_cc_scale Higher_values_indicate_stronger_traits._Observation_only.
+str_cc_realm Realm
+str_cc_days Days
+str_cc_home Affinity
+str_cc_loyal Loyalty
+str_cc_credit Credit
+str_cc_exile Exiles
+str_cc_defect Defects
+str_cc_away Outside_Calradia
+str_cc_dash -
+str_cc_hint Select_a_name_for_history._Loyalty_and_credit_are_fixed_starting_values.
+str_cc_prev Previous
+str_cc_next Next
+str_cc_back Back_to_lords
+str_cc_close Close
+str_cc_page {reg40}_/_10
+str_cc_num {reg40}
+str_cc_text {s1}
+str_cc_totals All_transfers_of_the_original_120_lords
+str_cc_event_0 Other_transfer
+str_cc_event_1 Indictment
+str_cc_event_2 Defection
+str_cc_event_3 Realm_or_strongholds_lost
+str_cc_event_4 Noble_rebellion
+str_cc_event_5 Restoration
+str_cc_event_6 Claimant_supported
+str_cc_event_7 Regime_change
+str_cc_absent Currently_outside_Calradia:_{reg40}
+str_cc_detail {s1}__-__Homeland:_{s2}
+str_cc_recent Latest_five_transfers____/____Day,_former_realm,_new_realm_and_reason
 str_strings_end Strings_end

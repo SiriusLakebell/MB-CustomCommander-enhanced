@@ -3080,4 +3080,48 @@ str_cc_skip_marshal_election|不 参 与 元 帅 选 举 ：
 str_cc_skip_village|不 接 受 村 庄 分 封 ：
 str_cc_skip_castle|不 接 受 城 堡 分 封 ：
 str_cc_skip_town|不 接 受 城 市 分 封 ：
+str_cc_title|政 治 报 告
+str_cc_rulers|君 主 与 宣 称 者
+str_cc_lords|领 主 履 历
+str_cc_stats|变 动 统 计
+str_cc_name|姓 名
+str_cc_role|初 始 身 份
+str_cc_fair|公 正
+str_cc_tolerant|宽 容
+str_cc_suspicious|多 疑
+str_cc_central|集 权
+str_cc_martial|尚 武
+str_cc_generous|慷 慨
+str_cc_king|君 主
+str_cc_claimant|宣 称 者
+str_cc_scale|数 值 越 高 ， 倾 向 越 强 。 当 前 仅 供 观 察 。
+str_cc_realm|现 阵 营
+str_cc_days|任 期 天 数
+str_cc_home|念 旧
+str_cc_loyal|忠 诚
+str_cc_credit|信 用
+str_cc_exile|流 放
+str_cc_defect|叛 变
+str_cc_away|离 开 卡 拉 迪 亚
+str_cc_dash|-
+str_cc_hint|点 击 姓 名 查 看 履 历 。 忠 诚 和 信 用 暂 为 固 定 初 值 。
+str_cc_prev|上 一 页
+str_cc_next|下 一 页
+str_cc_back|返 回 领 主 列 表
+str_cc_close|关 闭
+str_cc_page|{reg40} / 10
+str_cc_num|{reg40}
+str_cc_text|{s1}
+str_cc_totals|初 始 120 位 领 主 的 累 计 转 阵 营 次 数
+str_cc_event_0|其 他 变 动
+str_cc_event_1|君 主 流 放
+str_cc_event_2|主 动 投 奔
+str_cc_event_3|亡 国 或 失 去 全 部 城 池
+str_cc_event_4|贵 族 叛 乱
+str_cc_event_5|复 国
+str_cc_event_6|支 持 宣 称 者
+str_cc_event_7|政 权 更 替
+str_cc_absent|当 前 在 卡 拉 迪 亚 之 外 的 人 数 为 {reg40}
+str_cc_detail|{s1} ， 故 国 为 {s2}
+str_cc_recent|最 近 五 次 变 动 ， 依 次 为 日 期 、 原 阵 营 、 新 阵 营 及 原 因
 str_strings_end|Strings end

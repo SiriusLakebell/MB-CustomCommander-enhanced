@@ -1210,6 +1210,8 @@ simple_triggers = [
 				(str_store_troop_name_link, s1, ":troop_no"),
 				(str_store_faction_name_link, s2, ":new_faction"),	
 				(str_store_faction_name_link, s3, ":faction"),
+				(assign, ":cc_reason", 2), (try_begin,), (eq, ":num_centers", 0), (assign, ":cc_reason", 3), (try_end,),
+				(call_script, "script_cc_record_transfer", ":troop_no", ":new_faction", ":cc_reason"),
 				(call_script, "script_change_troop_faction", ":troop_no", ":new_faction"),
 				(try_begin),
 					(ge, "$cheat_mode", 1),
@@ -7387,3 +7389,5 @@ simple_triggers = [
     # (call_script, "script_combine_parties_of_same_template"),
     # ]),
 ]
+
+simple_triggers.append((24, [(call_script, "script_cc_sync_politics")]))
