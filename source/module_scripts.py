@@ -43169,6 +43169,17 @@ scripts = [
       (assign, ":result", ":best_walled_center"),
       ## CC
       
+      # Landless founding rulers stay with a host without taking title.
+      (try_begin,),
+        (eq, ":result", -1),
+        (store_faction_of_troop, ":side", ":troop_no"),
+        (is_between, ":side", npc_kingdoms_begin, npc_kingdoms_end),
+        (faction_slot_eq, ":side", slot_faction_leader, ":troop_no"),
+        (faction_slot_ge, ":side", 313, 1),
+        (call_script, "script_cc_court", ":side"),
+        (assign, ":result", reg0),
+      (try_end,),
+
       #NOTE : In old code if a lord has no walled center then home city of this lord is assigning to 
       #faction leader's home city. Now I changed this to assign home cities more logical and homogeneous.
       #In new code if a lord has no walled center then his home city becomes his village's border_city.
@@ -55044,42 +55055,11 @@ scripts = [
       (try_end),
   ]),
   
-  #script_redistribute_centers_of_faction:
-  ("redistribute_centers_of_faction",
-    [
-      (store_script_param_1, ":faction_no"),
-
-      # walled_centers
-      (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),
-        (store_faction_of_party, ":center_faction", ":center_no"),
-        (eq, ":center_faction", ":faction_no"),
-        (party_set_slot, ":center_no", slot_town_lord, stl_unassigned),
-        (party_set_banner_icon, ":center_no", 0),#Removing banner
-      (try_end),
-      (assign, "$not_change_relation", 1), 
-      # give a walled center to the faction_leader preferentially
-      (assign, ":end_cond", walled_centers_end),
-      (try_for_range, ":center_no", walled_centers_begin, ":end_cond"),
-        (store_faction_of_party, ":center_faction", ":center_no"),
-        (eq, ":center_faction", ":faction_no"),
-        (faction_get_slot, ":faction_leader", ":faction_no", slot_faction_leader),
-        (call_script, "script_give_center_to_lord", ":center_no",  ":faction_leader", 0),
-        (assign, ":end_cond", 0),#break
-      (try_end),
-      # other lords
-      (call_script, "script_assign_lords_to_empty_centers", ":faction_no"),
-      (assign, "$not_change_relation", 0),
-      # villages
-      (try_for_range, ":center_no", villages_begin, villages_end),
-        (store_faction_of_party, ":center_faction", ":center_no"),
-        (eq, ":center_faction", ":faction_no"),
-        (party_set_slot, ":center_no", slot_town_lord, stl_unassigned),
-      (try_end),
-      (assign, "$not_change_relation", 1), 
-      (call_script, "script_assign_lords_to_empty_centers", ":faction_no"),
-      (assign, "$not_change_relation", 0),
+  ("redistribute_centers_of_faction", [
+    (store_script_param, ":realm", 1),
+    (call_script, "script_cc_court", ":realm"),
   ]),
-  
+
   # script_set truce and provocation days:
   # set to -1: do not change
   ("set_truce_and_provocation_days",
@@ -58700,3 +58680,6 @@ scripts.extend(politics_scripts)
 
 from cc_merit import merit_scripts
 scripts.extend(merit_scripts)
+
+from cc_founding import founding_scripts
+scripts.extend(founding_scripts)

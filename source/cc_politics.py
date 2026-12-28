@@ -127,6 +127,8 @@ politics_scripts = [
       (try_for_range, ":slot", REVIEW, REPAIR+1),
         (troop_set_slot, ":lord", ":slot", 0),
       (try_end,),
+      (troop_set_slot, ":lord", 1540, 0), # founder status is realm specific
+      (troop_set_slot, ":lord", 1541, 0),
       (troop_set_slot, ":lord", 1361, 0), # cc_merit.BANK
       (try_for_range, ":center", walled_centers_begin, walled_centers_end),
         (store_add, ":slot", 1400, ":center"), # cc_merit.CAPTURE

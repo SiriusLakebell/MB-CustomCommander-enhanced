@@ -3406,6 +3406,7 @@ simple_triggers = [
           (call_script, "script_set_truce_and_provocation_days", ":cur_kingdom", ":other_kingdom", 0, 0),
           (call_script, "script_set_truce_and_provocation_days", ":other_kingdom", ":cur_kingdom", 0, 0),
         (try_end),
+        (call_script, "script_cc_finish_civil_war", ":cur_kingdom"),
         ## CC
       (try_end),
       (try_begin),
@@ -5259,10 +5260,7 @@ simple_triggers = [
           # restoration_times
           (val_add, ":restoration_times", 1),
           (faction_set_slot, ":cur_inactive_faction", slot_faction_restoration_times, ":restoration_times"),
-          # original_king
-          (faction_get_slot, ":original_king", ":cur_inactive_faction", slot_faction_leader),
-          (call_script, "script_change_troop_faction", ":original_king", ":cur_inactive_faction"),
-          (troop_set_slot, ":original_king", slot_troop_occupation, slto_kingdom_hero),
+          (call_script, "script_cc_found", ":cur_inactive_faction", ":fitful_faction", 5),
           (call_script, "script_add_notification_menu", "mnu_notification_kingdom_restoration", ":cur_inactive_faction", ":fitful_faction"),
         (try_end),
       (try_end),
@@ -5282,7 +5280,7 @@ simple_triggers = [
       (try_for_range, ":rebel_faction", rebel_kingdoms_begin, ":end_cond"),
         ## reset temp_slot
         (try_for_range, ":cur_troop", lords_begin, lords_end),
-          (troop_set_slot, ":cur_troop", slot_troop_temp_slot, 0),
+          (troop_set_slot, ":cur_troop", 1542, 0),
         (try_end),
         ## reset temp_slot
         (store_add, ":original_faction", ":rebel_faction", num_kingdoms),
@@ -5304,7 +5302,6 @@ simple_triggers = [
         (gt, ":inactive_days", ":rebellion_days_limit"),
         (faction_slot_eq, ":original_faction", slot_faction_state, sfs_active),
         (faction_get_slot, ":faction_leader", ":original_faction", slot_faction_leader),
-        (faction_get_slot, ":rebel_king", ":rebel_faction", slot_faction_leader),
         #(is_between, ":faction_leader", kings_begin, kings_end),
         
         (assign, ":total_walled_centers", 0),
@@ -5334,7 +5331,7 @@ simple_triggers = [
             (try_begin),
               (eq, ":troop_original_faction", ":original_faction"),
               (val_add, ":fitful_lords", 1),
-              (troop_set_slot, ":cur_troop", slot_troop_temp_slot, ":rebel_faction"),
+              (troop_set_slot, ":cur_troop", 1542, ":rebel_faction"),
             (try_end),
           (else_try),
             (eq, ":troop_cur_faction", ":original_faction"),
@@ -5365,7 +5362,7 @@ simple_triggers = [
             (val_add, ":relation", ":num_actived_rebel_kingdoms_effect"),
             (le, ":relation", -20),
             (val_add, ":fitful_lords", 1),
-            (troop_set_slot, ":cur_troop", slot_troop_temp_slot, ":rebel_faction"),
+            (troop_set_slot, ":cur_troop", 1542, ":rebel_faction"),
             (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),
               (party_get_slot, ":center_lord", ":center_no", slot_town_lord),
               (eq, ":center_lord", ":cur_troop"),
@@ -5392,9 +5389,7 @@ simple_triggers = [
           (val_add, ":rebellion_times", 1),
           (faction_set_slot, ":rebel_faction", slot_faction_rebellion_times, ":rebellion_times"),
           # rebel_king
-          (faction_get_slot, ":rebel_king", ":rebel_faction", slot_faction_leader),
-          (call_script, "script_change_troop_faction", ":rebel_king", ":rebel_faction"),
-          (troop_set_slot, ":rebel_king", slot_troop_occupation, slto_kingdom_hero),
+          (call_script, "script_cc_found", ":rebel_faction", ":original_faction", 4),
           (call_script, "script_add_notification_menu", "mnu_notification_kingdom_rebellion", ":rebel_faction", ":original_faction"),
         (try_end),
       (try_end),
@@ -5991,6 +5986,7 @@ simple_triggers = [
           (call_script, "script_get_number_of_hero_centers", ":troop_no"),
           (assign, ":troop_centers", reg0),
           (eq, ":troop_centers", 0), # has no fiefs
+          (neg|faction_slot_eq, ":faction_no", slot_faction_leader, ":troop_no"),
           # Relief is limited to genuinely vacant villages outside the current vote.
           (assign, ":dest_center", -1),
           (assign, ":end_cond", villages_end),

@@ -18,7 +18,7 @@ def parse(line):
     ops = [(next(it), [next(it) for _ in range(next(it))]) for _ in range(next(it))]
     stack, jump = [], {}
     for i,(op,_) in enumerate(ops):
-        if op in (4,6):
+        if op in (4,6,11):
             stack.append([i])
         elif op == 5:
             stack[-1].append(i)
@@ -33,6 +33,16 @@ scripts = {n:parse(lines[lines.index(n+' -1')+1]) for n in names[names.index('cc
 def run(name,*args):
     if name == 'troop_get_relation_with_troop':
         g[1<<56] = 0  # neutral fixture
+        return
+    if name == 'change_troop_faction':
+        t,f = args
+        realm[t] = f
+        for p in range(21,124):
+            if party[p,7] == t:
+                sides[p] = sides[124] = f
+                party[124,7] = -1
+        return
+    if name.startswith(('diplomacy_', 'set_truce_', 'update_all_notes')):
         return
     ops,jump = scripts[name]
     loc = {}
@@ -72,13 +82,16 @@ def run(name,*args):
                 if not raw & 0x40000000:
                     if not pending: return False
                     pending = False
+            elif op == 501: party[x,y] = z
+            elif op == 502: fac[x,y] = z
+            elif op == 1270: pass
             elif op == 500: slots[x,y] = z
             elif op == 1: run(names[x], *[value(t) for t in a[1:]])
             elif op in (729,730,925,926,2124,2320,2322,2335,900,902):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {521:lambda:party[y,z], 2123:lambda:int(y/z),
+                v = {2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
                      1696:lambda:attached[y][z], 1650:lambda:1,
                      1652:lambda:leaders[y], 1601:lambda:size[y],
@@ -364,3 +377,20 @@ slots[263,1361] = 600
 run('cc_observe_award',23,264)
 assert result('grievances',263,255) == 1
 print('Named claims and merit disparity passed')
+
+day = 550
+for p in range(21,300):
+    size[p],sides[p],party[p,7] = 60,23,-1
+fac[17,11] = 381
+party[21,7],party[124,7],party[125,7] = 263,264,264
+for t in (263,264):
+    realm[t],slots[t,1210],slots[t,1542] = 23,23,17
+run('cc_found',17,23,4)
+assert fac[17,310] == 21 and party[21,7] == 263 and realm[381] == 17
+assert party[124,7] == 264 and sides[125] == 23 and slots[264,1541] == 1
+assert fac[17,312] == 2 and fac[17,313] == 1 and slots[264,1540] == 17
+slots[264,1209],slots[264,1361],slots[264,46],slots[264,7] = 100,600,10,1500
+assert result('choose_grantee',17,50,381,1,1) in (263,264)
+run('cc_redeem',264,124)
+assert slots[264,1541] == 0
+print('Founding court, bound villages, compensation and eligibility passed')

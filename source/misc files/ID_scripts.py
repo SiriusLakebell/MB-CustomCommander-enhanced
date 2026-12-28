@@ -731,5 +731,9 @@ script_cc_victory = 729
 script_cc_redeem = 730
 script_cc_score_grant = 731
 script_cc_choose_grantee = 732
+script_cc_court = 733
+script_cc_restore_titles = 734
+script_cc_found = 735
+script_cc_finish_civil_war = 736
 
 
