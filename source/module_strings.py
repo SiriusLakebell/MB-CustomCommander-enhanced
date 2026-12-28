@@ -4412,7 +4412,7 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_skip_village", "Decline grants of villages:"),
   ("cc_skip_castle", "Decline grants of castles:"),
   ("cc_skip_town", "Decline grants of towns:"),
-  ("cc_title", "Political report"),
+  ("cc_title", "Political report - Day {reg44}"),
   ("cc_rulers", "Rulers and claimants"),
   ("cc_lords", "Lords"),
   ("cc_stats", "Statistics"),

@@ -738,5 +738,8 @@ script_cc_finish_civil_war = 736
 script_cc_loss = 737
 script_cc_support = 738
 script_cc_league = 739
+script_cc_test_start = 740
+script_cc_test_tick = 741
+script_cc_test_show = 742
 
 

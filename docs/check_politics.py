@@ -83,6 +83,8 @@ def run(name,*args):
                 if not raw & 0x40000000:
                     if not pending: return False
                     pending = False
+            elif op == 985: saves.append(day)
+            elif op == 1030: stops.append(day)
             elif op == 501: party[x,y] = z
             elif op == 502: fac[x,y] = z
             elif op == 1270: pass
@@ -441,3 +443,30 @@ assert realm[262] == 23 and realm[270] == 17
 run('cc_league',17)
 assert fac[17,313] == 1
 print('Player claim, crisis, signer loss, 60-day quorum, exiles and one-shot founding passed')
+
+# Record engine requests without touching a real save.
+camp, infinite = map(global_id, ('g_camp_mode','g_infinite_camping'))
+for daily in (0,1):
+    saves,stops = [],[]
+    day = 0
+    g[global_id('g_auto_save')] = daily
+    for goal in (100,300,600,1000):
+        run('cc_test_start')
+        assert g[var('test_goal')] == goal
+        g[camp] = g[infinite] = 1
+        for day in range(day+1,goal+1):
+            for hour in range(24): run('cc_test_tick')
+        assert g[camp] == g[infinite] == g[var('test_goal')] == 0
+        assert g[var('test_report')] == 1
+        run('cc_test_show')
+        assert g[var('test_report')] == 0 and g[var('tab')] == 2
+    assert stops == [100,300,600,1000]
+    assert saves == sorted(set(range(1 if daily else 60,1001,1 if daily else 60)) | set(stops))
+    run('cc_test_start')
+    assert g[var('test_goal')] == 0
+day = 445
+run('cc_test_start')
+assert g[var('test_goal')] == 600
+run('cc_test_tick')
+assert g[var('test_goal')] == 0
+print('Two 1000-day camp schedules, daily saves, milestone reports and cancellation passed')

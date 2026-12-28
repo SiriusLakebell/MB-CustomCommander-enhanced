@@ -141,6 +141,7 @@ simple_triggers = [
          (start_encounter, "$auto_besiege_town"),
        (else_try),
          (ge,"$g_camp_mode", 1),
+         (assign, "$cc_test_goal", 0),
          (assign, "$g_camp_mode", 0),
          (assign, "$g_infinite_camping", 0),
          (assign, "$g_player_icon_state", pis_normal),
@@ -6379,6 +6380,7 @@ simple_triggers = [
         (display_message, "str_daily_hint"),
       (try_end),
       (try_begin),
+        (eq, "$cc_test_goal", 0),
         (eq, "$g_auto_save", 1),
         (auto_save),
       (try_end),
@@ -7175,3 +7177,8 @@ simple_triggers = [
 ]
 
 simple_triggers.append((24, [(call_script, "script_cc_sync_politics")]))
+
+simple_triggers.extend([
+  (1, [(gt, "$cc_test_goal", 0), (call_script, "script_cc_test_tick")]),
+  (0, [(eq, "$cc_test_report", 1), (map_free,), (call_script, "script_cc_test_show")]),
+])

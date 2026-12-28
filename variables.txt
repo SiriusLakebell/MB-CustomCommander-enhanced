@@ -1146,3 +1146,6 @@ cc_pages
 cc_following
 cc_choose
 cc_situation
+cc_test_goal
+cc_test_last
+cc_test_report

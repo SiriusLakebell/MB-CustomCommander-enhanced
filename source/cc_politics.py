@@ -181,6 +181,7 @@ load_report = [
     (call_script, "script_cc_sync_politics"),
     (store_current_day, ":day"),
     (assign, "$cc_prev", -1), (assign, "$cc_next", -1),
+    (assign, reg(44), ":day"),
 ] + cell("title",500,619,950)
 for i,k in enumerate(tabs):
     load_report += cell(k,170+i*207,577,850,"$cc_"+k)

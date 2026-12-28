@@ -3180,6 +3180,7 @@ game_menus = [
 	   
       ("camp_cheat_6",[],"Infinite camp",
        [
+         (assign, "$cc_test_goal", 0),
          (assign,"$g_camp_mode", 1),
          (assign, "$g_infinite_camping", 1),
          (assign, "$g_player_icon_state", pis_camping),
@@ -3187,6 +3188,17 @@ game_menus = [
          (change_screen_return),
         ]
        ),	   
+
+      ("cc_test_camp",[(store_current_day, ":day"), (lt, ":day", 1000)],
+       "Political test camp (overwrites current save)",
+       [
+         (call_script, "script_cc_test_start"),
+         (assign, "$g_camp_mode", 1),
+         (assign, "$g_infinite_camping", 1),
+         (assign, "$g_player_icon_state", pis_camping),
+         (rest_for_hours_interactive, 10 * 24 * 365, 20),
+         (change_screen_return),
+       ]),
 
       ("cheat_faction_orders_to_all",[(ge,"$cheat_mode",1)],
 	  "Cheat: Set Debug messages to All.",

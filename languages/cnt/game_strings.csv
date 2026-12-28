@@ -3080,7 +3080,7 @@ str_cc_skip_marshal_election|不 參 與 元 帥 選 舉 ：
 str_cc_skip_village|不 接 受 村 莊 分 封 ：
 str_cc_skip_castle|不 接 受 城 堡 分 封 ：
 str_cc_skip_town|不 接 受 城 市 分 封 ：
-str_cc_title|政 治 報 告
+str_cc_title|政 治 報 告   第 {reg44} 天
 str_cc_rulers|君 主 與 宣 稱 者　
 str_cc_lords|領 主 履 歷　
 str_cc_stats|變 動 統 計　
