@@ -183,8 +183,8 @@ load_report = [
     (assign, "$cc_prev", -1), (assign, "$cc_next", -1),
 ] + cell("title",500,619,950)
 for i,k in enumerate(tabs):
-    load_report += cell(k,185+i*245,577,850,"$cc_"+k)
-load_report += cell("close",884,577,850,"$cc_close") + [
+    load_report += cell(k,170+i*207,577,850,"$cc_"+k)
+load_report += cell("situation",770,577,850,"$cc_situation") + cell("close",900,577,850,"$cc_close") + [
     (try_begin,),
       (eq, "$cc_tab", 0),
 ] + heads("name role fair tolerant suspicious central martial generous",columns) + [
@@ -266,6 +266,29 @@ load_report += [
       (try_end,),
 ] + cell("absent",500,160) + [
     (else_try,),
+      (eq, "$cc_tab", 4),
+] + heads("realm core bloc assets power prep away_count state reset wars",
+          [147,270,337,410,481,550,622,705,808,912]) + [
+      (assign, ":y", 490),
+      (try_for_range, ":reb", rebel_kingdoms_begin, rebel_kingdoms_end),
+        (store_add, ":realm", ":reb", num_kingdoms),
+        (str_store_faction_name, s1, ":realm"),
+] + cell("text",147,size=650)
+for slot,x in zip([317,318,319,320,321,324],[270,337,410,481,550,622]):
+    load_report += [(faction_get_slot, reg(40), ":reb", slot)] + cell("num",x)
+for slot,x in [(322,705),(323,808)]:
+    load_report += [(faction_get_slot, ":why", ":reb", slot),
+                    (store_add, ":label", "str_cc_reason0", ":why"),
+                    (str_store_string, s1, ":label")] + cell("text",x,size=655)
+load_report += [
+        (faction_get_slot, reg(41), ":reb", 313),
+        (faction_get_slot, reg(42), ":reb", 314),
+        (faction_get_slot, reg(43), ":reb", 315),
+] + cell("war_count",912,size=680) + [
+        (val_sub, ":y", 50),
+      (try_end,),
+] + cell("limits",500,161,770) + [
+    (else_try,),
       (assign, ":who", "$cc_person"),
       (str_store_troop_name, s1, ":who"),
       (troop_get_slot, ":fac", ":who", HOME),
@@ -304,6 +327,8 @@ click_report = [(store_trigger_param_1, ":obj"), (try_begin,)]
 for i,k in enumerate(tabs):
     click_report += [(eq, ":obj", "$cc_"+k), (assign, "$cc_tab", i), (else_try,)]
 click_report += [
+    (eq, ":obj", "$cc_situation"), (assign, "$cc_tab", 4),
+  (else_try,),
     (eq, ":obj", "$cc_close"), (presentation_set_duration, 0),
     (assign, ":obj", -1),
   (else_try,),

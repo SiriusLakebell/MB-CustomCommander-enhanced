@@ -58683,3 +58683,6 @@ scripts.extend(merit_scripts)
 
 from cc_founding import founding_scripts
 scripts.extend(founding_scripts)
+
+from cc_crisis import crisis_scripts
+scripts.extend(crisis_scripts)

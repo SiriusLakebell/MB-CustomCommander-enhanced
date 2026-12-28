@@ -33,6 +33,7 @@ merit_scripts = [
       (assign, ":capture", 0),
       (try_begin,),
         (is_between, ":loser", walled_centers_begin, walled_centers_end),
+        (call_script, "script_cc_loss", ":enemy"),
         (store_add, ":capture", CAPTURE, ":loser"),
         (assign, ":pool", 180),
         (try_begin,), (is_between, ":loser", towns_begin, towns_end),

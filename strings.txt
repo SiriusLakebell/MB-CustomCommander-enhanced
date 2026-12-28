@@ -1,5 +1,5 @@
 stringsfile version 1
-3514
+3535
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3513,4 +3513,25 @@ str_cc_combat Combat
 str_cc_command Command
 str_cc_costs Village_100_/_Castle_300_/_Town_600._Unrewarded_service_resets_on_changing_realms.
 str_cc_reason I_have_weighed_service,_standing_and_current_holdings.
+str_cc_situation Politics
+str_cc_core Core
+str_cc_bloc Backers
+str_cc_assets Forts
+str_cc_power Power
+str_cc_prep Days
+str_cc_state Status
+str_cc_reset Last_halt
+str_cc_away_count Away
+str_cc_wars Wars/W/L
+str_cc_war_count {reg41}/{reg42}/{reg43}
+str_cc_limits Core_2_/_Backers_5_/_Days_60_/_Fort_points_2_/_Power_24
+str_cc_reason0 -
+str_cc_reason1 Few_allies
+str_cc_reason2 Few_leaders
+str_cc_reason3 Planning
+str_cc_reason4 No_fort
+str_cc_reason5 Weak_army
+str_cc_reason6 Civil_war
+str_cc_reason7 Fallen
+str_cc_reason8 On_hold
 str_strings_end Strings_end

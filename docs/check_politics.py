@@ -37,12 +37,13 @@ def run(name,*args):
     if name == 'change_troop_faction':
         t,f = args
         realm[t] = f
+        fac[f,21] = 0
         for p in range(21,124):
             if party[p,7] == t:
                 sides[p] = sides[124] = f
                 party[124,7] = -1
         return
-    if name.startswith(('diplomacy_', 'set_truce_', 'update_all_notes')):
+    if name.startswith(('add_notification_menu','diplomacy_', 'set_truce_', 'update_all_notes')):
         return
     ops,jump = scripts[name]
     loc = {}
@@ -165,7 +166,9 @@ def click(key):
 
 overlays = []
 show(0)
-assert len(overlays) == 5+8+12*8+1
+assert len(overlays) == 6+8+12*8+1
+click('situation')
+show(4)
 click('lords')
 for page in range(10):
     show(1)
@@ -394,3 +397,47 @@ assert result('choose_grantee',17,50,381,1,1) in (263,264)
 run('cc_redeem',264,124)
 assert slots[264,1541] == 0
 print('Founding court, bound villages, compensation and eligibility passed')
+
+# A severe crisis with two founders. A replacement cannot inherit their clock.
+slots.clear()
+fac.clear()
+fac[17,11],fac[17,21],fac[23,11] = 381,2,255
+g[global_id('supported_pretender')] = 381
+day = 90
+run('cc_league',17)
+assert fac[17,322] == 8
+g[global_id('supported_pretender')] = 0
+for t in range(261,381):
+    realm[t] = slots[t,1210] = slots[t,1206] = 23+(t-261)//20
+    slots[t,1208] = 60
+for t in range(261,267):
+    slots[t,2],slots[t,10],slots[t,52] = 2,500+t,7
+    size[500+t],sides[500+t] = 100,23
+for p in range(21,124): sides[p],party[p,7] = 23,-1
+party[21,7] = 261
+slots[381,1200] = 95
+slots[255,1200] = 5
+for t in range(263,267): slots[t,52] = 3
+run('cc_league',17)
+assert fac[17,316] == 0
+for _ in range(3): run('cc_loss',23)
+run('cc_league',17)
+assert fac[17,316] == 90 and fac[17,317] == 2, dict(fac)
+day = 130
+slots[262,8],slots[263,52] = 500,7
+run('cc_league',17)
+assert fac[17,316] == 0 and fac[17,323] == 2
+day = 131
+run('cc_league',17)
+assert fac[17,316] == 131
+day = 190
+run('cc_league',17)
+assert fac[17,321] == 59 and fac[17,313] == 0
+day = 191
+realm[270] = slots[270,1210] = 2
+run('cc_league',17)
+assert fac[17,322] == 6 and fac[17,313] == 1 and realm[261] == 17
+assert realm[262] == 23 and realm[270] == 17
+run('cc_league',17)
+assert fac[17,313] == 1
+print('Player claim, crisis, signer loss, 60-day quorum, exiles and one-shot founding passed')

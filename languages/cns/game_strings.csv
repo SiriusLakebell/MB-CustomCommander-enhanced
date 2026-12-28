@@ -3133,4 +3133,25 @@ str_cc_combat|作 战 贡 献
 str_cc_command|攻 城 指 挥
 str_cc_costs|受 封 村 庄 、 城 堡 、 城 市 分 别 抵 扣 100 、 300 、 600 点 。 转 阵 营 清 空 未 受 赏 战 功 。
 str_cc_reason|我 权 衡 了 战 功 、 声 望 和 现 有 封 地 。
+str_cc_situation|政 局
+str_cc_core|核 心
+str_cc_bloc|支 持
+str_cc_assets|据 点 分
+str_cc_power|实 力
+str_cc_prep|筹 备 天
+str_cc_state|现 状
+str_cc_reset|上 次 中 断
+str_cc_away_count|离 境
+str_cc_wars|起 事 胜 负
+str_cc_war_count|{reg41} / {reg42} / {reg43}
+str_cc_limits|核 心 2 人 支 持 5 人 筹 备 60 天 据 点 2 分 实 力 24
+str_cc_reason0|-
+str_cc_reason1|支 持 不 足
+str_cc_reason2|核 心 不 足
+str_cc_reason3|筹 备 中
+str_cc_reason4|缺 据 点
+str_cc_reason5|军 力 不 足
+str_cc_reason6|内 战 中
+str_cc_reason7|已 灭 亡
+str_cc_reason8|暂 停
 str_strings_end|Strings end

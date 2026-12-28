@@ -735,5 +735,8 @@ script_cc_court = 733
 script_cc_restore_titles = 734
 script_cc_found = 735
 script_cc_finish_civil_war = 736
+script_cc_loss = 737
+script_cc_support = 738
+script_cc_league = 739
 
 
