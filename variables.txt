@@ -1141,3 +1141,7 @@ cc_stats
 cc_prev
 cc_next
 cc_close
+cc_filter
+cc_pages
+cc_following
+cc_choose

@@ -1,5 +1,5 @@
 stringsfile version 1
-3505
+3507
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3489,7 +3489,7 @@ str_cc_prev Previous
 str_cc_next Next
 str_cc_back Back_to_lords
 str_cc_close Close
-str_cc_page {reg40}_/_10
+str_cc_page {reg40}_/_{reg41}
 str_cc_num {reg40}
 str_cc_text {s1}
 str_cc_totals All_transfers_of_the_original_120_lords
@@ -3504,4 +3504,6 @@ str_cc_event_7 Regime_change
 str_cc_absent Currently_outside_Calradia:_{reg40}
 str_cc_detail {s1}__-__Homeland:_{s2}
 str_cc_recent Latest_five_transfers____/____Day,_former_realm,_new_realm_and_reason
+str_cc_all All_realms
+str_cc_filter Filter:_{s1}_({reg42})__
 str_strings_end Strings_end

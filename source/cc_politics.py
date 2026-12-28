@@ -135,7 +135,7 @@ def cell(label, x, y=":y", size=800, button=None):
             (overlay_set_size, obj, pos2)]
 
 def heads(labels, xs):
-    return sum([cell(k,x,585,830) for k,x in zip(labels.split(),xs)], [])
+    return sum([cell(k,x,536,785) for k,x in zip(labels.split(),xs)], [])
 
 def numbers(slots, xs):
     return sum([[(troop_get_slot, reg(40), ":who", slot)] +
@@ -156,14 +156,14 @@ load_report = [
     (call_script, "script_cc_sync_politics"),
     (store_current_day, ":day"),
     (assign, "$cc_prev", -1), (assign, "$cc_next", -1),
-] + cell("title",500,691,1150)
+] + cell("title",500,619,950)
 for i,k in enumerate(tabs):
-    load_report += cell(k,260+i*240,642,960,"$cc_"+k)
-load_report += cell("close",880,46,930,"$cc_close") + [
+    load_report += cell(k,185+i*245,577,850,"$cc_"+k)
+load_report += cell("close",884,577,850,"$cc_close") + [
     (try_begin,),
       (eq, "$cc_tab", 0),
 ] + heads("name role fair tolerant suspicious central martial generous",columns) + [
-      (assign, ":y", 546),
+      (assign, ":y", 503),
       (try_for_range, ":who", kings_begin, pretenders_end),
         (neg|is_between, ":who", lords_begin, lords_end),
         (str_store_troop_name, s1, ":who"),
@@ -172,17 +172,32 @@ load_report += cell("close",880,46,930,"$cc_close") + [
 ] + cell("king",346) + [(else_try,)] + cell("claimant",346) + [
         (try_end,),
 ] + numbers(range(TRAITS,TRAITS+6),columns[2:]) + [
-        (val_sub, ":y", 36),
+        (val_sub, ":y", 27),
       (try_end,),
-] + cell("scale",500,100) + [
+] + cell("scale",500,155) + [
     (else_try,),
       (eq, "$cc_tab", 1),
 ] + heads("name realm days home loyal credit exile defect",columns) + [
-      (assign, ":y", 546),
+      (assign, ":y", 503),
+      (assign, ":matches", 0),
+      (assign, "$cc_following", 0),
       (store_mul, ":start", "$cc_page", 12),
-      (val_add, ":start", lords_begin),
       (store_add, ":stop", ":start", 12),
-      (try_for_range, ":who", ":start", ":stop"),
+      (try_for_range, ":who", lords_begin, lords_end),
+        (troop_set_slot, ":who", ROW, -1),
+        (troop_get_slot, ":realm", ":who", REALM),
+        # Cycle through populated factions in ID order, then back to all.
+        (try_begin,),
+          (gt, ":realm", "$cc_filter"),
+          (this_or_next|eq, "$cc_following", 0),
+          (lt, ":realm", "$cc_following"),
+          (assign, "$cc_following", ":realm"),
+        (try_end,),
+        (this_or_next|eq, "$cc_filter", 0),
+        (eq, ":realm", "$cc_filter"),
+        (val_add, ":matches", 1),
+        (gt, ":matches", ":start"),
+        (le, ":matches", ":stop"),
         (str_store_troop_name, s1, ":who"),
 ] + cell("text",150,size=700,button=":row") + [
         (troop_set_slot, ":who", ROW, ":row"),
@@ -193,31 +208,45 @@ load_report += cell("close",880,46,930,"$cc_close") + [
           (is_between, ":fac", kingdoms_begin, kingdoms_end),
 ] + cell("num",472) + [(else_try,)] + cell("dash",472) + [(try_end,)] + numbers(
     [ATTACH,LOYAL,CREDIT,COUNT+EXILE,COUNT+DEFECT],columns[3:]) + [
-        (val_sub, ":y", 36),
+        (val_sub, ":y", 27),
       (try_end,),
+      (store_add, "$cc_pages", ":matches", 11),
+      (val_div, "$cc_pages", 12),
       (store_add, reg(40), "$cc_page", 1),
-] + cell("hint",500,100) + cell("prev",240,46,900,"$cc_prev") + cell("page",500,46) + cell("next",710,46,900,"$cc_next") + [
+      (assign, reg(41), "$cc_pages"),
+      (assign, reg(42), ":matches"),
+      (try_begin,),
+        (eq, "$cc_filter", 0),
+        (str_store_string, s1, "str_cc_all"),
+      (else_try,),
+        (eq, "$cc_filter", "fac_outlaws"),
+        (str_store_string, s1, "str_cc_away"),
+      (else_try,),
+        (str_store_faction_name, s1, "$cc_filter"),
+      (try_end,),
+] + cell("filter",240,164,770,"$cc_choose") + cell("prev",525,164,800,"$cc_prev") + cell(
+    "page",679,164) + cell("next",837,164,800,"$cc_next") + cell("hint",500,125,680) + [
     (else_try,),
       (eq, "$cc_tab", 2),
       (assign, ":who", "trp_player"),
-      (assign, ":y", 525),
-] + cell("totals",500,580,930)
+      (assign, ":y", 490),
+] + cell("totals",500,530,930)
 for i in range(EVENTS):
-    load_report += cell("event_"+str(i),410) + numbers([COUNT+i],[640]) + [(val_sub, ":y", 44)]
+    load_report += cell("event_"+str(i),410) + numbers([COUNT+i],[640]) + [(val_sub, ":y", 38)]
 load_report += [
       (assign, reg(40), 0),
       (try_for_range, ":who", lords_begin, lords_end),
         (troop_slot_eq, ":who", REALM, "fac_outlaws"),
         (val_add, reg(40), 1),
       (try_end,),
-] + cell("absent",500,126) + [
+] + cell("absent",500,160) + [
     (else_try,),
       (assign, ":who", "$cc_person"),
       (str_store_troop_name, s1, ":who"),
       (troop_get_slot, ":fac", ":who", HOME),
       (str_store_faction_name, s2, ":fac"),
-] + cell("detail",500,569,940) + cell("recent",500,508) + [
-      (assign, ":y", 451),
+] + cell("detail",500,528,940) + cell("recent",500,480) + [
+      (assign, ":y", 435),
 ]
 for i in range(LOG,LOG+25,5):
     load_report += [
@@ -240,7 +269,7 @@ for i in range(LOG,LOG+25,5):
         (val_sub, ":y", 55),
       (try_end,),
     ]
-load_report += cell("back",500,97,920,"$cc_prev") + [(try_end,)]
+load_report += cell("back",500,159,920,"$cc_prev") + [(try_end,)]
 
 click_report = [(store_trigger_param_1, ":obj"), (try_begin,)]
 for i,k in enumerate(tabs):
@@ -253,14 +282,16 @@ click_report += [
   (else_try,),
     (eq, "$cc_tab", 1),
     (try_begin,),
-      (eq, ":obj", "$cc_prev"), (val_add, "$cc_page", 9), (val_mod, "$cc_page", 10),
+      (eq, ":obj", "$cc_choose"),
+      (assign, "$cc_filter", "$cc_following"), (assign, "$cc_page", 0),
     (else_try,),
-      (eq, ":obj", "$cc_next"), (val_add, "$cc_page", 1), (val_mod, "$cc_page", 10),
+      (eq, ":obj", "$cc_prev"),
+      (val_add, "$cc_page", "$cc_pages"), (val_sub, "$cc_page", 1),
+      (val_mod, "$cc_page", "$cc_pages"),
     (else_try,),
-      (store_mul, ":start", "$cc_page", 12),
-      (val_add, ":start", lords_begin),
-      (store_add, ":stop", ":start", 12),
-      (try_for_range, ":who", ":start", ":stop"),
+      (eq, ":obj", "$cc_next"), (val_add, "$cc_page", 1), (val_mod, "$cc_page", "$cc_pages"),
+    (else_try,),
+      (try_for_range, ":who", lords_begin, lords_end),
         (troop_slot_eq, ":who", ROW, ":obj"),
         (assign, "$cc_person", ":who"), (assign, "$cc_tab", 3),
       (try_end,),
@@ -272,5 +303,19 @@ click_report += [
 politics_report = ("cc_politics",0,mesh_note_window,[
     (ti_on_presentation_load,load_report),
     (ti_on_presentation_event_state_change,click_report),
-    (ti_on_presentation_run,[(key_clicked,key_escape),(presentation_set_duration,0)]),
+    (ti_on_presentation_run,[
+        (try_begin,),
+          (key_clicked,key_escape), (presentation_set_duration,0),
+        (else_try,),
+          (eq, "$cc_tab", 1),
+          (try_begin,),
+            (key_clicked,key_left), (val_add, "$cc_page", "$cc_pages"), (val_sub, "$cc_page", 1),
+          (else_try,),
+            (key_clicked,key_right), (val_add, "$cc_page", 1),
+          (try_end,),
+          (this_or_next|key_clicked,key_left), (key_clicked,key_right),
+          (val_mod, "$cc_page", "$cc_pages"),
+          (start_presentation, "prsnt_cc_politics"),
+        (try_end,),
+    ]),
 ])

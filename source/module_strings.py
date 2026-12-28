@@ -4441,7 +4441,7 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_next", "Next"),
   ("cc_back", "Back to lords"),
   ("cc_close", "Close"),
-  ("cc_page", "{reg40} / 10"),
+  ("cc_page", "{reg40} / {reg41}"),
   ("cc_num", "{reg40}"),
   ("cc_text", "{s1}"),
   ("cc_totals", "All transfers of the original 120 lords"),
@@ -4456,6 +4456,8 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_absent", "Currently outside Calradia: {reg40}"),
   ("cc_detail", "{s1}  -  Homeland: {s2}"),
   ("cc_recent", "Latest five transfers    /    Day, former realm, new realm and reason"),
+  ("cc_all", "All realms"),
+  ("cc_filter", "Filter: {s1} ({reg42})  "),
   ("strings_end", "Strings end"),
 ## CC
 ]

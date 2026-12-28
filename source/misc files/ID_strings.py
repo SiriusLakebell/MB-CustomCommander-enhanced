@@ -3502,6 +3502,8 @@ str_cc_event_7 = 3500
 str_cc_absent = 3501
 str_cc_detail = 3502
 str_cc_recent = 3503
-str_strings_end = 3504
+str_cc_all = 3504
+str_cc_filter = 3505
+str_strings_end = 3506
 
 

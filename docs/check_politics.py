@@ -54,7 +54,8 @@ def run(name,*args):
                     for loc[dest] in range(y,z): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
-            if op in (30,31,33,540,542,560):
+            if op in (30,31,32,33,540,542,560):
+                if op == 32: ok = x > y
                 if op == 30: ok = x >= y
                 if op == 560: ok = slots[x,y] >= z
                 if op == 31: ok = x == y
@@ -159,6 +160,16 @@ assert g[var('page')] == 0
 click('prev')
 show(1)
 assert g[var('page')] == 9
+for faction in sorted(set(realm.values()))+[0]:
+    click('choose')
+    show(1)
+    assert g[var('filter')] == faction and g[var('page')] == 0
+    members = [t for t,f in realm.items() if not faction or f == faction]
+    assert g[var('pages')] == (len(members)+11)//12
+    for start in range(0,len(members),12):
+        assert [t for t in realm if slots[t,1212] >= 0] == members[start:start+12]
+        click('next')
+        show(1)
 click('stats')
 show(2)
 click('rulers')

@@ -710,7 +710,7 @@ game_menus = [
 #NPC companion changes end
 
       ## CC
-      ("cc_politics", [], "Political report.", [(assign, "$cc_page", 0), (assign, "$cc_tab", 0), (start_presentation, "prsnt_cc_politics")]),
+      ("cc_politics", [], "Political report.", [(assign, "$cc_filter", 0), (assign, "$cc_page", 0), (assign, "$cc_tab", 0), (start_presentation, "prsnt_cc_politics")]),
       ("view_relations_report",[],"View relations with factions and lords.",
        [(start_presentation, "prsnt_relations_with_factions"),
         ]
