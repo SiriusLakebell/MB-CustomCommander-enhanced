@@ -741,5 +741,8 @@ script_cc_league = 739
 script_cc_test_start = 740
 script_cc_test_tick = 741
 script_cc_test_show = 742
+script_cc_compact = 743
+script_cc_still_valid = 744
+script_cc_wronged = 745
 
 

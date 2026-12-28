@@ -58689,3 +58689,6 @@ scripts.extend(crisis_scripts)
 
 from cc_test_camp import test_scripts
 scripts.extend(test_scripts)
+
+from cc_contract import contract_scripts
+scripts.extend(contract_scripts)

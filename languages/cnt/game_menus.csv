@@ -610,3 +610,16 @@ mno_battlefield_small|小 。
 mno_battlefield_normal|普 通 。 
 mno_battlefield_large|大 。 
 mno_battlefield_extra_large|特 大 。 
+mno_cc_skip_test|測 試 存 檔 跳 過 （ 無 額 外 獎 勵 ）
+mno_cc_lab_open|政 治 機 制 測 試
+menu_cc_lab|僅 供 測 試 存 檔 。 第 {reg40} 天 ， 契 約 狀 態 {reg41} ， 特 權 {reg42} 。^君 主 和 宣 稱 者 信 譽 分 別 為 {reg43} 和 {reg44} ， 君 臣 關 系 {reg45} 。^有 爭 議 的 領 地 ： {s3}
+mno_cc_raise|君 臣 關 系 提 高 30
+mno_cc_lower|君 臣 關 系 降 低 30
+mno_cc_injury|模 擬 一 次 據 點 分 封 不 公
+mno_cc_lab_back|返 回 作 弊 菜 單
+mno_cc_join1|成 為 {s1} 的 封 臣
+mno_cc_join2|成 為 {s1} 的 封 臣
+mno_cc_join3|成 為 {s1} 的 封 臣
+mno_cc_join4|成 為 {s1} 的 封 臣
+mno_cc_join5|成 為 {s1} 的 封 臣
+mno_cc_join6|成 為 {s1} 的 封 臣

@@ -3100,6 +3100,7 @@ game_menus = [
    [
      ],
     [
+      ("cc_lab_open", [(ge, "$cheat_mode", 1)], "Political test lab.", [(jump_to_menu, "mnu_cc_lab")]),
       # ("camp_cheat_find_item",[], "Find an item...",
        # [
          # (jump_to_menu, "mnu_cheat_find_item"),
@@ -16115,6 +16116,13 @@ game_menus = [
     ],
     [
       ## CC
+      ("cc_skip_test", [], "Test start (skip story without bonuses).", [
+         (assign, "$g_starting_town", "$current_town"),
+         (call_script, "script_player_arrived"),
+         (assign, "$g_skip_starting_quest", 1),
+         (party_relocate_near_party, "p_main_party", "$g_starting_town", 2),
+         (change_screen_return),
+       ]),
       ("skip",[], "Skip this plot, and quick start the game.",
        [         
          (assign, "$g_starting_town", "$current_town"),
@@ -16862,4 +16870,5 @@ game_menus = [
   
  ]
 
- 
+from cc_contract import contract_menus
+game_menus.extend(contract_menus)

@@ -235,3 +235,4 @@ menu_town_menu_cheats = 233
 menu_bandit_heroe_spawned = 234
 menu_world_map_precision = 235
 menu_battlefield_size = 236
+menu_cc_lab = 237

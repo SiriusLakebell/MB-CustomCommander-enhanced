@@ -120,6 +120,7 @@ for _ in range(100):
     g.clear()
     run('cc_init_politics')
     for king in [*range(255,261),*range(381,387)]:
+        assert slots[king,1550] == 80
         values = [slots[king,i] for i in range(1200,1206)]
         assert all(5<=v<=95 for v in values)
         assert sum(v<=20 or v>=80 for v in values)>=1
@@ -470,3 +471,17 @@ assert g[var('test_goal')] == 600
 run('cc_test_tick')
 assert g[var('test_goal')] == 0
 print('Two 1000-day camp schedules, daily saves, milestone reports and cancellation passed')
+
+g[global_id('players_kingdom')],g[global_id('player_has_homage')] = 23,1
+fac[17,316] = 410
+run('cc_wronged',21)
+run('cc_compact',17,1,21)
+assert slots[0,1565] == day and slots[0,1553] == 381
+assert result('still_valid') == 1
+fac[17,316] += 1
+assert result('still_valid') == 0
+fac[17,316] -= 1
+fac[17,11] = 382
+assert result('still_valid') == 0
+fac[17,11] = 381
+print('Sovereign reputation, grievance, ruler and league identity passed')

@@ -25,6 +25,7 @@ politics_scripts = [
       (store_current_day, ":day"),
       (try_for_range, ":r", kings_begin, pretenders_end),
         (neg|is_between, ":r", lords_begin, lords_end),
+        (troop_set_slot, ":r", 1550, 80), # sovereign credibility
         (store_random_in_range, ":first", 0, 6),
         (store_random_in_range, ":second", 1, 6),
         (val_add, ":second", ":first"),
