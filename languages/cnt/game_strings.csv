@@ -3155,3 +3155,26 @@ str_cc_reason6|內 戰 中
 str_cc_reason7|已 滅 亡
 str_cc_reason8|暫 停
 str_strings_end|Strings end
+str_cc_pact0|無
+str_cc_pact1|密 使 來 信
+str_cc_pact2|已 秘 密 宣 誓
+str_cc_pact3|已 起 兵
+str_cc_pact4|新 君 登 基
+str_cc_pact5|君 主 違 約
+str_cc_pact6|交 涉 結 束
+str_cc_pact7|效 忠 現 任 君 主
+str_cc_pact8|封 地 沖 突
+str_cc_gift0|無
+str_cc_gift1|稅 收 特 權
+str_cc_gift2|軍 餉 補 貼
+str_cc_gift3|一 次 優 先 分 封
+str_cc_answer0|請 在 起 事 時 助 我 一 臂 之 力 。 若 有 爭 議 領 地 ， 待 收 復 后 我 將 履 約 。
+str_cc_answer1|我 同 意 你 的 條 件 。
+str_cc_answer2|我 只 能 維 持 原 來 的 條 件 。
+str_cc_answer3|靜 候 起 事 ， 屆 時 以 普 通 封 臣 身 份 加 入 。
+str_cc_answer4|你 已 拒 絕 或 撤 回 支 持 。
+str_cc_answer5|君 主 感 謝 你 的 告 密 ， 起 事 至 少 推 遲 至 十 五 天 后 。
+str_cc_answer6|結 盟 已 中 斷 或 身 份 已 變 ， 約 定 失 效 。
+str_cc_answer7|君 主 答 應 給 予 你 一 百 八 十 天 稅 收 特 權 。
+str_cc_answer8|君 主 懷 疑 你 借 此 要 挾 ， 關 系 惡 化 。
+str_cc_answer9|君 主 收 下 密 信 ， 拒 絕 給 予 額 外 待 遇 。

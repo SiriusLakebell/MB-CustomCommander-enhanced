@@ -5270,7 +5270,15 @@ simple_triggers = [
   # Evaluate each claimant independently of notification delivery.
   (24, [
       (try_for_range, ":reb", rebel_kingdoms_begin, rebel_kingdoms_end),
-        (call_script, "script_cc_league", ":reb"),
+        (try_begin,),
+          (faction_slot_eq, ":reb", 342, 1),
+          (troop_slot_eq, "trp_player", 1552, ":reb"),
+          (this_or_next|troop_slot_eq, "trp_player", 1551, 1),
+          (troop_slot_eq, "trp_player", 1551, 2),
+        (else_try,),
+          (faction_set_slot, ":reb", 342, 0),
+          (call_script, "script_cc_league", ":reb"),
+        (try_end,),
       (try_end,),
     ]),
 
@@ -7181,4 +7189,10 @@ simple_triggers.append((24, [(call_script, "script_cc_sync_politics")]))
 simple_triggers.extend([
   (1, [(gt, "$cc_test_goal", 0), (call_script, "script_cc_test_tick")]),
   (0, [(eq, "$cc_test_report", 1), (map_free,), (call_script, "script_cc_test_show")]),
+])
+
+simple_triggers.extend([
+  (24, [(call_script, "script_cc_correspondence")]),
+  (0, [(troop_slot_eq, "trp_player", 1560, 1), (eq, "$g_infinite_camping", 0),
+       (eq, "$g_player_is_captive", 0), (map_free,), (jump_to_menu, "mnu_cc_letter")]),
 ])

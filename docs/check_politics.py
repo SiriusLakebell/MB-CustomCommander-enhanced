@@ -34,6 +34,9 @@ def run(name,*args):
     if name == 'troop_get_relation_with_troop':
         g[1<<56] = 0  # neutral fixture
         return
+    if name == 'change_player_relation_with_troop':
+        slots[args[0],22] += args[1]
+        return
     if name == 'change_troop_faction':
         t,f = args
         realm[t] = f
@@ -94,7 +97,7 @@ def run(name,*args):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
+                v = {2170:lambda:5, 2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
                      1696:lambda:attached[y][z], 1650:lambda:1,
                      1652:lambda:leaders[y], 1601:lambda:size[y],
@@ -485,3 +488,33 @@ fac[17,11] = 382
 assert result('still_valid') == 0
 fac[17,11] = 381
 print('Sovereign reputation, grievance, ruler and league identity passed')
+
+fac[17,21],fac[23,21],fac[17,316] = 2,0,day-19
+slots[0,1551] = 0
+run('cc_correspondence')
+assert fac[17,340] == 0 and slots[0,1551] == 0
+day += 1
+run('cc_correspondence')
+assert fac[17,340] == day-20
+run('cc_lab_letter')
+assert slots[0,1551] == 1 and slots[0,1557] == 21
+slots[0,1568] = 15
+run('cc_reply',1)
+run('cc_reply',3)
+assert slots[0,1556] == 1 and slots[0,1559] == 1
+run('cc_reply',4)
+assert slots[0,1551] == 2 and g[global_id('players_kingdom')] == 23
+run('cc_reply',5)
+run('cc_correspondence')
+assert slots[0,1551] == 6
+for suspicion,expected in [(95,8),(5,7)]:
+    slots[255,1202],slots[255,1205] = suspicion,55
+    run('cc_lab_letter')
+    run('cc_reply',7)
+    assert slots[0,1567] == expected and fac[17,341] == day+15
+assert slots[0,1561] == 1 and slots[0,1563] == day+180
+run('cc_lab_letter')
+fac[17,316] = 0
+run('cc_correspondence')
+assert slots[0,1551] == 6 and slots[0,1560] == 0
+print('Contact window, terms, withdrawal, bargaining, exposure and dissolution passed')

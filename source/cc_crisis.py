@@ -168,6 +168,7 @@ crisis_scripts = [
         (try_begin,), (eq, ":start", 0), (assign, ":start", ":day"), (try_end,),
         (store_sub, ":days", ":day", ":start"),
         (try_begin,), (lt, ":days", 60), (assign, ":status", 3),
+        (else_try,), (faction_get_slot, ":alert", ":reb", 341), (gt, ":alert", ":day"), (assign, ":status", 3),
         (else_try,), (lt, ":forts", 2), (assign, ":status", 4),
         (else_try,), (this_or_next|lt, ":index", 24), (le, ":men", 0), (assign, ":status", 5),
         (else_try,),

@@ -744,5 +744,9 @@ script_cc_test_show = 742
 script_cc_compact = 743
 script_cc_still_valid = 744
 script_cc_wronged = 745
+script_cc_contact = 746
+script_cc_correspondence = 747
+script_cc_reply = 748
+script_cc_lab_letter = 749
 
 

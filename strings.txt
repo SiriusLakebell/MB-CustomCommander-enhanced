@@ -1,5 +1,5 @@
 stringsfile version 1
-3535
+3558
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3534,4 +3534,27 @@ str_cc_reason5 Weak_army
 str_cc_reason6 Civil_war
 str_cc_reason7 Fallen
 str_cc_reason8 On_hold
+str_cc_pact0 None
+str_cc_pact1 Secret_invitation
+str_cc_pact2 Pledged
+str_cc_pact3 In_arms
+str_cc_pact4 Crowned
+str_cc_pact5 Broken
+str_cc_pact6 Closed
+str_cc_pact7 Loyal
+str_cc_pact8 Disputed
+str_cc_gift0 None
+str_cc_gift1 Tax_relief
+str_cc_gift2 Payroll_subsidy
+str_cc_gift3 Award_priority
+str_cc_answer0 Join_me_at_the_rising._I_will_honour_your_claim_upon_recapture.
+str_cc_answer1 Counteroffer_accepted.
+str_cc_answer2 Original_terms_stand.
+str_cc_answer3 Await_the_signal.
+str_cc_answer4 Support_declined.
+str_cc_answer5 The_king_thanks_you.
+str_cc_answer6 The_league_dissolved.
+str_cc_answer7 Tax_relief_granted_for_180_days.
+str_cc_answer8 The_king_suspects_blackmail.
+str_cc_answer9 No_further_concessions.
 str_strings_end Strings_end

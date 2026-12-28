@@ -236,3 +236,5 @@ menu_bandit_heroe_spawned = 234
 menu_world_map_precision = 235
 menu_battlefield_size = 236
 menu_cc_lab = 237
+menu_cc_letter = 238
+menu_cc_terms = 239

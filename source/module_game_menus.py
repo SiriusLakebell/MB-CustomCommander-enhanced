@@ -711,6 +711,7 @@ game_menus = [
 
       ## CC
       ("cc_merit", [], "Military service.", [(assign, "$cc_page", 0), (start_presentation, "prsnt_cc_merit")]),
+      ("cc_read", [(troop_slot_ge, "trp_player", 1551, 1)], "Royal correspondence.", [(jump_to_menu, "mnu_cc_letter")]),
       ("cc_politics", [], "Political report.", [(assign, "$cc_filter", 0), (assign, "$cc_page", 0), (assign, "$cc_tab", 0), (start_presentation, "prsnt_cc_politics")]),
       ("view_relations_report",[],"View relations with factions and lords.",
        [(start_presentation, "prsnt_relations_with_factions"),
@@ -16870,5 +16871,5 @@ game_menus = [
   
  ]
 
-from cc_contract import contract_menus
+from cc_letters import contract_menus
 game_menus.extend(contract_menus)

@@ -25620,6 +25620,13 @@ scripts = [
                 (is_between, ":issue_on_table", centers_begin, centers_end),
                 
                 #If given to the player, resolved above
+                (try_begin,),
+                  (eq, ":faction_no", "$players_kingdom"),
+                  (eq, ":issue_on_table", "$g_castle_requested_by_player"),
+                  (eq, "$g_castle_requested_for_troop", "trp_player"),
+                  (neq, ":winning_candidate", "trp_player"),
+                  (call_script, "script_cc_wronged", ":issue_on_table"),
+                (try_end,),
                 (call_script, "script_cc_observe_award", ":faction_no", ":winning_candidate"),
                 (call_script, "script_cc_redeem", ":winning_candidate", ":issue_on_table"),
                 (call_script, "script_give_center_to_lord", ":issue_on_table", ":winning_candidate", 0), #Zero means don't add garrison
@@ -58692,3 +58699,6 @@ scripts.extend(test_scripts)
 
 from cc_contract import contract_scripts
 scripts.extend(contract_scripts)
+
+from cc_letters import letter_scripts
+scripts.extend(letter_scripts)

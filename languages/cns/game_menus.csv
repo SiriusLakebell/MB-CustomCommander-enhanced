@@ -623,3 +623,19 @@ mno_cc_join3|成 为 {s1} 的 封 臣
 mno_cc_join4|成 为 {s1} 的 封 臣
 mno_cc_join5|成 为 {s1} 的 封 臣
 mno_cc_join6|成 为 {s1} 的 封 臣
+mno_cc_read|王 室 密 信 与 契 约
+mno_cc_force_letter|模 拟 秘 密 结 盟 并 立 即 收 信
+menu_cc_letter|{s1} 　 　 {s2} （ 信 誉 {reg40} ）^原 有 封 地 保 留 。 加 冕 承 诺 ： {s3} 。^约 定 收 复 的 领 地 ： {s4} 。^国 内 支 持 者 {reg41} 人 ， 据 点 {reg42} 分 ， 筹 备 {reg43} 天 。^^ {s5}
+mno_cc_accept|起 事 时 我 将 作 为 封 臣 加 入 。
+mno_cc_ask|我 希 望 修 改 条 件 （ 限 一 次 ） 。
+mno_cc_decline|我 不 会 背 弃 君 主 。
+mno_cc_revoke|撤 回 我 的 支 持 。
+mno_cc_tell|把 密 信 交 给 现 任 君 主 。
+mno_cc_bargain|交 出 密 信 ， 向 现 任 君 主 索 要 税 收 特 权 。
+mno_cc_later|容 我 考 虑 ， 稍 后 从 报 告 中 答 复 。
+mno_cc_leave|离 开
+menu_cc_terms|你 可 以 提 出 一 次 反 提 案 。 遭 拒 后 仍 可 接 受 原 有 条 件 。
+mno_cc_terms_tax|要 求 税 收 特 权
+mno_cc_terms_pay|要 求 军 饷 补 贴
+mno_cc_terms_rank|要 求 一 次 优 先 分 封
+mno_cc_terms_back|返 回
