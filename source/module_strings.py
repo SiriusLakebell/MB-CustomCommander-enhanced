@@ -4458,6 +4458,13 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_recent", "Latest five transfers    /    Day, former realm, new realm and reason"),
   ("cc_all", "All realms"),
   ("cc_filter", "Filter: {s1} ({reg42})  "),
+  ("cc_merit", "Military service"),
+  ("cc_total", "Lifetime"),
+  ("cc_bank", "Unrewarded"),
+  ("cc_combat", "Combat"),
+  ("cc_command", "Command"),
+  ("cc_costs", "Village 100 / Castle 300 / Town 600. Unrewarded service resets on changing realms."),
+  ("cc_reason", "I have weighed service, standing and current holdings."),
   ("strings_end", "Strings end"),
 ## CC
 ]

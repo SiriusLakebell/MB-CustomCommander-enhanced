@@ -3126,4 +3126,11 @@ str_cc_detail|{s1} ， 故 国 为 {s2} ， 近 期 不 公 待 遇 {reg41} 次
 str_cc_recent|最 近 五 次 变 动 ， 依 次 为 日 期 、 原 阵 营 、 新 阵 营 及 原 因
 str_cc_all|全 部 阵 营
 str_cc_filter|筛 选  {s1} （{reg42}）　
+str_cc_merit|战 功 报 告
+str_cc_total|累 计 战 功
+str_cc_bank|未 受 赏
+str_cc_combat|作 战 贡 献
+str_cc_command|攻 城 指 挥
+str_cc_costs|受 封 村 庄 、 城 堡 、 城 市 分 别 抵 扣 100 、 300 、 600 点 。 转 阵 营 清 空 未 受 赏 战 功 。
+str_cc_reason|我 权 衡 了 战 功 、 声 望 和 现 有 封 地 。
 str_strings_end|Strings end

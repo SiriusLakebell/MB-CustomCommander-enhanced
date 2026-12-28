@@ -3504,6 +3504,13 @@ str_cc_detail = 3502
 str_cc_recent = 3503
 str_cc_all = 3504
 str_cc_filter = 3505
-str_strings_end = 3506
+str_cc_merit = 3506
+str_cc_total = 3507
+str_cc_bank = 3508
+str_cc_combat = 3509
+str_cc_command = 3510
+str_cc_costs = 3511
+str_cc_reason = 3512
+str_strings_end = 3513
 
 

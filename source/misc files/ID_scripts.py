@@ -727,5 +727,9 @@ script_cc_observe_award = 725
 script_cc_target_loyalty = 726
 script_cc_hostility_limit = 727
 script_cc_review_lord = 728
+script_cc_victory = 729
+script_cc_redeem = 730
+script_cc_score_grant = 731
+script_cc_choose_grantee = 732
 
 

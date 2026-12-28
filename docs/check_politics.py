@@ -31,6 +31,9 @@ def parse(line):
 scripts = {n:parse(lines[lines.index(n+' -1')+1]) for n in names[names.index('cc_init_politics'):]}
 
 def run(name,*args):
+    if name == 'troop_get_relation_with_troop':
+        g[1<<56] = 0  # neutral fixture
+        return
     ops,jump = scripts[name]
     loc = {}
     def value(x):
@@ -55,7 +58,8 @@ def run(name,*args):
                     for loc[dest] in range(y,z): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
-            if op in (30,31,32,33,540,541,542,560):
+            if op in (30,31,32,33,132,540,541,542,560):
+                if op == 132: ok = x in sides
                 if op == 32: ok = x > y
                 if op == 30: ok = x >= y
                 if op == 560: ok = slots[x,y] >= z
@@ -74,7 +78,11 @@ def run(name,*args):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {910:lambda:len(overlays), 912:lambda:len(overlays),
+                v = {521:lambda:party[y,z], 2123:lambda:int(y/z),
+                     2204:lambda:sides[y], 1695:lambda:len(attached[y]),
+                     1696:lambda:attached[y][z], 1650:lambda:1,
+                     1652:lambda:leaders[y], 1601:lambda:size[y],
+                     910:lambda:len(overlays), 912:lambda:len(overlays),
                      2071:lambda:args[0], 2106:lambda:x-y, 2122:lambda:y*z,
                      23:lambda:args[y-1], 520:lambda:slots[y,z], 522:lambda:fac[y,z],
                      2272:lambda:day, 2173:lambda:realm[y], 2136:lambda:rng.randrange(y,z),
@@ -255,3 +263,104 @@ fac[24,21] = 0
 run(destination,26,261)
 assert g[1<<56] == 24
 print('Defeated kingdom fallback and barred destinations passed')
+
+
+# Third phase. Read real opcodes with synthetic parties and a neutral council.
+slots.clear()
+party.clear()
+g.clear()
+realm = defaultdict(int, {t:23 for t in range(255,281)})
+for t in range(255,281):
+    slots[t,2] = 2
+    slots[t,1209] = 80
+for t in range(1200,1206): slots[255,t] = 50
+fac[23,8],fac[23,11] = 262,255
+sides = {0:15,21:24,50:24,501:23,502:23,503:24,504:24}
+leaders = {501:261,502:262,503:281}
+size = {0:50,501:100,502:50,503:100}
+for t in leaders: party[t,0] = 13
+attached = defaultdict(list,{501:[502,503,0]})
+def global_id(name):
+    return (2<<56)+variables.index(name)
+g[global_id('players_kingdom')] = 23
+g[global_id('player_has_homage')] = 1
+run('cc_victory',21,501,1)
+assert [slots[t,1360] for t in (0,261,262,281)] == [60,120,120,0]
+assert slots[262,1363] == slots[262,1362] == 60
+assert slots[261,1363] == 0 and slots[261,1421] == 120
+run('cc_victory',504,501,0)  # non-hero
+assert slots[261,1360] == 120
+attached[501] = []
+run('cc_victory',21,501,0)
+assert slots[261,1360] == 420 and slots[262,1421] == 0
+run('cc_victory',50,0,1)
+assert slots[0,1360] == 240
+run('cc_victory',503,501,0)
+assert slots[261,1360] == 460
+for center,cost in [(21,600),(50,300),(124,100)]:
+    slots[261,1361] = 800
+    run('cc_redeem',261,center)
+    assert slots[261,1361] == 800-cost and slots[261,1360] == 460
+run('cc_redeem',0,21)
+assert slots[0,1361] == 0
+g[var('initialized')] = 1
+slots[261,1210] = 23
+run('cc_record_transfer',261,24,2)
+assert slots[261,1360] == 460 and slots[261,1361] == slots[261,1421] == 0
+
+def score(votes=0):
+    return result('score_grant',263,50,255,0,votes,80)
+base = score()
+slots[263,1361] = 600
+assert score() == base+30 and score(15) == base+50
+slots[263,7] = 1500
+assert score() == base+50
+slots[263,1366] = 4
+assert score() == base+38
+slots[255,1203] = 90
+assert score() == base+30
+slots[255,1203] = 50
+for center in range(21,287): party[center,7] = -1
+day = 500
+slots[263,1211] = 441
+def choose(center,decline=1):
+    return result('choose_grantee',23,center,255,1,decline)
+assert choose(50) != 263 and choose(124) == 263
+day += 1
+assert choose(50) == 263
+slots[263,1209] = 39
+assert choose(21) != 263
+slots[0,7],slots[0,1361] = 1500,600
+assert choose(21,0) == 0 and choose(21,1) != 0
+party[21,7] = -3
+assert choose(21,0) != 0
+start = next(i for i,s in enumerate(ui) if s.startswith('prsnt_cc_merit '))
+for i,key in enumerate(('merit_load','merit_click'),1):
+    scripts[key] = parse(ui[start+i].split(maxsplit=1)[1])
+for page in range(3):
+    run('merit_load')
+    assert g[var('page')] == page and g[var('pages')] == 3
+    run('merit_click',g[var('next')])
+assert g[var('page')] == 0
+print('Battle shares, command, redemptions, council votes, eligibility and merit pages passed')
+
+# A claim only helps its named recipient, and only after a player capture.
+slots[263,1209] = 80
+g[global_id('g_castle_requested_by_player')] = 50
+party[50,28] = 0
+before = score()
+g[global_id('g_castle_requested_for_troop')] = 263
+assert score() == before+5
+party[50,28] = -1
+assert score() == before
+# One stronghold and a merit deficit >= 300 can qualify as unfair.
+party[21,7] = 264
+fac[23,64] = 50
+slots[263,1210],slots[263,1305],slots[263,1304] = 23,255,1
+slots[263,1361],slots[264,1361] = 599,300
+run('cc_observe_award',23,264)
+assert result('grievances',263,255) == 0
+slots[263,1361] = 600
+run('cc_observe_award',23,264)
+assert result('grievances',263,255) == 1
+print('Named claims and merit disparity passed')

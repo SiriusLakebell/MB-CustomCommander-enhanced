@@ -3646,6 +3646,7 @@ scripts = [
                (call_script, "script_party_prisoners_add_party_companions", "p_temp_party", ":collective_casualties"),
                (distribute_party_among_party_group, "p_temp_party", ":root_winner_party"),
                
+               (call_script, "script_cc_victory", ":root_defeated_party", ":root_winner_party", 0),
                (call_script, "script_battle_political_consequences", ":root_defeated_party", ":root_winner_party"),
             
                (call_script, "script_clear_party_group", ":root_defeated_party"),
@@ -25529,7 +25530,17 @@ scripts = [
     
         #Resolve faction political issue
         (assign, ":winning_candidate", -1),
-        (try_begin),
+        (try_begin,),
+            (is_between, ":faction_political_issue", centers_begin, centers_end),
+            (call_script, "script_cc_player_skips_issue", ":faction_political_issue"),
+            (assign, ":decline", reg0),
+            (try_begin,),
+              (gt, "$g_dont_give_fief_to_player_days", 1),
+              (assign, ":decline", 1),
+            (try_end,),
+            (call_script, "script_cc_choose_grantee", ":faction_no", ":faction_political_issue", ":faction_leader", 1, ":decline"),
+            (assign, ":winning_candidate", reg0),
+        (else_try,),
             (call_script, "script_troop_get_relation_with_troop", ":faction_leader", ":popular_favorite"),
             
             (this_or_next|ge, reg0, 10),
@@ -25610,10 +25621,16 @@ scripts = [
                 
                 #If given to the player, resolved above
                 (call_script, "script_cc_observe_award", ":faction_no", ":winning_candidate"),
+                (call_script, "script_cc_redeem", ":winning_candidate", ":issue_on_table"),
                 (call_script, "script_give_center_to_lord", ":issue_on_table", ":winning_candidate", 0), #Zero means don't add garrison
                 
                 #If the player had requested a captured castle
                 (try_begin),
+                    (eq, ":issue_on_table", "$g_castle_requested_by_player"),
+                    (eq, ":winning_candidate", "$g_castle_requested_for_troop"),
+                    (assign, "$g_castle_requested_by_player", -1),
+                    (assign, "$g_castle_requested_for_troop", -1),
+                (else_try,),
                     (eq, ":issue_on_table", "$g_castle_requested_by_player"),
                     (party_slot_ge, ":issue_on_table", slot_town_lord, active_npcs_begin),
                     (store_faction_of_party, ":faction_of_issue", ":issue_on_table"),
@@ -25656,36 +25673,18 @@ scripts = [
         (faction_get_slot, ":faction_issue", ":faction_no", slot_faction_political_issue),
         (le, ":faction_issue", 0),
         
-        (assign, ":landless_lords", 0),
-        (assign, ":unassigned_centers", 0),
-        (assign, ":first_unassigned_center_found", 0),
-        
-        (troop_set_slot, "trp_player", slot_troop_temp_slot, 0),
-        (try_for_range, ":active_npc", active_npcs_begin, active_npcs_end),
-            (troop_set_slot, ":active_npc", slot_troop_temp_slot, 0),
-        (try_end),
-        
-        (try_for_range, ":center", centers_begin, centers_end),
+        # Even a single vacant fortress must go to council. Never reopen a reserved award.
+        (assign, ":first_unassigned_center_found", -1),
+        (assign, ":limit", centers_end),
+        (try_for_range, ":center", centers_begin, ":limit"),
             (store_faction_of_party, ":center_faction", ":center"),
             (eq, ":center_faction", ":faction_no"),
-            
-            (party_get_slot, ":town_lord", ":center", slot_town_lord),
-            
-            (try_begin),
-                (lt, ":town_lord", 0),
-                (val_add, ":unassigned_centers", 1),
-                (try_begin),
-                    (eq, ":first_unassigned_center_found", 0),
-                    (assign, ":first_unassigned_center_found", ":center"),
-                (try_end),
-            (else_try),
-                (troop_set_slot, ":town_lord", slot_troop_temp_slot, 1),            
-            (try_end),
-        (try_end),
-        
-        (store_add, ":landless_lords_plus_unassigned_centers", ":landless_lords", ":unassigned_centers"),
-        (ge, ":landless_lords_plus_unassigned_centers", 2),        
-            
+            (this_or_next|party_slot_eq, ":center", slot_town_lord, stl_unassigned),
+            (party_slot_eq, ":center", slot_town_lord, stl_rejected_by_player),
+            (assign, ":first_unassigned_center_found", ":center"),
+            (assign, ":limit", 0),
+        (try_end,),
+        (ge, ":first_unassigned_center_found", centers_begin),
         (faction_set_slot, ":faction_no", slot_faction_political_issue, ":first_unassigned_center_found"),    
         (store_current_hours, ":hours"),
         (faction_set_slot, ":faction_no", slot_faction_political_issue_time, ":hours"), #Fief put on agenda
@@ -33361,6 +33360,7 @@ scripts = [
       (assign, ":old_kingdom", "$players_kingdom"),
       (assign, ":old_has_homage", "$player_has_homage"),
       (assign, "$players_kingdom", 0),
+      (troop_set_slot, "trp_player", 1361, 0), # unredeemed service belongs to the old realm
       (assign, "$player_has_homage", 0),
       
       (try_begin),
@@ -48481,304 +48481,11 @@ scripts = [
     (try_end),
     
     
-    (assign, ":total_faction_renown", 0),
-    (troop_set_slot, "trp_player", slot_troop_temp_slot, 0),
-    (try_begin),
-        (eq, "$players_kingdom", ":troop_faction"),
-        (eq, "$player_has_homage", 1),
-        (troop_get_slot, ":total_faction_renown", "trp_player", slot_troop_renown),
-    (try_end),
-    
-    (try_for_range, ":active_npc", active_npcs_begin, active_npcs_end),
-        (troop_set_slot, ":active_npc", slot_troop_temp_slot, 0), #reset to zero
-    
-        (store_faction_of_troop, ":active_npc_faction", ":active_npc"),
-        (eq, ":active_npc_faction", ":troop_faction"),
-        (troop_slot_eq, ":active_npc", slot_troop_occupation, slto_kingdom_hero),
-        
-        (troop_get_slot, ":renown", ":active_npc", slot_troop_renown),
-        (val_add, ":total_faction_renown", ":renown"),
-    (try_end),
-    
-    
-    (assign, ":total_faction_center_value", 0),
-    (try_for_range, ":center", centers_begin, centers_end),
-        (store_faction_of_party, ":center_faction", ":center"),
-        (eq, ":center_faction", ":troop_faction"),
-        
-        (assign, ":center_value", 1),
-        (try_begin),
-            (is_between, ":center", towns_begin, towns_end),
-            (assign, ":center_value", 2),
-        (try_end),
-        
-        (val_add, ":total_faction_center_value", ":center_value"),
-        
-        (party_get_slot, ":town_lord", ":center", slot_town_lord),
-        (gt, ":town_lord", -1),
-        
-        (troop_get_slot, ":temp_slot", ":town_lord", slot_troop_temp_slot),
-        (val_add, ":temp_slot", ":center_value"),
-        (troop_set_slot, ":town_lord", slot_troop_temp_slot, ":temp_slot"),
-    (try_end),
-    (val_max, ":total_faction_center_value", 1),
-    
-    (store_div, ":average_renown_per_center_point", ":total_faction_renown", ":total_faction_center_value"),
-
-    
-    (try_begin),
+    (try_begin,),
         (is_between, ":faction_issue", centers_begin, centers_end),
-        #NOTE -- The algorithms here might seem a bit repetitive, but are designed that way to create internal cliques among the lords in a faction.
-    
-    
-    
-        (try_begin),#If the center is a village, and a lord has no fief, choose him
-            (neg|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_debauched),
-            (neg|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_selfrighteous),
-            (neg|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_quarrelsome),
-            
-            (is_between, ":faction_issue", villages_begin, villages_end),
-            (assign, ":favorite_lord_without_center", -1),
-            (assign, ":score_to_beat", -1),
-            
-            
-            (try_begin),
-                (eq, "$players_kingdom", ":troop_faction"),
-                (eq, "$player_has_homage", 1),
-                (eq, ":player_declines_honor", 0),    
-                
-                (troop_slot_eq, "trp_player", slot_troop_temp_slot, 0),
-                (call_script, "script_troop_get_relation_with_troop", "trp_player", ":troop_no"),
-                (assign, ":relation", reg0),
-                
-                (gt, ":relation", ":score_to_beat"),
-                (neg|troop_slot_ge, "trp_player", slot_troop_controversy, 75),
-                (assign, ":favorite_lord_without_center", "trp_player"),
-                (assign, ":score_to_beat", ":relation"),
-            (try_end),
-            (try_for_range, ":active_npc", active_npcs_begin, active_npcs_end),
-                (store_faction_of_troop, ":active_npc_faction", ":active_npc"),
-                (eq, ":active_npc_faction", ":troop_faction"),
-                (troop_slot_eq, ":active_npc", slot_troop_occupation, slto_kingdom_hero),
-            
-                (troop_slot_eq, ":active_npc", slot_troop_temp_slot, 0),
-                (try_begin),
-                    (eq, ":active_npc", ":troop_no"),
-                    (assign, ":relation", 50),
-                (else_try),    
-                    (call_script, "script_troop_get_relation_with_troop", ":active_npc", ":troop_no"),
-                    (assign, ":relation", reg0),
-                (try_end),
-                (neg|troop_slot_ge, ":active_npc", slot_troop_controversy, 75),
-                
-                (gt, ":relation", ":score_to_beat"),
-                (assign, ":favorite_lord_without_center", ":active_npc"),
-                (assign, ":score_to_beat", ":relation"),
-            (try_end),
-            
-            (gt, ":favorite_lord_without_center", -1),
-            (assign, ":result", ":favorite_lord_without_center"),
-            (assign, ":result_explainer", "str_political_explanation_lord_lacks_center"),
-            
-        (else_try),    #taken by troop
-            (is_between, ":faction_issue", walled_centers_begin, walled_centers_end),
-            (neg|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_debauched),
-            (neg|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_selfrighteous),
-            (neg|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_cunning),
-            
-            (party_get_slot, ":last_taken_by_troop", ":faction_issue", slot_center_last_taken_by_troop),
-            (try_begin),
-                (try_begin),
-                    (neq, ":troop_faction", "$players_kingdom"),
-                    (assign, ":last_taken_by_troop", -1),
-                (else_try),
-                    (eq, "$player_has_homage", 0),
-                    (assign, ":last_taken_by_troop", -1),
-                (else_try),
-                    (eq, ":faction_issue", "$g_castle_requested_by_player"),
-                    (assign, ":last_taken_by_troop", "trp_player"),
-                (else_try),
-                    (eq, ":faction_issue", "$g_castle_requested_for_troop"),
-                    (assign, ":last_taken_by_troop", "trp_player"),
-                (else_try), #ie, the fellow who took it is no longer in the faction
-                    (gt, ":last_taken_by_troop", -1),
-                    (store_faction_of_troop, ":last_take_by_troop_faction", ":last_taken_by_troop"),
-                    (neq, ":last_take_by_troop_faction", ":troop_faction"),
-                    (assign, ":last_taken_by_troop", -1),
-                (try_end),
-            (try_end),    
-            (this_or_next|neq, ":last_taken_by_troop", "trp_player"),
-            (eq, ":skip_issue", 0),
-            (gt, ":last_taken_by_troop", -1),
-
-            (try_begin),
-                (eq, "$cheat_mode", 1),
-                (gt, ":last_taken_by_troop", -1),
-                (str_store_troop_name, s3, ":last_taken_by_troop"),
-                (display_message, "@{!}Castle taken by {s3}"),
-            (try_end),
-
-            
-            (call_script, "script_troop_get_relation_with_troop", ":troop_no", ":last_taken_by_troop"),
-            (ge, reg0, 0),
-            
-            (neg|troop_slot_ge, ":last_taken_by_troop", slot_troop_controversy, 25),
-            
-            (troop_get_slot, ":renown", ":last_taken_by_troop", slot_troop_renown),
-            (troop_get_slot, ":center_points", ":last_taken_by_troop", slot_troop_temp_slot),
-            (val_max, ":center_points", 1),
-            (store_div, ":renown_divided_by_center_points", ":renown", ":center_points"),
-            (val_mul, ":renown_divided_by_center_points", 6), #was five
-            (val_div, ":renown_divided_by_center_points", 4),
-            
-            (ge, ":renown_divided_by_center_points", ":average_renown_per_center_point"),
-            
-            
-            (assign, ":result", ":last_taken_by_troop"),
-            (assign, ":result_explainer", "str_political_explanation_lord_took_center"),
-            
-            
-        #Check self, immediate family
-        #This is done instead of a single weighted score to create cliques -- groups of NPCs who support one another
-        (else_try),
-            (assign, ":most_deserving_close_friend", -1),
-            (assign, ":score_to_beat", ":average_renown_per_center_point"),
-            (val_div, ":score_to_beat", 3),
-            (val_mul, ":score_to_beat", 2),
-            
-            (try_begin),
-                (eq, "$cheat_mode", 1),
-                (assign, reg3, ":score_to_beat"),
-                (display_message, "@{!}Two-thirds average_renown = {reg3}"),
-            (try_end),
-            
-            (try_begin),
-                (eq, "$players_kingdom", ":troop_faction"),
-                (eq, "$player_has_homage", 1),
-                (eq, ":player_declines_honor", 0),    
-                
-                (call_script, "script_troop_get_relation_with_troop", "trp_player", ":troop_no"),
-                (assign, ":relation", reg0),
-                (ge, ":relation", 20),
-                (neg|troop_slot_ge, "trp_player", slot_troop_controversy, 50),
-
-                (troop_get_slot, ":renown", "trp_player", slot_troop_renown),
-                (troop_get_slot, ":center_points", "trp_player", slot_troop_temp_slot),
-                (val_max, ":center_points", 1),
-                (store_div, ":renown_divided_by_center_points", ":renown", ":center_points"),
-                
-                
-                (assign, ":most_deserving_close_friend", "trp_player"),
-                (assign, ":score_to_beat", ":renown_divided_by_center_points"),
-            (try_end),
-            (try_for_range, ":active_npc", active_npcs_begin, active_npcs_end),
-                (store_faction_of_troop, ":active_npc_faction", ":active_npc"),
-                (eq, ":active_npc_faction", ":troop_faction"),            
-                (troop_slot_eq, ":active_npc", slot_troop_occupation, slto_kingdom_hero),
-                
-                (call_script, "script_troop_get_relation_with_troop", ":active_npc", ":troop_no"),
-                (assign, ":relation", reg0),
-                
-                (this_or_next|eq, ":active_npc", ":troop_no"),
-                    (ge, ":relation", 20),
-                (neg|troop_slot_ge, ":active_npc", slot_troop_controversy, 50),
-                
-                (troop_get_slot, ":renown", ":active_npc", slot_troop_renown),
-                (troop_get_slot, ":center_points", ":active_npc", slot_troop_temp_slot),
-                (val_max, ":center_points", 1),
-                (store_div, ":renown_divided_by_center_points", ":renown", ":center_points"),
-                
-                
-                (try_begin),
-                    (eq, "$cheat_mode", 1),
-                    (str_store_troop_name, s10, ":active_npc"),
-                    (assign, reg3, ":renown_divided_by_center_points"),
-                    (display_message, "@{!}DEBUG -- Colleague test: score for {s10} = {reg3}"),
-                (try_end),
-                
-                
-                (gt, ":renown_divided_by_center_points", ":score_to_beat"),
-        
-                (assign, ":most_deserving_close_friend", ":active_npc"),
-                (assign, ":score_to_beat", ":renown_divided_by_center_points"),
-            (try_end),
-
-            (gt, ":most_deserving_close_friend", -1),
-            
-            
-            (assign, ":result", ":most_deserving_close_friend"),
-            (assign, ":result_explainer", "str_political_explanation_most_deserving_friend"),
-            
-
-            
-        (else_try),
-        #Most deserving in entire faction, minus those with no relation
-            (neg|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_debauched),
-            (neg|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_selfrighteous),
-            (neg|troop_slot_eq, ":troop_no", slot_lord_reputation_type, lrep_quarrelsome),
-        
-            (assign, ":most_deserving_in_faction", -1),
-            (assign, ":score_to_beat", 0),
-            
-            (try_begin),
-                (eq, "$players_kingdom", ":troop_faction"),
-                (eq, "$player_has_homage", 1),
-                (eq, ":player_declines_honor", 0),    
-                
-                (call_script, "script_troop_get_relation_with_troop", "trp_player", ":troop_no"),
-                (assign, ":relation", reg0),
-                (ge, ":relation", 0),
-                (troop_get_slot, ":renown", "trp_player", slot_troop_renown),
-                (troop_get_slot, ":center_points", "trp_player", slot_troop_temp_slot),
-                (neg|troop_slot_ge, "trp_player", slot_troop_controversy, 25),
-
-                (val_max, ":center_points", 1),
-                (store_div, ":renown_divided_by_center_points", ":renown", ":center_points"),
-                
-                (assign, ":most_deserving_in_faction", "trp_player"),
-                (assign, ":score_to_beat", ":renown_divided_by_center_points"),
-            (try_end),
-            (try_for_range, ":active_npc", active_npcs_begin, active_npcs_end),
-                (store_faction_of_troop, ":active_npc_faction", ":active_npc"),
-                (eq, ":active_npc_faction", ":troop_faction"),            
-                (troop_slot_eq, ":active_npc", slot_troop_occupation, slto_kingdom_hero),
-
-                (call_script, "script_troop_get_relation_with_troop", ":active_npc", ":troop_no"),
-                (assign, ":relation", reg0),
-                (this_or_next|eq, ":active_npc", ":troop_no"),
-                    (ge, ":relation", 0),
-                (neg|troop_slot_ge, ":active_npc", slot_troop_controversy, 25),
-
-                (troop_get_slot, ":renown", ":active_npc", slot_troop_renown),
-                (troop_get_slot, ":center_points", ":active_npc", slot_troop_temp_slot),
-                (val_max, ":center_points", 1),
-                
-                (store_div, ":renown_divided_by_center_points", ":renown", ":center_points"),
-                (gt, ":renown_divided_by_center_points", ":score_to_beat"),
-
-                (try_begin),
-                    (eq, "$cheat_mode", 1),
-                    (str_store_string, s10, ":active_npc"),
-                    (assign, reg3, ":renown_divided_by_center_points"),
-                    (display_message, "@{!}DEBUG -- Open test: score for {s10} = {reg3}"),
-                (try_end),
-
-                
-                (assign, ":most_deserving_in_faction", ":active_npc"),
-                (assign, ":score_to_beat", ":renown_divided_by_center_points"),
-            (try_end),
-
-            
-            (gt, ":most_deserving_in_faction", -1),
-            (assign, ":result", ":most_deserving_in_faction"),
-            (assign, ":result_explainer", "str_political_explanation_most_deserving_in_faction"),
-        
-        (else_try),
-            (assign, ":result", ":troop_no"),
-            (assign, ":result_explainer", "str_political_explanation_self"),
-        (try_end),
-
-        
+        (call_script, "script_cc_choose_grantee", ":troop_faction", ":faction_issue", ":troop_no", 0, ":player_declines_honor"),
+        (assign, ":result", reg0),
+        (assign, ":result_explainer", "str_cc_reason"),
     (else_try),
         (eq, ":faction_issue", 1),
         
@@ -58990,3 +58697,6 @@ scripts = [
 
 from cc_politics import politics_scripts
 scripts.extend(politics_scripts)
+
+from cc_merit import merit_scripts
+scripts.extend(merit_scripts)

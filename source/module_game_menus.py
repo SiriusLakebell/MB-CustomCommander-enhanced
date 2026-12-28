@@ -710,6 +710,7 @@ game_menus = [
 #NPC companion changes end
 
       ## CC
+      ("cc_merit", [], "Military service.", [(assign, "$cc_page", 0), (start_presentation, "prsnt_cc_merit")]),
       ("cc_politics", [], "Political report.", [(assign, "$cc_filter", 0), (assign, "$cc_page", 0), (assign, "$cc_tab", 0), (start_presentation, "prsnt_cc_politics")]),
       ("view_relations_report",[],"View relations with factions and lords.",
        [(start_presentation, "prsnt_relations_with_factions"),
@@ -5207,6 +5208,11 @@ game_menus = [
           (assign, "$loot_screen_shown", 1),
           ## CC
           (call_script, "script_party_add_party", "p_temp_party", "p_temp_party_2"),
+          (assign, ":cc_loser", "$g_enemy_party"),
+          (try_begin,),
+            (eq, "$g_next_menu", "mnu_castle_taken"),
+            (assign, ":cc_loser", "$g_encountered_party"),
+          (try_end,),
           (try_begin),
             (gt, "$g_ally_party", 0),
             # (call_script, "script_party_add_party", "$g_ally_party", "p_temp_party"), #Add remaining prisoners to ally TODO: FIX it.
@@ -5220,9 +5226,11 @@ game_menus = [
                 (party_attach_to_party, ":attached_party", "$g_ally_party"),
               (try_end),
             (try_end),
+            (call_script, "script_cc_victory", ":cc_loser", "$g_ally_party", 1),
             (distribute_party_among_party_group, "p_temp_party", "$g_ally_party"),
             (call_script, "script_dismiss_party_group", "$g_ally_party"),
           (else_try),
+            (call_script, "script_cc_victory", ":cc_loser", "p_main_party", 1),
             (party_get_num_attached_parties, ":num_quick_attachments", "p_main_party"),
             (gt, ":num_quick_attachments", 0),
             (party_get_attached_party_with_rank, ":root_helper_party", "p_main_party", 0),
@@ -5445,8 +5453,10 @@ game_menus = [
 
 		  (try_begin),
 		    (party_is_active, "$g_ally_party"),
+			(call_script, "script_cc_victory", "$g_ally_party", "$g_enemy_party", 0),
 			(call_script, "script_battle_political_consequences", "$g_ally_party", "$g_enemy_party"),
 		  (else_try),
+			(call_script, "script_cc_victory", "p_main_party", "$g_enemy_party", 0),
 			(call_script, "script_battle_political_consequences", "p_main_party", "$g_enemy_party"),
 		  (try_end),
 		  
@@ -7576,6 +7586,13 @@ game_menus = [
       ("castle_taken_no_claim",[],"Ask no rewards.",
        [
         (party_set_slot, "$g_encountered_party", slot_center_last_taken_by_troop, -1),
+        (store_add, ":cc_slot", 1400, "$g_encountered_party"),
+        (troop_set_slot, "trp_player", ":cc_slot", 0),
+        (try_begin,),
+          (eq, "$g_castle_requested_by_player", "$g_encountered_party"),
+          (assign, "$g_castle_requested_by_player", -1),
+          (assign, "$g_castle_requested_for_troop", -1),
+        (try_end,),
         (assign, "$auto_enter_town", "$g_encountered_party"),
         (change_screen_return),
 #        (jump_to_menu, "mnu_town"),
@@ -16181,6 +16198,12 @@ game_menus = [
 			(unlock_achievement, ACHIEVEMENT_AUTONOMOUS_COLLECTIVE),
 		(else_try),
 			(call_script, "script_cc_observe_award", "$players_kingdom", "trp_player"),
+			(call_script, "script_cc_redeem", "trp_player", ":issue"),
+            (try_begin,),
+              (eq, ":issue", "$g_castle_requested_by_player"),
+              (assign, "$g_castle_requested_by_player", -1),
+              (assign, "$g_castle_requested_for_troop", -1),
+            (try_end,),
 			(call_script, "script_give_center_to_lord", ":issue", "trp_player", 0), #Zero means don't add garrison
 		(try_end),
 				

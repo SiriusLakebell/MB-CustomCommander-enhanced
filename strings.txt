@@ -1,5 +1,5 @@
 stringsfile version 1
-3507
+3514
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3506,4 +3506,11 @@ str_cc_detail {s1}__-__Homeland:_{s2}__-__Grievances:_{reg41}
 str_cc_recent Latest_five_transfers____/____Day,_former_realm,_new_realm_and_reason
 str_cc_all All_realms
 str_cc_filter Filter:_{s1}_({reg42})__
+str_cc_merit Military_service
+str_cc_total Lifetime
+str_cc_bank Unrewarded
+str_cc_combat Combat
+str_cc_command Command
+str_cc_costs Village_100_/_Castle_300_/_Town_600._Unrewarded_service_resets_on_changing_realms.
+str_cc_reason I_have_weighed_service,_standing_and_current_holdings.
 str_strings_end Strings_end

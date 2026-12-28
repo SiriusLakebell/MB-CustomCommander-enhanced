@@ -23161,3 +23161,6 @@ presentations = [
 
 from cc_politics import politics_report
 presentations.append(politics_report)
+
+from cc_merit import merit_report
+presentations.append(merit_report)

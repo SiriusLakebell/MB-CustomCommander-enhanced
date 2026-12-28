@@ -73,3 +73,4 @@ prsnt_world_map_new = 71
 prsnt_only_kill_message_with_icon = 72
 prsnt_recruit_from_reserves_party = 73
 prsnt_cc_politics = 74
+prsnt_cc_merit = 75

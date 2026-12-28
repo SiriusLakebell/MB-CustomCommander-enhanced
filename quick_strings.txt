@@ -1,4 +1,4 @@
-1152
+1148
 qstr_{reg61}.{reg62} {reg61}.{reg62}
 qstr_Shot_distance:_{s1}_ Shot_distance:_{s1}_meters.
 qstr_Shield_received_{reg Shield_received_{reg4}_damage.
@@ -687,10 +687,6 @@ qstr_{!}DEBUG____{s15}_is {!}DEBUG_--_{s15}_is_strongest_kingdom
 qstr_{!}DEBUG____{s15}_ha {!}DEBUG_--_{s15}_has_30_point_advantage_over_{s16}
 qstr_{!}DEBUG____{s15}_has {!}DEBUG_--_{s15}_has_proximity_to_{s16}
 qstr_{!}DEBUG____hardship {!}DEBUG_--_hardship_index_for_{s4}_=_{reg0}
-qstr_{!}Castle_taken_by_{ {!}Castle_taken_by_{s3}
-qstr_{!}Two_thirds_averag {!}Two-thirds_average_renown_=_{reg3}
-qstr_{!}DEBUG____Colleagu {!}DEBUG_--_Colleague_test:_score_for_{s10}_=_{reg3}
-qstr_{!}DEBUG____Open_tes {!}DEBUG_--_Open_test:_score_for_{s10}_=_{reg3}
 qstr_{!}DEBUG____{s8}_bac {!}DEBUG_--_{s8}_backs_{s9}:{s10}
 qstr_{!}DEBUG____{s4}_pro {!}DEBUG_--_{s4}_produces_a_faction_strategy_for_{s33}
 qstr_{!}Best_offensive_ta {!}Best_offensive_target_{s4}_has_value_level_of_{reg1}

@@ -127,6 +127,11 @@ politics_scripts = [
       (try_for_range, ":slot", REVIEW, REPAIR+1),
         (troop_set_slot, ":lord", ":slot", 0),
       (try_end,),
+      (troop_set_slot, ":lord", 1361, 0), # cc_merit.BANK
+      (try_for_range, ":center", walled_centers_begin, walled_centers_end),
+        (store_add, ":slot", 1400, ":center"), # cc_merit.CAPTURE
+        (troop_set_slot, ":lord", ":slot", 0),
+      (try_end,),
       (troop_set_slot, ":lord", LOYAL, 55),
       (troop_set_slot, ":lord", REALM, ":dest"),
       (troop_set_slot, ":lord", SINCE, ":day"),
@@ -413,7 +418,10 @@ politics_scripts.extend([
     (try_end,),
     (try_begin,),
       (ge, ":winner", 0),
-      (ge, ":rich", 2),
+      (ge, ":rich", 1),
+      (troop_get_slot, ":threshold", ":winner", 1361), # cc_merit.BANK before redemption
+      (val_add, ":threshold", 300),
+      (faction_get_slot, ":issue", ":realm", slot_faction_political_issue),
       (try_for_range, ":lord", lords_begin, lords_end),
         (neq, ":lord", ":winner"),
         (troop_slot_eq, ":lord", REALM, ":realm"),
@@ -422,6 +430,11 @@ politics_scripts.extend([
         (troop_get_slot, ":since", ":lord", LANDLESS),
         (store_sub, ":duration", ":day", ":since"),
         (ge, ":duration", 60),
+        # Two strongholds, or one plus a large disparity in unredeemed service.
+        (this_or_next|ge, ":rich", 2),
+        (troop_slot_ge, ":lord", 1361, ":threshold"),
+        (this_or_next|neg|is_between, ":issue", walled_centers_begin, walled_centers_end),
+        (troop_slot_ge, ":lord", CREDIT, 40),
         (troop_get_slot, ":previous", ":lord", WRONG),
         (neq, ":previous", ":day"),
         (assign, ":has_land", 0),
