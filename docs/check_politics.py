@@ -9,6 +9,7 @@ rng = Random(445)
 realm = {i: 23+(i-261)//20 for i in range(261,381)}
 slots = defaultdict(int)
 fac = defaultdict(int, {(i,11): i+232 for i in range(23,29)})
+party = defaultdict(int)
 g = defaultdict(int)
 day = 0
 
@@ -27,7 +28,7 @@ def parse(line):
     assert not stack
     return ops,jump
 
-scripts = {n:parse(lines[lines.index(n+' -1')+1]) for n in ('cc_init_politics','cc_record_transfer','cc_sync_politics')}
+scripts = {n:parse(lines[lines.index(n+' -1')+1]) for n in names[names.index('cc_init_politics'):]}
 
 def run(name,*args):
     ops,jump = scripts[name]
@@ -35,7 +36,7 @@ def run(name,*args):
     def value(x):
         if x>>56 == 17: return loc[x]
         if x>>56 in (1,2): return g[x]
-        if x>>56 in (3,5,6,13): return x % (1<<56)
+        if x>>56 in (3,5,6,9,13): return x % (1<<56)
         return x
     def execute(i,end):
         pending = False
@@ -54,13 +55,14 @@ def run(name,*args):
                     for loc[dest] in range(y,z): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
-            if op in (30,31,32,33,540,542,560):
+            if op in (30,31,32,33,540,541,542,560):
                 if op == 32: ok = x > y
                 if op == 30: ok = x >= y
                 if op == 560: ok = slots[x,y] >= z
                 if op == 31: ok = x == y
                 if op == 33: ok = y <= x < z
                 if op == 540: ok = slots[x,y] == z
+                if op == 541: ok = party[x,y] == z
                 if op == 542: ok = fac[x,y] == z
                 pending |= ok ^ bool(raw & 0x80000000)
                 if not raw & 0x40000000:
@@ -77,7 +79,8 @@ def run(name,*args):
                      23:lambda:args[y-1], 520:lambda:slots[y,z], 522:lambda:fac[y,z],
                      2272:lambda:day, 2173:lambda:realm[y], 2136:lambda:rng.randrange(y,z),
                      2133:lambda:y, 2105:lambda:x+y, 2107:lambda:x*y,
-                     2108:lambda:x//y, 2109:lambda:x%y, 2120:lambda:y+z,
+                     2110:lambda:min(x,y), 2111:lambda:max(x,y), 2112:lambda:max(y,min(x,z-1)),
+                     2108:lambda:int(x/y), 2109:lambda:x%y, 2120:lambda:y+z,
                      2121:lambda:y-z}[op]()
                 (g if dest>>56 in (1,2) else loc)[dest] = v
             i += 1
@@ -176,3 +179,79 @@ click('rulers')
 show(0)
 click('close')
 print('Compiled report navigation passed for all 120 lords (rendering skipped)')
+
+def result(name,*args):
+    run('cc_'+name,*args)
+    return g[1<<56]
+
+# Two exiles, one voluntary foreign transfer, one claimant switch.
+assert slots[261,1209] == 55
+assert result('can_enter',261,23) == 0
+fac[23,11] = 381
+assert result('can_enter',261,23) == 1
+fac[23,11],fac[23,21] = 255,0
+lord = 263
+slots[lord,52] = 7
+slots[lord,1207] = 100
+assert result('target_loyalty',lord,23,-80,0,0,0) == 64
+assert result('target_loyalty',lord,23,-80,0,2,0) == 12
+assert result('can_leave',lord,24,0) == 0
+assert result('can_leave',lord,17,0) == result('can_leave',lord,16,1) == 1
+fac[23,21] = 1
+assert result('can_leave',lord,24,0) == 1
+fac[23,21] = 0
+slots[255,1201],slots[255,1202] = 10,90
+assert result('hostility_limit',255,80) == -45
+slots[255,1201],slots[255,1202] = 90,10
+assert result('hostility_limit',255,80) < -75
+slots[255,1201],slots[255,1202] = 50,50
+party[21,7] = party[22,7] = 264
+for day in range(10,70,10):
+    assert result('review_lord',lord,23,255,-80) != 2
+    run('cc_observe_award',23,264)
+assert result('grievances',lord,255) == 0
+assert slots[lord,1208] == 64
+day = 70
+run('cc_observe_award',23,264)
+run('cc_observe_award',23,264)
+assert result('grievances',lord,255) == 1
+assert result('can_leave',lord,24,0) == 0
+day = 71
+run('cc_observe_award',23,264)
+assert result('can_leave',lord,24,0) == 1
+assert result('grievances',lord,381) == 0
+day = 250
+assert result('can_leave',lord,24,0) == 0
+assert result('grievances',lord,255) == 1
+# Force every random check to pass, isolating timing and protection rules.
+class Always:
+    def randrange(self,a,b): return a
+rng = Always()
+day = 300
+run('cc_record_transfer',264,24,1)
+assert slots[0,1343] == 390
+for day in range(300,390,10):
+    assert result('review_lord',lord,23,255,-90) != 2
+day = 390
+assert result('review_lord',lord,23,255,-90) == 2
+day = 391
+assert result('review_lord',lord,23,255,0) == 0
+assert slots[lord,1301] == 0
+for day in range(400,460,10):
+    assert result('review_lord',lord,23,255,-90) != 2
+day = 460
+assert result('review_lord',lord,23,255,-90) == 2
+assert slots[lord,1209] > 80
+print('Compiled loyalty, grievance expiry, claimant, exile, credit and cooldown checks passed')
+
+destination = 'cf_get_random_active_faction_except_player_faction_and_faction'
+scripts[destination] = parse(lines[lines.index(destination+' -1')+1])
+for f in range(17,29):
+    fac[f,21] = 1
+fac[23,21] = 0
+run(destination,26,261)
+assert g[1<<56] == 2  # only surviving monarch expelled this lord
+fac[24,21] = 0
+run(destination,26,261)
+assert g[1<<56] == 24
+print('Defeated kingdom fallback and barred destinations passed')

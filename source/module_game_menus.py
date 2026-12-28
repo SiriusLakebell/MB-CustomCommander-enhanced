@@ -15339,6 +15339,8 @@ game_menus = [
         (this_or_next|eq, ":troop_cur_faction", "$g_notification_menu_var1"),
         (this_or_next|eq, ":troop_cur_faction", "fac_outlaws"),
         (lt, ":cur_relation", 0),
+        (call_script, "script_cc_can_enter", ":cur_troop", "$g_notification_menu_var1"),
+        (eq, reg0, 1),
         (call_script, "script_cc_record_transfer", ":cur_troop", "$g_notification_menu_var1", 5),
         (call_script, "script_change_troop_faction", ":cur_troop", "$g_notification_menu_var1"),
         (troop_set_slot, ":cur_troop", slot_troop_occupation, slto_kingdom_hero),
@@ -16178,6 +16180,7 @@ game_menus = [
 			(call_script, "script_appoint_faction_marshall", "$players_kingdom", "trp_player"), 
 			(unlock_achievement, ACHIEVEMENT_AUTONOMOUS_COLLECTIVE),
 		(else_try),
+			(call_script, "script_cc_observe_award", "$players_kingdom", "trp_player"),
 			(call_script, "script_give_center_to_lord", ":issue", "trp_player", 0), #Zero means don't add garrison
 		(try_end),
 				

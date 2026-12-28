@@ -3094,7 +3094,7 @@ str_cc_martial|尚 武
 str_cc_generous|慷 慨
 str_cc_king|君 主
 str_cc_claimant|宣 称 者
-str_cc_scale|数 值 越 高 ， 倾 向 越 强 。 当 前 仅 供 观 察 。
+str_cc_scale|宽 容 与 多 疑 影 响 流 放 判 定 ， 数 值 越 高 倾 向 越 强 。
 str_cc_realm|现 阵 营
 str_cc_days|任 期 天 数
 str_cc_home|念 旧
@@ -3104,7 +3104,7 @@ str_cc_exile|流 放
 str_cc_defect|叛 变
 str_cc_away|离 开 卡 拉 迪 亚
 str_cc_dash|-
-str_cc_hint|点 击 姓 名 查 看 履 历 。 忠 诚 和 信 用 暂 为 固 定 初 值 。
+str_cc_hint|点 击 姓 名 查 看 履 历 ， 点 击 筛 选 切 换 阵 营 ， 左 右 方 向 键 翻 页 。
 str_cc_prev|上 一 页　
 str_cc_next|下 一 页　
 str_cc_back|返 回 领 主 列 表　
@@ -3122,7 +3122,7 @@ str_cc_event_5|复 国
 str_cc_event_6|支 持 宣 称 者
 str_cc_event_7|政 权 更 替
 str_cc_absent|当 前 在 卡 拉 迪 亚 之 外 的 人 数 为 {reg40}
-str_cc_detail|{s1} ， 故 国 为 {s2}
+str_cc_detail|{s1} ， 故 国 为 {s2} ， 近 期 不 公 待 遇 {reg41} 次
 str_cc_recent|最 近 五 次 变 动 ， 依 次 为 日 期 、 原 阵 营 、 新 阵 营 及 原 因
 str_cc_all|全 部 阵 营
 str_cc_filter|筛 选  {s1} （{reg42}）　

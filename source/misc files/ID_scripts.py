@@ -720,5 +720,12 @@ script_cc_player_skips_issue = 718
 script_cc_init_politics = 719
 script_cc_record_transfer = 720
 script_cc_sync_politics = 721
+script_cc_can_enter = 722
+script_cc_grievances = 723
+script_cc_can_leave = 724
+script_cc_observe_award = 725
+script_cc_target_loyalty = 726
+script_cc_hostility_limit = 727
+script_cc_review_lord = 728
 
 

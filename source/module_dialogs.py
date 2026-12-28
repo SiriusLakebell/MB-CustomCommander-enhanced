@@ -10380,6 +10380,16 @@ dialogs = [
       (faction_get_slot, ":leader", "$g_talk_troop_faction", slot_faction_leader),
       (str_store_troop_name, s14, ":leader"),
       
+      (troop_get_slot, ":candidate", "$g_talk_troop", slot_lord_recruitment_candidate),
+      (assign, ":claim", 0),
+      (try_begin,),
+        (is_between, ":candidate", pretenders_begin, pretenders_end),
+        (assign, ":claim", 1),
+      (try_end,),
+      (call_script, "script_cc_can_leave", "$g_talk_troop", "$players_kingdom", ":claim"),
+      (try_begin,),
+        (eq, reg0, 0), (store_add, ":random", "$pledge_chance", 1),
+      (try_end,),
       (assign, ":continue_to_pledge", 0),
       
       (try_begin),

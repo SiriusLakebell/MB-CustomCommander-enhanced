@@ -3474,7 +3474,7 @@ str_cc_martial Martial
 str_cc_generous Generosity
 str_cc_king Monarch
 str_cc_claimant Claimant
-str_cc_scale Higher_values_indicate_stronger_traits._Observation_only.
+str_cc_scale Higher_values_indicate_stronger_traits._Tolerance_and_suspicion_affect_indictments.
 str_cc_realm Realm
 str_cc_days Days
 str_cc_home Affinity
@@ -3484,7 +3484,7 @@ str_cc_exile Exiles
 str_cc_defect Defects
 str_cc_away Outside_Calradia
 str_cc_dash -
-str_cc_hint Select_a_name_for_history._Loyalty_and_credit_are_fixed_starting_values.
+str_cc_hint Select_a_name_for_history._Left_and_right_turn_pages._Click_Filter_to_cycle_realms.
 str_cc_prev Previous
 str_cc_next Next
 str_cc_back Back_to_lords
@@ -3502,7 +3502,7 @@ str_cc_event_5 Restoration
 str_cc_event_6 Claimant_supported
 str_cc_event_7 Regime_change
 str_cc_absent Currently_outside_Calradia:_{reg40}
-str_cc_detail {s1}__-__Homeland:_{s2}
+str_cc_detail {s1}__-__Homeland:_{s2}__-__Grievances:_{reg41}
 str_cc_recent Latest_five_transfers____/____Day,_former_realm,_new_realm_and_reason
 str_cc_all All_realms
 str_cc_filter Filter:_{s1}_({reg42})__
