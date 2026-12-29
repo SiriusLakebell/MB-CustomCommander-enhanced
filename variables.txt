@@ -1178,6 +1178,10 @@ cc_field_combat
 cc_field_other
 cc_field_resets
 cc_field_attempt
+cc_field_members
+cc_field_pledged
+cc_field_checked
+cc_field_held
 cc_field_ratio
 cc_field_chance
 cc_field_checks

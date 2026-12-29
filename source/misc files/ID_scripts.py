@@ -789,5 +789,6 @@ script_cc_field_stage_ok = 787
 script_cc_field_volunteer = 788
 script_cc_field_stage = 789
 script_cc_field_restore = 790
+script_cc_field_hold_capture = 791
 
 

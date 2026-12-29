@@ -1369,6 +1369,20 @@ for mode,king,rival in ((3,255,381),(4,381,255)):
     sides[51]=sides[124]=17
     party[51,7]=party[124,7]=-1
     party[51,54]=600
+    assert field('members')==20 and field('pledged')==2
+    g[global_id('cc_field_held')]=0
+    party[600,8]=1
+    engine_orders[600]=4
+    for state,owner,army,seat in ((1,24,600,51),(1,17,601,51),(1,17,600,50),(2,17,600,51)):
+        g[global_id('cc_field_state')]=state
+        sides[51]=owner
+        run('cc_field_hold_capture',army,seat)
+        assert not field('held') and party[600,4]==1 and party[600,8]==1
+    g[global_id('cc_field_state')]=1
+    party[51,54]=-1  # native lift_siege already ran
+    run('cc_field_hold_capture',600,51)
+    assert field('held')==1 and (party[600,4],party[600,5],party[600,8])==(7,51,0)
+    assert party[51,54]==-1 and engine_orders[600]!=4 and not return_messages
     # Daily scan may rewrite the council. No other council may commit on this day.
     run('cc_return_day')
     g[global_id('cc_last_return_day')]=day
@@ -1409,6 +1423,7 @@ for mode,king,rival in ((3,255,381),(4,381,255)):
     assert len(return_messages)==1 and fac[23,205]==1
     assert capture_snapshot()==(80,1,1,1,24)
     assert tuple(g[(1<<56)+i] for i in (42,43,44))==(489,1,1)
+    assert tuple(g[(1<<56)+i] for i in (45,46,47,48))==(20,2,fac[23,453],1)
 print('Both field successions, party continuity, delayed handover, volunteers and idempotence passed')
 
 handover_idx=next(i for i,row in enumerate(menus) if row.startswith('menu_cc_handover '))
@@ -1416,3 +1431,10 @@ for mode,option in ((3,'king'),(4,'heir')):
     action=menus[handover_idx+1].split('mno_cc_field_'+option+' ')[1].split('  .')[0]
     assert ' 1 3 %d %d %d 2040 0 ' % ((13<<56)+names.index('cc_field_launch'),global_id('cc_field_preview'),mode) in action+' '
 print('Confirmed both 4.5E succession menu actions')
+
+battle=lines[lines.index('game_event_simulate_battle -1')+1].split()
+def battle_call(name):
+    key=str((13<<56)+names.index(name))
+    return battle.index(key)
+assert battle_call('give_center_to_faction') < battle_call('order_best_besieger_party_to_guard_center') < battle_call('cc_field_hold_capture') < battle_call('move_prisoners_to_defeated_center')
+print('Immediate guard order, capture hook placement and volunteer counts passed')

@@ -198,6 +198,8 @@ contract_menus.append(("cc_field",0,"{s1}","none",[
           (try_begin,), (faction_slot_eq,trial,slot_faction_state,sfs_inactive),
             (assign,reg44,1),
           (try_end,),
+          (assign,reg45,"$cc_field_members"), (assign,reg46,"$cc_field_pledged"),
+          (assign,reg47,"$cc_field_checked"), (assign,reg48,"$cc_field_held"),
           (str_store_string,s1,"str_cc_field_restored"),
         (else_try,), (str_store_string,s1,"str_cc_field_capture"), (try_end,),
       (else_try,), (gt,"$cc_field_wait",0),

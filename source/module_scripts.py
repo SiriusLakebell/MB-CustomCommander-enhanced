@@ -3795,6 +3795,13 @@ scripts = [
                  (val_add, "$newglob_total_prosperity_from_townloot", -5),
                (try_end),
                (call_script, "script_order_best_besieger_party_to_guard_center", ":root_defeated_party", ":winner_faction"),
+               # The native guard picker excludes marshals, including the lone expedition.
+               (try_begin,),
+                 (eq, "$cc_field_state", 1),
+                 (eq, ":root_defeated_party", "$cc_field_target"),
+                 (eq, ":root_winner_party", "$cc_field_army"),
+                 (call_script, "script_cc_field_hold_capture", ":root_winner_party", ":root_defeated_party"),
+               (try_end,),
                (call_script, "script_move_prisoners_to_defeated_center", ":root_defeated_party", ":winner_faction"), ## CC
                (call_script, "script_cf_reinforce_party", ":root_defeated_party"),
                (call_script, "script_cf_reinforce_party", ":root_defeated_party"),

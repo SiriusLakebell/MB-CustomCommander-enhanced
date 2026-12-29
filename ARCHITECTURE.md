@@ -64,6 +64,8 @@ state 2 的 cc_field_capture 报告每次打开实时读取 s5 当前阵营名�
 
 cc_field_tick 观察目标转属临时乱军时调用 cc_field_restore，参数为原国、交战国、首堡、原队、当选者。reg0 成功标记，reg1 写入 $cc_field_wait，1 身份或阵营冲突、2 被俘、3 部队失联、4 战斗中、5 同日已有建政。先核验再写 $cc_last_return_day。转移现有部队与领地，复核并重建 ROLE 和 SIGNED_BY，清除承诺。与 4.5C 共用 cc_return_finish → cc_found、cc_return_grants、历史和通知。cc_found 对已归国且仍带原队的君主保留出场标记，避免二次转阵营。state 2 在新模式代表建政成功。报告 reg40–44 为加入人数、补封数、原军现员、俘虏、乱军停用标记。大地图战斗、外交和真实驻军需实机验证。
 
+自动战斗 game_event_simulate_battle 在 lift_siege、移交城堡和原生选守军后调用 cc_field_hold_capture。原生选守军排除元帅，process_hero_ai 在仍有围城命令且据点围城槽为空时可再写围城方。仅当试验队是本战胜者、主帅绑定有效、目标和部队同属试验乱军且仍在围攻该目标时清强攻子状态，立即改为 spai_holding_center。此处不执行建政或强制结束战斗。报告 reg45–48 为亡国时在任旧臣数、预选数、复核通过数、夺城即时转驻守标志。原生战斗界面可能在回调返回前仍显示旧对阵。
+
 ## 复国模拟入口
 
 从模组根目录用 Python 3 运行 [docs/round6.py](docs/round6.py)。读取编译后的 troops.txt 与 party_templates.txt，复用第三轮君主特质和第四轮性格评价。输入、输出及局限见 [实验说明](docs/round6.md)。该离线模型不接入游戏触发器。
