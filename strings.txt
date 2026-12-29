@@ -1,5 +1,5 @@
 stringsfile version 1
-3588
+3599
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3587,4 +3587,15 @@ str_cc_war1 Victory
 str_cc_war2 Defeat
 str_cc_dates {reg40}_____/_____{reg41}_____{s1}
 str_cc_older Cycle_wars
+str_cc_royal0 Grants_last_180_days._Petitions_every_40_days.
+str_cc_royal1 Granted.
+str_cc_royal2 Petition_denied.
+str_cc_royal3 You_already_have_a_grant.
+str_cc_royal4 Wait_for_the_next_award.
+str_cc_royal5 Offer_declined.
+str_cc_royal6 No_places_left.
+str_cc_royal7 Offer_expired.
+str_cc_royal8 Wait_before_petitioning_again.
+str_cc_royal9 Your_sovereign_offers_you_a_privilege.
+str_cc_seek_privilege I_would_like_to_petition_for_a_royal_privilege.
 str_strings_end Strings_end

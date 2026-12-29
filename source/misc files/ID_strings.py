@@ -3585,6 +3585,17 @@ str_cc_war1 = 3583
 str_cc_war2 = 3584
 str_cc_dates = 3585
 str_cc_older = 3586
-str_strings_end = 3587
+str_cc_royal0 = 3587
+str_cc_royal1 = 3588
+str_cc_royal2 = 3589
+str_cc_royal3 = 3590
+str_cc_royal4 = 3591
+str_cc_royal5 = 3592
+str_cc_royal6 = 3593
+str_cc_royal7 = 3594
+str_cc_royal8 = 3595
+str_cc_royal9 = 3596
+str_cc_seek_privilege = 3597
+str_strings_end = 3598
 
 

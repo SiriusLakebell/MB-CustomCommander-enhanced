@@ -4539,6 +4539,17 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_war2", "Defeat"),
   ("cc_dates", "{reg40}     /     {reg41}     {s1}"),
   ("cc_older", "Cycle wars"),
+  ("cc_royal0", "Grants last 180 days. Petitions every 40 days."),
+  ("cc_royal1", "Granted."),
+  ("cc_royal2", "Petition denied."),
+  ("cc_royal3", "You already have a grant."),
+  ("cc_royal4", "Wait for the next award."),
+  ("cc_royal5", "Offer declined."),
+  ("cc_royal6", "No places left."),
+  ("cc_royal7", "Offer expired."),
+  ("cc_royal8", "Wait before petitioning again."),
+  ("cc_royal9", "Your sovereign offers you a privilege."),
+  ("cc_seek_privilege", "I would like to petition for a royal privilege."),
   ("strings_end", "Strings end"),
 ## CC
 ]

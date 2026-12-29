@@ -7193,7 +7193,11 @@ simple_triggers.extend([
 ])
 
 simple_triggers.extend([
-  (24, [(call_script, "script_cc_review_oath"), (call_script, "script_cc_correspondence")]),
+  (24, [(call_script, "script_cc_review_oath"), (call_script, "script_cc_correspondence"), (call_script,"script_cc_royal_day")]),
+  (0, [(troop_slot_eq,"trp_player",1605,1), (eq,"$g_infinite_camping",0),
+       (eq,"$g_player_is_captive",0), (eq,"$player_has_homage",1),
+       (is_between,"$players_kingdom",commom_kingdoms_begin,commom_kingdoms_end),
+       (map_free,), (jump_to_menu,"mnu_cc_court")]),
   (0, [(troop_slot_eq, "trp_player", 1560, 1), (eq, "$g_infinite_camping", 0),
        (eq, "$g_player_is_captive", 0), (map_free,), (jump_to_menu, "mnu_cc_letter")]),
 ])

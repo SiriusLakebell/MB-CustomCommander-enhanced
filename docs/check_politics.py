@@ -702,3 +702,35 @@ for lang in ('cns','cnt'):
     entries=dict(l.split('|',1) for l in (Path('languages')/lang/'game_strings.csv').read_text(encoding='utf8').splitlines() if '|' in l)
     assert all(entries['str_cc_'+key].endswith(chr(12288)) for key in ('land','inspect','situation'))
 print('Taper, recapture, city loss, pressure cap and Chinese button padding passed')
+
+fac.clear()
+slots.clear()
+fac[23,11] = 255
+g[global_id('players_kingdom')],g[global_id('player_has_homage')] = 23,1
+g[global_id('supported_pretender')] = 0
+day=50
+size[0]=120
+slots[0,1361],slots[255,1200],slots[255,1205] = 600,95,95
+rng=Random(1)
+run('cc_petition',2)
+assert slots[0,1561] == 2 and slots[0,1563] == 230 and fac[23,390] == 90
+assert result('count_grants',23)==1 and result('award_regular',23,0,1)==0
+day=230
+run('cc_review_oath')
+assert result('count_grants',23)==0
+run('cc_player_offer',1)
+assert slots[0,1601] and slots[0,1603]==240
+run('cc_petition',5)
+assert not slots[0,1601] and not slots[0,1561]
+run('cc_player_offer',1)
+day=241
+run('cc_petition',4)
+assert slots[0,1604]==7 and not slots[0,1561]
+run('cc_player_offer',1)
+fac[23,11]=381
+run('cc_petition',4)
+assert not slots[0,1561]
+run('cc_player_offer',1)
+run('cc_petition',4)
+assert slots[0,1561] and not slots[0,1601]
+print('Royal requests, cooldown, offers, expiry, patron change and acceptance passed')

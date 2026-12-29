@@ -759,5 +759,11 @@ script_cc_review_oath = 757
 script_cc_relief = 758
 script_cc_lab_rise = 759
 script_cc_lab_win = 760
+script_cc_count_grants = 761
+script_cc_favour = 762
+script_cc_award_regular = 763
+script_cc_petition = 764
+script_cc_player_offer = 765
+script_cc_royal_day = 766
 
 

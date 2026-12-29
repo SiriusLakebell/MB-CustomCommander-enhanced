@@ -58713,3 +58713,5 @@ scripts.extend(letter_scripts)
 
 from cc_oath import oath_scripts
 scripts.extend(oath_scripts)
+from cc_royal import royal_scripts
+scripts.extend(royal_scripts)

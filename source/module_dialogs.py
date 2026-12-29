@@ -8129,6 +8129,12 @@ dialogs = [
 
 
 #Player lord_talk responses begin
+  [anyone|plyr,"lord_talk",[
+    (eq, "$player_has_homage", 1), (le, "$supported_pretender", 0),
+    (is_between, "$players_kingdom", commom_kingdoms_begin, commom_kingdoms_end),
+    (faction_slot_eq, "$players_kingdom", slot_faction_leader, "$g_talk_troop"),
+    (str_store_string, s65, "str_cc_seek_privilege"),
+   ], "{s65}", "close_window", [(troop_set_slot, "trp_player", 1605, 1)]],
 
 #Political quests begin
    [anyone|plyr,"lord_talk", [

@@ -656,3 +656,12 @@ mno_cc_set2|軍 餉 補 貼
 mno_cc_set3|優 先 分 封
 mno_cc_perks_back|返 回 測 試 菜 單
 mno_cc_castle_instead|同 意 改 用 一 座 空 缺 城 堡 補 償 。
+mno_cc_test_offer|模 擬 君 主 主 動 授 予 特 權
+mno_cc_royal_open|王 室 特 權
+menu_cc_court|{s1} 　 第 {reg40} 天^已 授 予 {reg41} ／ 3 份 ， 最 早 第 {reg42} 天 再 次 授 予 。^當 前 特 權 ： {s2} ， 到 期 日 {reg43} （ - 1 表 示 在 位 期 間 ） 。^王 室 提 議 ： {s3} ， 截 止 日 {reg44} 。 下 次 申 請 日 {reg45} 。^^ {s4}
+mno_cc_court_exit|離 開
+mno_cc_petition1|申 請 稅 收 特 權 （ 免 稅 損 額 度 增 加 1 點 ）
+mno_cc_petition2|申 請 軍 餉 補 貼 （ 野 戰 軍 餉 減 免 15 % ， 每 周 上 限 1000 ）
+mno_cc_petition3|申 請 一 次 優 先 分 封 （ 評 分 增 加 25 ）
+mno_cc_petition4|接 受 王 室 提 議
+mno_cc_petition5|婉 拒 王 室 提 議
