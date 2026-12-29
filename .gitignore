@@ -2,6 +2,11 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/AGENTS.md
+!/DESIGN.md
+!/DECISIONS.md
+!/PROGRESS.md
+!/ARCHITECTURE.md
 !/docs/
 !/source/
 !/languages/

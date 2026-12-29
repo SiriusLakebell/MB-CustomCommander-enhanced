@@ -1,0 +1,67 @@
+# 代码导航
+
+项目使用 Warband Module System。Python 2 在构建时生成操作码列表，游戏运行时读取根目录 TXT。Python 的导入顺序决定哪些定义可用，游戏内执行时机由触发器、菜单和脚本调用决定。
+
+## 从哪里进入
+
+- [module_scripts.py](source/module_scripts.py) 在启动流程调用 cc_init_politics，文件末尾注册各组脚本。调用名加 script_ 前缀，例如 script_cc_found 对应定义 cc_found。
+- [module_simple_triggers.py](source/module_simple_triggers.py) 负责领主轮询、内战与复国、每日同步、密信、王室和测试露营。领主轮询有自己的最短间隔，不能当成每日更新。
+- [module_game_menus.py](source/module_game_menus.py) 从 cc_royal 导入 contract_menus。[module_dialogs.py](source/module_dialogs.py) 提供面见君主的入口。[module_presentations.py](source/module_presentations.py) 注册 politics_report 和 merit_report。
+- [module_strings.py](source/module_strings.py) 与菜单、对话中的原文共同提供文本。简繁中文分别在 [cns](languages/cns) 和 [cnt](languages/cnt)。核对 game_strings.csv、game_menus.csv 以及相关对话键、寄存器和中文按钮留白。
+
+## 机制与调用关系
+
+下表前八个文件从上到下逐级导入上一层。多处模块在导入时给已有菜单列表追加选项。调整导入时要确认菜单仍然完整且没有重复注册。
+
+| 模块 | 定位线索 |
+| --- | --- |
+| [cc_politics.py](source/cc_politics.py) | cc_review_lord 评估忠诚与敌意，cc_can_leave 和 cc_can_enter 检查去留，cc_record_transfer 记账，cc_sync_politics 每日补查。另有政治报告、cc_census 和 cc_window |
+| [cc_merit.py](source/cc_merit.py) | 原生脚本和玩家战斗菜单调用 cc_victory。cc_choose_grantee 调 cc_score_grant 评分，cc_redeem 在实际获封时扣余额并处理一次性优先权 |
+| [cc_founding.py](source/cc_founding.py) | cc_found 处理建政、参战与 cc_restore_titles。cc_finish_civil_war 处理内战结算及加冕。脚本 cc_court 与王室菜单 mnu_cc_court 是不同对象 |
+| [cc_crisis.py](source/cc_crisis.py) | cc_loss 记录失守，cc_league 结合 cc_support、签署人、据点与兵力决定是否调用 cc_found |
+| [cc_contract.py](source/cc_contract.py) | cc_compact、cc_still_valid、cc_wronged 维护契约身份、有效性及请封争议。定义测试菜单与共享状态 |
+| [cc_letters.py](source/cc_letters.py) | cc_contact、cc_correspondence、cc_reply 处理密信、条件、提醒和告密 |
+| [cc_oath.py](source/cc_oath.py) | cc_join_rising 参战，cc_crown、cc_decide 判定加冕与履约，cc_land_due 跟进领地，cc_relief 处理救济 |
+| [cc_royal.py](source/cc_royal.py) | cc_petition 和 cc_player_offer 处理请求与邀约，cc_favour 评分，cc_count_grants 计数，cc_award_regular 发放。cc_noble_council 分配 NPC 特权，cc_subsidy 在原生周入账脚本 calculate_hero_weekly_net_income_and_add_to_wealth 内结算 |
+| [cc_test_camp.py](source/cc_test_camp.py) | 独立测试露营。cc_test_start 定目标，cc_test_tick 按小时检查进度，cc_test_show 等地图空闲显示报告 |
+
+每日契约触发器依次调用 cc_review_oath → cc_correspondence → cc_royal_day → cc_noble_day。先核对旧约，再评估玩家，最后处理 NPC。调换顺序可能使 NPC 抢先占用玩家邀约名额。
+
+**复国入口** 在 module_simple_triggers.py 搜索 cur_inactive_faction 和 script_cc_can_enter。现有复国路径调用 cc_found，原因值 5 对应 RESTORE。拥立路径从 cc_league 进入，原因值 4 对应 REBEL。两者共享建政过程，但资格、统计和玩家契约不同。修改其中一条路径时回归另一条。
+
+## 持久数据速查
+
+槽号按对象类型分开，下表只列定位锚点。分配新槽前核对常量、硬编码数字、按阵营或据点编号偏移后的范围。调用其他脚本前保存仍要使用的 reg 和字符串寄存器。
+
+| 载体 | 槽号与用途 |
+| --- | --- |
+| troop | 1200 起君主特质，1206–1212 故国与任职，1220 起事件次数，1230 加阵营编号记流放君主编号加一，1270 起五条履历 |
+| troop | 1300–1306 评估记录，1360–1366 战功与封地，1400 加据点编号记攻城贡献，1543 签署阵营 |
+| trp_player 与领主 | 玩家 1551–1570 契约，内含共用的 1561–1563 特权类型、授予人、期限。玩家 1600–1605 申请与邀约，NPC 1606–1607 军饷与最近补贴 |
+| faction | 乱军 316–325 筹备状态，常规王国 330 起失守记录，390–394 王室授予日期、评估、累计支付及授予数 |
+
+## 构建与验证
+
+以仓库根目录为工作目录。保留完整 V1.445 本地副本。批处理固定调用 C:\Python27\python.exe，从 source\misc files 取编译依赖，输出到 source 的上级。以下 PowerShell 命令在临时目录隔离编译。
+
+```powershell
+$stage = Join-Path $env:TEMP ("cc-build-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $stage | Out-Null
+Copy-Item -LiteralPath .\source -Destination $stage -Recurse
+& "$stage\source\build_module.bat" --no-pause
+if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+Get-ChildItem -LiteralPath $stage -Filter *.txt | ForEach-Object {
+    $target = Join-Path $PWD $_.Name
+    if (!(Test-Path -LiteralPath $target) -or
+        (Get-FileHash $_.FullName).Hash -ne (Get-FileHash $target).Hash) { $_.Name }
+}
+```
+
+检查编译输出与 Process_Log.txt。只回填能由本次改动解释的 TXT 及对应 source/misc files/ID_*.py，留意变量表、脚本与字符串编号联动。历史发布版与完整重编可能有无关差异。回填后在模组根目录用 Python 3 运行以下测试。
+
+```powershell
+py -3 docs/check_politics.py
+py -3 docs/check_preferences.py
+```
+
+若无 py 启动器，直接使用本机 Python 3 解释器。[政治测试](docs/check_politics.py) 解释编译后的指令并模拟部分引擎行为，[偏好测试](docs/check_preferences.py) 覆盖拒封与冷却组合。两者均不验证渲染、实际存档写入或长期 AI 平衡。docs/round*.py 是独立模拟，调整模型不会改变游戏。
