@@ -3646,6 +3646,17 @@ str_cc_plan2 = 3644
 str_cc_plan3 = 3645
 str_cc_plan4 = 3646
 str_cc_returned = 3647
-str_strings_end = 3648
+str_cc_expedition = 3648
+str_cc_field_done = 3649
+str_cc_field_warning = 3650
+str_cc_field_locked = 3651
+str_cc_field_running = 3652
+str_cc_field_won = 3653
+str_cc_field_lost = 3654
+str_cc_field_changed = 3655
+str_cc_field_timeout = 3656
+str_cc_field_gone = 3657
+str_cc_field_report = 3658
+str_strings_end = 3659
 
 

@@ -43,6 +43,12 @@ cc_return_scan 在刷新后调用 cc_return_council。cc_return_preference 以�
 
 阵营 433–439 为计划状态、目标国、据点分、故土持有者数、排序分、预计人数、新封村数。3200 加领主 ID 存参战身份（0 不参加，-1 无城堡城市，其余为携地所属国），3400 加 ID 区分城市与双堡。450–455 留存最近复国日期、君主、王廷、人数、目标国、新封村数。领主 1610 记录建政国，1611 为一次性授地加分，cc_redeem 消耗加分，转阵营清除两项。
 
+## 4.5D 实战原型
+
+source/cc_field.py 追加 cc_field 菜单和三段脚本。cc_field_pick 预选，cc_field_launch 复核并生成 pt_kingdom_hero_party，绑定领主与部队，向斯瓦迪亚宣战并下达 spai_besieging_center。calculate_troop_ai 只跳过试验队的常规改令。process_hero_ai、三小时围城和 begin_assault_on_center 仍由引擎执行。每日灭国检查旁路计数，不豁免清除。
+
+cc_field_tick 每小时记录 $cc_field_* 观测值，脱战且偏离命令时再下令。state 0–6 依次为未开始、进行中、攻克、失联、目标易主、超时、阵营清除。终态冻结记录，解除可见性和改令保护，无回滚。测试替身见 docs/check_politics.py 末尾。
+
 ## 复国模拟入口
 
 从模组根目录用 Python 3 运行 [docs/round6.py](docs/round6.py)。读取编译后的 troops.txt 与 party_templates.txt，复用第三轮君主特质和第四轮性格评价。输入、输出及局限见 [实验说明](docs/round6.md)。该离线模型不接入游戏触发器。

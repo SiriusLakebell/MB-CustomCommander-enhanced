@@ -26891,6 +26891,7 @@ scripts = [
         (gt, ":party_no", 0),
         (party_is_active, ":party_no"),
 
+        (this_or_next|neq, "$cc_field_state", 1), (neq, ":party_no", "$cc_field_army"),
         (call_script, "script_npc_decision_checklist_party_ai", ":troop_no"), #This handles AI for both marshal and other parties        
         (call_script, "script_party_set_ai_state", ":party_no", reg0, reg1),
       (try_end),            
@@ -58723,3 +58724,5 @@ from cc_restoration import return_scripts
 scripts.extend(return_scripts)
 from cc_return_land import land_scripts
 scripts.extend(land_scripts)
+from cc_field import field_scripts
+scripts.extend(field_scripts)

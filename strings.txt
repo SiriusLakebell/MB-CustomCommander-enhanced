@@ -1,5 +1,5 @@
 stringsfile version 1
-3649
+3660
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3648,4 +3648,15 @@ str_cc_plan2 Insufficient_holdings_under_one_crown.
 str_cc_plan3 Waiting_for_a_war.
 str_cc_plan4 Ready_to_return_with_holdings.
 str_cc_returned Day_{reg40}__{s1}__{reg41}_lords__{reg42}_villages_granted
+str_cc_expedition Restoration_expedition
+str_cc_field_done Expedition_trial_ended._Check_the_political_test_menu.
+str_cc_field_warning Disposable_save_only._Swadian_rebels_will_attack_{s2}_with_240_troops._Real_war_and_conquest._Reload_afterward.
+str_cc_field_locked Use_a_fresh_independent_save_with_an_available_Swadian_claimant_and_castle.
+str_cc_field_running In_progress
+str_cc_field_won Captured
+str_cc_field_lost Army_lost
+str_cc_field_changed Target_changed_hands
+str_cc_field_timeout Seven_day_limit
+str_cc_field_gone Faction_removed
+str_cc_field_report {s2}__{s3}__{reg40}_hours^Last_troops_{reg41},_distance_{reg42},_daily_checks_{reg43}^Siege_{reg44},_assault_{reg45},_combat_{reg46},_orders_restored_{reg47}
 str_strings_end Strings_end

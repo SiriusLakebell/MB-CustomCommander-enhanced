@@ -675,3 +675,7 @@ mno_cc_mock4|模 拟 {s1} 灭 亡
 mno_cc_mock5|模 拟 {s1} 灭 亡
 mno_cc_mock6|模 拟 {s1} 灭 亡
 mno_cc_mock_tick|继 续 上 次 演 算 ， 推 进 20 天
+menu_cc_field|{s1}
+mno_cc_field_menu|无 据 点 远 征 （ 实 战 测 试 ）
+mno_cc_field_go|确 认 在 一 次 性 测 试 档 中 出 兵 。
+mno_cc_field_exit|返 回

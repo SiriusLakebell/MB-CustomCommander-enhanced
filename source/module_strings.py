@@ -4600,6 +4600,17 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_plan3", "Waiting for a war."),
   ("cc_plan4", "Ready to return with holdings."),
   ("cc_returned", "Day {reg40}  {s1}  {reg41} lords  {reg42} villages granted"),
+  ("cc_expedition", "Restoration expedition"),
+  ("cc_field_done", "Expedition trial ended. Check the political test menu."),
+  ("cc_field_warning", "Disposable save only. Swadian rebels will attack {s2} with 240 troops. Real war and conquest. Reload afterward."),
+  ("cc_field_locked", "Use a fresh independent save with an available Swadian claimant and castle."),
+  ("cc_field_running", "In progress"),
+  ("cc_field_won", "Captured"),
+  ("cc_field_lost", "Army lost"),
+  ("cc_field_changed", "Target changed hands"),
+  ("cc_field_timeout", "Seven day limit"),
+  ("cc_field_gone", "Faction removed"),
+  ("cc_field_report", "{s2}  {s3}  {reg40} hours^Last troops {reg41}, distance {reg42}, daily checks {reg43}^Siege {reg44}, assault {reg45}, combat {reg46}, orders restored {reg47}"),
   ("strings_end", "Strings end"),
 ## CC
 ]

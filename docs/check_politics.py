@@ -35,6 +35,10 @@ distances = defaultdict(lambda:99)
 return_wars, return_messages = [], []
 
 def run(name,*args):
+    if name == 'party_set_ai_state':
+        p,action,target=args
+        party[p,4],party[p,5]=action,target
+        return
     if name == 'faction_get_num_enemy_factions':
         g[1<<56] = wars[args[0]]
         return
@@ -122,6 +126,12 @@ def run(name,*args):
                 if not raw & 0x40000000:
                     if not pending: return False
                     pending = False
+            elif op == 1100:
+                g[1<<56]=600
+                sides[600]=3
+                size[600]=0
+            elif op in (1610,1612): size[x]+=z if op==1610 else 1
+            elif op in (1103,1106,1603,1669): pass
             elif op == 985: saves.append(day)
             elif op == 1030: stops.append(day)
             elif op == 501: party[x,y] = z
@@ -135,7 +145,7 @@ def run(name,*args):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
+                v = {2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
                      1696:lambda:attached[y][z], 1650:lambda:1,
                      1652:lambda:leaders[y], 1601:lambda:size[y],
@@ -1001,8 +1011,8 @@ run('cc_return_day')
 assert fac[23,411]==day and fac[23,421]==0 and fac[24,421]==6
 # Every localization keeps the compiled numeric and string placeholders.
 import re
-for filename, ids in [('game_strings', ('str_cc_plan','str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
-                      ('game_menus',('menu_notification_kingdom_restoration','mno_cc_mock','menu_cc_mock'))]:
+for filename, ids in [('game_strings', ('str_cc_expedition','str_cc_field','str_cc_plan','str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
+                      ('game_menus',('mno_cc_field','menu_cc_field','menu_notification_kingdom_restoration','mno_cc_mock','menu_cc_mock'))]:
     keys=[]
     for lang in ('cns','cnt'):
         raw=(Path('languages')/lang/(filename+'.csv')).read_text(encoding='utf8')
@@ -1126,3 +1136,54 @@ day+=60
 run('cc_return_day')
 assert fac[24,1461]==-1
 print('Remote restoration, once per day, consumed grant weight and rival council exclusion passed')
+
+def field(key):
+    return g[global_id('cc_field_'+key)]
+
+for outcome in range(2,7):
+    clock_hours,opponent=100,-1
+    prepare_return()
+    fac[23,21]=0
+    slots[381,8]=-1
+    for key in ('state','siege','combat','assault','resets'):
+        g[global_id('cc_field_'+key)]=0
+    g[global_id('players_kingdom')]=0
+    sides[50]=sides[51]=23
+    size[51]=50
+    g[global_id('cheat_mode')]=0
+    run('cc_field_launch',51)
+    assert field('state')==0
+    g[global_id('cheat_mode')]=1
+    g[global_id('supported_pretender')]=381
+    assert result('field_pick')==-1
+    g[global_id('supported_pretender')]=0
+    assert result('field_pick')==51
+    party[51,54]=0
+    run('cc_field_launch',51)
+    assert field('state')==0 and not return_wars
+    party[51,54]=-1
+    run('cc_field_launch',51)
+    run('cc_field_launch',51)
+    assert field('state')==1 and return_wars==[(17,23,1)]
+    assert field('size')==241 and party[600,0]==13 and slots[381,10]==600
+    assert realm[381]==sides[600]==17 and fac[17,21]==0
+    party[600,4]=0
+    run('cc_field_tick')
+    assert field('resets')==1 and party[600,4]==1 and party[600,5]==51
+    party[51,54]=600
+    party[600,8]=1
+    opponent=51
+    clock_hours+=10
+    run('cc_field_tick')
+    assert field('siege')==field('assault')==field('combat')==1
+    if outcome==2: sides[51]=17
+    if outcome==3: del sides[600]
+    if outcome==4: sides[51]=24
+    if outcome==5: clock_hours=268
+    if outcome==6: fac[17,21]=1
+    run('cc_field_tick')
+    assert field('state')==outcome
+    clock_hours+=1
+    run('cc_field_tick')
+    assert field('hours') in (10,168)
+print('Field trial guards, launch, orders, siege evidence and all five terminal states passed')

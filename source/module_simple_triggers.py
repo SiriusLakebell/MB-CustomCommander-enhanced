@@ -1348,6 +1348,8 @@ simple_triggers = [
      (call_script, "script_process_kingdom_parties_ai"),
    ]),
 
+  (1, [(eq,"$cc_field_state",1), (call_script,"script_cc_field_tick")]),
+
   # Process siege ai
    (3,
    [
@@ -3339,6 +3341,13 @@ simple_triggers = [
       (val_add, ":kingdom_num_parties", 1),
       (faction_set_slot, ":party_faction", slot_faction_number_of_parties, ":kingdom_num_parties"), 
     (try_end),
+    (try_begin,), (eq,"$cc_field_state",1),
+      (faction_slot_eq,"fac_kingdom_1_noble_rebels",slot_faction_state,sfs_active),
+      (faction_get_slot,":n","fac_kingdom_1_noble_rebels",slot_faction_number_of_parties),
+      (gt,":n",0), (party_is_active,"$cc_field_army"),
+      (store_faction_of_party,":side","$cc_field_target"), (eq,":side","fac_kingdom_1"),
+      (val_add,"$cc_field_checks",1),
+    (try_end,),
     (try_for_range, ":cur_kingdom", kingdoms_begin, kingdoms_end),
 ##      (try_begin),
 ##        (eq, "$cheat_mode", 1),

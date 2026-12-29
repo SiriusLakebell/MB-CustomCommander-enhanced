@@ -3269,3 +3269,14 @@ str_cc_plan2|同 一 王 国 须 有 故 土 一 堡 、 任 意 一 城 或 两
 str_cc_plan3|据 点 足 够 ， 等 待 所 属 国 陷 入 战 争
 str_cc_plan4|携 地 条 件 已 满 足 ， 待 建 政
 str_cc_returned|第 {reg40} 天 复 国 　 {s1} 　 随 行 领 主 {reg41} 人 　 新 封 村 庄 {reg42} 座
+str_cc_expedition|复 国 远 征 军
+str_cc_field_done|远 征 测 试 结 束 ， 请 在 政 治 机 制 测 试 中 查 看 结 果 。
+str_cc_field_warning|仅 限 一 次 性 测 试 档 ！^斯 瓦 迪 亚 乱 军 将 率 240 人 进 攻 {s2} 。^将 真 实 开 战 ， 可 能 改 变 领 地 归 属 。 测 试 结 束 后 请 读 回 原 档 。
+str_cc_field_locked|请 用 未 效 忠 的 新 测 试 档 ， 确 保 斯 瓦 迪 亚 宣 称 者 空 闲 且 有 未 被 围 攻 的 城 堡 。
+str_cc_field_running|远 征 中
+str_cc_field_won|已 攻 克
+str_cc_field_lost|远 征 军 失 联
+str_cc_field_changed|目 标 易 主
+str_cc_field_timeout|七 天 超 时
+str_cc_field_gone|阵 营 被 清 除
+str_cc_field_report|{s2} 　 {s3} 　 经 过 {reg40} 小 时^最 后 观 测 兵 力 {reg41} ， 距 离 {reg42} ， 通 过 每 日 存 续 检 查 {reg43} 次^曾 围 城 {reg44} ， 下 令 强 攻 {reg45} ， 实 际 交 战 {reg46} （ 1 为 是 ）^重 新 下 令 {reg47} 次 。 测 试 后 请 读 回 原 档 。
