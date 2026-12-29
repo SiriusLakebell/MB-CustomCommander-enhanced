@@ -3241,3 +3241,25 @@ str_cc_origin|故 土
 str_cc_bound|守 誓
 str_cc_return_help|意 愿 满 55 计 入 。 故 土 为 1 表 示 持 有 故 国 城 堡 或 城 市 ， 守 誓 为 1 仅 可 资 助 。 余 资 已 扣 1500 。
 str_cc_return_next|下 一 页 　
+str_cc_phase0|休 整 期
+str_cc_phase1|王 位 争 夺 中
+str_cc_phase2|人 选 失 效
+str_cc_phase3|支 持 不 足
+str_cc_phase4|核 心 不 足
+str_cc_phase5|筹 备 中
+str_cc_phase6|议 定 待 起 兵
+str_cc_election|{s1} 　 {s2} 　 末 君 {reg40} 票 　 宣 称 者 {reg41} 票 　 支 持 {reg42} ／ {reg43} 　 核 心 {reg44} ／ {reg45} 　 筹 备 {reg46} 天 　 中 断 {reg47} 次
+str_cc_old_rating|末 君 分
+str_cc_new_rating|宣 称 者 分
+str_cc_vote|投 票
+str_cc_signed_role|表 态
+str_cc_ballot0|未 投 票
+str_cc_ballot1|末 代 君 主
+str_cc_ballot2|宣 称 者
+str_cc_signed0|观 望
+str_cc_signed1|支 持
+str_cc_signed2|核 心
+str_cc_vote_help|负 分 为 不 可 选 。 筹 备 期 间 保 留 原 票 ， 表 态 随 意 愿 更 新 。 守 誓 者 只 可 资 助 。
+str_cc_ballots|拥 立 会 议 　
+str_cc_resources|旧 臣 名 册 　
+str_cc_advance|推 演 20 天 　

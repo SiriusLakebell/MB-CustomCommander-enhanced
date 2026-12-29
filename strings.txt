@@ -1,5 +1,5 @@
 stringsfile version 1
-3621
+3643
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3620,4 +3620,26 @@ str_cc_origin Home
 str_cc_bound Bound
 str_cc_return_help 55_intent_required._1_marks_home_holdings_or_oath_restrictions._Reserve_1500.
 str_cc_return_next Cycle
+str_cc_phase0 Waiting
+str_cc_phase1 Paused
+str_cc_phase2 Unavailable
+str_cc_phase3 Too_few
+str_cc_phase4 No_core
+str_cc_phase5 Preparing
+str_cc_phase6 Council_ready
+str_cc_election {s1}__{s2}__Votes_{reg40}/{reg41}__Signed_{reg42}/{reg43}__Core_{reg44}/{reg45}__Days_{reg46}__Breaks_{reg47}
+str_cc_old_rating Last_ruler
+str_cc_new_rating Claimant
+str_cc_vote Voted_for
+str_cc_signed_role Commitment
+str_cc_ballot0 Abstained
+str_cc_ballot1 Last_ruler
+str_cc_ballot2 Claimant
+str_cc_signed0 None
+str_cc_signed1 Member
+str_cc_signed2 Core
+str_cc_vote_help Negative_scores_mean_unavailable._The_ballot_freezes_during_preparations.
+str_cc_ballots Ballots
+str_cc_resources Resources
+str_cc_advance +20_days
 str_strings_end Strings_end

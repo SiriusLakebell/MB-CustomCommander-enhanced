@@ -381,24 +381,42 @@ load_report += cell("inspect",923,size=690,button="$cc_inspect") + [
     (faction_get_slot,reg(42),":bank",419),
     (try_begin,), (eq,":bank","fac_neutral"),
  ] + cell("mock",160,513,760) + [(try_end,)] + cell("return_title",535,513,735) + [
-    (assign,":y",415), (assign,":index",0), (store_add,":limit","$cc_offset",8),
- ] + sum([cell(k,x,444,685) for k,x in zip(["name","will","cash","army","points","origin","bound"],[185,350,461,575,668,767,866])],[]) + [
-    (try_for_range,":t",lords_begin,lords_end),
-      (store_add,":key",1200,":t"), (faction_get_slot,reg(40),":bank",":key"), (ge,reg(40),0),
-      (val_add,":index",1), (gt,":index","$cc_offset"), (le,":index",":limit"),
-      (str_store_troop_name,s1,":t"),
+    (faction_get_slot,":stage",":bank",421), (val_add,":stage","str_cc_phase0"),
+    (str_store_string,s1,":stage"),
+    (faction_get_slot,":candidate",":bank",422), (str_store_string,s2,"str_cc_none"),
+    (try_begin,), (gt,":candidate",0), (str_store_troop_name,s2,":candidate"), (try_end,),
  ]
-for i,x in enumerate([1400,1600,1800,2000,2200]):
-    load_report += [(store_add,":key",x,":t"), (faction_get_slot,reg(41+i),":bank",":key")]
-load_report += cell("text",185,size=655)
-for i,x in enumerate([350,461,575,668,767,866]):
-    load_report += cell("num",x,size=685) if not i else [(assign,reg(40),reg(40+i))]+cell("num",x,size=685)
-load_report += [
-      (val_sub,":y",27),
-    (try_end,),
- ] + cell("return_help",500,190,645) + cell("back",340,149,790,"$cc_prev") + [
+for i,k in enumerate([423,424,425,427,426,428,430,432]):
+    load_report += [(faction_get_slot,reg(40+i),":bank",k)]
+load_report += cell("election",500,477,695) + [
+    (assign,":y",402), (assign,":index",0), (store_add,":limit","$cc_offset",8),
+ ]
+for mode,labels,fields,xs,note,toggle in [
+  (0,"name will cash army points origin bound",[1200,1400,1600,1800,2000,2200],
+   [185,350,461,575,668,767,866],"return_help","ballots"),
+  (1,"name old_rating new_rating vote signed_role bound",[2800,3000,2400,2600,2200],
+   [185,372,498,630,757,866],"vote_help","resources")]:
+    load_report += [(try_begin,), (eq,"$cc_votes",mode)]
+    load_report += sum([cell(k,x,436,695) for k,x in zip(labels.split(),xs)],[]) + [
+      (try_for_range,":t",lords_begin,lords_end),
+        (store_add,":key",1200,":t"), (faction_get_slot,reg(40),":bank",":key"), (ge,reg(40),0),
+        (val_add,":index",1), (gt,":index","$cc_offset"), (le,":index",":limit"),
+        (str_store_troop_name,s1,":t"),
+    ] + cell("text",185,size=655)
+    for field,x in zip(fields,xs[1:]):
+        load_report += [(store_add,":key",field,":t"), (faction_get_slot,reg(40),":bank",":key")]
+        if field in (2400,2600):
+            label="str_cc_ballot0" if field==2400 else "str_cc_signed0"
+            load_report += [(store_add,":label",label,reg(40)),(str_store_string,s1,":label")] + cell("text",x,size=680)
+        else:
+            load_report += cell("num",x,size=685)
+    load_report += [(val_sub,":y",26),(try_end,)] + cell(note,500,183,645)
+    load_report += cell(toggle,480,142,765,"$cc_toggle") + [(try_end,)]
+load_report += cell("back",285,142,765,"$cc_prev") + [
     (try_begin,), (gt,":index",8),
- ] + cell("return_next",665,149,790,"$cc_next") + [(try_end,),
+ ] + cell("return_next",665,142,765,"$cc_next") + [(try_end,),
+    (try_begin,), (eq,":bank","fac_neutral"), (ge,"$cheat_mode",1),
+ ] + cell("advance",840,142,735,"$cc_step") + [(try_end,),
     (else_try,),
       (assign, ":who", "$cc_person"),
       (str_store_troop_name, s1, ":who"),
@@ -439,17 +457,6 @@ for i,k in enumerate(tabs):
     click_report += [(eq, ":obj", "$cc_"+k), (assign, "$cc_tab", i), (else_try,)]
 click_report += [
     (eq, ":obj","$cc_return"), (assign,"$cc_tab",8),
-  (else_try,), (eq,"$cc_tab",8),
-    (try_for_range,":bank",commom_kingdoms_begin,commom_kingdoms_end),
-      (faction_slot_eq,":bank",slot_faction_state,sfs_defeated),
-      (faction_slot_eq,":bank",410,":bank"), (faction_slot_eq,":bank",420,":obj"),
-      (assign,"$cc_country",":bank"), (assign,"$cc_offset",0), (assign,"$cc_tab",9),
-    (try_end,),
-  (else_try,), (eq,"$cc_tab",9),
-    (try_begin,), (eq,":obj","$cc_prev"), (assign,"$cc_tab",8),
-    (else_try,), (eq,":obj","$cc_next"), (val_add,"$cc_offset",8),
-      (faction_get_slot,":n","$cc_country",414), (ge,"$cc_offset",":n"), (assign,"$cc_offset",0),
-    (try_end,),
   (else_try,),
     (eq, ":obj", "$cc_land"), (assign, "$cc_tab", 5),
   (else_try,),
@@ -457,6 +464,20 @@ click_report += [
   (else_try,),
     (eq, ":obj", "$cc_close"), (presentation_set_duration, 0),
     (assign, ":obj", -1),
+  (else_try,), (eq,"$cc_tab",8),
+    (try_for_range,":bank",commom_kingdoms_begin,commom_kingdoms_end),
+      (faction_slot_eq,":bank",slot_faction_state,sfs_defeated),
+      (faction_slot_eq,":bank",410,":bank"), (faction_slot_eq,":bank",420,":obj"),
+      (assign,"$cc_country",":bank"), (assign,"$cc_votes",0), (assign,"$cc_offset",0), (assign,"$cc_tab",9),
+    (try_end,),
+  (else_try,), (eq,"$cc_tab",9),
+    (try_begin,), (eq,":obj","$cc_prev"), (assign,"$cc_tab",8),
+    (else_try,), (eq,":obj","$cc_toggle"), (store_sub,"$cc_votes",1,"$cc_votes"),
+    (else_try,), (eq,"$cc_country","fac_neutral"), (eq,":obj","$cc_step"), (ge,"$cheat_mode",1),
+      (call_script,"script_cc_mock_tick"), (assign,"$cc_offset",0),
+    (else_try,), (eq,":obj","$cc_next"), (val_add,"$cc_offset",8),
+      (faction_get_slot,":n","$cc_country",414), (ge,"$cc_offset",":n"), (assign,"$cc_offset",0),
+    (try_end,),
   (else_try,),
     (eq, "$cc_tab", 5),
     (try_for_range, ":realm", commom_kingdoms_begin, commom_kingdoms_end),

@@ -103,6 +103,7 @@ return_scripts = [
       (eq,":bound",0),
  ] + plus(MEN,":army")+plus(FORT,":pts")+plus(NATIVE,":home")+[
     (try_end,),
+    (call_script,"script_cc_return_council",":bank"),
  ]),
  ("cc_return_day", [
     (store_current_day,":now"),
@@ -128,7 +129,7 @@ return_scripts = [
 ]
 
 lab.insert(-1,("cc_mock_menu",debug,"Simulate a fallen realm.",[(jump_to_menu,"mnu_cc_mock")]))
-preview = [(assign,"$cc_country","fac_neutral"),(assign,"$cc_tab",9),
+preview = [(assign,"$cc_country","fac_neutral"),(assign,"$cc_tab",9),(assign,"$cc_votes",0),
            (assign,"$cc_offset",0),(start_presentation,"prsnt_cc_politics")]
 choices = []
 for i in range(1,7):
@@ -137,3 +138,162 @@ for i in range(1,7):
                     [(call_script,"script_cc_mock_fall",f)] + preview))
 choices.append(("cc_mock_exit",[],"Back.",back))
 contract_menus.append(("cc_mock",0,"Preview only. No lands or armies change hands.","none",[],choices))
+
+# A ballot is distinct from willingness to serve the winner. No faction changes here.
+PHASE, NOMINEE, OLD_VOTES, NEW_VOTES, SIGNED_N, INNER, NEED, NEED_CORE, BEGAN, ELAPSED, ALTERNATE, BREAKS = range(421,433)
+BALLOT, SIGNED_BY, OLD_SCORE, NEW_SCORE = 2400,2600,2800,3000
+# Personality-specific weighting of the candidate's traits.
+fit = [(assign,":trait",TRAITS), (try_begin,)]
+for kind,offset in [(lrep_martial,4),(lrep_goodnatured,1),(lrep_cunning,5),
+                    (lrep_debauched,5),(lrep_quarrelsome,1),(lrep_selfrighteous,5)]:
+    fit += [(eq,":kind",kind),(assign,":trait",TRAITS+offset),(else_try,)]
+fit += [(assign,":trait",TRAITS),(try_end,)]
+
+return_scripts += [
+ ("cc_return_preference", [
+    (store_script_param,":t",1), (store_script_param,":f",2),
+    (store_script_param,":candidate",3), (store_script_param,":base",4),
+    (store_script_param,":old",5),
+    (assign,":result",-1),
+    (try_begin,), (gt,":candidate",0),
+      (store_add,":ban",BAN,":f"), (store_add,":code",":candidate",1),
+      (neg|troop_slot_eq,":t",":ban",":code"),
+      (troop_get_slot,":kind",":t",slot_lord_reputation_type),
+ ] + fit + [
+      (troop_get_slot,":v",":candidate",":trait"), (val_sub,":v",50), (val_div,":v",3),
+      (val_add,":base",":v"),
+      (troop_get_slot,":v",":candidate",PRESTIGE), (val_sub,":v",80), (val_div,":v",4),
+      (val_add,":base",":v"),
+      (call_script,"script_troop_get_relation_with_troop",":t",":candidate"),
+      (val_div,reg0,4), (val_add,":base",reg0),
+      (try_begin,), (eq,":old",1),
+        # Traditional legitimacy minus responsibility for defeat under an unfair ruler.
+        (val_add,":base",5), (troop_get_slot,":v",":candidate",TRAITS),
+        (store_sub,":blame",60,":v"), (val_max,":blame",0), (val_div,":blame",4),
+        (val_sub,":base",":blame"),
+      (try_end,),
+      (val_clamp,":base",0,101), (assign,":result",":base"),
+    (try_end,),
+    (assign,reg0,":result"),
+ ]),
+ ("cc_return_council", [
+    (store_script_param,":bank",1),
+    (faction_get_slot,":f",":bank",R_REALM), (faction_get_slot,":age",":bank",AGE),
+    (faction_get_slot,":start",":bank",BEGAN),
+    (faction_get_slot,":king",":bank",LAST),
+    (store_sub,":reb",":f",num_kingdoms),
+    (faction_get_slot,":heir",":reb",slot_faction_leader),
+    (assign,":paused",0),
+    (try_begin,),
+      (this_or_next|faction_slot_eq,":reb",slot_faction_state,sfs_active),
+      (this_or_next|eq,"$supported_pretender",":king"),
+      (eq,"$supported_pretender",":heir"),
+      (assign,":paused",1),
+    (try_end,),
+    (try_begin,),
+      (gt,":king",0), (neg|troop_slot_ge,":king",slot_troop_prisoner_of_party,1),
+    (else_try,),
+      (assign,":king",0),
+    (try_end,),
+    (try_begin,), (is_between,":heir",pretenders_begin,pretenders_end),
+      (neg|faction_slot_eq,":bank",LAST,":heir"),
+      (troop_slot_eq,":heir",slot_troop_occupation,slto_inactive_pretender),
+      (neg|troop_slot_ge,":heir",slot_troop_prisoner_of_party,1),
+    (else_try,), (assign,":heir",0), (try_end,),
+    (faction_set_slot,":bank",ALTERNATE,":heir"),
+    (try_begin,), (eq,":start",0),
+      (faction_get_slot,":n",":bank",POOL),
+      (store_mul,":need",":n",2), (val_add,":need",4), (val_div,":need",5), (val_max,":need",5),
+      (assign,":inner",2), (try_begin,), (ge,":n",16), (assign,":inner",3), (try_end,),
+      (faction_set_slot,":bank",NEED,":need"), (faction_set_slot,":bank",NEED_CORE,":inner"),
+      (faction_set_slot,":bank",OLD_VOTES,0), (faction_set_slot,":bank",NEW_VOTES,0),
+      (faction_set_slot,":bank",NOMINEE,0),
+    (try_end,),
+    (faction_set_slot,":bank",SIGNED_N,0), (faction_set_slot,":bank",INNER,0),
+    (faction_set_slot,":bank",ELAPSED,0),
+    (assign,":phase",0),
+    (try_begin,), (lt,":age",60), (assign,":phase",0),
+    (else_try,), (eq,":paused",1), (assign,":phase",1),
+    (else_try,), (le,":king",0), (le,":heir",0), (assign,":phase",2),
+    (else_try,),
+      (try_for_range,":t",lords_begin,lords_end),
+ ] + read(WILL,":base")+[
+        (try_begin,), (eq,":start",0),
+ ] + record(BALLOT,0)+record(SIGNED_BY,0)+[
+        (try_end,),
+        (ge,":base",0),
+        (call_script,"script_cc_return_preference",":t",":f",":king",":base",1),
+        (assign,":a",reg0),
+        (call_script,"script_cc_return_preference",":t",":f",":heir",":base",0),
+        (assign,":b",reg0),
+ ] + record(OLD_SCORE,":a")+record(NEW_SCORE,":b")+[
+        (eq,":start",0),
+        (this_or_next|ge,":a",55), (ge,":b",55),
+        (try_begin,), (ge,":a",":b"),
+ ] + record(BALLOT,1)+plus(OLD_VOTES,1)+[
+        (else_try,),
+ ] + record(BALLOT,2)+plus(NEW_VOTES,1)+[
+        (try_end,),
+      (try_end,),
+      (try_begin,), (eq,":start",0),
+        (faction_get_slot,":a",":bank",OLD_VOTES), (faction_get_slot,":b",":bank",NEW_VOTES),
+        (try_begin,), (gt,":b",":a"), (faction_set_slot,":bank",NOMINEE,":heir"),
+        (else_try,), (gt,":a",0), (faction_set_slot,":bank",NOMINEE,":king"), (try_end,),
+      (try_end,),
+      (faction_get_slot,":winner",":bank",NOMINEE),
+      (try_begin,), (le,":winner",0), (assign,":phase",3),
+      (else_try,), (neq,":winner",":king"), (neq,":winner",":heir"), (assign,":phase",2),
+      (else_try,),
+        (assign,":low",55), (assign,":high",65),
+        (try_begin,), (gt,":start",0), (assign,":low",50), (assign,":high",60), (try_end,),
+        (try_for_range,":t",lords_begin,lords_end),
+ ] + read(WILL,":base")+read(SIGNED_BY,":prior")+record(SIGNED_BY,0)+[
+          (ge,":base",0),
+          (try_begin,), (eq,":winner",":king"),
+ ] + read(OLD_SCORE,":vote")+[(else_try,)]+read(NEW_SCORE,":vote")+[
+          (try_end,),
+          (ge,":vote",":low"),
+          (this_or_next|gt,":prior",0), (ge,":vote",55),
+ ] + plus(SIGNED_N,1)+record(SIGNED_BY,1)+[
+          (ge,":vote",":high"), (this_or_next|eq,":start",0), (eq,":prior",2),
+ ] + plus(INNER,1)+record(SIGNED_BY,2)+[
+        (try_end,),
+        (faction_get_slot,":n",":bank",SIGNED_N), (faction_get_slot,":need",":bank",NEED),
+        (faction_get_slot,":core",":bank",INNER), (faction_get_slot,":inner",":bank",NEED_CORE),
+        (try_begin,), (lt,":n",":need"), (assign,":phase",3),
+        (else_try,), (lt,":core",":inner"), (assign,":phase",4),
+        (else_try,),
+          (try_begin,), (eq,":start",0), (assign,":start",":age"),
+            (faction_set_slot,":bank",BEGAN,":start"), (try_end,),
+          (store_sub,":elapsed",":age",":start"), (faction_set_slot,":bank",ELAPSED,":elapsed"),
+          (assign,":phase",5), (try_begin,), (ge,":elapsed",60), (assign,":phase",6), (try_end,),
+        (try_end,),
+      (try_end,),
+    (try_end,),
+    (try_begin,), (lt,":phase",5),
+      (faction_set_slot,":bank",BEGAN,0),
+      (try_begin,), (gt,":start",0),
+ ] + plus(BREAKS,1)+[
+      (try_end,),
+    (try_end,),
+    (try_begin,), (le,":phase",2),
+      (faction_set_slot,":bank",NOMINEE,0), (faction_set_slot,":bank",OLD_VOTES,0),
+      (faction_set_slot,":bank",NEW_VOTES,0),
+      (try_for_range,":t",lords_begin,lords_end),
+ ] + record(BALLOT,0)+record(SIGNED_BY,0)+record(OLD_SCORE,-1)+record(NEW_SCORE,-1)+[
+      (try_end,),
+    (try_end,),
+    (faction_set_slot,":bank",PHASE,":phase"),
+ ]),
+ ("cc_mock_tick", [
+    (try_begin,), (ge,"$cheat_mode",1),
+      (faction_get_slot,":realm","fac_neutral",R_REALM),
+      (is_between,":realm",commom_kingdoms_begin,commom_kingdoms_end),
+      (faction_get_slot,":age","fac_neutral",AGE), (val_add,":age",20),
+      (call_script,"script_cc_return_scan","fac_neutral",":age"),
+    (try_end,),
+ ]),
+]
+choices.insert(-1,("cc_mock_tick",debug+[(faction_get_slot,":test","fac_neutral",R_REALM),
+    (is_between,":test",commom_kingdoms_begin,commom_kingdoms_end)],
+    "Advance the simulation by 20 days.",[(call_script,"script_cc_mock_tick")] + preview))

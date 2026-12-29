@@ -880,3 +880,116 @@ fac[23,21]=0
 run('cc_return_day')
 assert not fac[23,410]
 print('Fall snapshot, diaspora, wealth, oaths, six lab choices and restoration pages passed')
+
+# 4.5B: real votes, lifetime bans for this ruler, stable quorum and dissent.
+g[global_id('supported_pretender')]=0
+for t in range(261,281):
+    realm[t]=23
+    slots[t,8]=slots[t,55]=slots[t,52]=slots[t,1253]=0
+    slots[t,1207]=90
+realm[281]=24
+for t in (255,381):
+    slots[t,1550]=80
+    for k in range(1200,1206): slots[t,k]=50
+for t in range(261,271): slots[t,1253]=256
+run('cc_mock_fall',23)
+assert [fac[3,j] for j in range(421,429)]==[5,255,10,10,10,10,8,3]
+assert fac[3,2800+261]==-1 and fac[3,2600+261]==0
+assert fac[3,2400+261]==2 and fac[3,2600+271]==2
+for t in range(271,274): slots[t,8]=500
+run('cc_mock_tick')
+assert fac[3,421]==3 and fac[3,432]==1 and fac[3,427]==8 and not fac[3,429]
+slots[274,1253]=256
+run('cc_mock_tick')
+assert fac[3,422]==381 and fac[3,429]==100 and fac[3,427]==7
+g[var('country')],g[var('tab')],g[var('offset')],g[var('votes')]=3,9,0,0
+show(9)
+click('toggle')
+assert g[var('votes')]==1
+for elapsed in (20,40,60):
+    show(9)
+    click('step')
+    assert fac[3,430]==elapsed
+assert fac[3,421]==6 and fac[3,423]==6 and fac[3,424]==11
+show(9)
+click('land')
+show(5)
+click('return')
+show(8)
+click('situation')
+show(4)
+click('return')
+show(8)
+click('close')
+slots[381,8]=500
+run('cc_mock_tick')
+assert fac[3,421]==2 and not fac[3,429]
+slots[381,8]=0
+g[global_id('supported_pretender')]=381
+run('cc_mock_tick')
+assert fac[3,421]==1 and not fac[3,422]
+g[global_id('supported_pretender')]=0
+# Remove a founder, add a new high-scoring supporter. No inherited timer.
+for t in range(261,281):
+    slots[t,1253]=0
+    slots[t,8]=0 if t<273 else 500
+    slots[t,1207]=90 if t<263 else 0
+run('cc_mock_fall',23)
+assert fac[3,427]==5 and fac[3,428]==2 and fac[3,426]==2
+slots[261,8]=500
+slots[265,1207]=90
+run('cc_mock_tick')
+assert fac[3,421]==4 and fac[3,426]==1 and not fac[3,429]
+run('cc_mock_tick')
+assert fac[3,421]==5 and fac[3,430]==0 and fac[3,429]==100
+assert day==370 and fac[23,21]==0 and realm[261]==23
+print('Election tie, exile bans, locked quorum, defections, founding core, preview and report navigation passed')
+
+# Independent clocks and overlapping membership. An expatriate can appear in both rolls.
+for t in range(261,301):
+    slots[t,8]=0
+    slots[t,1207]=90
+realm[261]=24
+for t in (256,382):
+    slots[t,1550]=80
+    for k in range(1200,1206): slots[t,k]=50
+for f in (23,24):
+    run('cc_fall',f,f)
+    fac[f,21]=1
+    run('cc_return_day')
+    day+=10
+assert fac[23,1000+261]==1 and fac[24,1000+261]==2
+day+=40
+run('cc_return_day')
+assert (fac[23,413],fac[24,413])==(60,50)
+assert fac[23,421]==5 and fac[24,421]==0
+before={key:v for key,v in fac.items() if key[0] in (23,24)}
+run('cc_mock_fall',24)
+for _ in range(3): run('cc_mock_tick')
+assert fac[3,421]==6 and before=={key:v for key,v in fac.items() if key[0] in (23,24)}
+day+=10
+run('cc_return_day')
+assert fac[24,429]==60
+day+=50
+run('cc_return_day')
+assert fac[23,421]==6 and fac[24,421]==5
+fac[23,21]=0
+run('cc_return_day')
+assert not fac[23,410] and fac[24,410]==24
+day+=10
+run('cc_fall',23,23)
+fac[23,21]=1
+run('cc_return_day')
+assert fac[23,411]==day and fac[23,421]==0 and fac[24,421]==6
+# Every localization keeps the compiled numeric and string placeholders.
+import re
+for filename, ids in [('game_strings', ('str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
+                      ('game_menus',('mno_cc_mock','menu_cc_mock'))]:
+    keys=[]
+    for lang in ('cns','cnt'):
+        raw=(Path('languages')/lang/(filename+'.csv')).read_text(encoding='utf8')
+        labels=[l.split('|',1) for l in raw.splitlines() if l.startswith(ids)]
+        assert len(dict(labels))==len(labels)
+        keys.append({k: sorted(re.findall(r'[{][^}]+[}]',v)) for k,v in labels})
+    assert keys[0]==keys[1] and len(keys[0])>=10
+print('Separate fallen realms, second defeat, neutral lab isolation and Chinese labels passed')

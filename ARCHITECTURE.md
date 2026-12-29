@@ -33,6 +33,10 @@
 
 [cc_restoration.py](source/cc_restoration.py) 复用 cc_royal 的菜单导入链。灭亡触发器在改变状态前调用 cc_fall，每日 cc_return_day 调用 cc_return_scan。复用开局已有的 slot_center_original_faction。六国各自保存记录，模拟独占 fac_neutral 的同号槽。阵营 410–420 记录国家、日期、末代君主、天数、人数、资源和界面按钮。1000、1200、1400、1600、1800、2000、2200 分别加领主 ID 存成员来源、意愿（负数表示不可联络）、可用资金、随军、据点分、故土标记及誓约限制。政治报告页 8、9 为总览和每页八人的详情。
 
+## 4.5B 拥立会议
+
+cc_return_scan 在刷新后调用 cc_return_council。cc_return_preference 以君主身份匹配禁返记录。阵营 421–432 依次为状态、当选者、两方票数、支持数、核心数、人数门槛、核心门槛、开会时亡国天数、已筹备天数、备选人、中断次数。2400、2600、2800、3000 加领主 ID 分别为原票、当前支持角色及两个候选得分。状态 0–6 依序为休整、暂停、人选失效、支持不足、核心不足、筹备、议定。报告页 9 用 $cc_votes 切换名册与投票。cc_mock_tick 只推进中立记录的演算年龄，每步 20 天，沿用当下真实人物属性。当前没有从会议到 cc_found 的调用。
+
 ## 复国模拟入口
 
 从模组根目录用 Python 3 运行 [docs/round6.py](docs/round6.py)。读取编译后的 troops.txt 与 party_templates.txt，复用第三轮君主特质和第四轮性格评价。输入、输出及局限见 [实验说明](docs/round6.md)。该离线模型不接入游戏触发器。

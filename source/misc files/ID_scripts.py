@@ -773,5 +773,8 @@ script_cc_fall = 771
 script_cc_return_scan = 772
 script_cc_return_day = 773
 script_cc_mock_fall = 774
+script_cc_return_preference = 775
+script_cc_return_council = 776
+script_cc_mock_tick = 777
 
 
