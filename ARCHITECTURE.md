@@ -6,12 +6,12 @@
 
 - [module_scripts.py](source/module_scripts.py) 在启动流程调用 cc_init_politics，文件末尾注册各组脚本。调用名加 script_ 前缀，例如 script_cc_found 对应定义 cc_found。
 - [module_simple_triggers.py](source/module_simple_triggers.py) 负责领主轮询、内战与复国、每日同步、密信、王室和测试露营。领主轮询有自己的最短间隔，不能当成每日更新。
-- [module_game_menus.py](source/module_game_menus.py) 从 cc_royal 导入 contract_menus。[module_dialogs.py](source/module_dialogs.py) 提供面见君主的入口。申请时设置弹窗标记，野外会谈还需设置 $g_leave_encounter，等待 map_free 后打开特权菜单。[module_presentations.py](source/module_presentations.py) 注册 politics_report 和 merit_report。
+- [module_game_menus.py](source/module_game_menus.py) 从 cc_field 导入 contract_menus，菜单由多层导入逐步扩展。[module_dialogs.py](source/module_dialogs.py) 提供面见君主的入口。申请时设置弹窗标记，野外会谈还需设置 $g_leave_encounter，等待 map_free 后打开特权菜单。[module_presentations.py](source/module_presentations.py) 注册 politics_report 和 merit_report。
 - [module_strings.py](source/module_strings.py) 与菜单、对话中的原文共同提供文本。简繁中文分别在 [cns](languages/cns) 和 [cnt](languages/cnt)。核对 game_strings.csv、game_menus.csv 以及相关对话键、寄存器和中文按钮留白。
 
 ## 机制与调用关系
 
-下表前八个文件从上到下逐级导入上一层。多处模块在导入时给已有菜单列表追加选项。调整导入时要确认菜单仍然完整且没有重复注册。
+下表前十一个文件从上到下逐级导入上一层。多处模块在导入时给已有菜单列表追加选项。调整导入时要确认菜单仍然完整且没有重复注册。
 
 | 模块 | 定位线索 |
 | --- | --- |
@@ -23,6 +23,9 @@
 | [cc_letters.py](source/cc_letters.py) | cc_contact、cc_correspondence、cc_reply 处理密信、条件、提醒和告密 |
 | [cc_oath.py](source/cc_oath.py) | cc_join_rising 参战，cc_crown、cc_decide 判定加冕与履约，cc_land_due 跟进领地，cc_relief 处理救济 |
 | [cc_royal.py](source/cc_royal.py) | cc_petition 和 cc_player_offer 处理请求与邀约，cc_favour 评分，cc_count_grants 计数，cc_award_regular 发放。cc_noble_council 分配 NPC 特权，cc_subsidy 在原生周入账脚本 calculate_hero_weekly_net_income_and_add_to_wealth 内结算 |
+| [cc_restoration.py](source/cc_restoration.py) | 亡国快照、按日扫描、拥立会议和只读预览入口 |
+| [cc_return_land.py](source/cc_return_land.py) | 按所属国核算携地条件、正式建政和空村补偿 |
+| [cc_field.py](source/cc_field.py) | 独立实战测试、出征和观测，向政治机制测试菜单添加入口 |
 | [cc_test_camp.py](source/cc_test_camp.py) | 独立测试露营。cc_test_start 定目标，cc_test_tick 按小时检查进度，cc_test_show 等地图空闲显示报告 |
 
 每日契约触发器依次调用 cc_review_oath → cc_correspondence → cc_royal_day → cc_noble_day。先核对旧约，再评估玩家，最后处理 NPC。调换顺序可能使 NPC 抢先占用玩家邀约名额。
@@ -48,6 +51,8 @@ cc_return_scan 在刷新后调用 cc_return_council。cc_return_preference 以�
 source/cc_field.py 追加 cc_field 菜单和三段脚本。cc_field_pick 预选，cc_field_launch 复核并生成 pt_kingdom_hero_party，绑定领主与部队，向斯瓦迪亚宣战并下达 spai_besieging_center。calculate_troop_ai 只跳过试验队的常规改令。process_hero_ai、三小时围城和 begin_assault_on_center 仍由引擎执行。每日灭国检查旁路计数，不豁免清除。
 
 module_simple_triggers.py 搜索 enemy_capital，原每日护送命令直接覆盖引擎行为，不同步战略槽位。试验队在此及 decide_faction_ai 两处元帅集结改令点排除。cc_field_tick 每小时记录 $cc_field_* 观测值，脱战时检查战略槽位和 get_party_ai_behavior 的护送命令，先清空目标槽再重发以绕过同令短路。三小时攻城判定记录最近战力比和概率，begin_assault_on_center 记录实际下令。state 0–6 依次为未开始、进行中、攻克、失联、目标易主、超时、阵营清除。终态冻结记录，解除可见性和改令保护，无回滚。测试替身见 docs/check_politics.py 末尾。
+
+**复测定位**。在 module_simple_triggers.py 查 `$cc_field_ratio`、`$cc_field_chance` 和 `:siege_begin_hours`。报告保留上次判定值，未进入判定时默认零。`$cc_field_near` 按小时累计该队是围城方且距离小于 3 的采样次数。module_scripts.py 的 process_hero_ai 设置围城起始时间，begin_assault_on_center 下达攻击命令。回归测试在 docs/check_politics.py 末尾搜索 engine_orders 和 escort_guard。
 
 ## 复国模拟入口
 
