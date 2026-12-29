@@ -58739,3 +58739,5 @@ from cc_return_land import land_scripts
 scripts.extend(land_scripts)
 from cc_field import field_scripts
 scripts.extend(field_scripts)
+from cc_budget import budget_scripts
+scripts.extend(budget_scripts)

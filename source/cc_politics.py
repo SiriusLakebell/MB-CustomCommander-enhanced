@@ -421,7 +421,38 @@ for mode,labels,fields,xs,note,toggle in [
             load_report += cell("num",x,size=685)
     load_report += [(val_sub,":y",25),(try_end,)] + cell(note,500,183,645)
     load_report += cell(toggle,480,142,765,"$cc_toggle") + [(try_end,)]
-load_report += cell("back",285,142,765,"$cc_prev") + [
+# Modes 0/1 are the roster and council. 2..4 and 5..7 compare three gifts without/with aid.
+load_report += [
+    (try_begin,), (ge,"$cc_votes",2),
+      (store_sub,":gift","$cc_votes",2),(val_mod,":gift",3),
+      (try_begin,), (eq,":gift",1),(assign,":gift",2000),
+      (else_try,), (eq,":gift",2),(assign,":gift",5000),(try_end,),
+      (assign,reg62,0),
+      (try_begin,), (ge,"$cc_votes",5),(assign,reg62,1),(try_end,),
+      (call_script,"script_cc_budget",":bank",":gift",reg62),
+      (str_store_string,s3,"str_cc_none"),
+      (try_begin,), (gt,reg49,0),(str_store_faction_name,s3,reg49),(try_end,),
+      (try_begin,), (gt,reg45,0),
+        (str_store_party_name,s1,reg45),(str_store_faction_name,s2,reg46),
+        (store_add,":label","str_cc_budget_zone0",reg47),(str_store_string,s4,":label"),
+        (store_faction_of_party,":actual",reg45),
+        (try_begin,), (neq,":actual",reg46),
+ ] + cell("budget_proxy",500,416,710) + [(else_try,)] + cell("budget_target",500,416,710) + [
+        (try_end,),
+      (else_try,),
+ ] + cell("budget_empty",500,416,730) + [(try_end,)] + cell("budget_cash",500,383,720) + cell("budget_aid",500,352,710)
+for x,k,a,b in [(176,"kind","home","mix"),(361,"price",50,54),(510,"men",51,55),(660,"ratio",52,56),(818,"gap",53,57)]:
+    load_report += cell("budget_"+k,x,315,720)
+    for row,y in [(a,283),(b,253)]:
+        if isinstance(row,int):
+            load_report += [(assign,reg39,reg(row))] + cell("budget_number",x,y,745)
+        else:
+            load_report += cell("budget_"+row,x,y,715)
+load_report += [
+      (store_add,":label","str_cc_budget_state0",reg58),(str_store_string,s1,":label"),
+ ] + cell("text",500,216,710) + cell("budget_note",500,184,640) + cell("budget_gift",125,142,720,"$cc_choose") + cell("resources",480,142,765,"$cc_toggle") + cell("budget_switch",665,142,720,"$cc_next") + [
+    (else_try,),
+ ] + cell("budget_open",125,142,735,"$cc_choose") + [(try_end,)] + cell("budget_back",285,142,765,"$cc_prev") + [
     (try_begin,), (gt,":index",8),
  ] + cell("return_next",665,142,765,"$cc_next") + [(try_end,),
     (try_begin,), (eq,":bank","fac_neutral"), (ge,"$cheat_mode",1),
@@ -481,7 +512,16 @@ click_report += [
     (try_end,),
   (else_try,), (eq,"$cc_tab",9),
     (try_begin,), (eq,":obj","$cc_prev"), (assign,"$cc_tab",8),
-    (else_try,), (eq,":obj","$cc_toggle"), (store_sub,"$cc_votes",1,"$cc_votes"),
+    (else_try,), (eq,":obj","$cc_choose"),
+      (try_begin,), (lt,"$cc_votes",2), (assign,"$cc_votes",2),
+      (else_try,), (this_or_next|eq,"$cc_votes",4), (eq,"$cc_votes",7), (val_sub,"$cc_votes",2),
+      (else_try,), (val_add,"$cc_votes",1), (try_end,),
+    (else_try,), (eq,":obj","$cc_toggle"),
+      (try_begin,), (eq,"$cc_votes",0),(assign,"$cc_votes",1),
+      (else_try,), (assign,"$cc_votes",0),(try_end,),
+    (else_try,), (ge,"$cc_votes",2), (eq,":obj","$cc_next"),
+      (try_begin,), (ge,"$cc_votes",5),(val_sub,"$cc_votes",3),
+      (else_try,), (val_add,"$cc_votes",3),(try_end,),
     (else_try,), (eq,"$cc_country","fac_neutral"), (eq,":obj","$cc_step"), (ge,"$cheat_mode",1),
       (call_script,"script_cc_mock_tick"), (assign,"$cc_offset",0),
     (else_try,), (eq,":obj","$cc_next"), (val_add,"$cc_offset",8),

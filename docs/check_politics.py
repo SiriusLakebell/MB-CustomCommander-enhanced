@@ -30,6 +30,7 @@ def parse(line):
 
 scripts = {n:parse(lines[lines.index(n+' -1')+1]) for n in names[names.index('cc_init_politics'):]}
 
+relations = {}
 wars = defaultdict(int)
 distances = defaultdict(lambda:99)
 return_wars, return_messages = [], []
@@ -114,11 +115,14 @@ def run(name,*args):
                     for loc[dest] in (list(sides) if op == 11 else range(y,z)): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
-            if op in (30,31,32,33,132,540,541,542,560,561):
+            if op in (30,31,32,33,132,154,1507,540,541,542,560,561,562):
                 if op == 132: ok = x in sides
+                if op == 154: ok = horse[x]
+                if op == 1507: ok = x >= 255
                 if op == 32: ok = x > y
                 if op == 30: ok = x >= y
                 if op == 561: ok = party[x,y] >= z
+                if op == 562: ok = fac[x,y] >= z
                 if op == 560: ok = slots[x,y] >= z
                 if op == 31: ok = x == y
                 if op == 33: ok = y <= x < z
@@ -153,10 +157,11 @@ def run(name,*args):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
+                v = {2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:relations.get((y,z),0), 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
-                     1696:lambda:attached[y][z], 1650:lambda:1,
-                     1652:lambda:leaders[y], 1601:lambda:size[y], 1602:lambda:captives[y],
+                     1696:lambda:attached[y][z], 1650:lambda:len(stacks[y]) if name=="party_calculate_regular_strength" else 1,
+                     1652:lambda:stacks[y][z][0] if name=="party_calculate_regular_strength" else leaders[y],
+                     21:lambda:args[0],2171:lambda:levels[y],1653:lambda:stacks[y][z][1],1654:lambda:stacks[y][z][2], 1601:lambda:size[y], 1602:lambda:captives[y],
                      910:lambda:len(overlays), 912:lambda:len(overlays),
                      2071:lambda:args[0], 2106:lambda:x-y, 2122:lambda:y*z,
                      23:lambda:args[y-1], 520:lambda:slots[y,z], 522:lambda:fac[y,z],
@@ -1019,7 +1024,7 @@ run('cc_return_day')
 assert fac[23,411]==day and fac[23,421]==0 and fac[24,421]==6
 # Every localization keeps the compiled numeric and string placeholders.
 import re
-for filename, ids in [('game_strings', ('str_cc_expedition','str_cc_field','str_cc_plan','str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
+for filename, ids in [('game_strings', ('str_cc_budget','str_cc_expedition','str_cc_field','str_cc_plan','str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
                       ('game_menus',('mno_cc_field','menu_cc_handover','menu_cc_field','menu_notification_kingdom_restoration','mno_cc_mock','menu_cc_mock'))]:
     keys=[]
     for lang in ('cns','cnt'):
@@ -1438,3 +1443,137 @@ def battle_call(name):
     return battle.index(key)
 assert battle_call('give_center_to_faction') < battle_call('order_best_besieger_party_to_guard_center') < battle_call('cc_field_hold_capture') < battle_call('move_prisoners_to_defeated_center')
 print('Immediate guard order, capture hook placement and volunteer counts passed')
+
+
+# 4.5F. Cross-check all prices against exported troop flags and levels.
+troop_rows=Path('troops.txt').read_bytes().splitlines()
+levels,horse=[],[]
+for i,row in enumerate(troop_rows):
+    if row.startswith(b'trp_'):
+        levels.append(int(troop_rows[i+2].split()[4]))
+        horse.append(bool(int(row.split()[4]) & 0x01000000))
+assert len(levels)==int(troop_rows[1])
+stacks=defaultdict(list)
+scripts['party_calculate_regular_strength']=parse(lines[lines.index('party_calculate_regular_strength -1')+1])
+def regval(i):
+    return g[(1<<56)+i]
+def budget_row(a,b):
+    return tuple(regval(i) for i in range(a,b+1))
+templates={row.split()[0]:row.split()[6:] for row in Path('party_templates.txt').read_bytes().splitlines()
+           if row.startswith(b'pt_kingdom_')}
+def check_pack(nation,mixed):
+    men=[28,28,31,31] if mixed else []
+    for tag,count in zip('abc',(8,5,3) if mixed else (11,6,3)):
+        raw=templates[('pt_kingdom_%d_reinforcements_%s'%(nation,tag)).encode()]
+        weights=[]
+        for pos in range(0,len(raw),4):
+            if raw[pos]==b'-1': break
+            t,lo,hi=map(int,raw[pos:pos+3])
+            weights.append((t,lo+hi))
+        denom=sum(w for _,w in weights)
+        quotas=[count*w/denom for _,w in weights]
+        take=[int(q) for q in quotas]
+        for j in sorted(range(len(take)),key=lambda j:take[j]-quotas[j])[:count-sum(take)]: take[j]+=1
+        for (t,_),n in zip(weights,take): men.extend([t]*n)
+    assert len(men)==20
+    cost=power=0
+    for t in men:
+        lv=levels[t]
+        hire=((lv+5)**2+40)//5
+        wage=(lv+3)**2//25
+        if horse[t]: hire,wage=hire*3//2,wage*5//3
+        if 27<=t<35: wage=wage*5//4
+        cost+=hire+2*max(1,wage)
+        power+=(lv+12)**2//100
+    run('cc_budget_pack',22+nation,mixed)
+    assert budget_row(0,1)==(cost,power),(nation,mixed,budget_row(0,1),cost,power)
+    return cost,power
+packs={(n,m):check_pack(n,m) for n in range(1,7) for m in (0,1)}
+print('National and mixed 20-man pack costs and siege strengths:',packs)
+prepare_return()
+fac[23,421]=6
+for t in range(261,381): fac[23,2600+t]=0
+fac[23,2600+261],fac[23,2600+262],fac[23,2600+263]=2,1,1
+slots[261,11],slots[262,11],slots[263,11]=9500,5500,1400
+fac[23,2200+261]=1  # oath permits funding
+slots[257,11]=40000
+relations[25,24]=-40
+wars[24]=2
+for p in range(50,124): party[p,54]=999
+party[50,54]=party[51,54]=-1
+party[50,61],party[51,61]=23,24
+party[50,65]=25
+sides[600]=24
+attached[50]=[600]
+stacks[50]=[(62,35,5)]
+stacks[600]=[(255,1,0),(58,13,3)]
+def snapshot():
+    return tuple({k:v for k,v in d.items() if v} for d in (slots,fac,party,sides,realm,size)),list(return_wars),list(return_messages),rng.getstate()
+before=snapshot()
+run('cc_budget',23,2000,1)
+assert budget_row(40,47)==(2,5000,2000,6000,13000,50,24,2),budget_row(40,47)
+defense=(30*((levels[62]+12)**2//100)+10*((levels[58]+12)**2//100))*125//100
+assert budget_row(48,49)==(defense,25)
+for mix in (0,1):
+    c,power=packs[1,mix]
+    groups=13000//c
+    shortage=max(0,((3*defense+2*power-1)//(2*power))*c-13000)
+    assert budget_row(50+mix*4,53+mix*4)==(c,groups*20,groups*power*100//defense,shortage)
+assert before==snapshot()
+run('cc_budget',23,0,0)
+assert regval(44)==5000 and regval(43)==0
+fac[23,433]=4
+run('cc_budget',23,0,0)
+assert regval(58)==1
+fac[23,433]=0
+party[50,54]=999
+distances[51,50]=30
+run('cc_budget',23,0,0)
+assert regval(47)==1 and regval(48)==1 and regval(58)==4
+distances[51,50]=31
+run('cc_budget',23,0,0)
+assert regval(47)==0
+party[51,54]=999
+run('cc_budget',23,0,1)
+assert regval(45)==-1 and regval(58)==2 and regval(43)==regval(57)==0
+fac[23,421]=5
+run('cc_budget',23,0,1)
+assert regval(58)==0
+fac[3,410],fac[3,412],fac[3,421]=23,255,6
+party[50,54]=-1
+sides[50]=23
+g[var('country')],g[var('tab')],g[var('votes')]=3,9,0
+g[global_id('cheat_mode')]=1
+show(9)
+click('choose')
+for key,amount,aid in [('choose',0,0),('next',2000,0),('choose',2000,1),('choose',5000,1),('toggle',0,1)]:
+    show(9)
+    assert regval(42)==amount and regval(43)==aid*6000 and regval(46)==24 and sides[50]==23
+    click(key)
+assert g[var('votes')]==0
+print('Funding, attachments, castle priorities, isolation, mock occupation and preview controls passed')
+
+# Exact boundary, no funds and no sponsor. No change to campaign data.
+g[(1<<56)+48]=100
+g[(1<<56)+44]=3827
+run('cc_budget_compare',25,0)
+assert budget_row(2,4)==(0,0,1)
+g[(1<<56)+44]=3828
+run('cc_budget_compare',25,0)
+assert budget_row(2,4)==(20,150,0)
+g[(1<<56)+48]=101
+run('cc_budget_compare',25,0)
+assert budget_row(2,4)==(20,148,3828)
+relations.clear()
+for t in range(261,381): slots[t,11]=1500
+before=snapshot()
+run('cc_budget',3,0,1)
+assert budget_row(40,44)==(0,0,0,0,0) and regval(58)==3 and regval(49)==-1
+assert snapshot()==before
+# Compare both localized placeholder sets to the exported English strings.
+for lang in ('cns','cnt'):
+    translated={l.split('|')[0]:l.split('|')[1] for l in Path('languages',lang,'game_strings.csv').read_text(encoding='utf8').splitlines() if l.startswith('str_cc_budget_')}
+    exported={l.split()[0]:l.split(None,1)[1] for l in Path('strings.txt').read_bytes().decode('latin1').splitlines() if l.startswith('str_cc_budget_')}
+    tokens=lambda d:{k:sorted(re.findall(r'[{][^}]+[}]',v)) for k,v in d.items()}
+    assert tokens(translated)==tokens(exported) and len(exported)==26
+print('150 percent threshold, zero budget and localized budget strings passed')

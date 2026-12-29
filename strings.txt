@@ -1,5 +1,5 @@
 stringsfile version 1
-3666
+3692
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3665,4 +3665,30 @@ str_cc_field_elite 600_elite_assault
 str_cc_field_capture {s2}__{s3}__{s4}^Capture_observed_at_hour_{reg40},_{reg59}_hours_since^Request_hour_{reg52},_order_{reg45},_vs_fort_{reg46},_other_combat_{reg53}^Current_owner_{s5},_garrison_{reg55}^Rebel_villages_{reg56}/{reg57},_rebels_active_{reg58}^Still_listed_as_besieger_{reg54}._Reload_after_test.
 str_cc_field_restored Restored_at_{s2}_{reg59}h_ago^Sovereign_{s4},_lords_joined_{reg40},_grants_{reg41}^Now_{s5},_garrison_{reg55},_villages_{reg56}/{reg57}^Original_army_{reg42},_prisoners_{reg43}^Realm_active_{reg58},_rebels_inactive_{reg44},_still_besieger_{reg54}^Former_lords_{reg45},_pledged_{reg46},_eligible_{reg47},_immediate_guard_{reg48}^Reload_after_testing.
 str_cc_field_pending {s2}_{s3}_{reg40}h._Held_by_rebels._Handover_code_{reg55}^1_succession_or_faction_conflict,_2_captive,_3_army_missing^4_fighting,_5_already_restored_a_kingdom_today.^The_test_stops_after_168_hours.
+str_cc_budget_open Expedition
+str_cc_budget_back Back
+str_cc_budget_gift Cycle_gift
+str_cc_budget_switch Toggle_aid
+str_cc_budget_zone0 Distant
+str_cc_budget_zone1 Nearby
+str_cc_budget_zone2 Homeland
+str_cc_budget_target {s4}__{s1}__{s2}__Defense_{reg48}__Wars_{reg59}
+str_cc_budget_proxy {s4}__{s1}__Assumed_holder_{s2}__Defense_{reg48}__Wars_{reg59}
+str_cc_budget_empty No_eligible_castle._Ratios_and_gaps_unavailable.
+str_cc_budget_cash {reg40}_donors__{reg41}_pledged__Player_{reg42}__Foreign_{reg43}__Total_{reg44}
+str_cc_budget_aid Potential_sponsor_{s3}__Limit_{reg61}__Include_{reg62}_(1_yes)
+str_cc_budget_kind Composition
+str_cc_budget_price Cost_per_20
+str_cc_budget_men Affordable
+str_cc_budget_ratio Power_%
+str_cc_budget_gap Gap_to_150%
+str_cc_budget_home 20_native
+str_cc_budget_mix 16_+_4_hired
+str_cc_budget_number {reg39}
+str_cc_budget_note Recruitment_and_two_weeks_of_pay._Mixed_packs_add_two_hired_swordsmen_and_two_crossbowmen._Preview_only.
+str_cc_budget_state0 Council_not_ready._Estimates_only.
+str_cc_budget_state1 Pledged_holdings_take_priority.
+str_cc_budget_state2 No_available_target.
+str_cc_budget_state3 Neither_force_reaches_150%.
+str_cc_budget_state4 At_least_one_force_reaches_150%.
 str_strings_end Strings_end

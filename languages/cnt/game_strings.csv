@@ -3283,6 +3283,32 @@ str_cc_field_report|{s2} 　 {s3} 　 {s4} 　 {reg40} 小 時^最 後 兵 力 {
 str_cc_field_elite|600 精 銳 強 攻
 str_cc_field_capture|{s2} 　 {s3} 　 {s4}^出 兵 後 第 {reg40} 小 時 確 認 攻 克 ， 距 今 {reg59} 小 時^主 動 嘗 試 第 {reg52} 小 時 ， 強 攻 令 {reg45} ， 對 城 交 戰 {reg46} ， 其 他 交 戰 {reg53}^目 前 歸 屬 {s5} ， 駐 軍 {reg55} 人^亂 軍 控 制 附 屬 村 莊 {reg56} / {reg57} ， 亂 軍 陣 營 活 躍 {reg58}^目 前 仍 列 為 圍 城 方 {reg54} 。 測 試 後 請 讀 回 原 檔 。
 str_cc_field_restored|在 {s2} 復 國 ， 距 今 {reg59} 小 時^建 政 君 主 {s4} ， 加 入 領 主 {reg40} 人 ， 補 封 村 莊 {reg41} 處^目 前 歸 屬 {s5} ， 駐 軍 {reg55} ， 本 國 附 屬 村 莊 {reg56} / {reg57}^原 遠 征 軍 現 有 {reg42} 人 ， 俘 虜 {reg43} 人^王 國 活 躍 {reg58} ， 亂 軍 已 停 用 {reg44} ， 仍 列 為 圍 城 方 {reg54}^舊 臣 {reg45} ， 預 選 {reg46} ， 複 核 通 過 {reg47} ， 奪 城 即 轉 駐 守 {reg48}^測 試 後 請 棄 檔 。
+str_cc_budget_open|遠 征 預 算
+str_cc_budget_back|返 回
+str_cc_budget_gift|切 換 玩 家 出 資
+str_cc_budget_switch|切 換 外 援
+str_cc_budget_zone0|遠 方
+str_cc_budget_zone1|近 鄰
+str_cc_budget_zone2|故 土
+str_cc_budget_target|{s4} 　 {s1} 　 所 屬 {s2} 　 守 方 戰 力 {reg48} 　 交 戰 國 {reg59}
+str_cc_budget_proxy|{s4} 　 {s1} 　 假 想 佔 領 國 {s2} 　 守 方 戰 力 {reg48} 　 交 戰 國 {reg59}
+str_cc_budget_empty|沒 有 可 選 城 堡 ， 戰 力 比 與 缺 口 不 計 。
+str_cc_budget_cash|舊 臣 {reg40} 人 認 捐 {reg41} 　 玩 家 試 投 {reg42} 　 外 援 {reg43} 　 合 計 {reg44} 第 納 爾
+str_cc_budget_aid|潛 在 資 助 國 {s3} 　 可 援 {reg61} 　 計 入 外 援 {reg62} （ 1 為 是 ）
+str_cc_budget_kind|編 制
+str_cc_budget_price|每 20 人 費 用
+str_cc_budget_men|可 募 人 數
+str_cc_budget_ratio|攻 守 比 （ % ）
+str_cc_budget_gap|達 150 % 缺 款
+str_cc_budget_home|故 國 20 人
+str_cc_budget_mix|故 國 16 僱 傭 4
+str_cc_budget_number|{reg39}
+str_cc_budget_note|含 招 募 與 兩 週 軍 餉 ， 混 編 含 僱 傭 劍 士 和 弩 手 各 2 名 。 唯 讀 試 算 ， 不 扣 款 、 不 出 兵 。
+str_cc_budget_state0|會 議 尚 未 議 定 ， 僅 供 估 算 。
+str_cc_budget_state1|已 滿 足 攜 地 條 件 ， 優 先 攜 地 復 國 。
+str_cc_budget_state2|暫 無 可 進 攻 的 城 堡 。
+str_cc_budget_state3|兩 種 編 制 均 未 達 到 150 % 戰 力 門 檻 。
+str_cc_budget_state4|至 少 一 種 編 制 達 到 150 % 戰 力 門 檻 。
 str_cc_field_pending|{s2} 　 {s3} 　 {reg40} 小 時 ， 亂 軍 已 佔 領 。 交 接 狀 態 {reg55}^1 身 份 或 陣 營 衝 突 ， 2 主 帥 被 俘 ， 3 原 部 隊 失 聯^4 尚 在 交 戰 ， 5 今 日 已 建 政 。^出 兵 滿 168 小 時 停 止 測 試 。
 str_cc_field_native|原 生 攻 城
 str_cc_field_active|主 動 強 攻

@@ -790,5 +790,10 @@ script_cc_field_volunteer = 788
 script_cc_field_stage = 789
 script_cc_field_restore = 790
 script_cc_field_hold_capture = 791
+script_cc_budget_unit = 792
+script_cc_budget_pack = 793
+script_cc_budget_target = 794
+script_cc_budget_compare = 795
+script_cc_budget = 796
 
 

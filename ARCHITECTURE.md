@@ -66,6 +66,12 @@ cc_field_tick 观察目标转属临时乱军时调用 cc_field_restore，参数�
 
 自动战斗 game_event_simulate_battle 在 lift_siege、移交城堡和原生选守军后调用 cc_field_hold_capture。原生选守军排除元帅，process_hero_ai 在仍有围城命令且据点围城槽为空时可再写围城方。仅当试验队是本战胜者、主帅绑定有效、目标和部队同属试验乱军且仍在围攻该目标时清强攻子状态，立即改为 spai_holding_center。此处不执行建政或强制结束战斗。报告 reg45–48 为亡国时在任旧臣数、预选数、复核通过数、夺城即时转驻守标志。原生战斗界面可能在回调返回前仍显示旧对阵。
 
+## 4.5F 远征预算
+
+[source/cc_budget.py](source/cc_budget.py) 在构建时从 module_party_templates 提取六国实际增援，生成 cc_budget_pack。cc_budget_unit 使用游戏等级、保证配马和雇佣兵范围计算价格和围城战力。cc_budget_target 复用 cc_return_position 和原生 party_calculate_regular_strength，逐一读取直接附队，不碰原生临时集合。cc_budget_compare 按整组计算。cc_budget 仅在打开预算时调用，无每日触发器或新槽位。
+
+cc_politics.py 第 9 页沿用 $cc_votes，0/1 为名册和选票，2–4 为三档玩家出资，5–7 为对应的含外援方案。$cc_choose 进入预算或切换金额，$cc_next 在预算内切换外援，$cc_toggle 回名册。reg40–44 为出资人数、旧臣认捐、玩家、外援和总额，45–49 为目标、控制国、地理档、守方战力和资助国，50–53 与 54–57 为两组价格、人数、比值和缺口。58 为状态，59 为敌国数，60 留给界面，61 为可援上限，62 为开关。docs/check_politics.py 复核六国报价、附队、难度、目标、试算隔离、按钮和三语占位符。
+
 ## 复国模拟入口
 
 从模组根目录用 Python 3 运行 [docs/round6.py](docs/round6.py)。读取编译后的 troops.txt 与 party_templates.txt，复用第三轮君主特质和第四轮性格评价。输入、输出及局限见 [实验说明](docs/round6.md)。该离线模型不接入游戏触发器。
