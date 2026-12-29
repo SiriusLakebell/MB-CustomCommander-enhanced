@@ -58,6 +58,12 @@ module_simple_triggers.py 搜索 enemy_capital，原每日护送命令直接覆�
 
 state 2 的 cc_field_capture 报告每次打开实时读取 s5 当前阵营名、reg55 城堡本体人数、reg56/57 乱军控制村数与当前附属村总数（村庄槽 120）、reg58 乱军是否活跃、reg59 距首次观测攻克的小时数。不会改写归属或重启 tick。回归由测试替身改变归属，覆盖失而复得的原守方和次日存续。
 
+## 4.5E 夺城交接
+
+[source/cc_handover.py](source/cc_handover.py) 在 field_scripts 末尾注册。cc_field_launch 模式 3 末君、4 宣称者。cc_field_stage_ok 校验新档，cc_field_stage 仅供测试，直接改写地图和旧臣阵营，不能在自然复国中调用。$cc_field_enemy 供日检、小时观测和宣战共用。测试只使用斯瓦迪亚对维吉亚。阵营 456、457 锁定当选人与另一候选，3600 加领主编号保存承诺权重，避免每日会议重算覆盖。
+
+cc_field_tick 观察目标转属临时乱军时调用 cc_field_restore，参数为原国、交战国、首堡、原队、当选者。reg0 成功标记，reg1 写入 $cc_field_wait，1 身份或阵营冲突、2 被俘、3 部队失联、4 战斗中、5 同日已有建政。先核验再写 $cc_last_return_day。转移现有部队与领地，复核并重建 ROLE 和 SIGNED_BY，清除承诺。与 4.5C 共用 cc_return_finish → cc_found、cc_return_grants、历史和通知。cc_found 对已归国且仍带原队的君主保留出场标记，避免二次转阵营。state 2 在新模式代表建政成功。报告 reg40–44 为加入人数、补封数、原军现员、俘虏、乱军停用标记。大地图战斗、外交和真实驻军需实机验证。
+
 ## 复国模拟入口
 
 从模组根目录用 Python 3 运行 [docs/round6.py](docs/round6.py)。读取编译后的 troops.txt 与 party_templates.txt，复用第三轮君主特质和第四轮性格评价。输入、输出及局限见 [实验说明](docs/round6.md)。该离线模型不接入游戏触发器。

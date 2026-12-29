@@ -129,6 +129,7 @@ def run(name,*args):
                 if not raw & 0x40000000:
                     if not pending: return False
                     pending = False
+            elif op == 1232: del sides[x]
             elif op == 1100:
                 g[1<<56]=600
                 sides[600]=3
@@ -155,7 +156,7 @@ def run(name,*args):
                 v = {2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
                      1696:lambda:attached[y][z], 1650:lambda:1,
-                     1652:lambda:leaders[y], 1601:lambda:size[y],
+                     1652:lambda:leaders[y], 1601:lambda:size[y], 1602:lambda:captives[y],
                      910:lambda:len(overlays), 912:lambda:len(overlays),
                      2071:lambda:args[0], 2106:lambda:x-y, 2122:lambda:y*z,
                      23:lambda:args[y-1], 520:lambda:slots[y,z], 522:lambda:fac[y,z],
@@ -1019,7 +1020,7 @@ assert fac[23,411]==day and fac[23,421]==0 and fac[24,421]==6
 # Every localization keeps the compiled numeric and string placeholders.
 import re
 for filename, ids in [('game_strings', ('str_cc_expedition','str_cc_field','str_cc_plan','str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
-                      ('game_menus',('mno_cc_field','menu_cc_field','menu_notification_kingdom_restoration','mno_cc_mock','menu_cc_mock'))]:
+                      ('game_menus',('mno_cc_field','menu_cc_handover','menu_cc_field','menu_notification_kingdom_restoration','mno_cc_mock','menu_cc_mock'))]:
     keys=[]
     for lang in ('cns','cnt'):
         raw=(Path('languages')/lang/(filename+'.csv')).read_text(encoding='utf8')
@@ -1243,7 +1244,7 @@ for mode in (0,1,2):
     g[global_id('cheat_mode')]=1
     attack_orders=[]
     clock_hours,opponent=100,-1
-    for invalid in (-1,3):
+    for invalid in (-1,5):
         run('cc_field_launch',51,invalid)
         assert not field('state') and not return_wars
     run('cc_field_launch',51,mode)
@@ -1326,3 +1327,92 @@ fac[17,21]=1
 assert capture_snapshot()==(77,0,2,0,25)
 assert field('state')==2 and field('hours')==60 and sides[51]==23
 print('Elite roster, captured garrison, bound villages, next-day survival and recapture report passed')
+
+
+# 4.5E: fresh disposable save, two pledged volunteers, real compiled succession.
+captives=defaultdict(int)
+for mode,king,rival in ((3,255,381),(4,381,255)):
+    prepare_return()
+    fac[23,21]=0
+    day=1
+    clock_hours,opponent=100,-1
+    for t in range(261,281): realm[t],slots[t,1210],slots[t,8]=23,23,-1
+    for t in range(381,501): realm[t]=17
+    realm[255]=23
+    slots[255,8]=slots[381,8]=-1
+    slots[255,10]=599
+    sides[599]=23
+    attached[599]=[]
+    sides[51]=sides[50]=sides[124]=23
+    size[51]=50
+    party[124,120]=51
+    for k in ('state','mode','attempt','assault','combat','other','near'):
+        g[global_id('cc_field_'+k)]=0
+    g[global_id('players_kingdom')]=0
+    g[global_id('cheat_mode')]=1
+    captives[599]=1
+    run('cc_field_launch',51,mode)
+    assert field('state')==0 and sides[599]==23 and not return_wars
+    captives[599]=0
+    day=8
+    run('cc_field_launch',51,mode)
+    assert field('state')==0
+    day=1
+    run('cc_field_launch',51,mode)
+    assert field('state')==1 and field('size')==601 and field('leader')==king
+    assert sides[51]==24 and fac[23,21]==1 and 599 not in sides
+    assert return_wars==[(17,24,1)] and fac[17,11]==king and realm[king]==17
+    assert realm[262]==realm[263]==24 and fac[23,3862]==2 and fac[23,3863]==1
+    day=3
+    clock_hours+=55
+    size[51],size[600],captives[600]=80,489,1
+    sides[51]=sides[124]=17
+    party[51,7]=party[124,7]=-1
+    party[51,54]=600
+    # Daily scan may rewrite the council. No other council may commit on this day.
+    run('cc_return_day')
+    g[global_id('cc_last_return_day')]=day
+    run('cc_field_tick')
+    assert field('state')==1 and fac[23,21]==1 and not return_messages and field('wait')==5
+    day+=1
+    slots[king,8]=777
+    run('cc_field_tick')
+    assert field('state')==1 and fac[23,21]==1
+    assert field('wait')==2
+    run('field_report')
+    assert g[(1<<56)+55]==2
+    slots[king,8]=-1
+    sides[51]=24
+    assert result('field_restore',23,24,51,600,king)==0
+    sides[51]=17
+    opponent=777
+    run('cc_field_tick')
+    assert field('state')==1 and fac[23,21]==1
+    assert field('wait')==4
+    opponent=-1
+    if mode==4:
+        party[50,7]=262  # acquired a castle since the pledge
+        slots[263,8]=777  # captured volunteer
+    run('cc_field_tick')
+    assert field('state')==2 and not field('wait') and fac[23,21]==0 and fac[17,21]==2
+    assert fac[23,11]==king and fac[17,11]==rival and slots[rival,2]==9
+    assert slots[king,10]==600 and slots[king,28]==1 and realm[king]==sides[600]==23
+    assert sides[51]==sides[124]==23 and party[51,7]==king and fac[23,310]==51
+    assert fac[23,451]==king and fac[23,452]==51 and fac[23,454]==24
+    assert return_wars==[(17,24,1),(23,24,1)] and len(return_messages)==1
+    assert fac[23,453]==(2 if mode==3 else 0) and fac[23,205]==1
+    if mode==3: assert realm[262]==realm[263]==23 and party[124,7] in (262,263)
+    else: assert realm[262]==realm[263]==24 and sides[50]==24
+    clock_hours+=24
+    run('cc_field_tick')
+    assert result('field_restore',23,24,51,600,king)==0
+    assert len(return_messages)==1 and fac[23,205]==1
+    assert capture_snapshot()==(80,1,1,1,24)
+    assert tuple(g[(1<<56)+i] for i in (42,43,44))==(489,1,1)
+print('Both field successions, party continuity, delayed handover, volunteers and idempotence passed')
+
+handover_idx=next(i for i,row in enumerate(menus) if row.startswith('menu_cc_handover '))
+for mode,option in ((3,'king'),(4,'heir')):
+    action=menus[handover_idx+1].split('mno_cc_field_'+option+' ')[1].split('  .')[0]
+    assert ' 1 3 %d %d %d 2040 0 ' % ((13<<56)+names.index('cc_field_launch'),global_id('cc_field_preview'),mode) in action+' '
+print('Confirmed both 4.5E succession menu actions')

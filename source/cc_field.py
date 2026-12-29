@@ -1,5 +1,5 @@
 """4.5D: one live, cheat-only field trial. No natural campaign calls the launcher."""
-from cc_return_land import *
+from cc_handover import *
 from header_parties import pf_always_visible, ai_bhvr_escort_party
 
 trial = "fac_kingdom_1_noble_rebels"
@@ -29,11 +29,21 @@ field_scripts = [
  ("cc_field_launch", [
     (store_script_param,":target",1), (store_script_param,":mode",2),
     (call_script,"script_cc_field_pick"),
-    (try_begin,), (is_between,":mode",0,3), (gt,":target",0), (eq,reg0,":target"),
+    (try_begin,), (is_between,":mode",0,5), (gt,":target",0), (eq,reg0,":target"),
+      (assign,":allowed",1),
+      (try_begin,), (ge,":mode",3),
+        (call_script,"script_cc_field_stage_ok"), (assign,":allowed",reg0),
+      (try_end,), (eq,":allowed",1),
       (faction_get_slot,":t",trial,slot_faction_leader),
       (set_spawn_radius,12), (spawn_around_party,":target","pt_kingdom_hero_party"),
       (assign,":army",reg0), (set_spawn_radius,0),
       (gt,":army",0), (party_is_active,":army"),
+      (assign,"$cc_field_enemy",host),
+      (try_begin,), (ge,":mode",3),
+        (try_begin,), (eq,":mode",3), (faction_get_slot,":t",host,slot_faction_leader), (try_end,),
+        (call_script,"script_cc_field_stage",":t"),
+        (assign,"$cc_field_enemy","fac_kingdom_2"),
+      (try_end,),
       (party_set_faction,":army",trial),
       (party_set_slot,":army",slot_party_type,spt_kingdom_hero_party),
       (party_set_slot,":army",slot_party_commander_party,-1),
@@ -46,12 +56,12 @@ field_scripts = [
       (troop_set_slot,":t",slot_troop_spawned_before,1),
       (party_add_leader,":army",":t"),
       (assign,":per_type",120),
-      (try_begin,), (eq,":mode",2), (assign,":per_type",300), (try_end,),
+      (try_begin,), (ge,":mode",2), (assign,":per_type",300), (try_end,),
       (party_add_members,":army","trp_swadian_knight",":per_type"),
       (party_add_members,":army","trp_swadian_sharpshooter",":per_type"),
       (faction_set_slot,trial,slot_faction_state,sfs_active),
       (faction_set_slot,trial,slot_faction_marshall,":t"),
-      (call_script,"script_diplomacy_start_war_between_kingdoms",trial,host,1),
+      (call_script,"script_diplomacy_start_war_between_kingdoms",trial,"$cc_field_enemy",1),
       (assign,"$cc_field_target",":target"), (assign,"$cc_field_army",":army"),
       (assign,"$cc_field_leader",":t"), (assign,"$cc_field_state",1),
       (assign,"$cc_field_mode",":mode"), (store_current_hours,"$cc_field_start"),
@@ -64,8 +74,16 @@ field_scripts = [
       (assign,":army","$cc_field_army"), (assign,":target","$cc_field_target"),
       (store_current_hours,":now"), (store_sub,"$cc_field_hours",":now","$cc_field_start"),
       (store_faction_of_party,":owner",":target"),
-      (try_begin,), (eq,":owner",trial), (assign,"$cc_field_state",2),
-      (else_try,), (neq,":owner",host), (assign,"$cc_field_state",4),
+      (assign,"$cc_field_wait",0),
+      (try_begin,), (eq,":owner",trial),
+        (try_begin,), (ge,"$cc_field_mode",3),
+          (call_script,"script_cc_field_restore",host,"$cc_field_enemy",":target",":army","$cc_field_leader"),
+          (assign,"$cc_field_wait",reg1),
+          (try_begin,), (eq,reg0,1), (assign,"$cc_field_state",2),
+          (else_try,), (ge,"$cc_field_hours",168), (assign,"$cc_field_state",5),
+          (try_end,),
+        (else_try,), (assign,"$cc_field_state",2), (try_end,),
+      (else_try,), (neq,":owner","$cc_field_enemy"), (assign,"$cc_field_state",4),
       (else_try,), (neg|faction_slot_eq,trial,slot_faction_state,sfs_active),
         (assign,"$cc_field_state",6),
       (else_try,),
@@ -99,7 +117,7 @@ field_scripts = [
           (val_add,"$cc_field_resets",1),
         (else_try,),
           # One test request after native preparation. Never override an existing assault.
-          (is_between,"$cc_field_mode",1,3), (eq,"$cc_field_attempt",0), (eq,"$cc_field_assault",0),
+          (is_between,"$cc_field_mode",1,5), (eq,"$cc_field_attempt",0), (eq,"$cc_field_assault",0),
           (lt,":enemy",0), (lt,"$cc_field_dist",3),
           (party_slot_eq,":target",slot_center_is_besieged_by,":army"),
           (party_slot_eq,":army",slot_party_ai_state,spai_besieging_center),
@@ -124,6 +142,8 @@ field_scripts = [
  ]),
 ]
 
+field_scripts.extend(handover_scripts)
+
 lab.insert(0,("cc_field_menu",debug,"Landless expedition (live test).",[(jump_to_menu,"mnu_cc_field")]))
 contract_menus.append(("cc_field",0,"{s1}","none",[
     (try_begin,), (eq,"$cc_field_state",0),
@@ -137,7 +157,8 @@ contract_menus.append(("cc_field",0,"{s1}","none",[
       (str_store_string,s3,":key"),
  ] + [(assign,reg(40+i),"$cc_field_"+key) for i,key in enumerate(
      ["hours","size","dist","checks","siege","assault","combat","resets","near","guard","ratio","chance","attempt","other"])] + [
-      (try_begin,), (eq,"$cc_field_mode",2), (str_store_string,s4,"str_cc_field_elite"),
+      (try_begin,), (ge,"$cc_field_mode",3), (str_store_troop_name,s4,"$cc_field_leader"),
+      (else_try,), (eq,"$cc_field_mode",2), (str_store_string,s4,"str_cc_field_elite"),
       (else_try,), (eq,"$cc_field_mode",1), (str_store_string,s4,"str_cc_field_active"),
       (else_try,), (str_store_string,s4,"str_cc_field_native"), (try_end,),
       # Live slot read even after the trial ends. Do not clear a native siege.
@@ -150,19 +171,38 @@ contract_menus.append(("cc_field",0,"{s1}","none",[
         (store_faction_of_party,":owner","$cc_field_target"),
         (str_store_faction_name,s5,":owner"),
         (party_get_num_companions,reg55,"$cc_field_target"),
+        (assign,":realm",trial),
+        (try_begin,), (ge,"$cc_field_mode",3), (assign,":realm",host), (try_end,),
         (assign,reg56,0), (assign,reg57,0),
         (try_for_range,":v",villages_begin,villages_end),
           (party_slot_eq,":v",slot_village_bound_center,"$cc_field_target"),
           (val_add,reg57,1),
-          (store_faction_of_party,":side",":v"), (eq,":side",trial),
+          (store_faction_of_party,":side",":v"), (eq,":side",":realm"),
           (val_add,reg56,1),
         (try_end,),
         (assign,reg58,0),
-        (try_begin,), (faction_slot_eq,trial,slot_faction_state,sfs_active),
+        (try_begin,), (faction_slot_eq,":realm",slot_faction_state,sfs_active),
           (assign,reg58,1),
         (try_end,),
         (store_current_hours,reg59), (val_sub,reg59,"$cc_field_start"), (val_sub,reg59,"$cc_field_hours"),
-        (str_store_string,s1,"str_cc_field_capture"),
+        (try_begin,), (ge,"$cc_field_mode",3),
+          (faction_get_slot,reg40,host,RETURN_COUNT),
+          (faction_get_slot,reg41,host,RETURN_GIFTS),
+          (assign,reg42,0), (assign,reg43,0), (assign,reg44,0),
+          (try_begin,), (party_is_active,"$cc_field_army"),
+            (troop_slot_eq,"$cc_field_leader",slot_troop_leaded_party,"$cc_field_army"),
+            (store_faction_of_party,":side","$cc_field_army"), (eq,":side",host),
+            (party_get_num_companions,reg42,"$cc_field_army"),
+            (party_get_num_prisoners,reg43,"$cc_field_army"),
+          (try_end,),
+          (try_begin,), (faction_slot_eq,trial,slot_faction_state,sfs_inactive),
+            (assign,reg44,1),
+          (try_end,),
+          (str_store_string,s1,"str_cc_field_restored"),
+        (else_try,), (str_store_string,s1,"str_cc_field_capture"), (try_end,),
+      (else_try,), (gt,"$cc_field_wait",0),
+        (assign,reg55,"$cc_field_wait"),
+        (str_store_string,s1,"str_cc_field_pending"),
       (else_try,), (str_store_string,s1,"str_cc_field_report"), (try_end,),
     (try_end,),
  ],[
@@ -172,5 +212,19 @@ contract_menus.append(("cc_field",0,"{s1}","none",[
      "Launch with one assault request after 24 hours of siege.",[(call_script,"script_cc_field_launch","$cc_field_preview",1),(change_screen_return,)]),
     ("cc_field_elite",debug+[(eq,"$cc_field_state",0),(gt,"$cc_field_preview",0)],
      "Launch with 600 elite troops and one assault request.",[(call_script,"script_cc_field_launch","$cc_field_preview",2),(change_screen_return,)]),
+    ("cc_field_stage",debug+[(eq,"$cc_field_state",0),(gt,"$cc_field_preview",0),
+        (call_script,"script_cc_field_stage_ok"),(eq,reg0,1)],
+     "4.5E Restoration test (disposable save only).",[(jump_to_menu,"mnu_cc_handover")]),
+    ("cc_field_stage_locked",debug+[(eq,"$cc_field_state",0),(gt,"$cc_field_preview",0),
+        (call_script,"script_cc_field_stage_ok"),(eq,reg0,0)],
+     "4.5E unavailable. Use a fresh save before day 8 with a free king and no prisoners or battle.",[(jump_to_menu,"mnu_cc_field")]),
     ("cc_field_exit",[],"Back.",back),
+ ]))
+
+contract_menus.append(("cc_handover",0,
+ "Disposable save! Swadia falls to the Vaegirs. The old royal army is removed. Take {s2} with 600 troops and restore Swadia. Reload afterward.",
+ "none",[(str_store_party_name,s2,"$cc_field_preview")],[
+    ("cc_field_king",debug,"Restore the last king.",[(call_script,"script_cc_field_launch","$cc_field_preview",3),(change_screen_return,)]),
+    ("cc_field_heir",debug,"Crown the claimant.",[(call_script,"script_cc_field_launch","$cc_field_preview",4),(change_screen_return,)]),
+    ("cc_field_cancel",[],"Cancel.",[(jump_to_menu,"mnu_cc_field")]),
  ]))

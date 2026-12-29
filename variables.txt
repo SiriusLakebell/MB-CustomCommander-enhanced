@@ -1160,6 +1160,7 @@ cc_toggle
 cc_step
 cc_field_assault
 cc_last_return_day
+cc_field_enemy
 cc_field_target
 cc_field_army
 cc_field_leader
@@ -1167,6 +1168,7 @@ cc_field_state
 cc_field_mode
 cc_field_start
 cc_field_hours
+cc_field_wait
 cc_field_size
 cc_field_dist
 cc_field_guard

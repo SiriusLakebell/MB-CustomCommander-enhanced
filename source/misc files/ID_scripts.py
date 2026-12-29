@@ -784,5 +784,10 @@ script_cc_return_dispatch = 782
 script_cc_field_pick = 783
 script_cc_field_launch = 784
 script_cc_field_tick = 785
+script_cc_return_finish = 786
+script_cc_field_stage_ok = 787
+script_cc_field_volunteer = 788
+script_cc_field_stage = 789
+script_cc_field_restore = 790
 
 

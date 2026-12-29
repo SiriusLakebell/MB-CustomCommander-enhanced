@@ -680,4 +680,10 @@ mno_cc_field_menu|無 據 點 遠 征 （ 實 戰 測 試 ）
 mno_cc_field_go|原 生 攻 城 出 兵 。
 mno_cc_field_force|主 動 強 攻 出 兵 （ 圍 城 超 過 24 小 時 後 嘗 試 一 次 ） 。
 mno_cc_field_elite|600 名 精 銳 主 動 強 攻 （ 騎 士 、 狙 擊 手 各 300 名 ） 。
+mno_cc_field_stage_locked|4.5E 暫 不 可 用 。 請 在 第 8 天 前 用 新 檔 ， 國 王 須 自 由 、 未 交 戰 且 部 隊 無 俘 虜 和 附 隊 。
+mno_cc_field_stage|4.5E 奪 城 建 政 測 試 （ 僅 限 一 次 性 新 檔 ） 。
+menu_cc_handover|僅 限 一 次 性 新 檔 ！^斯 瓦 迪 亞 將 滅 亡 ， 領 地 和 封 臣 轉 給 維 吉 亞 ， 原 國 王 部 隊 解 散 。^以 600 名 精 銳 奪 回 {s2} ， 檢 驗 建 政 交 接 。 測 試 後 請 棄 檔 。
+mno_cc_field_king|末 代 君 主 率 軍 復 位 。
+mno_cc_field_heir|宣 稱 者 率 軍 即 位 。
+mno_cc_field_cancel|取 消 。
 mno_cc_field_exit|返 回
