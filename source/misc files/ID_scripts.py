@@ -765,5 +765,9 @@ script_cc_award_regular = 763
 script_cc_petition = 764
 script_cc_player_offer = 765
 script_cc_royal_day = 766
+script_cc_noble_active = 767
+script_cc_noble_council = 768
+script_cc_noble_day = 769
+script_cc_subsidy = 770
 
 

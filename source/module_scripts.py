@@ -22719,6 +22719,7 @@ scripts = [
       (troop_get_slot, ":cur_wealth", ":troop_no", slot_troop_wealth),
       
       ## CC
+      (assign, ":before_rents", ":cur_wealth"),
       # Collect all the rents and tariffs
       (try_for_range, ":center_no", centers_begin, centers_end),
         (neq, ":troop_no", "trp_player"),
@@ -22731,6 +22732,9 @@ scripts = [
         (party_set_slot, ":center_no", slot_center_accumulated_tariffs, 0),
       (try_end),
       
+      (store_sub, ":rents", ":cur_wealth", ":before_rents"),
+      (call_script, "script_cc_subsidy", ":troop_no", ":rents"),
+      (val_add, ":cur_wealth", reg0),
       # normal income
       (call_script, "script_get_lord_weekly_income", ":troop_no"),
       (assign, ":weekly_income", reg0),

@@ -734,3 +734,76 @@ run('cc_player_offer',1)
 run('cc_petition',4)
 assert slots[0,1561] and not slots[0,1601]
 print('Royal requests, cooldown, offers, expiry, patron change and acceptance passed')
+
+# One player, two nobles. Ordinary grants share the same slots and clock.
+for t in range(261,381):
+    realm[t]=slots[t,1210]=23 if t<281 else 24
+    slots[t,2]=2
+fac[23,11]=381
+day+=40
+before=result('support',261,23,381,255,0)
+assert result('award_regular',23,261,1)==1
+assert result('support',261,23,381,255,0)==before-12
+assert not result('award_regular',23,262,2)
+day+=40
+assert result('award_regular',23,262,2)==1
+day+=40
+assert result('count_grants',23)==3
+assert not result('award_regular',23,263,3)
+slots[381,11]=6250
+assert result('subsidy',261,8000)==400
+slots[262,1606]=168*12000
+assert result('subsidy',262,0)==850
+assert slots[381,11]==5000 and fac[23,393]==1250 and slots[262,1606]==0
+assert result('subsidy',261,8000)==0
+g[var('tab')]=6
+g[var('country')]=23
+show(6)
+click('choose')
+show(7)
+click('prev')
+show(6)
+run('cc_record_transfer',261,24,2)
+realm[261]=24
+assert slots[261,1561]==0 and result('count_grants',23)==2
+base=result('score_grant',263,50,381,0,0,80)
+assert result('award_regular',23,263,3)
+assert result('score_grant',263,50,381,0,0,80)==base+25
+run('cc_redeem',263,50)
+assert slots[263,1561]==0
+day+=181
+run('cc_review_oath')
+fac[23,392]=day+1
+run('cc_noble_day')
+assert result('count_grants',23)==0 and slots[262,1561]==0
+rng=Random(445)
+for day in range(day+1,day+151):
+    run('cc_noble_council',23)
+    assert result('count_grants',23)<=3
+assert result('count_grants',23)>0
+fac[23,11]=255
+assert result('count_grants',23)==0
+print('Shared cap, ranking, retention, treasury floor, expiry, rollover and ledger passed')
+
+day+=400
+fac[23,390]=fac[23,391]=0
+slots[0,1561]=slots[0,1600]=slots[0,1601]=0
+run('cc_royal_day')
+assert fac[23,392]==day+5
+run('cc_noble_day')
+assert result('count_grants',23)==0
+run('cc_player_offer',1)
+assert slots[0,1601] and not result('award_regular',23,262,1)
+run('cc_petition',5)
+assert not result('award_regular',23,281,1)
+assert result('award_regular',23,262,2)
+slots[255,11]=20000
+slots[262,1606]=168*10000
+assert result('subsidy',262,0)==1000 and slots[255,11]==19000
+assert result('subsidy',262,0)==0
+day+=40
+assert result('award_regular',23,263,1)
+day+=40
+assert result('award_regular',23,0,1)
+assert result('count_grants',23)==3 and g[(1<<56)+1]==day+100
+print('Petition opening, reserved invitation, eligibility, payment cap and vacancy date passed')

@@ -6786,6 +6786,11 @@ simple_triggers = [
        (call_script, "script_calculate_weekly_party_wage", ":party_no"),
        (assign, ":cur_weekly_wage", reg0),
        (troop_get_slot, ":accumulated_weekly_wage", ":troop_no", slot_troop_accumulated_weekly_wage),
+       (try_begin,),
+         (troop_slot_eq, ":troop_no", 1561, 2),
+         (troop_get_slot, ":field", ":troop_no", 1606), (val_add, ":field", ":cur_weekly_wage"),
+         (troop_set_slot, ":troop_no", 1606, ":field"),
+       (try_end,),
        (val_add, ":accumulated_weekly_wage", ":cur_weekly_wage"),
        (troop_set_slot, ":troop_no", slot_troop_accumulated_weekly_wage, ":accumulated_weekly_wage"),
      (try_end),
@@ -7193,7 +7198,7 @@ simple_triggers.extend([
 ])
 
 simple_triggers.extend([
-  (24, [(call_script, "script_cc_review_oath"), (call_script, "script_cc_correspondence"), (call_script,"script_cc_royal_day")]),
+  (24, [(call_script, "script_cc_review_oath"), (call_script, "script_cc_correspondence"), (call_script,"script_cc_royal_day"), (call_script,"script_cc_noble_day")]),
   (0, [(troop_slot_eq,"trp_player",1605,1), (eq,"$g_infinite_camping",0),
        (eq,"$g_player_is_captive",0), (eq,"$player_has_homage",1),
        (is_between,"$players_kingdom",commom_kingdoms_begin,commom_kingdoms_end),

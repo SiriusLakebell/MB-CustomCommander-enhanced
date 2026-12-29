@@ -4550,6 +4550,10 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_royal8", "Wait before petitioning again."),
   ("cc_royal9", "Your sovereign offers you a privilege."),
   ("cc_seek_privilege", "I would like to petition for a royal privilege."),
+  ("cc_royal_list", "Royal grants"),
+  ("cc_royal_summary", "{s1}  Active {reg40}/3  Regular grants {reg41}  NPC payments {reg42}"),
+  ("cc_royal_row", "{s1}   {s2}   Until {reg40}   Paid {reg41}"),
+  ("cc_royal_note", "-1: reign. Transfers exclude player savings."),
   ("strings_end", "Strings end"),
 ## CC
 ]

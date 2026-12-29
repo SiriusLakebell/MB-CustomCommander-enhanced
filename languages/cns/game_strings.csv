@@ -3219,3 +3219,7 @@ str_cc_royal7|提 议 已 经 失 效 。
 str_cc_royal8|请 稍 后 再 申 请 。
 str_cc_royal9|君 主 愿 意 授 予 你 一 项 特 权 ， 请 在 期 限 内 答 复 。
 str_cc_seek_privilege|陛 下 ， 我 希 望 申 请 一 项 王 室 特 权 。
+str_cc_royal_list|王 室 特 权 　
+str_cc_royal_summary|{s1} 　 生 效 {reg40} ／ 3 　 累 计 常 规 授 予 {reg41} 　 累 计 贵 族 补 贴 {reg42}
+str_cc_royal_row|{s1} 　 {s2} 　 到 期 日 {reg40} 　 上 次 补 贴 {reg41}
+str_cc_royal_note|- 1 为 在 位 期 间 。 补 贴 仅 统 计 王 室 向 贵 族 支 付 的 第 纳 尔 ， 不 含 玩 家 减 免 。

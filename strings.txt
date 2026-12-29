@@ -1,5 +1,5 @@
 stringsfile version 1
-3599
+3603
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3598,4 +3598,8 @@ str_cc_royal7 Offer_expired.
 str_cc_royal8 Wait_before_petitioning_again.
 str_cc_royal9 Your_sovereign_offers_you_a_privilege.
 str_cc_seek_privilege I_would_like_to_petition_for_a_royal_privilege.
+str_cc_royal_list Royal_grants
+str_cc_royal_summary {s1}__Active_{reg40}/3__Regular_grants_{reg41}__NPC_payments_{reg42}
+str_cc_royal_row {s1}___{s2}___Until_{reg40}___Paid_{reg41}
+str_cc_royal_note -1:_reign._Transfers_exclude_player_savings.
 str_strings_end Strings_end

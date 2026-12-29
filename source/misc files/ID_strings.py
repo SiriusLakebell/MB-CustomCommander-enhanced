@@ -3596,6 +3596,10 @@ str_cc_royal7 = 3594
 str_cc_royal8 = 3595
 str_cc_royal9 = 3596
 str_cc_seek_privilege = 3597
-str_strings_end = 3598
+str_cc_royal_list = 3598
+str_cc_royal_summary = 3599
+str_cc_royal_row = 3600
+str_cc_royal_note = 3601
+str_strings_end = 3602
 
 
