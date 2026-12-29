@@ -192,7 +192,7 @@ def click(key):
 
 overlays = []
 show(0)
-assert len(overlays) == 6+8+12*8+1
+assert len(overlays) == 7+8+12*8+1
 click('situation')
 show(4)
 click('lords')
@@ -448,6 +448,8 @@ run('cc_league',17)
 assert fac[17,316] == 0
 for _ in range(3): run('cc_loss',23)
 run('cc_league',17)
+assert [fac[23,i] for i in range(360,365)] == [90,6,1,60,0]
+assert fac[23,369] == 10 and fac[23,371] == 20
 assert fac[17,316] == 90 and fac[17,317] == 2, dict(fac)
 day = 130
 slots[262,8],slots[263,52] = 500,7
@@ -464,6 +466,7 @@ realm[270] = slots[270,1210] = 2
 run('cc_league',17)
 assert fac[17,322] == 6 and fac[17,313] == 1 and realm[261] == 17
 assert realm[262] == 23 and realm[270] == 17
+assert fac[17,800] == day and fac[17,801] == 0
 run('cc_league',17)
 assert fac[17,313] == 1
 print('Player claim, crisis, signer loss, 60-day quorum, exiles and one-shot founding passed')
@@ -611,3 +614,45 @@ for lang in ('cns','cnt'):
     catalog = (Path('languages')/lang/'game_menus.csv').read_text(encoding='utf8')
     for k in keys: assert catalog.count(k+'|') == 1, k
 print('Natural invitation, grant expiry, succession and both menu translations passed')
+
+fac.clear()
+slots.clear()
+fac[23,11] = 255
+for p in range(21,287):
+    sides[p],party[p,7] = 24,-1
+for t in range(261,381):
+    realm[t] = slots[t,1210] = 23 if t < 265 else 24
+    slots[t,2] = 2
+for p,t in [(21,255),(22,261),(62,261),(63,262),(124,263),(125,263)]:
+    sides[p],party[p,7] = 23,t
+day = 0
+run('cc_window')
+for day in range(1,181):
+    if day == 1:
+        for _ in range(8): run('cc_loss',23)
+    if day == 2:
+        sides[23] = 23
+    run('cc_window')
+assert (fac[23,381],fac[23,382]) == (8,1)
+day += 1
+run('cc_window')
+assert (fac[23,381],fac[23,382]) == (0,1)
+fac[17,313] = 6
+run('cc_war_date',17,0)
+day += 1
+run('cc_war_date',17,2)
+assert [fac[17,i] for i in range(815,818)] == [181,182,2]
+g[var('tab')] = 5
+show(5)
+assert [fac[23,k] for k in range(350,358)] == [4,1,1,1,1,1,2,5]
+for f in range(23,29):
+    run('click',fac[f,359])
+    show(6)
+    assert g[var('country')] == f
+    if f == 23:
+        click('next')
+        show(6)
+        assert g[var('offset')] == 5
+    click('prev')
+    show(5)
+print('Census, dated league factors, uncapped losses, net change, history and all six links passed')

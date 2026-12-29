@@ -5269,6 +5269,7 @@ simple_triggers = [
   
   # Evaluate each claimant independently of notification delivery.
   (24, [
+      (call_script, "script_cc_window"),
       (try_for_range, ":reb", rebel_kingdoms_begin, rebel_kingdoms_end),
         (try_begin,),
           (faction_slot_eq, ":reb", 342, 1),

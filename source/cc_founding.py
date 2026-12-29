@@ -102,6 +102,7 @@ founding_scripts = [
     (faction_get_slot, ":events", ":realm", FORMED),
     (val_add, ":events", 1),
     (faction_set_slot, ":realm", FORMED, ":events"),
+    (try_begin,), (eq, ":reason", REBEL), (call_script, "script_cc_war_date", ":realm", 0), (try_end,),
     (try_begin,), (eq, ":reason", REBEL),
       (call_script, "script_cc_join_rising", ":realm"),
     (try_end,),
@@ -130,6 +131,7 @@ founding_scripts = [
             (faction_get_slot, ":events", ":rebel_faction", FAILURES),
             (val_add, ":events", 1),
             (faction_set_slot, ":rebel_faction", FAILURES, ":events"),
+            (call_script, "script_cc_war_date", ":rebel_faction", 2),
             # faction_leader
             (faction_get_slot, ":rebel_faction_leader", ":rebel_faction", slot_faction_leader),
             (troop_set_slot, ":rebel_faction_leader", slot_troop_change_to_faction, "fac_commoners"),
@@ -175,6 +177,7 @@ founding_scripts = [
             (faction_get_slot, ":events", ":rebel_faction", SUCCESSES),
             (val_add, ":events", 1),
             (faction_set_slot, ":rebel_faction", SUCCESSES, ":events"),
+            (call_script, "script_cc_war_date", ":rebel_faction", 1),
             # player
             (try_begin),
               (eq, "$players_kingdom", ":rebel_faction"),

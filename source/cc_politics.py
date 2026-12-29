@@ -183,7 +183,7 @@ load_report = [
     (store_current_day, ":day"),
     (assign, "$cc_prev", -1), (assign, "$cc_next", -1),
     (assign, reg(44), ":day"),
-] + cell("title",500,619,950)
+] + cell("title",500,619,950) + cell("land",811,619,815,"$cc_land")
 for i,k in enumerate(tabs):
     load_report += cell(k,170+i*207,577,850,"$cc_"+k)
 load_report += cell("situation",770,577,850,"$cc_situation") + cell("close",900,577,850,"$cc_close") + [
@@ -290,6 +290,44 @@ load_report += [
         (val_sub, ":y", 50),
       (try_end,),
 ] + cell("limits",500,161,770) + [
+    (else_try,), (eq, "$cc_tab", 5),
+] + heads("realm vassals empty villageonly castleonly cityowner royal largest totalfort",
+           [155,275,352,430,515,600,684,768,852]) + [
+      (assign, ":y", 485),
+      (try_for_range, ":realm", commom_kingdoms_begin, commom_kingdoms_end),
+        (call_script, "script_cc_census", ":realm"),
+        (str_store_faction_name, s1, ":realm"),
+] + cell("text",155,size=650)
+for i,x in enumerate([275,352,430,515,600,684,768,852]):
+    load_report += [(faction_get_slot, reg(40), ":realm", 350+i)] + cell("num",x)
+load_report += cell("inspect",925,size=715,button="$cc_inspect") + [
+        (faction_set_slot, ":realm", 359, "$cc_inspect"), (val_sub, ":y", 49),
+      (try_end,),
+] + cell("census_note",500,164,710) + [
+    (else_try,), (eq, "$cc_tab", 6),
+      (assign, ":realm", "$cc_country"), (call_script, "script_cc_census", ":realm"),
+      (store_sub, ":reb", ":realm", num_kingdoms), (str_store_faction_name, s1, ":realm"),
+]
+for title,y,fields in [
+    ("trend",530,[381,382,351]), ("sample",487,[360,361,362,363,364]),
+    ("means",448,[365,366,367,368]), ("more",409,[369,370,371,372]),
+    ("history",360,[])]:
+    load_report += [(faction_get_slot, reg(40+i), ":realm", k) for i,k in enumerate(fields)] + cell(title,500,y,765)
+load_report += [
+    (faction_get_slot, ":count", ":reb", 313),
+    (store_sub, ":end", ":count", "$cc_offset"), (store_sub, ":begin", ":end", 5),
+    (val_max, ":begin", 0), (assign, ":y", 323),
+    (try_for_range, ":i", ":begin", ":end"),
+      (store_mul, ":k", ":i", 3), (val_add, ":k", 800),
+      (faction_get_slot, reg(40), ":reb", ":k"), (val_add, ":k", 1),
+      (faction_get_slot, reg(41), ":reb", ":k"), (val_add, ":k", 1),
+      (faction_get_slot, ":out", ":reb", ":k"), (val_add, ":out", "str_cc_war0"),
+      (str_store_string, s1, ":out"),
+] + cell("dates",500,size=745) + [
+      (val_sub, ":y", 30),
+    (try_end,),
+    (try_begin,), (gt, ":count", 5),
+] + cell("older",710,142,780,"$cc_next") + [(try_end,)] + cell("back",410,142,780,"$cc_prev") + [
     (else_try,),
       (assign, ":who", "$cc_person"),
       (str_store_troop_name, s1, ":who"),
@@ -329,10 +367,25 @@ click_report = [(store_trigger_param_1, ":obj"), (try_begin,)]
 for i,k in enumerate(tabs):
     click_report += [(eq, ":obj", "$cc_"+k), (assign, "$cc_tab", i), (else_try,)]
 click_report += [
+    (eq, ":obj", "$cc_land"), (assign, "$cc_tab", 5),
+  (else_try,),
     (eq, ":obj", "$cc_situation"), (assign, "$cc_tab", 4),
   (else_try,),
     (eq, ":obj", "$cc_close"), (presentation_set_duration, 0),
     (assign, ":obj", -1),
+  (else_try,),
+    (eq, "$cc_tab", 5),
+    (try_for_range, ":realm", commom_kingdoms_begin, commom_kingdoms_end),
+      (faction_slot_eq, ":realm", 359, ":obj"), (assign, "$cc_country", ":realm"),
+      (assign, "$cc_offset", 0), (assign, "$cc_tab", 6),
+    (try_end,),
+  (else_try,),
+    (eq, "$cc_tab", 6),
+    (try_begin,), (eq, ":obj", "$cc_prev"), (assign, "$cc_tab", 5),
+    (else_try,), (eq, ":obj", "$cc_next"), (val_add, "$cc_offset", 5),
+      (store_sub, ":reb", "$cc_country", num_kingdoms),
+      (faction_get_slot, ":n", ":reb", 313), (ge, "$cc_offset", ":n"), (assign, "$cc_offset", 0),
+    (try_end,),
   (else_try,),
     (eq, "$cc_tab", 3), (eq, ":obj", "$cc_prev"), (assign, "$cc_tab", 1),
   (else_try,),
@@ -652,3 +705,75 @@ politics_scripts.extend([
     (assign, reg0, ":action"),
  ]),
 ])
+
+# Faction 350..359 census, 360..374 supporter snapshot, 380..382 window,
+# 400..579 and 580..759 daily rings on original kingdoms, 800+ war log on rebels.
+def metric(key):
+    return [(store_add, ":k", ":kind", key),
+            (troop_get_slot, ":n", ":owner", ":k"), (val_add, ":n", 1),
+            (troop_set_slot, ":owner", ":k", ":n")]
+
+politics_scripts += [
+ ("cc_census", [
+    (store_script_param, ":realm", 1),
+    (faction_get_slot, ":king", ":realm", slot_faction_leader),
+    (try_for_range, ":k", 350,360), (faction_set_slot, ":realm", ":k", 0), (try_end,),
+    (try_for_range, ":t", lords_begin,lords_end),
+      (try_for_range, ":k", 1580,1583), (troop_set_slot, ":t", ":k", 0), (try_end,),
+    (try_end,),
+    (assign, ":royal", 0), (assign, ":total", 0),
+    (try_for_range, ":p", centers_begin,centers_end),
+      (store_faction_of_party, ":side", ":p"), (eq, ":side", ":realm"),
+      (party_get_slot, ":owner", ":p", slot_town_lord),
+      (assign, ":kind", 0),
+      (try_begin,), (lt, ":p", walled_centers_end),
+        (val_add, ":total", 1), (assign, ":kind", 1),
+        (try_begin,), (lt, ":p", towns_end), (assign, ":kind", 2), (try_end,),
+        (try_begin,), (eq, ":owner", ":king"), (val_add, ":royal", 1), (try_end,),
+      (try_end,),
+      (is_between, ":owner", lords_begin,lords_end),
+ ] + metric(1580) + [
+    (try_end,),
+    (assign, ":largest", 0), (assign, ":lords", 0),
+    (try_for_range, ":t", lords_begin,lords_end),
+      (store_faction_of_troop, ":side", ":t"), (eq, ":side", ":realm"),
+      (troop_slot_eq, ":t", slot_troop_occupation, slto_kingdom_hero),
+      (val_add, ":lords", 1),
+      (troop_get_slot, ":forts", ":t", 1581), (troop_get_slot, ":cities", ":t", 1582),
+      (val_add, ":forts", ":cities"), (val_max, ":largest", ":forts"),
+      (assign, ":k", 351),
+      (try_begin,), (gt, ":cities", 0), (assign, ":k", 354),
+      (else_try,), (gt, ":forts", 0), (assign, ":k", 353),
+      (else_try,), (troop_slot_ge, ":t", 1580, 1), (assign, ":k", 352), (try_end,),
+      (faction_get_slot, ":n", ":realm", ":k"), (val_add, ":n", 1),
+      (faction_set_slot, ":realm", ":k", ":n"),
+    (try_end,),
+    (faction_set_slot, ":realm", 350, ":lords"), (faction_set_slot, ":realm", 355, ":royal"),
+    (faction_set_slot, ":realm", 356, ":largest"), (faction_set_slot, ":realm", 357, ":total"),
+ ]),
+ ("cc_window", [
+    (store_current_day, ":day"),
+    (assign, ":k", ":day"), (val_mod, ":k", 180), (val_add, ":k", 400),
+    (store_add, ":j", ":k", 180),
+    (try_for_range, ":realm", commom_kingdoms_begin, commom_kingdoms_end),
+      (assign, ":now", 0),
+      (try_for_range, ":p", walled_centers_begin,walled_centers_end),
+        (store_faction_of_party, ":side", ":p"), (eq, ":side", ":realm"), (val_add, ":now", 1),
+      (try_end,),
+      (faction_get_slot, ":lost", ":realm", 380),
+      (assign, ":base", ":k"), (try_begin,), (lt, ":day", 180), (assign, ":base", 400), (try_end,),
+      (faction_get_slot, ":past", ":realm", ":base"), (store_sub, ":net", ":now", ":past"),
+      (faction_get_slot, ":old", ":realm", ":j"), (store_sub, ":losses", ":lost", ":old"),
+      (faction_set_slot, ":realm", ":k", ":now"), (faction_set_slot, ":realm", ":j", ":lost"),
+      (faction_set_slot, ":realm", 381, ":losses"), (faction_set_slot, ":realm", 382, ":net"),
+    (try_end,),
+ ]),
+ ("cc_war_date", [
+    (store_script_param, ":reb", 1), (store_script_param, ":result", 2),
+    (faction_get_slot, ":n", ":reb", 313), (val_mul, ":n", 3), (val_add, ":n", 797),
+    (store_current_day, ":day"),
+    (try_begin,), (eq, ":result", 0), (faction_set_slot, ":reb", ":n", ":day"),
+    (else_try,), (val_add, ":n", 1), (faction_set_slot, ":reb", ":n", ":day"),
+      (val_add, ":n", 1), (faction_set_slot, ":reb", ":n", ":result"), (try_end,),
+ ]),
+]

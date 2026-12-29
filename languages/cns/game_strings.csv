@@ -3154,6 +3154,27 @@ str_cc_reason5|军 力 不 足
 str_cc_reason6|内 战 中
 str_cc_reason7|已 灭 亡
 str_cc_reason8|暂 停
+str_cc_land|领 地 分 布
+str_cc_vassals|封 臣
+str_cc_empty|无 地
+str_cc_villageonly|仅 村
+str_cc_castleonly|有 堡
+str_cc_cityowner|有 城
+str_cc_royal|王 室
+str_cc_largest|最 多
+str_cc_totalfort|总 据 点
+str_cc_inspect|详 情
+str_cc_census_note|初 始 贵 族 按 最 高 封 地 分 类 。 末 三 列 为 王 室 、 最 大 封 臣 、 全 国 的 据 点 数 。
+str_cc_trend|{s1} 　 近 180 天 失 守 {reg40} 次 　 净 增 {reg41} 处 　 现 无 地 {reg42} 人
+str_cc_sample|第 {reg40} 天 评 估 　 支 持 {reg41} 人 　 有 据 点 {reg42} 人 　 平 均 忠 诚 {reg43} 　 君 臣 关 系 {reg44}
+str_cc_means|支 持 者 平 均 分 项 　 基 础 {reg40} 　 关 系 {reg41} 　 忠 诚 {reg42} 　 念 旧 {reg43}
+str_cc_more|无 据 点 {reg40} 　 不 公 {reg41} 　 战 败 {reg42} 　 君 主 偏 好 {reg43}
+str_cc_history|历 次 起 事 　 发 动 日 　 结 束 日 （ 0 为 未 结 ） 　 结 果
+str_cc_war0|进 行 中
+str_cc_war1|成 功
+str_cc_war2|失 败
+str_cc_dates|{reg40} 　 　 ／ 　 　 {reg41} 　 　 　 {s1}
+str_cc_older|翻 页
 str_strings_end|Strings end
 str_cc_pact0|无
 str_cc_pact1|密 使 来 信

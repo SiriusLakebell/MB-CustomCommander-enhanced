@@ -1265,6 +1265,7 @@ scripts = [
       (try_end),
       ## CC
       (call_script, "script_cc_init_politics"),
+      (call_script, "script_cc_window"),
     ]),
 
   #script_game_get_use_string

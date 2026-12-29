@@ -1149,3 +1149,7 @@ cc_situation
 cc_test_goal
 cc_test_last
 cc_test_report
+cc_land
+cc_inspect
+cc_country
+cc_offset
