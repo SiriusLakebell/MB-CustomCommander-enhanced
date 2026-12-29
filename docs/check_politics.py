@@ -1577,3 +1577,36 @@ for lang in ('cns','cnt'):
     tokens=lambda d:{k:sorted(re.findall(r'[{][^}]+[}]',v)) for k,v in d.items()}
     assert tokens(translated)==tokens(exported) and len(exported)==26
 print('150 percent threshold, zero budget and localized budget strings passed')
+
+# Khergit day-zero reproduction. Synthetic wallets, not a read of the player's save.
+prepare_return()
+fac[23,21]=0
+for t in range(301,321):
+    slots[t,1207]=95
+    slots[t,11]=6000 if t<306 else 1200
+for t in (257,383):
+    slots[t,1550]=80
+    for k in range(1200,1206): slots[t,k]=50
+g[global_id('cheat_mode')]=1
+run('cc_mock_fall',25)
+date=day
+cash=[slots[t,11] for t in range(301,321)]
+for age in range(60,161,20):
+    if age>60: run('cc_mock_tick')
+    run('cc_budget',3,0,0)
+    assert fac[3,413]==age and day==date
+    assert [slots[t,11] for t in range(301,321)]==cash
+    assert budget_row(40,41)==(5,11250),budget_row(40,41)
+assert fac[3,421]==6
+slots[301,11]+=1000
+run('cc_budget',3,5000,0)
+assert budget_row(40,44)==(5,11750,5000,0,16750)
+for money,expected in [(11250,(40,20,46170,40,21,46080)),(16250,(80,40,41170,80,42,41080))]:
+    g[(1<<56)+44]=money
+    g[(1<<56)+48]=1495
+    values=()
+    for mix in (0,1):
+        run('cc_budget_compare',25,mix)
+        values+=budget_row(2,4)
+    assert values==expected
+print('Khergit day-zero mock 60-160, live wallet change and both screenshot budgets passed')

@@ -111,4 +111,4 @@ py -3 docs/check_politics.py
 py -3 docs/check_preferences.py
 ```
 
-若无 py 启动器，直接使用本机 Python 3 解释器。[政治测试](docs/check_politics.py) 解释编译后的指令并模拟部分引擎行为，[偏好测试](docs/check_preferences.py) 覆盖拒封与冷却组合。两者均不验证渲染、实际存档写入或长期 AI 平衡。docs/round*.py 是独立模拟，调整模型不会改变游戏。
+若无 py 启动器，直接使用本机 Python 3 解释器。[政治测试](docs/check_politics.py) 解释编译后的指令并模拟部分引擎行为，[偏好测试](docs/check_preferences.py) 覆盖拒封与冷却组合。两者均不验证渲染、实际存档写入或长期 AI 平衡。docs/round*.py 是独立模拟，调整模型不会改变游戏。运行 `python docs/round7.py` 需 NumPy，读取 MOD 根目录 troops.txt 与 party_templates.txt，核对 12 套报价后重建 docs/round7_*.csv。情景及指标见[第七轮](docs/round7.md)。
