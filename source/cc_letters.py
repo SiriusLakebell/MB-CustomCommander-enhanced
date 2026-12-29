@@ -178,12 +178,15 @@ choices = [
  ("cc_leave",[(neg|troop_slot_eq,P,STATE,LETTER)],"Leave.",[(change_screen_return,)]),
 ]
 contract_menus.extend([
- ("cc_letter",0,"{s1} - {s2} ({reg40})^Keep your fiefs. Coronation pledge: {s3}.^Disputed holding: {s4}.^Backers {reg41}, fort points {reg42}, days {reg43}.^{s5}^Active: {s6}, expiry {reg46} (-1: reign).","none",[
+ ("cc_letter",0,"{s1} - {s2} ({reg40})^Keep your fiefs. Coronation pledge: {s3}.^Contract holding: {s4}.^Backers {reg41}, fort points {reg42}, days {reg43}.^{s5}^Active: {s6}, expiry {reg46} (-1: reign).","none",[
     setp(NOTICE, 0), (troop_get_slot, ":heir", P, HEIR), (str_store_troop_name, s2, ":heir"),
     (troop_get_slot, reg(40), ":heir", PRESTIGE),
     (troop_get_slot, ":reb", P, SIDE), (faction_get_slot, reg(41), ":reb", SUPPORT),
     (faction_get_slot, reg(42), ":reb", ESTATES), (faction_get_slot, reg(43), ":reb", WAIT),
     (str_store_string, s4, "str_cc_gift0"), (troop_get_slot, ":p", P, TARGET),
+    (try_begin,), (this_or_next|troop_slot_eq,P,RESPONSE,14), is_p(RESPONSE,17),
+      (troop_get_slot, ":p", P, 1573),
+    (try_end,),
     (try_begin,), (is_between, ":p", walled_centers_begin, walled_centers_end),
       (str_store_party_name, s4, ":p"), (try_end,),
     (troop_get_slot, reg(46), P, EXPIRY), (try_begin,), is_p(GRANT,0), (assign, reg(46),0), (try_end,),

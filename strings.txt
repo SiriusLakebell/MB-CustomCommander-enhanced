@@ -1,5 +1,5 @@
 stringsfile version 1
-3586
+3588
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3560,10 +3560,12 @@ str_cc_answer9 No_further_concessions.
 str_cc_answer10 Fighting_for_the_claimant._Your_old_holdings_are_protected.
 str_cc_answer11 The_sovereign_broke_the_compact._You_may_leave_with_your_lands_and_honour.
 str_cc_answer12 The_crown_has_granted_your_privilege.
-str_cc_answer13 An_ally_holds_the_promised_fief._Choose_compensation_or_waive_the_claim.
+str_cc_answer13 Protected_title._Await_a_vacant_holding_of_equal_rank_after_coronation_or_choose_priority.
 str_cc_answer14 The_promised_fief_has_been_delivered.
 str_cc_answer15 The_dispute_is_closed.
 str_cc_answer16 Priority_granted_for_one_award.
+str_cc_answer17 A_replacement_holding_has_been_granted.
+str_cc_answer18 Waiting_for_a_vacant_castle.
 str_cc_land Holdings
 str_cc_vassals Lords
 str_cc_empty None
@@ -3578,7 +3580,7 @@ str_cc_census_note NPC_vassals_by_highest_title._Last_columns_count_royal,_large
 str_cc_trend {s1}___Last_180_days:_losses_{reg40}__net_{reg41}__landless_now_{reg42}
 str_cc_sample Day_{reg40}___NPC_backers_{reg41}___fortified_{reg42}___loyalty_{reg43}___relation_{reg44}
 str_cc_means Mean_points:_base_{reg40}___relation_{reg41}___loyalty_{reg42}___attachment_{reg43}
-str_cc_more No_fort_{reg40}___grievances_{reg41}___losses_{reg42}___preference_{reg43}
+str_cc_more Estates_{reg40}___grievances_{reg41}___losses_{reg42}___preference_{reg43}
 str_cc_history Civil_wars:_start_/_end_(0_pending)_/_result
 str_cc_war0 Ongoing
 str_cc_war1 Victory

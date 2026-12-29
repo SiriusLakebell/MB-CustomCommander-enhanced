@@ -429,7 +429,7 @@ slots.clear()
 fac.clear()
 fac[17,11],fac[17,21],fac[23,11] = 381,2,255
 g[global_id('supported_pretender')] = 381
-day = 90
+day = 790
 run('cc_league',17)
 assert fac[17,322] == 8
 g[global_id('supported_pretender')] = 0
@@ -439,29 +439,29 @@ for t in range(261,381):
 for t in range(261,267):
     slots[t,2],slots[t,10],slots[t,52] = 2,500+t,7
     size[500+t],sides[500+t] = 100,23
-for p in range(21,124): sides[p],party[p,7] = 23,-1
+for p in range(21,287): sides[p],party[p,7] = 23,-1
 party[21,7] = 261
 slots[381,1200] = 95
 slots[255,1200] = 5
 for t in range(263,267): slots[t,52] = 3
 run('cc_league',17)
 assert fac[17,316] == 0
-for _ in range(3): run('cc_loss',23)
+fac[23,381],fac[23,382] = 3,-4
 run('cc_league',17)
-assert [fac[23,i] for i in range(360,365)] == [90,6,1,60,0]
-assert fac[23,369] == 10 and fac[23,371] == 20
-assert fac[17,316] == 90 and fac[17,317] == 2, dict(fac)
-day = 130
+assert [fac[23,i] for i in range(360,365)] == [790,6,1,60,0]
+assert fac[23,369] == 1 and fac[23,371] == 22, (fac[23,369],fac[23,371])
+assert fac[17,316] == 790 and fac[17,317] == 2, dict(fac)
+day = 830
 slots[262,8],slots[263,52] = 500,7
 run('cc_league',17)
 assert fac[17,316] == 0 and fac[17,323] == 2
-day = 131
+day = 831
 run('cc_league',17)
-assert fac[17,316] == 131
-day = 190
+assert fac[17,316] == 831
+day = 890
 run('cc_league',17)
 assert fac[17,321] == 59 and fac[17,313] == 0
-day = 191
+day = 891
 realm[270] = slots[270,1210] = 2
 run('cc_league',17)
 assert fac[17,322] == 6 and fac[17,313] == 1 and realm[261] == 17
@@ -563,12 +563,25 @@ for verdict in (1,2):
     assert slots[0,1551] == 3+verdict
     if verdict == 1:
         assert slots[0,1561] == slots[0,1556] and slots[0,1563] == -1
+        # Coronation immediately replaces a protected title with a vacant city.
+        assert slots[0,1573] == 24 and party[24,7] == 0 and party[21,7] == 280
+        assert slots[0,1557] == 0 and slots[0,1567] == 17
+        slots[0,1557] = 21
+        for q in range(25,50): party[q,7] = 280
         sides[21] = 24
         run('cc_review_oath')
         assert slots[0,1557] == 21 and slots[0,1570] == 0
         sides[21] = 23
         run('cc_review_oath')
         assert slots[0,1570] == 1 and party[21,7] == 280
+        assert party[50,7] == -1
+        party[26,7] = -1
+        run('cc_review_oath')
+        assert party[26,7] == 0 and slots[0,1570] == 0
+        slots[0,1557],slots[0,1570] = 21,2
+        run('cc_land_due')
+        assert party[50,7] == 0 and party[21,7] == 280
+        slots[0,1557],slots[0,1570] = 21,1
         run('cc_relief',2)
         assert slots[0,1571] == 1 and slots[0,1557] == 0
         run('cc_redeem',0,25)
@@ -656,3 +669,36 @@ for f in range(23,29):
     click('prev')
     show(5)
 print('Census, dated league factors, uncapped losses, net change, history and all six links passed')
+
+fac[17,11] = 381
+for day,net,city,paused in [(119,-4,-2,True),(120,-4,0,False),(135,0,-2,False),
+                           (179,-3,-1,True),(180,0,0,False)]:
+    fac[23,382],fac[23,383],fac[17,21],fac[17,325] = net,city,2,0
+    run('cc_league',17)
+    assert (fac[17,322] == 8) == paused
+day = 700
+slots[261,1590],slots[261,1591],slots[261,1544],slots[261,7] = 0,0,0,0
+for since,village,fort,city,renown,points in [(641,0,0,0,0,3),(640,0,0,0,0,8),(580,0,0,0,0,14),
+        (0,2,0,0,0,2),(0,1,0,0,750,8),(0,0,4,0,0,0),(0,0,4,1,0,-4)]:
+    slots[261,1304],slots[261,1590],slots[261,1544],slots[261,1591],slots[261,7]=since,village,fort,city,renown
+    run('cc_support',261,23,255,381,0)
+    assert g[(1<<56)+26]-g[(1<<56)+25] == points
+for code,wait in [(1,180),(2,300)]:
+    run('cc_war_date',17,code)
+    assert fac[17,325] == day+wait
+print('Scheme C protection, land categories, cooldown and replacement grants passed')
+
+for day,penalty in [(180,14),(300,8),(500,4),(700,0)]:
+    run('cc_support',261,23,255,381,0)
+    assert g[(1<<56)+21] == 39-slots[255,1200]//10-penalty
+fac[17,325] = 0
+slots[261,52] = 7
+for lost,net,city,expected in [(3,0,0,6),(3,-3,0,18),(3,-3,-2,24),(8,-6,-2,35)]:
+    fac[23,381],fac[23,382],fac[23,383] = lost,net,city
+    for t in (262,263,264): slots[t,2] = 0
+    run('cc_league',17)
+    assert g[(1<<56)+28]-g[(1<<56)+27] == expected
+for lang in ('cns','cnt'):
+    entries=dict(l.split('|',1) for l in (Path('languages')/lang/'game_strings.csv').read_text(encoding='utf8').splitlines() if '|' in l)
+    assert all(entries['str_cc_'+key].endswith(chr(12288)) for key in ('land','inspect','situation'))
+print('Taper, recapture, city loss, pressure cap and Chinese button padding passed')

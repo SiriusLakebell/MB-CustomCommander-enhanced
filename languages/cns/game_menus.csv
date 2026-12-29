@@ -625,7 +625,7 @@ mno_cc_join5|成 为 {s1} 的 封 臣
 mno_cc_join6|成 为 {s1} 的 封 臣
 mno_cc_read|王 室 密 信 与 契 约
 mno_cc_force_letter|模 拟 秘 密 结 盟 并 立 即 收 信
-menu_cc_letter|{s1} 　 　 {s2} （ 信 誉 {reg40} ）^原 有 封 地 保 留 。 加 冕 承 诺 ： {s3} 。^约 定 收 复 的 领 地 ： {s4} 。^国 内 支 持 者 {reg41} 人 ， 据 点 {reg42} 分 ， 筹 备 {reg43} 天 。^^ {s5}^生 效 中 ： {s6} ， 到 期 日 {reg46} （ -1 表 示 任 期 内 ）
+menu_cc_letter|{s1} 　 　 {s2} （ 信 誉 {reg40} ）^原 有 封 地 保 留 。 加 冕 承 诺 ： {s3} 。^契 约 领 地 ： {s4} 。^国 内 支 持 者 {reg41} 人 ， 据 点 {reg42} 分 ， 筹 备 {reg43} 天 。^^ {s5}^生 效 中 ： {s6} ， 到 期 日 {reg46} （ -1 表 示 任 期 内 ）
 mno_cc_accept|起 事 时 我 将 作 为 封 臣 加 入 。
 mno_cc_ask|我 希 望 修 改 条 件 （ 限 一 次 ） 。
 mno_cc_decline|我 不 会 背 弃 君 主 。
@@ -655,3 +655,4 @@ mno_cc_set1|税 收 特 权
 mno_cc_set2|军 饷 补 贴
 mno_cc_set3|优 先 分 封
 mno_cc_perks_back|返 回 测 试 菜 单
+mno_cc_castle_instead|同 意 改 用 一 座 空 缺 城 堡 补 偿 。

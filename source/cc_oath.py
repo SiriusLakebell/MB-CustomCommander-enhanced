@@ -1,7 +1,7 @@
 """Player vassal path for an NPC league. Never set supported_pretender."""
 from cc_letters import *
 
-BONUS, LAB_RESULT = 1571,1572
+BONUS, LAB_RESULT, DELIVERED = 1571,1572,1573
 def clear_grant():
     return [setp(GRANT,0),setp(PATRON,0),setp(EXPIRY,0)]
 
@@ -71,25 +71,48 @@ oath_scripts = [
       is_p(VERDICT,1),
       (troop_get_slot, ":gift", P, OFFER), setp(GRANT,":gift"), setp(PATRON,":king"), setp(EXPIRY,-1),
       setp(STATE,CROWNED), setp(RESPONSE,12), setp(NOTICE,1),
-      is_p(DUE,1), setp(RESPONSE,13),
+      (call_script, "script_cc_land_due"),
     (try_end,),
  ]),
  ("cc_land_due", [
     (try_begin,),
       (this_or_next|troop_slot_eq,P,STATE,FIGHTING), is_p(STATE,CROWNED),
       (troop_get_slot, ":p", P, TARGET), (is_between, ":p", walled_centers_begin, walled_centers_end),
-      (store_faction_of_party, ":side", ":p"), (eq, ":side", "$players_kingdom"),
+      (assign, ":side", "$players_kingdom"), (eq, "$player_has_homage", 1),
       (troop_get_slot, ":king", P, HEIR), (faction_slot_eq, ":side", slot_faction_leader, ":king"),
+      (store_faction_of_party, ":holder", ":p"),
       (try_begin,),
-        (party_slot_eq, ":p", slot_town_lord, P), setp(TARGET,0),
+        (eq, ":holder", ":side"), (party_slot_eq, ":p", slot_town_lord, P),
+        setp(TARGET,0), setp(DUE,0),
       (else_try,),
-        (party_slot_ge, ":p", slot_town_lord, 1),
-        (eq, "$player_has_homage", 1),
-        setp(DUE,1), setp(RESPONSE,13), setp(NOTICE,1),
-      (else_try,),
-        (party_slot_eq, ":p", slot_town_lord, stl_unassigned),
+        (assign, ":award", -1),
+        (try_begin,),
+          (eq, ":holder", ":side"), (party_slot_eq, ":p", slot_town_lord, stl_unassigned),
+          (assign, ":award", ":p"),
+        (else_try,),
+          (eq, ":holder", ":side"), (party_slot_ge, ":p", slot_town_lord, 1),
+          (try_begin,), is_p(DUE,0), setp(DUE,1), setp(NOTICE,1), (try_end,),
+        (try_end,),
+        (try_begin,),
+          (lt, ":award", 0), (troop_slot_ge,P,DUE,1),
+          setp(RESPONSE,13),
+          (try_begin,), is_p(DUE,2), setp(RESPONSE,18), (try_end,),
+          is_p(STATE,CROWNED),
+          (assign, ":first", castles_begin), (assign, ":end", castles_end),
+          (try_begin,), (lt, ":p", towns_end), is_p(DUE,1),
+            (assign, ":first", towns_begin), (assign, ":end", towns_end),
+          (try_end,),
+          (try_for_range, ":q", ":first", ":end"),
+            (lt, ":award", 0), (party_slot_eq, ":q", slot_town_lord, stl_unassigned),
+            (store_faction_of_party, ":country", ":q"), (eq, ":country", ":side"),
+            (assign, ":award", ":q"),
+          (try_end,),
+        (try_end,),
+        (ge, ":award", 0),
         (call_script, "script_cc_decide"), is_p(VERDICT,1),
-        setp(TARGET,0), setp(RESPONSE,14), setp(NOTICE,1),
+        setp(TARGET,0), setp(DUE,0), setp(RESPONSE,14), setp(NOTICE,1),
+        (try_begin,), (neq, ":p", ":award"), setp(RESPONSE,17), (try_end,),
+        setp(DELIVERED,":award"), (assign, ":p", ":award"),
         (call_script, "script_give_center_to_lord", ":p", P, 0),
         (try_begin,), (faction_slot_eq, ":side", slot_faction_political_issue, ":p"),
           (faction_set_slot, ":side", slot_faction_political_issue, -1), (try_end,),
@@ -117,7 +140,7 @@ oath_scripts = [
         (eq, "$player_has_homage", 1), (is_between, "$players_kingdom", kingdoms_begin, kingdoms_end),
         (faction_slot_eq, "$players_kingdom", slot_faction_leader, ":heir"),
         (assign, ":current", 1),
-        (neg|troop_slot_ge,P,DUE,1), (call_script, "script_cc_land_due"),
+        (call_script, "script_cc_land_due"),
       (else_try,),
         (eq, ":current", 0),
         setp(STATE,CLOSED), setp(RESPONSE,6), setp(NOTICE,0), setp(DUE,0), setp(BONUS,0),
@@ -151,7 +174,7 @@ oath_scripts = [
           (try_begin,), (eq, ":has_land", 1), (call_script, "script_activate_player_faction", P), (try_end,),
           (assign, "$player_honor", ":honor"),
         (try_end,),
-      (else_try,), is_p(DUE,1),
+      (else_try,), (troop_slot_ge,P,DUE,1),
         setp(TARGET,0), setp(DUE,0), setp(RESPONSE,15),
         (try_begin,), (eq, ":action", 2), setp(BONUS,1), setp(RESPONSE,16), (try_end,),
       (try_end,),
@@ -206,7 +229,7 @@ lab.insert(-1, ("cc_land",debug+vassal,"Take one royal stronghold for the test."
         (call_script, "script_give_center_to_lord", ":p", P, 0), (assign, ":done", 1),
       (try_end,)] + back))
 for n,k in enumerate(["waive","compensate","free"],1):
-    cond = [is_p(STATE,BROKEN)] if n == 3 else [(this_or_next|troop_slot_eq,P,STATE,BROKEN), is_p(DUE,1)]
+    cond = [is_p(STATE,BROKEN)] if n == 3 else [(this_or_next|troop_slot_eq,P,STATE,BROKEN), (troop_slot_ge,P,DUE,1)]
     choices.insert(-1, ("cc_"+k,cond,k.capitalize()+".",[(call_script,"script_cc_relief",n),(change_screen_return,)]))
 choices.insert(-1, ("cc_abandon",[(this_or_next|troop_slot_eq,P,STATE,FIGHTING),is_p(STATE,CROWNED),
     is_p(DUE,0),(troop_slot_ge,P,TARGET,1)],"Release the land claim.",[setp(TARGET,0)] + reopen))
@@ -219,3 +242,7 @@ contract_menus.append(("cc_perks",0,"Replace the current privilege for 180 days.
         setp(PATRON,":king"), setp(EXPIRY,":end"), setp(GRANT,n)] + back)
     for n,title in enumerate(["Remove","Tax relief","Wage subsidy","Award priority"])
 ]+[("cc_perks_back",[],"Back.",back)]))
+
+choices.insert(-1, ("cc_castle_instead",[is_p(STATE,CROWNED),is_p(DUE,1),
+    (troop_get_slot, ":p", P, TARGET), (is_between, ":p", towns_begin, towns_end)],
+    "Accept a vacant castle instead.",[setp(DUE,2),(call_script,"script_cc_land_due")] + reopen))

@@ -3133,7 +3133,7 @@ str_cc_combat|作 战 贡 献
 str_cc_command|攻 城 指 挥
 str_cc_costs|受 封 村 庄 、 城 堡 、 城 市 分 别 抵 扣 100 、 300 、 600 点 。 转 阵 营 清 空 未 受 赏 战 功 。
 str_cc_reason|我 权 衡 了 战 功 、 声 望 和 现 有 封 地 。
-str_cc_situation|政 局
+str_cc_situation|政 局　
 str_cc_core|核 心
 str_cc_bloc|支 持
 str_cc_assets|据 点 分
@@ -3154,7 +3154,7 @@ str_cc_reason5|军 力 不 足
 str_cc_reason6|内 战 中
 str_cc_reason7|已 灭 亡
 str_cc_reason8|暂 停
-str_cc_land|领 地 分 布
+str_cc_land|领 地 分 布　
 str_cc_vassals|封 臣
 str_cc_empty|无 地
 str_cc_villageonly|仅 村
@@ -3163,12 +3163,12 @@ str_cc_cityowner|有 城
 str_cc_royal|王 室
 str_cc_largest|最 多
 str_cc_totalfort|总 据 点
-str_cc_inspect|详 情
+str_cc_inspect|详 情　
 str_cc_census_note|初 始 贵 族 按 最 高 封 地 分 类 。 末 三 列 为 王 室 、 最 大 封 臣 、 全 国 的 据 点 数 。
 str_cc_trend|{s1} 　 近 180 天 失 守 {reg40} 次 　 净 增 {reg41} 处 　 现 无 地 {reg42} 人
 str_cc_sample|第 {reg40} 天 评 估 　 支 持 {reg41} 人 　 有 据 点 {reg42} 人 　 平 均 忠 诚 {reg43} 　 君 臣 关 系 {reg44}
 str_cc_means|支 持 者 平 均 分 项 　 基 础 {reg40} 　 关 系 {reg41} 　 忠 诚 {reg42} 　 念 旧 {reg43}
-str_cc_more|无 据 点 {reg40} 　 不 公 {reg41} 　 战 败 {reg42} 　 君 主 偏 好 {reg43}
+str_cc_more|封 地 {reg40} 　 不 公 {reg41} 　 战 败 {reg42} 　 君 主 偏 好 {reg43}
 str_cc_history|历 次 起 事 　 发 动 日 　 结 束 日 （ 0 为 未 结 ） 　 结 果
 str_cc_war0|进 行 中
 str_cc_war1|成 功
@@ -3202,7 +3202,9 @@ str_cc_answer9|君 主 收 下 密 信 ， 拒 绝 给 予 额 外 待 遇 。
 str_cc_answer10|你 已 作 为 普 通 封 臣 起 兵 ， 原 有 封 地 保 留 。
 str_cc_answer11|君 主 违 约 ， 你 可 以 保 留 封 地 解 除 效 忠 ， 不 损 失 荣 誉 。
 str_cc_answer12|新 君 已 兑 现 加 冕 特 权 。
-str_cc_answer13|约 定 领 地 已 有 合 法 主 人 ， 请 选 择 补 偿 或 放 弃 索 取 。
+str_cc_answer13|原 主 保 留 领 地 。 加 冕 后 自 动 补 封 同 级 空 缺 ， 也 可 改 选 优 先 分 封 。
 str_cc_answer14|约 定 领 地 已 交 付 。
 str_cc_answer15|争 议 已 结 束 。
 str_cc_answer16|你 获 得 一 次 优 先 分 封 补 偿 。
+str_cc_answer17|已 补 封 上 列 领 地 ， 原 主 的 封 地 不 变 。
+str_cc_answer18|等 待 空 缺 城 堡 ， 届 时 自 动 补 封 。
