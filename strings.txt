@@ -1,5 +1,5 @@
 stringsfile version 1
-3660
+3662
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3658,5 +3658,7 @@ str_cc_field_lost Army_lost
 str_cc_field_changed Target_changed_hands
 str_cc_field_timeout Seven_day_limit
 str_cc_field_gone Faction_removed
-str_cc_field_report {s2}__{s3}__{reg40}_hours^Last_troops_{reg41},_distance_{reg42},_daily_checks_{reg43}^Siege_{reg44},_assault_{reg45},_combat_{reg46},_orders_restored_{reg47}^Hours_near_siege_{reg48},_garrison_{reg49}^Last_AI_check:_strength_{reg50}%,_assault_chance_{reg51}%
+str_cc_field_native Native
+str_cc_field_active Active
+str_cc_field_report {s2}__{s3}__{s4}__{reg40}h^Last_troops_{reg41},_distance_{reg42},_daily_checks_{reg43},_resets_{reg47}^Siege_{reg44},_assault_order_{reg45},_vs_fort_{reg46},_other_combat_{reg53}^Hours_near_siege_{reg48},_last_garrison_{reg49},_still_listed_as_besieger_{reg54}^Last_native_strength_{reg50}%,_odds_{reg51}%^Test_request_at_hour_{reg52}_(0_if_none)._Reload_after_test.
 str_strings_end Strings_end

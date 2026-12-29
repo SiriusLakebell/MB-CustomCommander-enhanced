@@ -3656,7 +3656,9 @@ str_cc_field_lost = 3654
 str_cc_field_changed = 3655
 str_cc_field_timeout = 3656
 str_cc_field_gone = 3657
-str_cc_field_report = 3658
-str_strings_end = 3659
+str_cc_field_native = 3658
+str_cc_field_active = 3659
+str_cc_field_report = 3660
+str_strings_end = 3661
 
 

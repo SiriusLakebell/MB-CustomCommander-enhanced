@@ -677,5 +677,6 @@ mno_cc_mock6|模 擬 {s1} 滅 亡
 mno_cc_mock_tick|繼 續 上 次 演 算 ， 推 進 20 天
 menu_cc_field|{s1}
 mno_cc_field_menu|無 據 點 遠 征 （ 實 戰 測 試 ）
-mno_cc_field_go|確 認 在 一 次 性 測 試 檔 中 出 兵 。
+mno_cc_field_go|原 生 攻 城 出 兵 。
+mno_cc_field_force|主 動 強 攻 出 兵 （ 圍 城 超 過 24 小 時 後 嘗 試 一 次 ） 。
 mno_cc_field_exit|返 回

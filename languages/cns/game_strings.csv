@@ -3279,4 +3279,6 @@ str_cc_field_lost|远 征 军 失 联
 str_cc_field_changed|目 标 易 主
 str_cc_field_timeout|七 天 超 时
 str_cc_field_gone|阵 营 被 清 除
-str_cc_field_report|{s2} 　 {s3} 　 经 过 {reg40} 小 时^最 后 观 测 兵 力 {reg41} ， 距 离 {reg42} ， 通 过 每 日 存 续 检 查 {reg43} 次^曾 围 城 {reg44} ， 下 令 强 攻 {reg45} ， 实 际 交 战 {reg46} （ 1 为 是 ）^重 新 下 令 {reg47} 次 。 测 试 后 请 读 回 原 档 。^城 下 围 攻 累 计 {reg48} 小 时 ， 驻 军 {reg49} 人^上 次 判 定 攻 守 战 力 比 {reg50} % ， 强 攻 概 率 {reg51} %
+str_cc_field_report|{s2} 　 {s3} 　 {s4} 　 {reg40} 小 时^最 后 兵 力 {reg41} ， 距 离 {reg42} ， 每 日 检 查 {reg43} 次 ， 纠 偏 {reg47} 次^曾 围 城 {reg44} ， 强 攻 令 {reg45} ， 对 城 交 战 {reg46} ， 其 他 交 战 {reg53}^城 下 累 计 {reg48} 小 时 ， 最 后 驻 军 {reg49} ， 当 前 仍 列 为 围 城 方 {reg54}^上 次 原 生 判 定 战 力 比 {reg50} % ， 强 攻 概 率 {reg51} %^主 动 尝 试 在 出 兵 后 第 {reg52} 小 时 （ 0 为 未 尝 试 ） 。 请 读 回 原 档 。
+str_cc_field_native|原 生 攻 城
+str_cc_field_active|主 动 强 攻

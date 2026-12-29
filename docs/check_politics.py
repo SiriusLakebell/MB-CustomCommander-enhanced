@@ -137,6 +137,8 @@ def run(name,*args):
             elif op in (1103,1106,1603,1669): pass
             elif op == 985: saves.append(day)
             elif op == 1030: stops.append(day)
+            elif op == 1640: engine_orders[x]=y
+            elif op == 1641: attack_orders.append((x,y))
             elif op == 501: party[x,y] = z
             elif op == 502: fac[x,y] = z
             elif op in (1270,1604): pass
@@ -144,7 +146,7 @@ def run(name,*args):
             elif op == 1620: sides[x] = y
             elif op == 500: slots[x,y] = z
             elif op == 1: run(names[x], *[value(t) for t in a[1:]])
-            elif op in (729,730,925,926,2124,2320,2322,2335,900,902):
+            elif op in (2330,729,730,925,926,2124,2320,2322,2335,900,902):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
@@ -1155,7 +1157,7 @@ for outcome in range(2,7):
     sides[50]=sides[51]=23
     size[51]=50
     g[global_id('cheat_mode')]=0
-    run('cc_field_launch',51)
+    run('cc_field_launch',51,0)
     assert field('state')==0
     g[global_id('cheat_mode')]=1
     g[global_id('supported_pretender')]=381
@@ -1163,11 +1165,11 @@ for outcome in range(2,7):
     g[global_id('supported_pretender')]=0
     assert result('field_pick')==51
     party[51,54]=0
-    run('cc_field_launch',51)
+    run('cc_field_launch',51,0)
     assert field('state')==0 and not return_wars
     party[51,54]=-1
-    run('cc_field_launch',51)
-    run('cc_field_launch',51)
+    run('cc_field_launch',51,0)
+    run('cc_field_launch',51,0)
     assert field('state')==1 and return_wars==[(17,23,1)]
     assert field('size')==241 and party[600,0]==13 and slots[381,10]==600
     assert realm[381]==sides[600]==17 and fac[17,21]==0
@@ -1220,3 +1222,71 @@ for row in Path('simple_triggers.txt').read_text().splitlines()[2:]:
             assert g[flag]==expected
 assert found==1
 print('Capital escort excluded only during the active expedition; other lords unchanged')
+
+# Exercise the actual native script, including hero selection and order emission.
+scripts['begin_assault_on_center']=parse(lines[lines.index('begin_assault_on_center -1')+1])
+for mode in (0,1):
+    prepare_return()
+    fac[23,21]=0
+    slots[381,8]=-1
+    sides[50]=sides[51]=23
+    size[51]=50
+    for key in ('state','attempt','assault','combat','other','near'):
+        g[global_id('cc_field_'+key)]=0
+    g[global_id('players_kingdom')]=g[global_id('supported_pretender')]=0
+    g[global_id('cheat_mode')]=1
+    attack_orders=[]
+    clock_hours,opponent=100,-1
+    run('cc_field_launch',51,mode)
+    run('cc_field_launch',51,1-mode)
+    assert field('mode')==mode and field('state')==1
+    party[51,54],party[51,64]=600,104
+    distances[600,51]=2
+    clock_hours=128
+    run('cc_field_tick')  # exactly 24h
+    clock_hours=129
+    distances[600,51]=3
+    run('cc_field_tick')
+    distances[600,51]=2
+    opponent=601
+    run('cc_field_tick')
+    assert field('other')==1 and field('combat')==0
+    opponent=-1
+    party[51,54]=601
+    run('cc_field_tick')
+    party[51,54],party[51,64]=600,129
+    clock_hours=153
+    run('cc_field_tick')  # new siege, previous hours do not count
+    assert not attack_orders and not field('attempt')
+    clock_hours=154
+    run('cc_field_tick')
+    assert field('attempt')==54*mode and field('assault')==mode
+    assert attack_orders==[(600,51)]*mode and not field('combat')
+    if mode: assert engine_orders[600]==4 and party[600,8]==1
+    party[600,8]=0
+    g[global_id('cc_field_assault')]=0  # request alone blocks a second attempt
+    clock_hours+=1
+    run('cc_field_tick')
+    assert attack_orders==[(600,51)]*mode
+    g[global_id('cc_field_attempt')]=0
+    g[global_id('cc_field_assault')]=1  # native order already issued
+    run('cc_field_tick')
+    assert attack_orders==[(600,51)]*mode and not field('attempt')
+    g[global_id('cc_field_assault')]=0
+    clock_hours=268
+    run('cc_field_tick')
+    assert field('state')==5 and not field('attempt')
+print('Native control and one-shot assault, preparation, siege restart, relief battle and timeout passed')
+
+menus=Path('menus.txt').read_bytes().decode('latin1').splitlines()
+idx=next(i for i,row in enumerate(menus) if row.startswith('menu_cc_field '))
+scripts['field_report']=parse(menus[idx].split(None,4)[4])
+for mode,option in enumerate(('go','force')):
+    action=menus[idx+1].split('mno_cc_field_'+option+' ')[1].split('Launch_',1)[1].split(None,1)[1].split(' .')[0]
+    assert parse(action)[0][0]==(1,[(13<<56)+names.index('cc_field_launch'),global_id('cc_field_preview'),mode])
+for besieger,expected in ((600,1),(-1,0),(601,0)):
+    party[51,54]=besieger
+    run('field_report')
+    assert g[(1<<56)+54]==expected and field('state')==5
+    assert party[51,54]==besieger
+print('Both menu actions and read-only live siege status after timeout passed')
