@@ -29,6 +29,10 @@
 
 **复国入口** 在 module_simple_triggers.py 搜索 cur_inactive_faction 和 script_cc_can_enter。现有复国路径调用 cc_found，原因值 5 对应 RESTORE。拥立路径从 cc_league 进入，原因值 4 对应 REBEL。两者共享建政过程，但资格、统计和玩家契约不同。修改其中一条路径时回归另一条。
 
+## 复国模拟入口
+
+从模组根目录用 Python 3 运行 [docs/round6.py](docs/round6.py)。读取编译后的 troops.txt 与 party_templates.txt，复用第三轮君主特质和第四轮性格评价。输入、输出及局限见 [实验说明](docs/round6.md)。该离线模型不接入游戏触发器。
+
 ## 持久数据速查
 
 槽号按对象类型分开，下表只列定位锚点。分配新槽前核对常量、硬编码数字、按阵营或据点编号偏移后的范围。调用其他脚本前保存仍要使用的 reg 和字符串寄存器。
