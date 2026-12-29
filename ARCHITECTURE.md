@@ -47,7 +47,7 @@ cc_return_scan 在刷新后调用 cc_return_council。cc_return_preference 以�
 
 source/cc_field.py 追加 cc_field 菜单和三段脚本。cc_field_pick 预选，cc_field_launch 复核并生成 pt_kingdom_hero_party，绑定领主与部队，向斯瓦迪亚宣战并下达 spai_besieging_center。calculate_troop_ai 只跳过试验队的常规改令。process_hero_ai、三小时围城和 begin_assault_on_center 仍由引擎执行。每日灭国检查旁路计数，不豁免清除。
 
-cc_field_tick 每小时记录 $cc_field_* 观测值，脱战且偏离命令时再下令。state 0–6 依次为未开始、进行中、攻克、失联、目标易主、超时、阵营清除。终态冻结记录，解除可见性和改令保护，无回滚。测试替身见 docs/check_politics.py 末尾。
+module_simple_triggers.py 搜索 enemy_capital，原每日护送命令直接覆盖引擎行为，不同步战略槽位。试验队在此及 decide_faction_ai 两处元帅集结改令点排除。cc_field_tick 每小时记录 $cc_field_* 观测值，脱战时检查战略槽位和 get_party_ai_behavior 的护送命令，先清空目标槽再重发以绕过同令短路。三小时攻城判定记录最近战力比和概率，begin_assault_on_center 记录实际下令。state 0–6 依次为未开始、进行中、攻克、失联、目标易主、超时、阵营清除。终态冻结记录，解除可见性和改令保护，无回滚。测试替身见 docs/check_politics.py 末尾。
 
 ## 复国模拟入口
 

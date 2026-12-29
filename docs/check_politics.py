@@ -37,6 +37,9 @@ return_wars, return_messages = [], []
 def run(name,*args):
     if name == 'party_set_ai_state':
         p,action,target=args
+        if party[p,4]==action and party[p,5]==target:
+            return  # native setter short-circuits identical strategic orders
+        engine_orders[p]=6
         party[p,4],party[p,5]=action,target
         return
     if name == 'faction_get_num_enemy_factions':
@@ -145,7 +148,7 @@ def run(name,*args):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
+                v = {2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
                      1696:lambda:attached[y][z], 1650:lambda:1,
                      1652:lambda:leaders[y], 1601:lambda:size[y],
@@ -1140,6 +1143,7 @@ print('Remote restoration, once per day, consumed grant weight and rival council
 def field(key):
     return g[global_id('cc_field_'+key)]
 
+engine_orders={}
 for outcome in range(2,7):
     clock_hours,opponent=100,-1
     prepare_return()
@@ -1170,12 +1174,20 @@ for outcome in range(2,7):
     party[600,4]=0
     run('cc_field_tick')
     assert field('resets')==1 and party[600,4]==1 and party[600,5]==51
+    # 4.5D live failure: the capital escort order left both strategic slots intact.
+    engine_orders[600]=10
+    run('cc_field_tick')
+    assert field('resets')==2 and engine_orders[600]==6
+    assert field('guard')==50
     party[51,54]=600
     party[600,8]=1
+    engine_orders[600]=4
+    distances[600,51]=2
     opponent=51
     clock_hours+=10
     run('cc_field_tick')
     assert field('siege')==field('assault')==field('combat')==1
+    assert field('resets')==2 and engine_orders[600]==4 and field('near')>=1
     if outcome==2: sides[51]=17
     if outcome==3: del sides[600]
     if outcome==4: sides[51]=24
@@ -1187,3 +1199,24 @@ for outcome in range(2,7):
     run('cc_field_tick')
     assert field('hours') in (10,168)
 print('Field trial guards, launch, orders, siege evidence and all five terminal states passed')
+
+# Run the compiled daily capital escort guard in isolation for both kinds of party.
+found=0
+for row in Path('simple_triggers.txt').read_text().splitlines()[2:]:
+    if not row.strip() or float(row.split()[0])!=24: continue
+    if str(global_id("cc_field_army")) not in row or " 1640 2 " not in row: continue
+    ops,_=parse(row.split(None,1)[1])
+    for i,(op,a) in enumerate(ops):
+        if op!=1640 or a[1]!=10: continue
+        if ops[i-1][1]!=[a[0],global_id('cc_field_army')]: continue
+        found+=1
+        for active,army,expected in ((1,600,0),(1,601,1),(0,600,1),(5,600,1)):
+            g[global_id('cc_field_state')]=active
+            g[global_id('cc_field_army')]=600
+            flag=1<<56
+            g[flag]=0
+            scripts['escort_guard']=([(4,[]),(2133,[a[0],army])]+ops[i-2:i]+[(2133,[flag,1]),(3,[])],{0:[0,5]})
+            run('escort_guard')
+            assert g[flag]==expected
+assert found==1
+print('Capital escort excluded only during the active expedition; other lords unchanged')

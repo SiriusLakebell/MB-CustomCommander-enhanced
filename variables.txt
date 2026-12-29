@@ -1158,6 +1158,7 @@ cc_field_preview
 cc_return
 cc_toggle
 cc_step
+cc_field_assault
 cc_last_return_day
 cc_field_target
 cc_field_army
@@ -1167,8 +1168,11 @@ cc_field_start
 cc_field_hours
 cc_field_size
 cc_field_dist
+cc_field_guard
 cc_field_siege
-cc_field_assault
+cc_field_near
 cc_field_combat
 cc_field_resets
+cc_field_ratio
+cc_field_chance
 cc_field_checks

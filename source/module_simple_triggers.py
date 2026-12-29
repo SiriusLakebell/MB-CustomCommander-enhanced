@@ -1437,6 +1437,14 @@ simple_triggers = [
           (val_max, ":random_up_limit", 0),
           (store_sub, ":random_down_limit", 175, ":strength_ratio"), #was 200 (1.126)
           (val_max, ":random_down_limit", 0),
+          (try_begin,),
+            (eq, "$cc_field_state", 1), (eq, ":center_no", "$cc_field_target"),
+            (eq, ":besieger_party", "$cc_field_army"),
+            (assign, "$cc_field_ratio", ":strength_ratio"),
+            (assign, "$cc_field_chance", 0),
+            (gt, ":siege_begin_hours", 24),
+            (assign, "$cc_field_chance", ":random_up_limit"), (val_min, "$cc_field_chance", 100),
+          (try_end,),
           (try_begin),
             (store_random_in_range, ":rand", 0, 100),
             (lt, ":rand", ":random_up_limit"),
@@ -6345,6 +6353,8 @@ simple_triggers = [
           (troop_get_slot, ":party_no", ":troop_no", slot_troop_leaded_party),
           (gt, ":party_no", 0),
           (party_is_active, ":party_no"),
+          # Landless fallback bypasses the strategic slots. Leave the trial army on siege duty.
+          (this_or_next|neq, "$cc_field_state", 1), (neq, ":party_no", "$cc_field_army"),
           (party_set_ai_behavior, ":party_no", ai_bhvr_escort_party),
           (party_set_ai_object, ":party_no", ":enemy_capital"),
           (party_set_flags, ":party_no", pf_default_behavior, 1),

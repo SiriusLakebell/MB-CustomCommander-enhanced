@@ -24977,6 +24977,10 @@ scripts = [
        (party_set_ai_object, ":party_no", ":center_no"),
        (party_set_flags, ":party_no", pf_default_behavior, 1),
        (party_set_slot, ":party_no", slot_party_ai_substate, 1),
+       (try_begin,),
+         (eq, "$cc_field_state", 1), (eq, ":party_no", "$cc_field_army"),
+         (eq, ":center_no", "$cc_field_target"), (assign, "$cc_field_assault", 1),
+       (try_end,),
      (try_end),
    ]),
   
@@ -25757,6 +25761,7 @@ scripts = [
        (faction_get_slot, ":faction_marshal", ":faction_no", slot_faction_marshall),
        (ge, ":faction_marshal", 0),
        (troop_get_slot, ":marshal_party", ":faction_marshal", slot_troop_leaded_party),
+       (this_or_next|neq, "$cc_field_state", 1), (neq, ":marshal_party", "$cc_field_army"),
        (party_set_slot, ":marshal_party", slot_party_ai_object, -1),
        (assign, "$g_gathering_new_started", 1),
        (call_script, "script_npc_decision_checklist_party_ai", ":faction_marshal"), #This handles AI for both marshal and other parties        
@@ -25773,6 +25778,7 @@ scripts = [
        (faction_get_slot, ":faction_marshal", ":faction_no", slot_faction_marshall),
        (ge, ":faction_marshal", 0),
        (troop_get_slot, ":marshal_party", ":faction_marshal", slot_troop_leaded_party),
+       (this_or_next|neq, "$cc_field_state", 1), (neq, ":marshal_party", "$cc_field_army"),
        (party_get_slot, ":party_ai_object", ":marshal_party", slot_party_ai_object),
 
        (ge, ":party_ai_object", 0),

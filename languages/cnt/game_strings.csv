@@ -3279,4 +3279,4 @@ str_cc_field_lost|遠 征 軍 失 聯
 str_cc_field_changed|目 標 易 主
 str_cc_field_timeout|七 天 超 時
 str_cc_field_gone|陣 營 被 清 除
-str_cc_field_report|{s2} 　 {s3} 　 經 過 {reg40} 小 時^最 後 觀 測 兵 力 {reg41} ， 距 離 {reg42} ， 通 過 每 日 存 續 檢 查 {reg43} 次^曾 圍 城 {reg44} ， 下 令 強 攻 {reg45} ， 實 際 交 戰 {reg46} （ 1 為 是 ）^重 新 下 令 {reg47} 次 。 測 試 後 請 讀 回 原 檔 。
+str_cc_field_report|{s2} 　 {s3} 　 經 過 {reg40} 小 時^最 後 觀 測 兵 力 {reg41} ， 距 離 {reg42} ， 通 過 每 日 存 續 檢 查 {reg43} 次^曾 圍 城 {reg44} ， 下 令 強 攻 {reg45} ， 實 際 交 戰 {reg46} （ 1 為 是 ）^重 新 下 令 {reg47} 次 。 測 試 後 請 讀 回 原 檔 。^城 下 圍 攻 累 計 {reg48} 小 時 ， 駐 軍 {reg49} 人^上 次 判 定 攻 守 戰 力 比 {reg50} % ， 強 攻 機 率 {reg51} %

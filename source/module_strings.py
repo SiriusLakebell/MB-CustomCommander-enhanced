@@ -4610,7 +4610,7 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_field_changed", "Target changed hands"),
   ("cc_field_timeout", "Seven day limit"),
   ("cc_field_gone", "Faction removed"),
-  ("cc_field_report", "{s2}  {s3}  {reg40} hours^Last troops {reg41}, distance {reg42}, daily checks {reg43}^Siege {reg44}, assault {reg45}, combat {reg46}, orders restored {reg47}"),
+  ("cc_field_report", "{s2}  {s3}  {reg40} hours^Last troops {reg41}, distance {reg42}, daily checks {reg43}^Siege {reg44}, assault {reg45}, combat {reg46}, orders restored {reg47}^Hours near siege {reg48}, garrison {reg49}^Last AI check: strength {reg50}%, assault chance {reg51}%"),
   ("strings_end", "Strings end"),
 ## CC
 ]

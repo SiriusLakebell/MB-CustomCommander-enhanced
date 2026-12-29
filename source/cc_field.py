@@ -1,6 +1,6 @@
 """4.5D: one live, cheat-only field trial. No natural campaign calls the launcher."""
 from cc_return_land import *
-from header_parties import pf_always_visible
+from header_parties import pf_always_visible, ai_bhvr_escort_party
 
 trial = "fac_kingdom_1_noble_rebels"
 host = "fac_kingdom_1"
@@ -72,8 +72,11 @@ field_scripts = [
         (store_faction_of_party,":side",":army"), (eq,":side",trial),
         (party_get_num_companions,"$cc_field_size",":army"),
         (store_distance_to_party_from_party,"$cc_field_dist",":army",":target"),
+        (party_get_num_companions,"$cc_field_guard",":target"),
         (try_begin,), (party_slot_eq,":target",slot_center_is_besieged_by,":army"),
           (assign,"$cc_field_siege",1),
+          (lt,"$cc_field_dist",3),
+          (val_add,"$cc_field_near",1),
         (try_end,),
         (try_begin,), (party_slot_eq,":army",slot_party_ai_substate,1),
           (party_slot_eq,":army",slot_party_ai_state,spai_besieging_center),
@@ -83,8 +86,12 @@ field_scripts = [
         (try_begin,), (eq,":enemy",":target"), (assign,"$cc_field_combat",1), (try_end,),
         (try_begin,), (ge,"$cc_field_hours",168), (assign,"$cc_field_state",5),
         (else_try,), (lt,":enemy",0),
+          (get_party_ai_behavior,":order",":army"),
+          (this_or_next|eq,":order",ai_bhvr_escort_party),
           (this_or_next|neg|party_slot_eq,":army",slot_party_ai_object,":target"),
           (neg|party_slot_eq,":army",slot_party_ai_state,spai_besieging_center),
+          # The native setter ignores identical state/object even when the engine order changed.
+          (party_set_slot,":army",slot_party_ai_object,-1),
           (call_script,"script_party_set_ai_state",":army",spai_besieging_center,":target"),
           (val_add,"$cc_field_resets",1),
         (try_end,),
@@ -113,7 +120,7 @@ contract_menus.append(("cc_field",0,"{s1}","none",[
       (store_add,":key","str_cc_field_running","$cc_field_state"), (val_sub,":key",1),
       (str_store_string,s3,":key"),
  ] + [(assign,reg(40+i),"$cc_field_"+key) for i,key in enumerate(
-     ["hours","size","dist","checks","siege","assault","combat","resets"])] + [
+     ["hours","size","dist","checks","siege","assault","combat","resets","near","guard","ratio","chance"])] + [
       (str_store_string,s1,"str_cc_field_report"),
     (try_end,),
  ],[
