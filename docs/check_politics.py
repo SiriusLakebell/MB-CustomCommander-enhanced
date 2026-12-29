@@ -711,6 +711,20 @@ g[global_id('supported_pretender')] = 0
 day=50
 size[0]=120
 slots[0,1361],slots[255,1200],slots[255,1205] = 600,95,95
+# Use the actual dialogue consequences in both field and non-field contexts.
+dialogue = next(row for row in Path('conversation.txt').read_bytes().decode('latin1').splitlines()
+                if row.startswith('dlga_lord_talk:close_window ') and ' 1605 ' in row)
+scripts['field_petition'] = parse(dialogue.split('{s65}')[1].split('NO_VOICEOVER')[0].strip().split(maxsplit=1)[1])
+for context in (2, 0):
+    g[global_id('talk_context')] = context
+    slots[0,1605] = g[global_id('g_leave_encounter')] = 0
+    run('field_petition')
+    assert slots[0,1605] == 1 and g[global_id('g_leave_encounter')] == (context == 2)
+slots[0,1605] = 0
+rng=Random(20)
+run('cc_petition',2)
+assert slots[0,1604] == 2 and not slots[0,1561] and not fac[23,390]
+assert not slots[0,1600]
 rng=Random(1)
 run('cc_petition',2)
 assert slots[0,1561] == 2 and slots[0,1563] == 230 and fac[23,390] == 90
@@ -733,7 +747,7 @@ assert not slots[0,1561]
 run('cc_player_offer',1)
 run('cc_petition',4)
 assert slots[0,1561] and not slots[0,1601]
-print('Royal requests, cooldown, offers, expiry, patron change and acceptance passed')
+print('Field exit, same-day retry, realm cooldown, offers, expiry, patron change and acceptance passed')
 
 # One player, two nobles. Ordinary grants share the same slots and clock.
 for t in range(261,381):

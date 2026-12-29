@@ -8134,7 +8134,13 @@ dialogs = [
     (is_between, "$players_kingdom", commom_kingdoms_begin, commom_kingdoms_end),
     (faction_slot_eq, "$players_kingdom", slot_faction_leader, "$g_talk_troop"),
     (str_store_string, s65, "str_cc_seek_privilege"),
-   ], "{s65}", "close_window", [(troop_set_slot, "trp_player", 1605, 1)]],
+   ], "{s65}", "close_window", [
+    (troop_set_slot, "trp_player", 1605, 1),
+    (try_begin,),
+      (eq, "$talk_context", tc_party_encounter),
+      (assign, "$g_leave_encounter", 1),
+    (try_end,),
+   ]],
 
 #Political quests begin
    [anyone|plyr,"lord_talk", [

@@ -1,8 +1,8 @@
-"""Regular grants use the existing pledge benefits, with a separate petition clock."""
+"""Regular grants use the existing pledge benefits, with a realm-wide award clock."""
 from cc_oath import *
 
 NEXT_GRANT, REVIEW_DAY = 390,391
-ASK, INVITE, SENDER, DEADLINE, MSG, POPUP = range(1600,1606)
+INVITE, SENDER, DEADLINE, MSG, POPUP = range(1601,1606)
 def cancel():
     return [setp(INVITE,0),setp(SENDER,0),setp(DEADLINE,0),setp(POPUP,0)]
 
@@ -92,7 +92,6 @@ royal_scripts = [
  ] + vassal + [
       (faction_get_slot, ":king", "$players_kingdom", slot_faction_leader),
       (faction_get_slot, ":next", "$players_kingdom", NEXT_GRANT),
-      (troop_get_slot, ":ask", P, ASK),
       (try_begin,), (eq, ":choice", 5),
  ] + cancel() + [setp(MSG,5),
       (else_try,), (troop_slot_ge,P,GRANT,1), setp(MSG,3),
@@ -104,9 +103,7 @@ royal_scripts = [
           (call_script, "script_cc_award_regular", "$players_kingdom", P, ":gift"), (eq, reg0, 1),
         (else_try,),
  ] + cancel() + [setp(MSG,7), (try_end,),
-      (else_try,), (lt, ":now", ":ask"), setp(MSG,8),
       (else_try,), is_p(INVITE,0), (is_between, ":choice", TAX, PRIORITY+1),
-        (val_add, ":now", 40), setp(ASK,":now"),
         (call_script, "script_cc_favour", P, ":king", ":choice"),
         (store_skill_level, ":skill", "skl_speechcraft", P), (val_mul, ":skill", 2),
         (val_add, ":skill", reg0), (val_min, ":skill", 90),
@@ -161,7 +158,6 @@ royal_scripts = [
       (call_script, "script_cc_count_grants", "$players_kingdom"), (lt, reg0, 3),
       # Give a petition an actual opening before NPC awards can take the slot.
       (try_begin,), is_p(GRANT,0),
-        (troop_get_slot, ":ask", P, ASK), (ge, ":now", ":ask"),
         (store_add, ":opening", ":now", 5),
         (faction_set_slot, "$players_kingdom", 392, ":opening"),
       (try_end,),
@@ -176,16 +172,15 @@ open_court = [(jump_to_menu,"mnu_cc_court")]
 lab.insert(-1,("cc_test_offer",debug+vassal,"Test a royal invitation.",[
     (call_script,"script_cc_player_offer",1)] + open_court))
 contract_menus.append(("cc_court",0,
-    "{s1} - Day {reg40}^Royal grants {reg41}/3. Next award from day {reg42}.^Active: {s2} (until {reg43}, -1 for reign).^Offer: {s3} (through day {reg44}). Petition from day {reg45}.^{s4}",
+    "{s1} - Day {reg40}^Royal grants {reg41}/3. Next award from day {reg42}.^Active: {s2} (until {reg43}, -1 for reign).^Offer: {s3} (through day {reg44}).^{s4}",
     "none",[
     setp(POPUP,0), (store_current_day, reg(40)),
     (call_script,"script_cc_count_grants","$players_kingdom"), (assign,reg(41),reg0),
     (faction_get_slot, reg(42), "$players_kingdom", NEXT_GRANT),
     (troop_get_slot, reg(43), P, EXPIRY), (try_begin,), is_p(GRANT,0), (assign,reg(43),0), (try_end,),
-    (troop_get_slot, reg(44), P, DEADLINE), (troop_get_slot, reg(45), P, ASK),
+    (troop_get_slot, reg(44), P, DEADLINE),
     (val_max, reg(42), reg(40)),
     (try_begin,), (ge, reg(41), 3), (val_max, reg(42), reg1), (try_end,),
-    (val_max, reg(45), reg(42)), (val_max, reg(45), reg(43)),
     (str_store_faction_name, s1, "$players_kingdom"),
  ] + label("gift",GRANT,s2)+label("gift",INVITE,s3)+label("royal",MSG,s4),[
     ("cc_petition%d"%n, [is_p(GRANT,0),is_p(INVITE,0)] if n<4 else [(troop_slot_ge,P,INVITE,1)],

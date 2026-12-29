@@ -6,7 +6,7 @@
 
 - [module_scripts.py](source/module_scripts.py) 在启动流程调用 cc_init_politics，文件末尾注册各组脚本。调用名加 script_ 前缀，例如 script_cc_found 对应定义 cc_found。
 - [module_simple_triggers.py](source/module_simple_triggers.py) 负责领主轮询、内战与复国、每日同步、密信、王室和测试露营。领主轮询有自己的最短间隔，不能当成每日更新。
-- [module_game_menus.py](source/module_game_menus.py) 从 cc_royal 导入 contract_menus。[module_dialogs.py](source/module_dialogs.py) 提供面见君主的入口。[module_presentations.py](source/module_presentations.py) 注册 politics_report 和 merit_report。
+- [module_game_menus.py](source/module_game_menus.py) 从 cc_royal 导入 contract_menus。[module_dialogs.py](source/module_dialogs.py) 提供面见君主的入口。申请时设置弹窗标记，野外会谈还需设置 $g_leave_encounter，等待 map_free 后打开特权菜单。[module_presentations.py](source/module_presentations.py) 注册 politics_report 和 merit_report。
 - [module_strings.py](source/module_strings.py) 与菜单、对话中的原文共同提供文本。简繁中文分别在 [cns](languages/cns) 和 [cnt](languages/cnt)。核对 game_strings.csv、game_menus.csv 以及相关对话键、寄存器和中文按钮留白。
 
 ## 机制与调用关系
@@ -37,7 +37,7 @@
 | --- | --- |
 | troop | 1200 起君主特质，1206–1212 故国与任职，1220 起事件次数，1230 加阵营编号记流放君主编号加一，1270 起五条履历 |
 | troop | 1300–1306 评估记录，1360–1366 战功与封地，1400 加据点编号记攻城贡献，1543 签署阵营 |
-| trp_player 与领主 | 玩家 1551–1570 契约，内含共用的 1561–1563 特权类型、授予人、期限。玩家 1600–1605 申请与邀约，NPC 1606–1607 军饷与最近补贴 |
+| trp_player 与领主 | 玩家 1551–1570 契约，内含共用的 1561–1563 特权类型、授予人、期限。玩家 1600 已停用，1601–1605 邀约、消息与弹窗，NPC 1606–1607 军饷与最近补贴 |
 | faction | 乱军 316–325 筹备状态，常规王国 330 起失守记录，390–394 王室授予日期、评估、累计支付及授予数 |
 
 ## 构建与验证

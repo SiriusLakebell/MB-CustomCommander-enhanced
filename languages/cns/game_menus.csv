@@ -658,7 +658,7 @@ mno_cc_perks_back|返 回 测 试 菜 单
 mno_cc_castle_instead|同 意 改 用 一 座 空 缺 城 堡 补 偿 。
 mno_cc_test_offer|模 拟 君 主 主 动 授 予 特 权
 mno_cc_royal_open|王 室 特 权
-menu_cc_court|{s1} 　 第 {reg40} 天^已 授 予 {reg41} ／ 3 份 ， 最 早 第 {reg42} 天 再 次 授 予 。^当 前 特 权 ： {s2} ， 到 期 日 {reg43} （ - 1 表 示 在 位 期 间 ） 。^王 室 提 议 ： {s3} ， 截 止 日 {reg44} 。 下 次 申 请 日 {reg45} 。^^ {s4}
+menu_cc_court|{s1} 　 第 {reg40} 天^已 授 予 {reg41} ／ 3 份 ， 最 早 第 {reg42} 天 再 次 授 予 。^当 前 特 权 ： {s2} ， 到 期 日 {reg43} （ - 1 表 示 在 位 期 间 ） 。^王 室 提 议 ： {s3} ， 截 止 日 {reg44} 。^^ {s4}
 mno_cc_court_exit|离 开
 mno_cc_petition1|申 请 税 收 特 权 （ 免 税 损 额 度 增 加 1 点 ）
 mno_cc_petition2|申 请 军 饷 补 贴 （ 野 战 军 饷 减 免 15 % ， 每 周 上 限 1000 ）

@@ -3208,7 +3208,7 @@ str_cc_answer15|爭 議 已 結 束 。
 str_cc_answer16|你 獲 得 一 次 優 先 分 封 補 償 。
 str_cc_answer17|已 補 封 上 列 領 地 ， 原 主 的 封 地 不 變 。
 str_cc_answer18|等 待 空 缺 城 堡 ， 屆 時 自 動 補 封 。
-str_cc_royal0|普 通 特 權 持 續 180 天 ， 每 次 申 請 間 隔 40 天 。
+str_cc_royal0|普 通 特 權 持 續 180 天 ， 王 室 授 予 間 隔 40 天 。
 str_cc_royal1|準 予 所 請 。
 str_cc_royal2|君 主 拒 絕 了 申 請 。
 str_cc_royal3|已 有 特 權 ， 不 能 同 時 持 有 兩 項 。
@@ -3216,7 +3216,7 @@ str_cc_royal4|王 室 暫 時 不 能 再 次 授 予 特 權 。
 str_cc_royal5|已 婉 拒 此 次 提 議 。
 str_cc_royal6|王 室 名 額 已 滿 。
 str_cc_royal7|提 議 已 經 失 效 。
-str_cc_royal8|請 稍 后 再 申 請 。
+str_cc_royal8|可 再 次 申 請 。
 str_cc_royal9|君 主 愿 意 授 予 你 一 項 特 權 ， 請 在 期 限 內 答 復 。
 str_cc_seek_privilege|陛 下 ， 我 希 望 申 請 一 項 王 室 特 權 。
 str_cc_royal_list|王 室 特 權 　
