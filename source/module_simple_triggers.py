@@ -5161,116 +5161,12 @@ simple_triggers = [
       (try_end),
     ]),
   
-  ## restoration
-  (24,
-    [
-      (assign, ":end_cond", commom_kingdoms_end),
-      (try_for_range, ":cur_inactive_faction", commom_kingdoms_begin, ":end_cond"),
-        # inactive_days
-        (faction_get_slot, ":inactive_days", ":cur_inactive_faction", slot_faction_inactive_days),
-        (try_begin),
-          (neg|faction_slot_eq, ":cur_inactive_faction", slot_faction_state, sfs_active),
-          (val_add, ":inactive_days", 1),
-        (else_try),
-          (assign, ":inactive_days", 0),
-        (try_end),
-        (faction_set_slot, ":cur_inactive_faction", slot_faction_inactive_days, ":inactive_days"),
-        # restoration_times
-        (faction_get_slot, ":restoration_times", ":cur_inactive_faction", slot_faction_restoration_times),
-        (store_mul, ":restoration_days_limit", ":restoration_times", 30),
-        (val_add, ":restoration_days_limit", 30),
-        
-        (gt, ":inactive_days", ":restoration_days_limit"),
-        (assign, ":fitful_faction", -1),
-        (assign, ":max_center_score_multiplier", 0),
-        (try_for_range, ":faction_2", commom_kingdoms_begin, commom_kingdoms_end),
-          (faction_slot_eq, ":faction_2", slot_faction_state, sfs_active),
-          
-          # center score of faction_2
-          (assign, ":center_score_faction_2", 0),
-          (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),
-            (assign, ":continue", 1),
-            (store_faction_of_party, ":center_faction", ":center_no"),
-            (eq, ":center_faction", ":faction_2"),
-            (party_get_slot, ":center_lord", ":center_no", slot_town_lord),
-            (try_begin),
-              (gt, ":center_lord", 0),
-              (troop_get_slot, ":troop_original_faction", ":center_lord", slot_troop_original_faction),
-              (eq, ":troop_original_faction", ":cur_inactive_faction"),
-              (call_script, "script_cc_can_enter", ":center_lord", ":cur_inactive_faction"),
-              (eq, reg0, 1),
-              (assign, ":continue", 0),
-            (try_end),
-            (eq, ":continue", 1),
-            (try_begin),
-              (party_slot_eq, ":center_no", slot_party_type, spt_town),
-              (val_add, ":center_score_faction_2", 4),
-            (else_try),
-              (party_slot_eq, ":center_no", slot_party_type, spt_castle),
-              (val_add, ":center_score_faction_2", 2),
-            (try_end),
-          (try_end),
-          (ge, ":center_score_faction_2", 4),
-          
-          # num_enemy_factions
-          # player's faction, only increase num_enemy_factions
-          # lords of player's faction won't join the restoration
-          (call_script, "script_faction_get_num_enemy_factions", ":faction_2"),
-          (assign, ":num_enemy_factions", reg0),
-          (val_add, ":num_enemy_factions", 1), # means the faction ready to restorate
-          
-          # center score of inactive_faction
-          (assign, ":center_score_inactive_faction", 0),
-          (try_for_range, ":faction_no", npc_kingdoms_begin, npc_kingdoms_end),
-            (faction_slot_eq, ":faction_no", slot_faction_state, sfs_active),
-            (store_relation, ":cur_relation", ":faction_no", ":faction_2"),
-            (this_or_next|lt, ":cur_relation", 0),
-            (eq, ":faction_no", ":faction_2"),
-            (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),
-              (store_faction_of_party, ":center_faction", ":center_no"),
-              (eq, ":center_faction", ":faction_no"),
-              (party_get_slot, ":center_lord", ":center_no", slot_town_lord),
-              (gt, ":center_lord", 0),
-              (troop_get_slot, ":troop_original_faction", ":center_lord", slot_troop_original_faction),
-              (eq, ":troop_original_faction", ":cur_inactive_faction"),
-              (call_script, "script_cc_can_enter", ":center_lord", ":cur_inactive_faction"),
-              (eq, reg0, 1),
-              (try_begin),
-                (party_slot_eq, ":center_no", slot_party_type, spt_town),
-                (val_add, ":center_score_inactive_faction", 4),
-              (else_try),
-                (party_slot_eq, ":center_no", slot_party_type, spt_castle),
-                (val_add, ":center_score_inactive_faction", 2),
-              (try_end),
-            (try_end),
-          (try_end),
-          (store_mul, ":center_score_multiplier", ":center_score_inactive_faction", ":num_enemy_factions"),
-          (val_mul, ":center_score_multiplier", 100),
-          (val_div, ":center_score_multiplier", ":center_score_faction_2"),
-          
-          (try_begin),
-            (gt, ":center_score_multiplier", ":max_center_score_multiplier"),
-            (assign, ":max_center_score_multiplier", ":center_score_multiplier"),
-            (assign, ":fitful_faction", ":faction_2"),
-          (try_end),
-        (try_end),
-        (try_begin),
-          (lt, ":max_center_score_multiplier", 66),
-          (assign, ":fitful_faction", -1),
-        (try_end),
-        ## start restoration
-        (try_begin),
-          (gt, ":fitful_faction", -1),
-          (assign, ":end_cond", 0), # break
-          # restoration_times
-          (val_add, ":restoration_times", 1),
-          (faction_set_slot, ":cur_inactive_faction", slot_faction_restoration_times, ":restoration_times"),
-          (call_script, "script_cc_found", ":cur_inactive_faction", ":fitful_faction", 5),
-          (call_script, "script_add_notification_menu", "mnu_notification_kingdom_restoration", ":cur_inactive_faction", ":fitful_faction"),
-        (try_end),
-      (try_end),
+  # The daily return council is the sole NPC restoration entry point.
+  (24, [
+      (call_script,"script_cc_return_day"),
+      (call_script,"script_cc_return_dispatch"),
     ]),
-  
+
   # Evaluate each claimant independently of notification delivery.
   (24, [
       (call_script, "script_cc_window"),
@@ -7202,7 +7098,7 @@ simple_triggers.extend([
 ])
 
 simple_triggers.extend([
-  (24, [(call_script, "script_cc_review_oath"), (call_script, "script_cc_correspondence"), (call_script,"script_cc_royal_day"), (call_script,"script_cc_noble_day"), (call_script,"script_cc_return_day")]),
+  (24, [(call_script, "script_cc_review_oath"), (call_script, "script_cc_correspondence"), (call_script,"script_cc_royal_day"), (call_script,"script_cc_noble_day")]),
   (0, [(troop_slot_eq,"trp_player",1605,1), (eq,"$g_infinite_camping",0),
        (eq,"$g_player_is_captive",0), (eq,"$player_has_homage",1),
        (is_between,"$players_kingdom",commom_kingdoms_begin,commom_kingdoms_end),

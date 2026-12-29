@@ -58721,3 +58721,5 @@ from cc_royal import royal_scripts
 scripts.extend(royal_scripts)
 from cc_restoration import return_scripts
 scripts.extend(return_scripts)
+from cc_return_land import land_scripts
+scripts.extend(land_scripts)

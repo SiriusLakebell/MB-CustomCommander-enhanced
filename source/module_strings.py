@@ -4594,6 +4594,12 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_ballots", "Ballots"),
   ("cc_resources", "Resources"),
   ("cc_advance", "+20 days"),
+  ("cc_plan0", "Awaiting the council."),
+  ("cc_plan1", "No eligible stronghold."),
+  ("cc_plan2", "Insufficient holdings under one crown."),
+  ("cc_plan3", "Waiting for a war."),
+  ("cc_plan4", "Ready to return with holdings."),
+  ("cc_returned", "Day {reg40}  {s1}  {reg41} lords  {reg42} villages granted"),
   ("strings_end", "Strings end"),
 ## CC
 ]

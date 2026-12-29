@@ -132,6 +132,7 @@ politics_scripts = [
       (troop_set_slot, ":lord", 1563, 0), (troop_set_slot, ":lord", 1606, 0),
       (troop_set_slot, ":lord", 1540, 0), # founder status is realm specific
       (troop_set_slot, ":lord", 1541, 0),
+      (troop_set_slot, ":lord", 1610, 0), (troop_set_slot, ":lord", 1611, 0),
       (troop_set_slot, ":lord", 1361, 0), # cc_merit.BANK
       (try_for_range, ":center", walled_centers_begin, walled_centers_end),
         (store_add, ":slot", 1400, ":center"), # cc_merit.CAPTURE
@@ -368,6 +369,11 @@ for k,x in zip([411,413,414,415,416,417,418],[268,360,450,542,657,774,850]):
 load_report += cell("inspect",923,size=690,button="$cc_inspect") + [
         (faction_set_slot,":bank",420,"$cc_inspect"),
       (else_try,),
+        (faction_get_slot,reg(40),":bank",450), (gt,reg(40),0),
+        (faction_get_slot,":restorer",":bank",451), (str_store_troop_name,s1,":restorer"),
+        (faction_get_slot,reg(41),":bank",453), (faction_get_slot,reg(42),":bank",455),
+ ] + cell("returned",590,size=660) + [
+      (else_try,),
  ] + cell("living",450,size=700) + [
       (try_end,), (val_sub,":y",47),
     (try_end,),
@@ -389,7 +395,10 @@ load_report += cell("inspect",923,size=690,button="$cc_inspect") + [
 for i,k in enumerate([423,424,425,427,426,428,430,432]):
     load_report += [(faction_get_slot,reg(40+i),":bank",k)]
 load_report += cell("election",500,477,695) + [
-    (assign,":y",402), (assign,":index",0), (store_add,":limit","$cc_offset",8),
+    (faction_get_slot,":plan",":bank",433), (val_add,":plan","str_cc_plan0"),
+    (str_store_string,s1,":plan"),
+ ] + cell("text",500,449,660) + [
+    (assign,":y",394), (assign,":index",0), (store_add,":limit","$cc_offset",8),
  ]
 for mode,labels,fields,xs,note,toggle in [
   (0,"name will cash army points origin bound",[1200,1400,1600,1800,2000,2200],
@@ -397,7 +406,7 @@ for mode,labels,fields,xs,note,toggle in [
   (1,"name old_rating new_rating vote signed_role bound",[2800,3000,2400,2600,2200],
    [185,372,498,630,757,866],"vote_help","resources")]:
     load_report += [(try_begin,), (eq,"$cc_votes",mode)]
-    load_report += sum([cell(k,x,436,695) for k,x in zip(labels.split(),xs)],[]) + [
+    load_report += sum([cell(k,x,421,695) for k,x in zip(labels.split(),xs)],[]) + [
       (try_for_range,":t",lords_begin,lords_end),
         (store_add,":key",1200,":t"), (faction_get_slot,reg(40),":bank",":key"), (ge,reg(40),0),
         (val_add,":index",1), (gt,":index","$cc_offset"), (le,":index",":limit"),
@@ -410,7 +419,7 @@ for mode,labels,fields,xs,note,toggle in [
             load_report += [(store_add,":label",label,reg(40)),(str_store_string,s1,":label")] + cell("text",x,size=680)
         else:
             load_report += cell("num",x,size=685)
-    load_report += [(val_sub,":y",26),(try_end,)] + cell(note,500,183,645)
+    load_report += [(val_sub,":y",25),(try_end,)] + cell(note,500,183,645)
     load_report += cell(toggle,480,142,765,"$cc_toggle") + [(try_end,)]
 load_report += cell("back",285,142,765,"$cc_prev") + [
     (try_begin,), (gt,":index",8),

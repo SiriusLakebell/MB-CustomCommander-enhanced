@@ -38,7 +38,7 @@ return_scripts = [
     (try_for_range,":j",POOL,R_BUTTON), (faction_set_slot,":bank",":j",0), (try_end,),
     # Build temporary holdings in one pass. A mock defeat strips domestic holdings only.
     (try_for_range,":t",lords_begin,lords_end),
- ] + record(BASES,0)+record(ORIGIN,0)+record(DUTY,0)+record(WILL,-1)+[
+ ] + record(3400,0)+record(BASES,0)+record(ORIGIN,0)+record(DUTY,0)+record(WILL,-1)+[
     (try_end,),
     (try_for_range,":p",centers_begin,centers_end),
       (party_get_slot,":t",":p",slot_town_lord), (is_between,":t",lords_begin,lords_end),
@@ -47,7 +47,8 @@ return_scripts = [
       (try_begin,), (ge,":p",villages_begin),
  ] + record(DUTY,1)+[
       (else_try,),
-        (assign,":pts",2), (try_begin,), (lt,":p",towns_end), (assign,":pts",4), (try_end,),
+        (assign,":pts",2), (try_begin,), (lt,":p",towns_end), (assign,":pts",4),
+ ] + record(3400,1)+[(try_end,),
  ] + read(BASES,":old")+[(val_add,":old",":pts")]+record(BASES,":old")+[
         (try_begin,), (party_slot_eq,":p",slot_center_original_faction,":f"),
  ] + record(ORIGIN,1)+[
@@ -58,11 +59,15 @@ return_scripts = [
  ] + read(MEMBER,":member")+[
       (ge,":member",1), (store_faction_of_troop,":side",":t"),
       (neq,":side","fac_player_supporters_faction"),
+      # Founders cannot join a second government while still serving the first.
+      (this_or_next|eq,":side",":f"),
+      (this_or_next|neg|troop_slot_eq,":t",1610,":side"),
+      (neg|faction_slot_eq,":side",slot_faction_state,sfs_active),
       (neg|troop_slot_ge,":t",slot_troop_prisoner_of_party,1),
       (neg|troop_slot_ge,":t",slot_troop_change_to_faction,1),
       (this_or_next|eq,":side","fac_outlaws"),
       (troop_slot_eq,":t",slot_troop_occupation,slto_kingdom_hero),
- ] + plus(POOL,1)+read(BASES,":pts")+read(ORIGIN,":home")+read(DUTY,":village")+[
+ ] + plus(POOL,1)+read(3400,":city")+read(BASES,":pts")+read(ORIGIN,":home")+read(DUTY,":village")+[
       (troop_get_slot,":score",":t",ATTACH), (val_mul,":score",35), (val_div,":score",100),
       (val_add,":score",27),
       (try_begin,), (eq,":member",2), (val_add,":score",10), (try_end,),
@@ -70,12 +75,20 @@ return_scripts = [
       (assign,":bound",0),
       (try_begin,), (eq,":side","fac_outlaws"), (val_add,":score",40),
       (else_try,),
-        (try_begin,), (ge,":pts",4), (val_sub,":score",25),
+        (try_begin,), (eq,":city",1), (val_sub,":score",25),
         (else_try,), (gt,":pts",0), (val_sub,":score",10),
         (else_try,), (eq,":village",1), (val_add,":score",10),
         (else_try,), (val_add,":score",20), (val_div,":fade",3), (try_end,),
         (val_div,":fade",40), (val_sub,":score",":fade"),
-        (try_begin,), (eq,":home",1), (val_add,":score",30), (try_end,),
+        (try_begin,), (eq,":home",1), (val_add,":score",30),
+        (else_try,), (gt,":pts",0),
+          (assign,":near",0),
+          (try_for_range,":p",walled_centers_begin,walled_centers_end),
+            (party_slot_eq,":p",slot_town_lord,":t"),
+            (call_script,"script_cc_return_position",":p",":f"), (val_max,":near",reg0),
+          (try_end,),
+          (val_add,":score",6), (val_mul,":near",12), (val_add,":score",":near"),
+        (try_end,),
         (try_begin,), (neq,":side",":f"),
           (is_between,":side",kingdoms_begin,kingdoms_end),
           (faction_slot_eq,":side",slot_faction_state,sfs_active),
@@ -104,6 +117,7 @@ return_scripts = [
  ] + plus(MEN,":army")+plus(FORT,":pts")+plus(NATIVE,":home")+[
     (try_end,),
     (call_script,"script_cc_return_council",":bank"),
+    (call_script,"script_cc_land_plan",":bank"),
  ]),
  ("cc_return_day", [
     (store_current_day,":now"),

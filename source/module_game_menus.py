@@ -15250,17 +15250,16 @@ game_menus = [
 ## CC
   (
     "notification_kingdom_restoration",0,
-    "Restoration^^{s10} and another {reg1} lords have renounced their allegiance to their current faction and restorated their home kingdom: {s11}. Their leader, {s9} will also come back.",
+    "Restoration^^{s9} now rules {s11} from {s12}. {reg1} lords have joined. Their realm is at war with {s13}. Vacant villages granted: {reg2}.",
     "none",
     [
-      (faction_get_slot, ":original_king", "$g_notification_menu_var1", slot_faction_leader),
-      (str_store_troop_name, s9, ":original_king"),
-      
-      (faction_get_slot, ":first", "$g_notification_menu_var1", 311),
-      (str_store_troop_name, s10, ":first"),
-      (faction_get_slot, reg1, "$g_notification_menu_var1", 312),
-      (val_sub, reg1, 1),
-      (val_max, reg1, 0),
+      (faction_get_slot, ":king", "$g_notification_menu_var1", 451),
+      (str_store_troop_name, s9, ":king"),
+      (faction_get_slot, ":seat", "$g_notification_menu_var1", 452),
+      (str_store_party_name, s12, ":seat"),
+      (str_store_faction_name, s13, "$g_notification_menu_var2"),
+      (faction_get_slot, reg1, "$g_notification_menu_var1", 453),
+      (faction_get_slot, reg2, "$g_notification_menu_var1", 455),
       (set_fixed_point_multiplier, 100),
       (position_set_x, pos0, 65),
       (position_set_y, pos0, 30),

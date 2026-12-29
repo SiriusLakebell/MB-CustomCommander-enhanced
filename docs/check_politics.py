@@ -30,7 +30,20 @@ def parse(line):
 
 scripts = {n:parse(lines[lines.index(n+' -1')+1]) for n in names[names.index('cc_init_politics'):]}
 
+wars = defaultdict(int)
+distances = defaultdict(lambda:99)
+return_wars, return_messages = [], []
+
 def run(name,*args):
+    if name == 'faction_get_num_enemy_factions':
+        g[1<<56] = wars[args[0]]
+        return
+    if name == 'diplomacy_start_war_between_kingdoms':
+        return_wars.append(args)
+        return
+    if name == 'add_notification_menu':
+        return_messages.append(args)
+        return
     if name == 'troop_get_relation_with_troop':
         g[1<<56] = 0  # neutral fixture
         return
@@ -60,8 +73,13 @@ def run(name,*args):
         fac[f,21] = 0
         for p in range(21,124):
             if party[p,7] == t:
-                sides[p] = sides[124] = f
-                party[124,7] = -1
+                sides[p] = f
+                for v in range(124,287):
+                    if party[v,120] == p or (v==124 and p==21 and not party[v,120]):
+                        sides[v] = f
+                        if party[v,7]!=t: party[v,7] = -1
+        for v in range(124,287):
+            if party[v,7]==t and sides[v]!=f: party[v,7]=-1
         return
     if name.startswith(('add_notification_menu','diplomacy_', 'set_truce_', 'update_all_notes')):
         return
@@ -117,7 +135,7 @@ def run(name,*args):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {2170:lambda:5, 2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
+                v = {2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:0, 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
                      1696:lambda:attached[y][z], 1650:lambda:1,
                      1652:lambda:leaders[y], 1601:lambda:size[y],
@@ -983,8 +1001,8 @@ run('cc_return_day')
 assert fac[23,411]==day and fac[23,421]==0 and fac[24,421]==6
 # Every localization keeps the compiled numeric and string placeholders.
 import re
-for filename, ids in [('game_strings', ('str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
-                      ('game_menus',('mno_cc_mock','menu_cc_mock'))]:
+for filename, ids in [('game_strings', ('str_cc_plan','str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
+                      ('game_menus',('menu_notification_kingdom_restoration','mno_cc_mock','menu_cc_mock'))]:
     keys=[]
     for lang in ('cns','cnt'):
         raw=(Path('languages')/lang/(filename+'.csv')).read_text(encoding='utf8')
@@ -993,3 +1011,118 @@ for filename, ids in [('game_strings', ('str_cc_phase','str_cc_return','str_cc_e
         keys.append({k: sorted(re.findall(r'[{][^}]+[}]',v)) for k,v in labels})
     assert keys[0]==keys[1] and len(keys[0])>=10
 print('Separate fallen realms, second defeat, neutral lab isolation and Chinese labels passed')
+
+def prepare_return(heir=False):
+    global day
+    day=900
+    slots.clear()
+    fac.clear()
+    party.clear()
+    wars.clear()
+    distances.clear()
+    return_wars.clear()
+    return_messages.clear()
+    g[global_id('supported_pretender')]=g[global_id('cc_last_return_day')]=0
+    for p in range(21,287):
+        sides[p]=24
+        size[p]=80
+        party[p,7]=party[p,54]=-1
+        party[p,61]=24
+    for t in range(261,381):
+        realm[t]=slots[t,1206]=slots[t,1210]=23+(t-261)//20
+        slots[t,2]=2
+        slots[t,1207]=100
+        slots[t,11]=6000
+    for f in range(23,29):
+        fac[f,11]=232+f
+        fac[f-6,11]=f+358
+        fac[f-6,21]=2
+        slots[f+358,2]=9
+    for t in (255,381):
+        slots[t,1550]=80
+        for k in range(1200,1206): slots[t,k]=50
+    run('cc_fall',23,23)
+    fac[23,21]=1
+    for t in range(261,281):
+        realm[t]=slots[t,1210]=24
+        if heir: slots[t,1253]=256
+    party[50,7]=261
+    party[50,61]=23
+    party[124,120]=party[125,120]=50
+    party[124,7]=262
+    party[125,7]=281
+    party[126,7]=263
+    slots[264,52]=7
+    day+=60
+    run('cc_return_day')
+    day+=60
+    run('cc_return_day')
+
+for heir in (False,True):
+    prepare_return(heir)
+    winner=381 if heir else 255
+    assert fac[23,422]==winner and fac[23,433]==3, [fac[23,i] for i in range(410,440)]
+    assert not result('land_commit',3)
+    wars[24]=1
+    run('cc_return_day')
+    assert fac[23,433]==4
+    party[50,54]=0
+    run('cc_return_dispatch')
+    assert fac[23,21]==1 and not return_messages and not return_wars
+    party[50,54]=-1
+    run('cc_return_day')
+    run('cc_return_dispatch')
+    run('cc_return_dispatch')
+    assert fac[23,21]==0 and fac[23,11]==winner and fac[17,11]+winner==636
+    assert fac[23,205]==1 and fac[23,450]==day and fac[23,451]==winner
+    assert return_wars==[(23,24,1)] and len(return_messages)==1
+    assert sides[50]==23 and party[50,7]==261 and size[50]==80
+    assert realm[264]==24 and realm[261]==23 and slots[261,11]==6000
+    assert party[124,7]==262 and party[125,7]==263 and party[126,7]==-1
+    assert [fac[23,i] for i in range(452,456)]==[50,19,24,1]
+    show(8)
+print('Restoration, siege recheck, oath, throne, titles, village compensation and announcement passed')
+
+prepare_return()
+wars[24]=wars[25]=1
+party[50,61]=24
+party[51,61]=23
+party[52,7]=265
+realm[265]=sides[52]=25
+distances[50,51]=distances[52,51]=20
+run('cc_return_day')
+assert fac[23,433]==2 and fac[23,3461]==24 and fac[23,3465]==25
+realm[265]=sides[52]=24
+run('cc_return_day')
+assert fac[23,433]==4 and fac[23,435]==4 and not fac[23,3661]
+party[50,7]=party[52,7]=-1
+party[21,7]=261
+distances[21,51]=30
+run('cc_return_day')
+assert fac[23,433]==4 and fac[23,3661]==1
+slots[261,55]=25
+run('cc_return_dispatch')
+assert not return_wars and fac[23,21]==1
+print('Separate hosts, nearby holdings, city vs paired castles and pending transfer passed')
+
+prepare_return()
+party[50,61]=24
+party[52,7]=265
+wars[24]=1
+run('cc_return_day')
+assert fac[23,433]==4 and fac[23,436]==0
+g[global_id('cc_last_return_day')]=day
+run('cc_return_dispatch')
+assert not return_wars
+day+=1
+run('cc_return_day')
+run('cc_return_dispatch')
+assert return_wars==[(23,24,1)]
+assert slots[261,1611]>0 and slots[263,1611]==0
+run('cc_fall',24,24)
+fac[24,21]=1
+fac[24,1261]=2
+day+=60
+run('cc_return_day')
+assert fac[24,1461]==-1
+print('Remote restoration, once per day, consumed grant weight and rival council exclusion passed')

@@ -144,6 +144,7 @@ merit_scripts = [
         (else_try,),
           (troop_slot_eq, ":hero", 1561, 3), (troop_set_slot, ":hero", 1561, 0),
         (try_end,),
+      (troop_set_slot, ":hero", 1611, 0),
       (assign, ":cost", 100),
       (try_begin,),
         (is_between, ":center", towns_begin, towns_end), (assign, ":cost", 600),
@@ -231,6 +232,7 @@ merit_scripts = [
       (this_or_next|troop_slot_eq, ":hero", 1571, 1), (troop_slot_eq, ":hero", 1561, 3),
       (val_add, ":score", 25),
     (try_end,),
+    (troop_get_slot, ":founding", ":hero", 1611), (val_add, ":score", ":founding"),
     (assign, reg0, ":score"),
  ]),
  ("cc_choose_grantee", [

@@ -1157,3 +1157,4 @@ cc_votes
 cc_return
 cc_toggle
 cc_step
+cc_last_return_day

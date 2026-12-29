@@ -540,7 +540,7 @@ menu_notification_troop_joined_players_faction|好 消 息 ！ ^^ {s1}从 {s2}�
 menu_notification_war_declared|宣 战 ^^{s1}向 {s2}宣 战 ！ 
 menu_notification_peace_declared|和 平 协 议 ^^{s1}和 {s2}达 成 了 和 平 协 议 ！ ^{s57}
 menu_notification_faction_defeated|阵 营 灭 亡 ^^{s1}不 复 存 在 了 ！ 
-menu_notification_kingdom_restoration|复 辟 ^^{s10}伙 同 其 他 的 {reg1}个 领 主 放 弃 了 对 他 们 当 前 阵 营 的 效 忠 ， 并 且 复 辟 了 他 们 的 祖 国 ： {s11}。 他 们 的 首 领 ， {s9}也 将 会 归 来 。 
+menu_notification_kingdom_restoration|复 国 ^^ {s9} 在 {s12} 重 建 了 {s11} 。 共 有 {reg1} 位 领 主 加 入 ， 分 封 了 {reg2} 座 空 缺 村 庄 。 新 政 权 已 与 {s13} 开 战 。
 menu_notification_kingdom_rebellion|叛 乱 ^^{s10}伙 同 其 他 的 {reg1}个 领 主 放 弃 了 对 {s12}的 效 忠 ， 并 且 拥 立 {s11}的 {s9}为 他 们 的 首 领 。 
 menu_notification_noble_rebels_switched_to_faction|成 功 叛 变 ^^ {s10}已 经 完 全 掌 控 了 {s11}， 并 拥 护 {s12}为 他 们 的 新 国 王 。 
 menu_notification_rebels_switched_to_faction|成 功 叛 变 ^^ 你 的 叛 变 十 分 成 功 ！ 现 在 你 的 势 力 将 {s12}定 为 {s11}唯 一 的 统 治 者 。 

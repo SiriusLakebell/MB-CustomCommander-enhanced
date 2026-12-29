@@ -27,7 +27,7 @@
 
 每日契约触发器依次调用 cc_review_oath → cc_correspondence → cc_royal_day → cc_noble_day。先核对旧约，再评估玩家，最后处理 NPC。调换顺序可能使 NPC 抢先占用玩家邀约名额。
 
-**复国入口** 在 module_simple_triggers.py 搜索 cur_inactive_faction 和 script_cc_can_enter。现有复国路径调用 cc_found，原因值 5 对应 RESTORE。拥立路径从 cc_league 进入，原因值 4 对应 REBEL。两者共享建政过程，但资格、统计和玩家契约不同。修改其中一条路径时回归另一条。
+**复国入口** 在 module_simple_triggers.py 搜索 script_cc_return_dispatch。现有复国路径调用 cc_found，原因值 5 对应 RESTORE。拥立路径从 cc_league 进入，原因值 4 对应 REBEL。两者共享建政过程，但资格、统计和玩家契约不同。修改其中一条路径时回归另一条。
 
 ## 4.5A 游戏内复国观测
 
@@ -35,7 +35,13 @@
 
 ## 4.5B 拥立会议
 
-cc_return_scan 在刷新后调用 cc_return_council。cc_return_preference 以君主身份匹配禁返记录。阵营 421–432 依次为状态、当选者、两方票数、支持数、核心数、人数门槛、核心门槛、开会时亡国天数、已筹备天数、备选人、中断次数。2400、2600、2800、3000 加领主 ID 分别为原票、当前支持角色及两个候选得分。状态 0–6 依序为休整、暂停、人选失效、支持不足、核心不足、筹备、议定。报告页 9 用 $cc_votes 切换名册与投票。cc_mock_tick 只推进中立记录的演算年龄，每步 20 天，沿用当下真实人物属性。当前没有从会议到 cc_found 的调用。
+cc_return_scan 在刷新后调用 cc_return_council。cc_return_preference 以君主身份匹配禁返记录。阵营 421–432 依次为状态、当选者、两方票数、支持数、核心数、人数门槛、核心门槛、开会时亡国天数、已筹备天数、备选人、中断次数。2400、2600、2800、3000 加领主 ID 分别为原票、当前支持角色及两个候选得分。状态 0–6 依序为休整、暂停、人选失效、支持不足、核心不足、筹备、议定。报告页 9 用 $cc_votes 切换名册与投票。cc_mock_tick 只推进中立记录的演算年龄，每步 20 天，沿用当下真实人物属性。
+
+## 4.5C 携地建政
+
+每日 cc_return_day → cc_return_scan → cc_return_council → cc_land_plan。遍历结束后 cc_return_dispatch 从真实亡国中择一，cc_land_commit 重扫确认后处理继位，再调用 cc_found 和 cc_return_grants，最后记录历史并通知。$cc_last_return_day 防止同日重复。模拟只到计划。入口和选址见 source/cc_return_land.py。
+
+阵营 433–439 为计划状态、目标国、据点分、故土持有者数、排序分、预计人数、新封村数。3200 加领主 ID 存参战身份（0 不参加，-1 无城堡城市，其余为携地所属国），3400 加 ID 区分城市与双堡。450–455 留存最近复国日期、君主、王廷、人数、目标国、新封村数。领主 1610 记录建政国，1611 为一次性授地加分，cc_redeem 消耗加分，转阵营清除两项。
 
 ## 复国模拟入口
 

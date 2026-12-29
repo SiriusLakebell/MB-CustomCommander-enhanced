@@ -3263,3 +3263,9 @@ str_cc_vote_help|负 分 为 不 可 选 。 筹 备 期 间 保 留 原 票 ，
 str_cc_ballots|拥 立 会 议 　
 str_cc_resources|旧 臣 名 册 　
 str_cc_advance|推 演 20 天 　
+str_cc_plan0|等 待 会 议 议 定
+str_cc_plan1|暂 无 可 携 据 点 ， 守 誓 者 及 被 围 据 点 暂 不 参 战
+str_cc_plan2|同 一 王 国 须 有 故 土 一 堡 、 任 意 一 城 或 两 堡
+str_cc_plan3|据 点 足 够 ， 等 待 所 属 国 陷 入 战 争
+str_cc_plan4|携 地 条 件 已 满 足 ， 待 建 政
+str_cc_returned|第 {reg40} 天 复 国 　 {s1} 　 随 行 领 主 {reg41} 人 　 新 封 村 庄 {reg42} 座

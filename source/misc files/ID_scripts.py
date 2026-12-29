@@ -776,5 +776,10 @@ script_cc_mock_fall = 774
 script_cc_return_preference = 775
 script_cc_return_council = 776
 script_cc_mock_tick = 777
+script_cc_return_position = 778
+script_cc_land_plan = 779
+script_cc_return_grants = 780
+script_cc_land_commit = 781
+script_cc_return_dispatch = 782
 
 

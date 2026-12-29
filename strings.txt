@@ -1,5 +1,5 @@
 stringsfile version 1
-3643
+3649
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3642,4 +3642,10 @@ str_cc_vote_help Negative_scores_mean_unavailable._The_ballot_freezes_during_pre
 str_cc_ballots Ballots
 str_cc_resources Resources
 str_cc_advance +20_days
+str_cc_plan0 Awaiting_the_council.
+str_cc_plan1 No_eligible_stronghold.
+str_cc_plan2 Insufficient_holdings_under_one_crown.
+str_cc_plan3 Waiting_for_a_war.
+str_cc_plan4 Ready_to_return_with_holdings.
+str_cc_returned Day_{reg40}__{s1}__{reg41}_lords__{reg42}_villages_granted
 str_strings_end Strings_end

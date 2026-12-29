@@ -3640,6 +3640,12 @@ str_cc_vote_help = 3638
 str_cc_ballots = 3639
 str_cc_resources = 3640
 str_cc_advance = 3641
-str_strings_end = 3642
+str_cc_plan0 = 3642
+str_cc_plan1 = 3643
+str_cc_plan2 = 3644
+str_cc_plan3 = 3645
+str_cc_plan4 = 3646
+str_cc_returned = 3647
+str_strings_end = 3648
 
 
