@@ -29,6 +29,10 @@
 
 **复国入口** 在 module_simple_triggers.py 搜索 cur_inactive_faction 和 script_cc_can_enter。现有复国路径调用 cc_found，原因值 5 对应 RESTORE。拥立路径从 cc_league 进入，原因值 4 对应 REBEL。两者共享建政过程，但资格、统计和玩家契约不同。修改其中一条路径时回归另一条。
 
+## 4.5A 游戏内复国观测
+
+[cc_restoration.py](source/cc_restoration.py) 复用 cc_royal 的菜单导入链。灭亡触发器在改变状态前调用 cc_fall，每日 cc_return_day 调用 cc_return_scan。复用开局已有的 slot_center_original_faction。六国各自保存记录，模拟独占 fac_neutral 的同号槽。阵营 410–420 记录国家、日期、末代君主、天数、人数、资源和界面按钮。1000、1200、1400、1600、1800、2000、2200 分别加领主 ID 存成员来源、意愿（负数表示不可联络）、可用资金、随军、据点分、故土标记及誓约限制。政治报告页 8、9 为总览和每页八人的详情。
+
 ## 复国模拟入口
 
 从模组根目录用 Python 3 运行 [docs/round6.py](docs/round6.py)。读取编译后的 troops.txt 与 party_templates.txt，复用第三轮君主特质和第四轮性格评价。输入、输出及局限见 [实验说明](docs/round6.md)。该离线模型不接入游戏触发器。

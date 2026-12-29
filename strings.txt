@@ -1,5 +1,5 @@
 stringsfile version 1
-3603
+3621
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3602,4 +3602,22 @@ str_cc_royal_list Royal_grants
 str_cc_royal_summary {s1}__Active_{reg40}/3__Regular_grants_{reg41}__NPC_payments_{reg42}
 str_cc_royal_row {s1}___{s2}___Until_{reg40}___Paid_{reg41}
 str_cc_royal_note -1:_reign._Transfers_exclude_player_savings.
+str_cc_return Restoration
+str_cc_fall_day Fell
+str_cc_age Days
+str_cc_pool Eligible
+str_cc_ready Willing
+str_cc_cash Funds
+str_cc_army Men
+str_cc_points Points
+str_cc_living No_active_restoration
+str_cc_return_note Potential_backers_only._No_troops_or_money_committed.
+str_cc_none None
+str_cc_mock Simulation
+str_cc_return_title {s1}__{s2}__Day_{reg40}__Eligible_{reg41}__Local_holders_{reg42}
+str_cc_will Intent
+str_cc_origin Home
+str_cc_bound Bound
+str_cc_return_help 55_intent_required._1_marks_home_holdings_or_oath_restrictions._Reserve_1500.
+str_cc_return_next Cycle
 str_strings_end Strings_end

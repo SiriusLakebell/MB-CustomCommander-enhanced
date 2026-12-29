@@ -185,7 +185,7 @@ load_report = [
     (store_current_day, ":day"),
     (assign, "$cc_prev", -1), (assign, "$cc_next", -1),
     (assign, reg(44), ":day"),
-] + cell("title",500,619,950) + cell("land",811,619,815,"$cc_land")
+] + cell("title",500,619,950) + cell("return",176,619,815,"$cc_return") + cell("land",811,619,815,"$cc_land")
 for i,k in enumerate(tabs):
     load_report += cell(k,170+i*207,577,850,"$cc_"+k)
 load_report += cell("situation",770,577,850,"$cc_situation") + cell("close",900,577,850,"$cc_close") + [
@@ -354,6 +354,51 @@ load_report += [
         (val_sub,":y",66),
       (try_end,),
 ] + cell("royal_note",500,214,720) + cell("back",500,152,800,"$cc_prev") + [
+    (else_try,), (eq,"$cc_tab",8),
+ ] + heads("realm fall_day age pool ready cash army points", [147,268,360,450,542,657,774,850]) + [
+    (assign,":y",492),
+    (try_for_range,":bank",commom_kingdoms_begin,commom_kingdoms_end),
+      (str_store_faction_name,s1,":bank"),
+ ] + cell("text",147,size=650) + [
+      (try_begin,), (faction_slot_eq,":bank",slot_faction_state,sfs_defeated),
+        (faction_slot_eq,":bank",410,":bank"),
+ ]
+for k,x in zip([411,413,414,415,416,417,418],[268,360,450,542,657,774,850]):
+    load_report += [(faction_get_slot,reg(40),":bank",k)] + cell("num",x,size=695)
+load_report += cell("inspect",923,size=690,button="$cc_inspect") + [
+        (faction_set_slot,":bank",420,"$cc_inspect"),
+      (else_try,),
+ ] + cell("living",450,size=700) + [
+      (try_end,), (val_sub,":y",47),
+    (try_end,),
+ ] + cell("return_note",500,174,700) + [
+    (else_try,), (eq,"$cc_tab",9),
+    (assign,":bank","$cc_country"), (faction_get_slot,":f",":bank",410),
+    (str_store_faction_name,s1,":f"), (faction_get_slot,":last",":bank",412),
+    (str_store_string,s2,"str_cc_none"),
+    (try_begin,), (gt,":last",0), (str_store_troop_name,s2,":last"), (try_end,),
+    (faction_get_slot,reg(40),":bank",413), (faction_get_slot,reg(41),":bank",414),
+    (faction_get_slot,reg(42),":bank",419),
+    (try_begin,), (eq,":bank","fac_neutral"),
+ ] + cell("mock",160,513,760) + [(try_end,)] + cell("return_title",535,513,735) + [
+    (assign,":y",415), (assign,":index",0), (store_add,":limit","$cc_offset",8),
+ ] + sum([cell(k,x,444,685) for k,x in zip(["name","will","cash","army","points","origin","bound"],[185,350,461,575,668,767,866])],[]) + [
+    (try_for_range,":t",lords_begin,lords_end),
+      (store_add,":key",1200,":t"), (faction_get_slot,reg(40),":bank",":key"), (ge,reg(40),0),
+      (val_add,":index",1), (gt,":index","$cc_offset"), (le,":index",":limit"),
+      (str_store_troop_name,s1,":t"),
+ ]
+for i,x in enumerate([1400,1600,1800,2000,2200]):
+    load_report += [(store_add,":key",x,":t"), (faction_get_slot,reg(41+i),":bank",":key")]
+load_report += cell("text",185,size=655)
+for i,x in enumerate([350,461,575,668,767,866]):
+    load_report += cell("num",x,size=685) if not i else [(assign,reg(40),reg(40+i))]+cell("num",x,size=685)
+load_report += [
+      (val_sub,":y",27),
+    (try_end,),
+ ] + cell("return_help",500,190,645) + cell("back",340,149,790,"$cc_prev") + [
+    (try_begin,), (gt,":index",8),
+ ] + cell("return_next",665,149,790,"$cc_next") + [(try_end,),
     (else_try,),
       (assign, ":who", "$cc_person"),
       (str_store_troop_name, s1, ":who"),
@@ -393,6 +438,19 @@ click_report = [(store_trigger_param_1, ":obj"), (try_begin,)]
 for i,k in enumerate(tabs):
     click_report += [(eq, ":obj", "$cc_"+k), (assign, "$cc_tab", i), (else_try,)]
 click_report += [
+    (eq, ":obj","$cc_return"), (assign,"$cc_tab",8),
+  (else_try,), (eq,"$cc_tab",8),
+    (try_for_range,":bank",commom_kingdoms_begin,commom_kingdoms_end),
+      (faction_slot_eq,":bank",slot_faction_state,sfs_defeated),
+      (faction_slot_eq,":bank",410,":bank"), (faction_slot_eq,":bank",420,":obj"),
+      (assign,"$cc_country",":bank"), (assign,"$cc_offset",0), (assign,"$cc_tab",9),
+    (try_end,),
+  (else_try,), (eq,"$cc_tab",9),
+    (try_begin,), (eq,":obj","$cc_prev"), (assign,"$cc_tab",8),
+    (else_try,), (eq,":obj","$cc_next"), (val_add,"$cc_offset",8),
+      (faction_get_slot,":n","$cc_country",414), (ge,"$cc_offset",":n"), (assign,"$cc_offset",0),
+    (try_end,),
+  (else_try,),
     (eq, ":obj", "$cc_land"), (assign, "$cc_tab", 5),
   (else_try,),
     (eq, ":obj", "$cc_situation"), (assign, "$cc_tab", 4),

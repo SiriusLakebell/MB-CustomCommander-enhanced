@@ -58719,3 +58719,5 @@ from cc_oath import oath_scripts
 scripts.extend(oath_scripts)
 from cc_royal import royal_scripts
 scripts.extend(royal_scripts)
+from cc_restoration import return_scripts
+scripts.extend(return_scripts)

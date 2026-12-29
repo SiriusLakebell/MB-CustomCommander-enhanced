@@ -192,7 +192,7 @@ def click(key):
 
 overlays = []
 show(0)
-assert len(overlays) == 7+8+12*8+1
+assert len(overlays) == 8+8+12*8+1
 click('situation')
 show(4)
 click('lords')
@@ -821,3 +821,62 @@ day+=40
 assert result('award_regular',23,0,1)
 assert result('count_grants',23)==3 and g[(1<<56)+1]==day+100
 print('Petition opening, reserved invitation, eligibility, payment cap and vacancy date passed')
+
+# 4.5A: exercise actual compiled fall hook, all six mock banks and report paging.
+slots.clear()
+fac.clear()
+for p in range(21,287):
+    party[p,7],sides[p]=-1,24
+for t in range(261,381):
+    f=23+(t-261)//20
+    realm[t]=slots[t,1206]=f
+    slots[t,2],slots[t,1207],slots[t,11]=2,90,6000
+    fac[f,11],fac[f-6,11]=f+232,f+358
+    fac[f-6,21]=2
+    slots[f+358,2]=9
+day=350
+g[global_id('cheat_mode')]=0
+run('cc_mock_fall',23)
+assert not fac[3,410]
+g[global_id('cheat_mode')]=1
+for f in range(23,29):
+    run('cc_mock_fall',f)
+    assert fac[3,410]==f and fac[3,414]==20 and fac[3,416]==90000
+    assert fac[f,21]==0 and not fac[f,410]
+assert all(realm[t]==slots[t,1206] and slots[t,11]==6000 for t in realm if 261<=t<381)
+realm[281]=23
+run('cc_fall',23,23)
+fac[23,21]=1
+for t in range(261,282):
+    realm[t]=24
+realm[261]=2
+slots[262,8]=500
+slots[263,55]=25
+slots[264,52]=7
+slots[265,10],size[515],sides[515]=515,100,24
+party[50,7]=264
+party[51,7]=265
+party[50,61]=party[51,61]=23
+day+=20
+run('cc_return_day')
+assert [fac[23,k] for k in range(410,415)]==[23,350,255,20,19]
+assert fac[23,2200+264]==1 and fac[23,418]==2 and fac[23,419]==1
+assert fac[23,417]==99 and fac[23,416]==19*4500
+assert fac[23,1200+262]==fac[23,1200+263]==-1
+assert fac[23,1000+281]==2
+g[var('tab')]=0
+show(0)
+click('return')
+show(8)
+run('click',fac[23,420])
+for offset in (0,8,16,0):
+    show(9)
+    assert g[var('offset')]==offset
+    click('next')
+show(9)
+click('prev')
+show(8)
+fac[23,21]=0
+run('cc_return_day')
+assert not fac[23,410]
+print('Fall snapshot, diaspora, wealth, oaths, six lab choices and restoration pages passed')

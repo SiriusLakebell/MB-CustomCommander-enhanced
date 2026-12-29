@@ -769,5 +769,9 @@ script_cc_noble_active = 767
 script_cc_noble_council = 768
 script_cc_noble_day = 769
 script_cc_subsidy = 770
+script_cc_fall = 771
+script_cc_return_scan = 772
+script_cc_return_day = 773
+script_cc_mock_fall = 774
 
 

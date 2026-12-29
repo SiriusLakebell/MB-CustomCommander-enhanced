@@ -3600,6 +3600,24 @@ str_cc_royal_list = 3598
 str_cc_royal_summary = 3599
 str_cc_royal_row = 3600
 str_cc_royal_note = 3601
-str_strings_end = 3602
+str_cc_return = 3602
+str_cc_fall_day = 3603
+str_cc_age = 3604
+str_cc_pool = 3605
+str_cc_ready = 3606
+str_cc_cash = 3607
+str_cc_army = 3608
+str_cc_points = 3609
+str_cc_living = 3610
+str_cc_return_note = 3611
+str_cc_none = 3612
+str_cc_mock = 3613
+str_cc_return_title = 3614
+str_cc_will = 3615
+str_cc_origin = 3616
+str_cc_bound = 3617
+str_cc_return_help = 3618
+str_cc_return_next = 3619
+str_strings_end = 3620
 
 

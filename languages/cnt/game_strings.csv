@@ -3223,3 +3223,21 @@ str_cc_royal_list|王 室 特 權 　
 str_cc_royal_summary|{s1} 　 生 效 {reg40} ／ 3 　 累 計 常 規 授 予 {reg41} 　 累 計 貴 族 補 貼 {reg42}
 str_cc_royal_row|{s1} 　 {s2} 　 到 期 日 {reg40} 　 上 次 補 貼 {reg41}
 str_cc_royal_note|- 1 為 在 位 期 間 。 補 貼 僅 統 計 王 室 向 貴 族 支 付 的 第 納 爾 ， 不 含 玩 家 減 免 。
+str_cc_return|復 國 　
+str_cc_fall_day|滅 亡 日
+str_cc_age|已 過
+str_cc_pool|可 聯 絡
+str_cc_ready|有 意
+str_cc_cash|餘 資
+str_cc_army|隨 軍
+str_cc_points|據 點 分
+str_cc_living|暫 無 復 國 議 程
+str_cc_return_note|餘 資 、 隨 軍 和 據 點 分 僅 統 計 有 意 者 ， 尚 未 動 員 。
+str_cc_none|無
+str_cc_mock|模 擬 亡 國
+str_cc_return_title|{s1} 　 末 代 君 主 {s2} 　 亡 國 {reg40} 天 　 可 聯 絡 {reg41} 人 　 有 意 攜 故 土 者 {reg42} 人
+str_cc_will|意 願
+str_cc_origin|故 土
+str_cc_bound|守 誓
+str_cc_return_help|意 願 滿 55 計 入 。 故 土 為 1 表 示 持 有 故 國 城 堡 或 城 市 ， 守 誓 為 1 僅 可 資 助 。 餘 資 已 扣 1500 。
+str_cc_return_next|下 一 頁 　

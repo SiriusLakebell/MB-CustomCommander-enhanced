@@ -16873,5 +16873,5 @@ game_menus = [
   
  ]
 
-from cc_royal import contract_menus
+from cc_restoration import contract_menus
 game_menus.extend(contract_menus)
