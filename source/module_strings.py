@@ -4602,7 +4602,7 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_returned", "Day {reg40}  {s1}  {reg41} lords  {reg42} villages granted"),
   ("cc_expedition", "Restoration expedition"),
   ("cc_field_done", "Expedition trial ended. Check the political test menu."),
-  ("cc_field_warning", "Disposable save only. Swadian rebels will attack {s2} with 240 troops. Real war and conquest. Reload afterward."),
+  ("cc_field_warning", "Disposable save only. Swadian rebels will attack {s2} with 240 or 600 troops. Real war and conquest. Reload afterward."),
   ("cc_field_locked", "Use a fresh independent save with an available Swadian claimant and castle."),
   ("cc_field_running", "In progress"),
   ("cc_field_won", "Captured"),
@@ -4613,6 +4613,8 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_field_native", "Native"),
   ("cc_field_active", "Active"),
   ("cc_field_report", "{s2}  {s3}  {s4}  {reg40}h^Last troops {reg41}, distance {reg42}, daily checks {reg43}, resets {reg47}^Siege {reg44}, assault order {reg45}, vs fort {reg46}, other combat {reg53}^Hours near siege {reg48}, last garrison {reg49}, still listed as besieger {reg54}^Last native strength {reg50}%, odds {reg51}%^Test request at hour {reg52} (0 if none). Reload after test."),
+  ("cc_field_elite", "600 elite assault"),
+  ("cc_field_capture", "{s2}  {s3}  {s4}^Capture observed at hour {reg40}, {reg59} hours since^Request hour {reg52}, order {reg45}, vs fort {reg46}, other combat {reg53}^Current owner {s5}, garrison {reg55}^Rebel villages {reg56}/{reg57}, rebels active {reg58}^Still listed as besieger {reg54}. Reload after test."),
   ("strings_end", "Strings end"),
 ## CC
 ]

@@ -54,7 +54,9 @@ module_simple_triggers.py 搜索 enemy_capital，原每日护送命令直接覆�
 
 **复测定位**。在 module_simple_triggers.py 查 `$cc_field_ratio`、`$cc_field_chance` 和 `:siege_begin_hours`。报告保留上次判定值，未进入判定时默认零。`$cc_field_near` 按小时累计该队是围城方且距离小于 3 的采样次数。module_scripts.py 的 process_hero_ai 设置围城起始时间，begin_assault_on_center 下达攻击命令。回归测试在 docs/check_politics.py 末尾搜索 engine_orders 和 escort_guard。
 
-第三轮 cc_field_launch 参数依次为目标、模式（0 原生、1 主动）。cc_field_tick 优先处理终态和纠偏，使用据点槽 64 的本轮起始小时。$cc_field_attempt 在调用 begin_assault_on_center 前写入出兵后小时，0 表示未尝试。$cc_field_assault 表示已下令或观测到强攻子状态。$cc_field_combat 只认目标，$cc_field_other 记录其他对手。报告 reg52、53 对应尝试时间和其他交战，reg54 每次打开重新比较据点槽 54 与原部队编号，仅表示编号匹配，不能证明部队仍存在。docs/check_politics.py 执行编译后的原生强攻脚本与菜单报告，模拟引擎指令，不模拟战斗结算。
+第四轮 cc_field_launch 参数依次为目标、模式（0 原生 240、1 主动 240、2 主动 600）。cc_field_tick 优先处理终态和纠偏，使用据点槽 64 的本轮起始小时。$cc_field_attempt 在调用 begin_assault_on_center 前写入出兵后小时，0 表示未尝试。$cc_field_assault 表示已下令或观测到强攻子状态。$cc_field_combat 只认目标，$cc_field_other 记录其他对手。报告 reg52、53 对应尝试时间和其他交战，reg54 每次打开重新比较据点槽 54 与原部队编号，仅表示编号匹配，不能证明部队仍存在。docs/check_politics.py 执行编译后的原生强攻脚本与菜单报告，模拟引擎指令，不模拟战斗结算。
+
+state 2 的 cc_field_capture 报告每次打开实时读取 s5 当前阵营名、reg55 城堡本体人数、reg56/57 乱军控制村数与当前附属村总数（村庄槽 120）、reg58 乱军是否活跃、reg59 距首次观测攻克的小时数。不会改写归属或重启 tick。回归由测试替身改变归属，覆盖失而复得的原守方和次日存续。
 
 ## 复国模拟入口
 

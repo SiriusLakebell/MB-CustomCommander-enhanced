@@ -3659,6 +3659,8 @@ str_cc_field_gone = 3657
 str_cc_field_native = 3658
 str_cc_field_active = 3659
 str_cc_field_report = 3660
-str_strings_end = 3661
+str_cc_field_elite = 3661
+str_cc_field_capture = 3662
+str_strings_end = 3663
 
 

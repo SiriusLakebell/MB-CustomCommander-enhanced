@@ -3271,7 +3271,7 @@ str_cc_plan4|攜 地 條 件 已 滿 足 ， 待 建 政
 str_cc_returned|第 {reg40} 天 復 國 　 {s1} 　 隨 行 領 主 {reg41} 人 　 新 封 村 莊 {reg42} 座
 str_cc_expedition|復 國 遠 征 軍
 str_cc_field_done|遠 征 測 試 結 束 ， 請 在 政 治 機 制 測 試 中 查 看 結 果 。
-str_cc_field_warning|僅 限 一 次 性 測 試 檔 ！^斯 瓦 迪 亞 亂 軍 將 率 240 人 進 攻 {s2} 。^將 真 實 開 戰 ， 可 能 改 變 領 地 歸 屬 。 測 試 結 束 後 請 讀 回 原 檔 。
+str_cc_field_warning|僅 限 一 次 性 測 試 檔 ！^斯 瓦 迪 亞 亂 軍 將 率 240 或 600 人 進 攻 {s2} 。^將 真 實 開 戰 ， 可 能 改 變 領 地 歸 屬 。 測 試 結 束 後 請 讀 回 原 檔 。
 str_cc_field_locked|請 用 未 效 忠 的 新 測 試 檔 ， 確 保 斯 瓦 迪 亞 宣 稱 者 空 閒 且 有 未 被 圍 攻 的 城 堡 。
 str_cc_field_running|遠 征 中
 str_cc_field_won|已 攻 克
@@ -3280,5 +3280,7 @@ str_cc_field_changed|目 標 易 主
 str_cc_field_timeout|七 天 超 時
 str_cc_field_gone|陣 營 被 清 除
 str_cc_field_report|{s2} 　 {s3} 　 {s4} 　 {reg40} 小 時^最 後 兵 力 {reg41} ， 距 離 {reg42} ， 每 日 檢 查 {reg43} 次 ， 糾 偏 {reg47} 次^曾 圍 城 {reg44} ， 強 攻 令 {reg45} ， 對 城 交 戰 {reg46} ， 其 他 交 戰 {reg53}^城 下 累 計 {reg48} 小 時 ， 最 後 駐 軍 {reg49} ， 目 前 仍 列 為 圍 城 方 {reg54}^上 次 原 生 判 定 戰 力 比 {reg50} % ， 強 攻 機 率 {reg51} %^主 動 嘗 試 在 出 兵 後 第 {reg52} 小 時 （ 0 為 未 嘗 試 ） 。 請 讀 回 原 檔 。
+str_cc_field_elite|600 精 銳 強 攻
+str_cc_field_capture|{s2} 　 {s3} 　 {s4}^出 兵 後 第 {reg40} 小 時 確 認 攻 克 ， 距 今 {reg59} 小 時^主 動 嘗 試 第 {reg52} 小 時 ， 強 攻 令 {reg45} ， 對 城 交 戰 {reg46} ， 其 他 交 戰 {reg53}^目 前 歸 屬 {s5} ， 駐 軍 {reg55} 人^亂 軍 控 制 附 屬 村 莊 {reg56} / {reg57} ， 亂 軍 陣 營 活 躍 {reg58}^目 前 仍 列 為 圍 城 方 {reg54} 。 測 試 後 請 讀 回 原 檔 。
 str_cc_field_native|原 生 攻 城
 str_cc_field_active|主 動 強 攻

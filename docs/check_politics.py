@@ -133,7 +133,9 @@ def run(name,*args):
                 g[1<<56]=600
                 sides[600]=3
                 size[600]=0
-            elif op in (1610,1612): size[x]+=z if op==1610 else 1
+            elif op in (1610,1612):
+                size[x]+=z if op==1610 else 1
+                if name=='cc_field_launch' and op==1610: field_roster.append((y,z))
             elif op in (1103,1106,1603,1669): pass
             elif op == 985: saves.append(day)
             elif op == 1030: stops.append(day)
@@ -1146,6 +1148,7 @@ def field(key):
     return g[global_id('cc_field_'+key)]
 
 engine_orders={}
+field_roster=[]
 for outcome in range(2,7):
     clock_hours,opponent=100,-1
     prepare_return()
@@ -1225,7 +1228,10 @@ print('Capital escort excluded only during the active expedition; other lords un
 
 # Exercise the actual native script, including hero selection and order emission.
 scripts['begin_assault_on_center']=parse(lines[lines.index('begin_assault_on_center -1')+1])
-for mode in (0,1):
+for mode in (0,1,2):
+    active=int(mode!=0)
+    per_type=300 if mode==2 else 120
+    field_roster.clear()
     prepare_return()
     fac[23,21]=0
     slots[381,8]=-1
@@ -1237,8 +1243,12 @@ for mode in (0,1):
     g[global_id('cheat_mode')]=1
     attack_orders=[]
     clock_hours,opponent=100,-1
+    for invalid in (-1,3):
+        run('cc_field_launch',51,invalid)
+        assert not field('state') and not return_wars
     run('cc_field_launch',51,mode)
-    run('cc_field_launch',51,1-mode)
+    run('cc_field_launch',51,(mode+1)%3)
+    assert field_roster==[(62,per_type),(58,per_type)] and field("size")==1+2*per_type
     assert field('mode')==mode and field('state')==1
     party[51,54],party[51,64]=600,104
     distances[600,51]=2
@@ -1260,18 +1270,18 @@ for mode in (0,1):
     assert not attack_orders and not field('attempt')
     clock_hours=154
     run('cc_field_tick')
-    assert field('attempt')==54*mode and field('assault')==mode
-    assert attack_orders==[(600,51)]*mode and not field('combat')
+    assert field('attempt')==54*active and field('assault')==active
+    assert attack_orders==[(600,51)]*active and not field('combat')
     if mode: assert engine_orders[600]==4 and party[600,8]==1
     party[600,8]=0
     g[global_id('cc_field_assault')]=0  # request alone blocks a second attempt
     clock_hours+=1
     run('cc_field_tick')
-    assert attack_orders==[(600,51)]*mode
+    assert attack_orders==[(600,51)]*active
     g[global_id('cc_field_attempt')]=0
     g[global_id('cc_field_assault')]=1  # native order already issued
     run('cc_field_tick')
-    assert attack_orders==[(600,51)]*mode and not field('attempt')
+    assert attack_orders==[(600,51)]*active and not field('attempt')
     g[global_id('cc_field_assault')]=0
     clock_hours=268
     run('cc_field_tick')
@@ -1281,7 +1291,7 @@ print('Native control and one-shot assault, preparation, siege restart, relief b
 menus=Path('menus.txt').read_bytes().decode('latin1').splitlines()
 idx=next(i for i,row in enumerate(menus) if row.startswith('menu_cc_field '))
 scripts['field_report']=parse(menus[idx].split(None,4)[4])
-for mode,option in enumerate(('go','force')):
+for mode,option in enumerate(('go','force','elite')):
     action=menus[idx+1].split('mno_cc_field_'+option+' ')[1].split('Launch_',1)[1].split(None,1)[1].split(' .')[0]
     assert parse(action)[0][0]==(1,[(13<<56)+names.index('cc_field_launch'),global_id('cc_field_preview'),mode])
 for besieger,expected in ((600,1),(-1,0),(601,0)):
@@ -1289,4 +1299,30 @@ for besieger,expected in ((600,1),(-1,0),(601,0)):
     run('field_report')
     assert g[(1<<56)+54]==expected and field('state')==5
     assert party[51,54]==besieger
-print('Both menu actions and read-only live siege status after timeout passed')
+print('All three menu actions and read-only live siege status after timeout passed')
+
+# Simulate the engine handing over the castle. Reopening the report must be read-only.
+g[global_id('cc_field_state')]=1
+clock_hours=160
+sides[51]=sides[124]=17
+party[124,120]=party[125,120]=51
+party[126,120]=52
+sides[126]=17
+size[51]=82
+run('cc_field_tick')
+assert field('state')==2 and field('hours')==60
+def capture_snapshot():
+    run('field_report')
+    return tuple(g[(1<<56)+i] for i in range(55,60))
+assert capture_snapshot()==(82,1,2,1,0)
+clock_hours+=24
+sides[125]=17
+size[51]=77
+run('cc_field_tick')
+assert capture_snapshot()==(77,2,2,1,24)
+clock_hours+=1
+sides[51]=sides[124]=sides[125]=23
+fac[17,21]=1
+assert capture_snapshot()==(77,0,2,0,25)
+assert field('state')==2 and field('hours')==60 and sides[51]==23
+print('Elite roster, captured garrison, bound villages, next-day survival and recapture report passed')
