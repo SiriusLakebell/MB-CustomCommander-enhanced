@@ -829,3 +829,30 @@ mno_cc_notes_reb6|{s3}
 mno_cc_aid_town|出 资 建 设 本 地 设 施
 mno_cc_aid_village|出 资 建 设 本 村 设 施
 mno_cc_aid_pay|确 认 代 建　支 付 {reg5} 第 纳 尔
+mno_cc_aid_give|捐 助 村 庄
+menu_cc_aid_relief|捐 助 {s0}^持 有 {reg1}    好 感 {reg2}    繁 荣 {reg3}^冷 却 还 剩 {reg4} 小 时    恢 复 约 需 {reg5} 小 时^每 村 14 天 一 次    仅 被 洗 劫 的 村 庄 可 加 速 恢 复
+mno_cc_aid_leave|返 回 村 庄
+mno_cc_aid_tier1|1000 第 纳 尔    好 感 +2    繁 荣 +1    最 多 提 早 1 天
+menu_cc_aid_tier1|{s0}    捐 助 {reg6} 第 纳 尔    持 有 {reg1}^好 感 {reg2} +{reg7}    繁 荣 {reg3} +{reg8}^恢 复 约 需 {reg5} 小 时    本 次 缩 短 {reg9} 小 时^冷 却 还 剩 {reg4} 小 时    捐 助 后 本 村 冷 却 14 天
+mno_cc_aid_confirm1|确 认 捐 助
+mno_cc_aid_wait1|本 村 仍 在 冷 却    返 回
+mno_cc_aid_short1|第 纳 尔 不 足    返 回
+mno_cc_aid_cancel1|取 消
+mno_cc_aid_tier2|3000 第 纳 尔    好 感 +6    繁 荣 +3    最 多 提 早 2 天
+menu_cc_aid_tier2|{s0}    捐 助 {reg6} 第 纳 尔    持 有 {reg1}^好 感 {reg2} +{reg7}    繁 荣 {reg3} +{reg8}^恢 复 约 需 {reg5} 小 时    本 次 缩 短 {reg9} 小 时^冷 却 还 剩 {reg4} 小 时    捐 助 后 本 村 冷 却 14 天
+mno_cc_aid_confirm2|确 认 捐 助
+mno_cc_aid_wait2|本 村 仍 在 冷 却    返 回
+mno_cc_aid_short2|第 纳 尔 不 足    返 回
+mno_cc_aid_cancel2|取 消
+mno_cc_aid_tier3|5000 第 纳 尔    好 感 +10    繁 荣 +5    最 多 提 早 3 天
+menu_cc_aid_tier3|{s0}    捐 助 {reg6} 第 纳 尔    持 有 {reg1}^好 感 {reg2} +{reg7}    繁 荣 {reg3} +{reg8}^恢 复 约 需 {reg5} 小 时    本 次 缩 短 {reg9} 小 时^冷 却 还 剩 {reg4} 小 时    捐 助 后 本 村 冷 却 14 天
+mno_cc_aid_confirm3|确 认 捐 助
+mno_cc_aid_wait3|本 村 仍 在 冷 却    返 回
+mno_cc_aid_short3|第 纳 尔 不 足    返 回
+mno_cc_aid_cancel3|取 消
+mno_cc_aid_tier4|10000 第 纳 尔    好 感 +16    繁 荣 +10    最 多 提 早 5 天
+menu_cc_aid_tier4|{s0}    捐 助 {reg6} 第 纳 尔    持 有 {reg1}^好 感 {reg2} +{reg7}    繁 荣 {reg3} +{reg8}^恢 复 约 需 {reg5} 小 时    本 次 缩 短 {reg9} 小 时^冷 却 还 剩 {reg4} 小 时    捐 助 后 本 村 冷 却 14 天
+mno_cc_aid_confirm4|确 认 捐 助
+mno_cc_aid_wait4|本 村 仍 在 冷 却    返 回
+mno_cc_aid_short4|第 纳 尔 不 足    返 回
+mno_cc_aid_cancel4|取 消

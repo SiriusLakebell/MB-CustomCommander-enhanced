@@ -23921,31 +23921,7 @@ scripts = [
            (try_end),
          (else_try),
            (party_slot_eq, ":village_no", slot_village_state, svs_looted), #village is looted
-           (party_get_slot, ":recover_progress", ":village_no", slot_village_recover_progress),
-           (val_add, ":recover_progress", 1),
-           (party_set_slot, ":village_no", slot_village_recover_progress, ":recover_progress"), #village looted
-           (try_begin),
-             (ge, ":recover_progress", 10),
-             (party_slot_eq, ":village_no", slot_village_smoke_added, 1),
-             (party_clear_particle_systems, ":village_no"),
-             (party_add_particle_system, ":village_no", "psys_map_village_looted_smoke"),
-             (party_set_slot, ":village_no", slot_village_smoke_added, 2),
-           (try_end),
-           (try_begin),
-             (gt, ":recover_progress", 50),
-             (party_slot_eq, ":village_no", slot_village_smoke_added, 2),
-             (party_clear_particle_systems, ":village_no"),
-             (party_set_slot, ":village_no", slot_village_smoke_added, 3),
-            (party_set_icon, ":village_no", ":deserted_village_icon"), ##CABA FIX 
-           (try_end),
-           (try_begin),
-             (gt, ":recover_progress", 100),
-             (call_script, "script_village_set_state",  ":village_no", 0),#village back to normal
-             (party_set_slot, ":village_no", slot_village_recover_progress, 0),
-             (party_clear_particle_systems, ":village_no"),
-             (party_set_slot, ":village_no", slot_village_smoke_added, 0),
-            (party_set_icon, ":village_no", ":normal_village_icon"), ##CABA FIX 
-           (try_end),
+           (call_script, "script_cc_aid_recover", ":village_no", 1, ":normal_village_icon", ":deserted_village_icon"),
          (try_end),
        (try_end),
   ]),

@@ -846,5 +846,7 @@ script_cc_notes_scan = 844
 script_cc_aid_allowed = 845
 script_cc_aid_build = 846
 script_cc_aid_finish = 847
+script_cc_aid_recover = 848
+script_cc_aid_donate = 849
 
 

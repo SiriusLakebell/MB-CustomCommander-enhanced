@@ -99,3 +99,95 @@ def install_aid(menus):
           call("build",C,I,reg5,reg(58)),
           (try_begin,),(eq,reg0,1),(display_message,"str_cc_aid_started"),go("center_manage"),
           (else_try,),(display_message,"str_cc_aid_changed"),(jump_to_menu,"$g_next_menu"),(try_end,)]))
+    village=index["village"][5]
+    pos=next(i for i,o in enumerate(village) if o[0]=="cc_aid_village")
+    village.insert(pos+1,("cc_aid_give",[], "Donate to the village",[go("cc_aid_relief")]))
+    menus.extend(relief_menus)
+
+# Price, relation, prosperity, days off a 2-hour recovery clock.
+TIERS=[(1000,2,1,1),(3000,6,3,2),(5000,10,5,3),(10000,16,10,5)]
+quote=[(assign,":price",0)]
+for n,(price,rel,pros,days) in enumerate(TIERS,1):
+    quote += [(try_begin,),(eq,":tier",n),(assign,":price",price),
+              (assign,":rel",rel),(assign,":pros",pros),(assign,":ticks",days*12),(try_end,)]
+
+aid_scripts += [
+ ("cc_aid_recover",[
+    arg(":village_no",1),arg(":advance",2),arg(":normal_village_icon",3),arg(":deserted_village_icon",4),
+    (party_get_slot, ":recover_progress", ":village_no", slot_village_recover_progress),
+    (val_add, ":recover_progress", ":advance"),
+    (party_set_slot, ":village_no", slot_village_recover_progress, ":recover_progress"), #village looted
+    (try_begin),
+      (ge, ":recover_progress", 10),
+      (party_slot_eq, ":village_no", slot_village_smoke_added, 1),
+      (party_clear_particle_systems, ":village_no"),
+      (party_add_particle_system, ":village_no", "psys_map_village_looted_smoke"),
+      (party_set_slot, ":village_no", slot_village_smoke_added, 2),
+    (try_end),
+    (try_begin),
+      (gt, ":recover_progress", 50),
+      (party_slot_eq, ":village_no", slot_village_smoke_added, 2),
+      (party_clear_particle_systems, ":village_no"),
+      (party_set_slot, ":village_no", slot_village_smoke_added, 3),
+     (party_set_icon, ":village_no", ":deserted_village_icon"), ##CABA FIX
+    (try_end),
+    (try_begin),
+      (gt, ":recover_progress", 100),
+      (call_script, "script_village_set_state",  ":village_no", 0),#village back to normal
+      (party_set_slot, ":village_no", slot_village_recover_progress, 0),
+      (party_clear_particle_systems, ":village_no"),
+      (party_set_slot, ":village_no", slot_village_smoke_added, 0),
+     (party_set_icon, ":village_no", ":normal_village_icon"), ##CABA FIX
+    (try_end),
+ ]),
+ ("cc_aid_donate",[
+    arg(":v",1),arg(":tier",2),(assign,reg0,0),
+    (try_begin,),
+      (is_between,":v",villages_begin,villages_end),(eq,":v",C),(eq,":v","$current_town"),
+    ]+quote+[
+      (gt,":price",0),(store_troop_gold,":cash",P),(ge,":cash",":price"),
+      (store_current_hours,":now"),(party_get_slot,":until",":v",COOLDOWN),(ge,":now",":until"),
+      (troop_remove_gold,P,":price"),(val_add,":now",336),(party_set_slot,":v",COOLDOWN,":now"),
+      (call_script,"script_change_player_relation_with_center",":v",":rel"),
+      (call_script,"script_change_center_prosperity",":v",":pros"),
+      (try_begin,),(party_slot_eq,":v",slot_village_state,svs_looted),
+        (party_get_current_terrain,":terrain",":v"),
+        (try_begin,),(this_or_next|eq,":terrain",rt_snow),(eq,":terrain",rt_snow_forest),
+          (assign,":normal","icon_village_snow_a"),(assign,":deserted","icon_village_snow_deserted_a"),
+        (else_try,),(this_or_next|eq,":terrain",rt_desert),(eq,":terrain",rt_desert_forest),
+          (assign,":normal","icon_village_c"),(assign,":deserted","icon_village_deserted_c"),
+        (else_try,),(assign,":normal","icon_village_a"),(assign,":deserted","icon_village_deserted_a"),
+        (try_end,),
+        call("recover",":v",":ticks",":normal",":deserted"),
+      (try_end,),
+      (assign,reg0,1),
+    (try_end,),
+ ]),
+]
+
+summary=[
+ (str_store_party_name,s0,C),(store_troop_gold,reg1,P),
+ (party_get_slot,reg2,C,slot_center_player_relation),(party_get_slot,reg3,C,slot_town_prosperity),
+ (party_get_slot,reg4,C,COOLDOWN),(store_current_hours,":now"),(val_sub,reg4,":now"),(val_max,reg4,0),
+ (assign,reg5,0),(try_begin,),(party_slot_eq,C,slot_village_state,svs_looted),
+   (party_get_slot,":done",C,slot_village_recover_progress),(store_sub,reg5,101,":done"),(val_mul,reg5,2),
+ (try_end,),
+]
+choices=[]
+relief_menus=[("cc_aid_relief",0,
+ "Relief for {s0}^Funds {reg1}   Relation {reg2}   Prosperity {reg3}^Cooldown {reg4} h   Recovery about {reg5} h^Every 14 days per village. Only looted villages recover faster.",
+ "none",summary,choices)]
+for n,(price,rel,pros,days) in enumerate(TIERS,1):
+    key="cc_aid_tier%d"%n
+    choices.append((key,[],"%d denars   Relation +%d   Prosperity +%d   Recovery up to %d days faster"%(price,rel,pros,days),[go(key)]))
+    relief_menus.append((key,0,
+      "{s0}   Donate {reg6} denars   Funds {reg1}^Relation {reg2} +{reg7}   Prosperity {reg3} +{reg8}^Recovery about {reg5} h left   Reduce by {reg9} h^Cooldown remaining {reg4} h. Payment starts a 14-day cooldown.",
+      "none",summary+[
+       (assign,reg6,price),(store_sub,reg7,99,reg2),(val_min,reg7,rel),
+       (store_sub,reg8,99,reg3),(val_min,reg8,pros),(assign,reg9,days*24),(val_min,reg9,reg5)],
+      [("cc_aid_confirm%d"%n,[(eq,reg4,0),(ge,reg1,price)],"Confirm donation",[
+        call("donate",C,n),(try_begin,),(eq,reg0,0),(display_message,"str_cc_aid_changed"),(try_end,),go("cc_aid_relief")]),
+       ("cc_aid_wait%d"%n,[(gt,reg4,0)],"Still on cooldown. Go back.",[go("cc_aid_relief")]),
+       ("cc_aid_short%d"%n,[(eq,reg4,0),(lt,reg1,price)],"Insufficient funds. Go back.",[go("cc_aid_relief")]),
+       ("cc_aid_cancel%d"%n,[(eq,reg4,0),(ge,reg1,price)],"Cancel",[go("cc_aid_relief")])]))
+choices.append(("cc_aid_leave",[],"Return to the village",[go("village")]))

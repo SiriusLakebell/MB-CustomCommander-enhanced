@@ -170,3 +170,7 @@ cc_notes.py 的 cc_notes_scan 以 0 统计、1 应用、2 恢复。用 troop_set
 ## 5.3A 代建
 
 cc_aid.py 复用 center_manage 和 center_improve，确认时重算价格。原建筑槽 129–133 不变。中心槽 486–490 各存（原领主 ID 加一）乘 10 加奖励，491–495 保存对应完工编码。原完工触发器调用 cc_aid_finish，核对编码并清除凭据。
+
+## 5.3B 捐助与恢复
+
+cc_aid.py 的 TIERS 生成菜单和支付参数。cc_aid_donate 复核当前村庄、档位、余额和村庄槽 496 的下次可捐小时。process_village_raids 每两小时调用 cc_aid_recover 推进 1 格。捐助仅对已洗劫村庄追加天数乘 12 格。进度 10、51、101 依次换烟、清烟改荒村图标、恢复村庄并清零。

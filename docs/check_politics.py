@@ -36,6 +36,9 @@ distances = defaultdict(lambda:99)
 return_wars, return_messages = [], []
 
 def run(name,*args):
+    if name=='village_set_state':
+        party[args[0],35]=args[1]
+        return
     if name in ('get_improvement_details','get_max_skill_of_player_party'):
         g[1<<56]=10000 if name=='get_improvement_details' else 4
         return
@@ -168,7 +171,8 @@ def run(name,*args):
                 if op==1544: boxes[x,y][1]=z
                 if op==1534: boxes[x,y][2]=z
             elif op==1528: slots[x,9999]+=y
-            elif op==1677: pass
+            elif op==1676: party[x,9997]=y
+            elif op in (1677,1678,1679): pass
             elif op == 1529: slots[x,9999]-=y
             elif op in (1095,1097): note_flags[op,x]=y
             elif op == 1290: pass
@@ -206,7 +210,7 @@ def run(name,*args):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {1540:lambda:2,1541:lambda:boxes[y,z][0],1542:lambda:boxes[y,z][1],1537:lambda:boxes[y,z][2],
+                v = {1608:lambda:0,1540:lambda:2,1541:lambda:boxes[y,z][0],1542:lambda:boxes[y,z][1],1537:lambda:boxes[y,z][2],
                      1651:lambda:len(prisoners[y]),1656:lambda:prisoners[y][z][0],1657:lambda:prisoners[y][z][1],
                      2149:lambda:slots[y,9999],2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:relations.get((y,z),0), 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
@@ -2479,3 +2483,36 @@ party[124,35]=0
 slots[0,9999]=7999
 assert not fund(124,130)
 print('Sponsorship: realm, oath, siege, cost, parallel construction and one-time completion passed')
+
+def donate(v,tier):
+    run('cc_aid_donate',v,tier)
+    return g[1<<56]
+for tier,(price,r,p,ticks) in enumerate([(1000,2,1,12),(3000,6,3,24),(5000,10,5,36),(10000,16,10,60)],1):
+    project(124)
+    sides[124]=24
+    g[global_id('player_has_homage')]=0
+    party[124,35],party[124,38]=2,1
+    assert donate(124,tier)
+    assert slots[0,9999]==30000-price and party[124,26]==r and party[124,50]==p
+    assert party[124,37]==ticks and party[124,38]==(3 if ticks>=51 else 2)
+    assert party[124,496]==clock_hours+336
+    clock_hours+=335
+    assert not donate(124,tier) and not donate(125,1)
+    g[global_id('current_town')]=g[global_id('g_encountered_party')]=125
+    assert donate(125,1) and not party[125,37]
+    clock_hours+=1
+    g[global_id('current_town')]=g[global_id('g_encountered_party')]=124
+    assert donate(124,tier) and slots[0,9999]==29000-price*2
+project(124)
+assert not donate(124,0) and not donate(124,5)
+slots[0,9999]=999
+assert not donate(124,1) and slots[0,9999]==999 and not party[124,496]
+for start in (88,89,100):
+    project(124)
+    party[124,35],party[124,37],party[124,38]=2,start,3
+    assert donate(124,1)
+    if start==88:
+        assert party[124,37]==100 and party[124,35]==2
+        run('cc_aid_recover',124,1,10,11)
+    assert not any(party[124,i] for i in (35,37,38)) and party[124,9997]
+print('Village aid: hostile, tiers, affordability, local cooldown and immediate recovery passed')
