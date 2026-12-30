@@ -3312,3 +3312,13 @@ str_cc_budget_state4|至 少 一 种 编 制 达 到 150 % 战 力 门 槛 。
 str_cc_field_pending|{s2} 　 {s3} 　 {reg40} 小 时 ， 乱 军 已 占 领 。 交 接 状 态 {reg55}^1 身 份 或 阵 营 冲 突 ， 2 主 帅 被 俘 ， 3 原 部 队 失 联^4 尚 在 交 战 ， 5 今 日 已 建 政 。^出 兵 满 168 小 时 停 止 测 试 。
 str_cc_field_native|原 生 攻 城
 str_cc_field_active|主 动 强 攻
+str_cc_ledger|旧 臣 周 账
+str_cc_wallet|现 款
+str_cc_income|收 入
+str_cc_wages|军 饷
+str_cc_recruiting|补 员
+str_cc_net|净 变
+str_cc_promise|可 捐
+str_cc_settled|结 算 日
+str_cc_ledger_help|现 款 和 可 捐 实 时 读 取 。 其 余 为 上 期 ， 净 变 含 其 他 收 支 ， 结 算 日 0 表 示 尚 未 周 结 。
+str_cc_muster_plan|建 议 {reg30} % 档 ， 雇 佣 兵 {reg31} % ， {reg32} 人 ， 费 用 {reg33} ， 缺 {reg34} ， 战 力 比 {reg36} %

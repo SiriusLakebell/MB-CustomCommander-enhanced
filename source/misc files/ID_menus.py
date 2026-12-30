@@ -243,3 +243,4 @@ menu_cc_court = 241
 menu_cc_mock = 242
 menu_cc_field = 243
 menu_cc_handover = 244
+menu_cc_muster = 245

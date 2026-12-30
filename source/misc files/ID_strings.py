@@ -3689,6 +3689,16 @@ str_cc_budget_state1 = 3687
 str_cc_budget_state2 = 3688
 str_cc_budget_state3 = 3689
 str_cc_budget_state4 = 3690
-str_strings_end = 3691
+str_cc_ledger = 3691
+str_cc_wallet = 3692
+str_cc_income = 3693
+str_cc_wages = 3694
+str_cc_recruiting = 3695
+str_cc_net = 3696
+str_cc_promise = 3697
+str_cc_settled = 3698
+str_cc_ledger_help = 3699
+str_cc_muster_plan = 3700
+str_strings_end = 3701
 
 

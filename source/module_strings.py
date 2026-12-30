@@ -4643,6 +4643,16 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_budget_state2", "No available target."),
   ("cc_budget_state3", "Neither force reaches 150%."),
   ("cc_budget_state4", "At least one force reaches 150%."),
+  ("cc_ledger", "Finances"),
+  ("cc_wallet", "Wealth"),
+  ("cc_income", "Income"),
+  ("cc_wages", "Wages"),
+  ("cc_recruiting", "Hiring"),
+  ("cc_net", "Change"),
+  ("cc_promise", "Pledge"),
+  ("cc_settled", "Day"),
+  ("cc_ledger_help", "Cash and pledges are live. Last settlement includes other transfers. Day zero means pending."),
+  ("cc_muster_plan", "Gate {reg30}% / Mercenaries {reg31}% / {reg32} men / Cost {reg33} / Short {reg34} / Strength {reg36}%"),
   ("strings_end", "Strings end"),
 ## CC
 ]

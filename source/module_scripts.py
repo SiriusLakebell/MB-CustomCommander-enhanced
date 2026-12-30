@@ -983,6 +983,7 @@ scripts = [
           (assign, ":initial_wealth", 20000),
         (try_end),
         (troop_set_slot, ":troop_id", slot_troop_wealth, ":initial_wealth"),
+        (troop_set_slot, ":troop_id", 1620, ":initial_wealth"), # before initial recruitment
       (try_end),
 
       (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),#add town garrisons
@@ -22741,6 +22742,7 @@ scripts = [
       
       (store_sub, ":rents", ":cur_wealth", ":before_rents"),
       (call_script, "script_cc_subsidy", ":troop_no", ":rents"),
+      (assign, ":cc_aid", reg0),
       (val_add, ":cur_wealth", reg0),
       # normal income
       (call_script, "script_get_lord_weekly_income", ":troop_no"),
@@ -22768,6 +22770,9 @@ scripts = [
       
       (val_max, ":cur_wealth", 0),
       (troop_set_slot, ":troop_no", slot_troop_wealth, ":cur_wealth"),
+      (val_add, ":weekly_income", ":rents"),
+      (val_add, ":weekly_income", ":cc_aid"),
+      (call_script, "script_cc_week_close", ":troop_no", ":weekly_income", ":cur_weekly_wage"),
   ]),
   
   ## CC
@@ -23045,6 +23050,9 @@ scripts = [
             (assign, ":reinforcement_cost", reg0),
             (gt, ":hiring_budget", ":reinforcement_cost"),
             (val_sub, ":cur_wealth", ":reinforcement_cost"),
+            (troop_get_slot, ":hired", ":troop_no", 1621),
+            (val_add, ":hired", ":reinforcement_cost"),
+            (troop_set_slot, ":troop_no", 1621, ":hired"),
             (troop_set_slot, ":troop_no", slot_troop_wealth, ":cur_wealth"),
             (call_script, "script_party_add_party_companions", ":party_no", "p_temp_party"),
           (try_end),

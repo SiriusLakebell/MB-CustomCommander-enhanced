@@ -795,5 +795,18 @@ script_cc_budget_pack = 793
 script_cc_budget_target = 794
 script_cc_budget_compare = 795
 script_cc_budget = 796
+script_cc_week_close = 797
+script_cc_pledge = 798
+script_cc_offer = 799
+script_cc_defense = 800
+script_cc_patron = 801
+script_cc_muster_pack = 802
+script_cc_muster_fill = 803
+script_cc_muster_plan = 804
+script_cc_muster_council = 805
+script_cc_muster_quote = 806
+script_cc_prorate = 807
+script_cc_muster_pay = 808
+script_cc_prepaid = 809
 
 

@@ -404,7 +404,9 @@ for mode,labels,fields,xs,note,toggle in [
   (0,"name will cash army points origin bound",[1200,1400,1600,1800,2000,2200],
    [185,350,461,575,668,767,866],"return_help","ballots"),
   (1,"name old_rating new_rating vote signed_role bound",[2800,3000,2400,2600,2200],
-   [185,372,498,630,757,866],"vote_help","resources")]:
+   [185,372,498,630,757,866],"vote_help","ledger"),
+  (8,"name wallet income wages recruiting net promise settled",[11,1622,1623,1624,1625,0,1626],
+   [160,310,405,495,585,675,765,855],"ledger_help","resources")]:
     load_report += [(try_begin,), (eq,"$cc_votes",mode)]
     load_report += sum([cell(k,x,421,695) for k,x in zip(labels.split(),xs)],[]) + [
       (try_for_range,":t",lords_begin,lords_end),
@@ -413,7 +415,13 @@ for mode,labels,fields,xs,note,toggle in [
         (str_store_troop_name,s1,":t"),
     ] + cell("text",185,size=655)
     for field,x in zip(fields,xs[1:]):
-        load_report += [(store_add,":key",field,":t"), (faction_get_slot,reg(40),":bank",":key")]
+        if mode==8:
+            if field:
+                load_report += [(troop_get_slot,reg(40),":t",field)]
+            else:
+                load_report += [(call_script,"script_cc_pledge",":bank",":t"),(assign,reg(40),reg0)]
+        else:
+            load_report += [(store_add,":key",field,":t"), (faction_get_slot,reg(40),":bank",":key")]
         if field in (2400,2600):
             label="str_cc_ballot0" if field==2400 else "str_cc_signed0"
             load_report += [(store_add,":label",label,reg(40)),(str_store_string,s1,":label")] + cell("text",x,size=680)
@@ -423,7 +431,7 @@ for mode,labels,fields,xs,note,toggle in [
     load_report += cell(toggle,480,142,765,"$cc_toggle") + [(try_end,)]
 # Modes 0/1 are the roster and council. 2..4 and 5..7 compare three gifts without/with aid.
 load_report += [
-    (try_begin,), (ge,"$cc_votes",2),
+    (try_begin,), (is_between,"$cc_votes",2,8),
       (store_sub,":gift","$cc_votes",2),(val_mod,":gift",3),
       (try_begin,), (eq,":gift",1),(assign,":gift",2000),
       (else_try,), (eq,":gift",2),(assign,":gift",5000),(try_end,),
@@ -450,7 +458,11 @@ for x,k,a,b in [(176,"kind","home","mix"),(361,"price",50,54),(510,"men",51,55),
             load_report += cell("budget_"+row,x,y,715)
 load_report += [
       (store_add,":label","str_cc_budget_state0",reg58),(str_store_string,s1,":label"),
- ] + cell("text",500,216,710) + cell("budget_note",500,184,640) + cell("budget_gift",125,142,720,"$cc_choose") + cell("resources",480,142,765,"$cc_toggle") + cell("budget_switch",665,142,720,"$cc_next") + [
+ ] + cell("text",500,222,650) + [
+      (faction_get_slot,":realm",":bank",410),
+      (try_begin,), (gt,reg45,0),
+        (call_script,"script_cc_muster_plan",":realm",reg48,reg44),
+ ] + cell("muster_plan",500,199,680) + [(try_end,)] + cell("budget_note",500,176,600) + cell("budget_gift",125,142,720,"$cc_choose") + cell("resources",480,142,765,"$cc_toggle") + cell("budget_switch",665,142,720,"$cc_next") + [
     (else_try,),
  ] + cell("budget_open",125,142,735,"$cc_choose") + [(try_end,)] + cell("budget_back",285,142,765,"$cc_prev") + [
     (try_begin,), (gt,":index",8),
@@ -513,13 +525,14 @@ click_report += [
   (else_try,), (eq,"$cc_tab",9),
     (try_begin,), (eq,":obj","$cc_prev"), (assign,"$cc_tab",8),
     (else_try,), (eq,":obj","$cc_choose"),
-      (try_begin,), (lt,"$cc_votes",2), (assign,"$cc_votes",2),
+      (try_begin,), (this_or_next|eq,"$cc_votes",8),(lt,"$cc_votes",2), (assign,"$cc_votes",2),
       (else_try,), (this_or_next|eq,"$cc_votes",4), (eq,"$cc_votes",7), (val_sub,"$cc_votes",2),
       (else_try,), (val_add,"$cc_votes",1), (try_end,),
     (else_try,), (eq,":obj","$cc_toggle"),
       (try_begin,), (eq,"$cc_votes",0),(assign,"$cc_votes",1),
+      (else_try,), (eq,"$cc_votes",1),(assign,"$cc_votes",8),
       (else_try,), (assign,"$cc_votes",0),(try_end,),
-    (else_try,), (ge,"$cc_votes",2), (eq,":obj","$cc_next"),
+    (else_try,), (is_between,"$cc_votes",2,8), (eq,":obj","$cc_next"),
       (try_begin,), (ge,"$cc_votes",5),(val_sub,"$cc_votes",3),
       (else_try,), (val_add,"$cc_votes",3),(try_end,),
     (else_try,), (eq,"$cc_country","fac_neutral"), (eq,":obj","$cc_step"), (ge,"$cheat_mode",1),

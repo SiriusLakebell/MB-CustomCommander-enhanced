@@ -133,6 +133,7 @@ def run(name,*args):
                 if not raw & 0x40000000:
                     if not pending: return False
                     pending = False
+            elif op == 1529: slots[x,9999]-=y
             elif op == 1232: del sides[x]
             elif op == 1100:
                 g[1<<56]=600
@@ -140,7 +141,8 @@ def run(name,*args):
                 size[600]=0
             elif op in (1610,1612):
                 size[x]+=z if op==1610 else 1
-                if name=='cc_field_launch' and op==1610: field_roster.append((y,z))
+                if name in ('cc_field_launch','cc_muster_fill') and op==1610: field_roster.append((y,z))
+                if name=='cc_muster_fill' and fail_fill: size[x]-=1
             elif op in (1103,1106,1603,1669): pass
             elif op == 985: saves.append(day)
             elif op == 1030: stops.append(day)
@@ -157,7 +159,7 @@ def run(name,*args):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:relations.get((y,z),0), 521:lambda:party[y,z], 2123:lambda:int(y/z),
+                v = {2149:lambda:slots[y,9999],2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:relations.get((y,z),0), 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
                      1696:lambda:attached[y][z], 1650:lambda:len(stacks[y]) if name=="party_calculate_regular_strength" else 1,
                      1652:lambda:stacks[y][z][0] if name=="party_calculate_regular_strength" else leaders[y],
@@ -1024,8 +1026,8 @@ run('cc_return_day')
 assert fac[23,411]==day and fac[23,421]==0 and fac[24,421]==6
 # Every localization keeps the compiled numeric and string placeholders.
 import re
-for filename, ids in [('game_strings', ('str_cc_budget','str_cc_expedition','str_cc_field','str_cc_plan','str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
-                      ('game_menus',('mno_cc_field','menu_cc_handover','menu_cc_field','menu_notification_kingdom_restoration','mno_cc_mock','menu_cc_mock'))]:
+for filename, ids in [('game_strings', ('str_cc_ledger','str_cc_muster','str_cc_budget','str_cc_expedition','str_cc_field','str_cc_plan','str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
+                      ('game_menus',('mno_cc_muster','menu_cc_muster','mno_cc_screening','mno_cc_field','menu_cc_handover','menu_cc_field','menu_notification_kingdom_restoration','mno_cc_mock','menu_cc_mock'))]:
     keys=[]
     for lang in ('cns','cnt'):
         raw=(Path('languages')/lang/(filename+'.csv')).read_text(encoding='utf8')
@@ -1249,7 +1251,7 @@ for mode in (0,1,2):
     g[global_id('cheat_mode')]=1
     attack_orders=[]
     clock_hours,opponent=100,-1
-    for invalid in (-1,5):
+    for invalid in (-1,6):
         run('cc_field_launch',51,invalid)
         assert not field('state') and not return_wars
     run('cc_field_launch',51,mode)
@@ -1375,6 +1377,7 @@ for mode,king,rival in ((3,255,381),(4,381,255)):
     party[51,7]=party[124,7]=-1
     party[51,54]=600
     assert field('members')==20 and field('pledged')==2
+    assert sum(fac[23,k] for k in range(458,464))==20 and fac[23,463]>=2
     g[global_id('cc_field_held')]=0
     party[600,8]=1
     engine_orders[600]=4
@@ -1610,3 +1613,165 @@ for money,expected in [(11250,(40,20,46170,40,21,46080)),(16250,(80,40,41170,80,
         values+=budget_row(2,4)
     assert values==expected
 print('Khergit day-zero mock 60-160, live wallet change and both screenshot budgets passed')
+
+# Weekly ledger snapshots include other gains/losses between settlements.
+slots[301,1620],slots[301,1621],slots[301,11]=6000,1700,4900
+day=7
+run('cc_week_close',301,900,300)
+assert [slots[301,k] for k in range(1620,1627)]==[4900,0,900,300,1700,-1100,7]
+day=14
+slots[301,11]=5100
+run('cc_week_close',301,400,200)
+assert [slots[301,k] for k in range(1620,1627)]==[5100,0,400,200,0,200,14]
+g[var('country')],g[var('tab')],g[var('offset')],g[var('votes')]=3,9,0,1
+show(9)
+click('toggle')
+assert g[var('votes')]==8
+show(9)
+click('next')
+assert g[var('offset')]==8 and g[var('votes')]==8
+show(9)
+click('toggle')
+assert g[var('votes')]==0
+print('Weekly ledger and volunteer breakdown passed')
+
+# Check compiled plans and actual spawned stacks against the round 7 prices.
+import csv
+fail_fill=False
+pack_rows=list(csv.DictReader(Path('docs/round7_packs.csv').open(encoding='utf8')))
+for n in range(6):
+    options=[]
+    for mix,row in enumerate(pack_rows[n*6:n*6+5]):
+        run('cc_muster_pack',23+n,mix)
+        price,power,wage=budget_row(0,2)
+        assert (price,power,wage)==tuple(int(row[k]) for k in ('cost','power','weekly'))
+        options.append((price,power,wage))
+        field_roster.clear()
+        size[700]=0
+        run('cc_muster_fill',23+n,mix,700,3)
+        assert size[700]==60 and sum(q for t,q in field_roster if t in (28,31))==mix*6
+        actual=[0,0]
+        for t,q in field_roster:
+            run('cc_budget_unit',t,q)
+            for j in range(2): actual[j]+=regval(j)
+        assert actual==[3*price,3*power]
+    def best(gate):
+        values=[]
+        for m,(cost,strength,wage) in enumerate(options):
+            units=(1495*gate+100*strength-1)//(100*strength)
+            values.append((units*cost,10*m,20*units,2*units*wage,units*strength*100//1495))
+        return min(values)
+    for money in [0,11250,16250]+[best(r)[0]-i for r in (130,140,150) for i in (1,0)]:
+        gate=max([130]+[r for r in (140,150) if best(r)[0]<=money])
+        cost,mix,men,pay,power=best(gate)
+        run('cc_muster_plan',23+n,1495,money)
+        assert budget_row(30,36)==(gate,mix,men,cost,max(0,cost-money),pay,power)
+run('cc_muster_plan',25,0,999999)
+assert not any(budget_row(30,36))
+for a,b,d in [(1,2,3),(80000,70000,88000),(5678901,1500000,8000000),(0,0,3),(8,8,8)]:
+    run('cc_prorate',a,b,d)
+    assert regval(0)==a*b//d
+print('All 30 rosters, dynamic thresholds and large prorated bills passed')
+
+def muster_fixture():
+    prepare_return()
+    global day,clock_hours,opponent
+    fac[23,21]=0
+    day,clock_hours,opponent=1,24,-1
+    for t in range(261,281):
+        realm[t]=slots[t,1210]=23
+        slots[t,8]=-1
+        slots[t,11]=1200
+    for t in range(381,501): realm[t]=17
+    realm[255]=23
+    slots[255,8]=slots[381,8]=-1
+    slots[255,10]=599
+    sides[599]=23
+    attached[599]=attached[51]=[]
+    sides[51]=sides[50]=sides[124]=23
+    size[51]=50
+    stacks[51]=[(62,150,0)]
+    party[124,120]=51
+    for k in ('state','mode','attempt','assault','combat','other','near'):
+        g[global_id('cc_field_'+k)]=0
+    g[global_id('players_kingdom')]=0
+    g[global_id('cheat_mode')]=1
+    captives[599]=0
+    slots[257,11]=40000
+    relations[25,24]=-40
+    fac[3,464],fac[3,465]=2000,1
+    slots[0,9999]=3000
+    run('cc_muster_council')
+    run('cc_muster_quote',51)
+    assert fac[3,421]==6 and regval(34)>0 and regval(37)==0,(fac[3,421],budget_row(30,49))
+muster_fixture()
+run('cc_field_launch',51,5)
+assert not field('state') and sides[599]==23 and slots[0,9999]==3000
+fac[3,466]=15000
+slots[0,9999]=1999
+run('cc_field_launch',51,5)
+assert not field('state') and slots[257,11]==40000
+slots[0,9999]=3000
+fail_fill=True
+run('cc_field_launch',51,5)
+assert not field('state') and 600 not in sides and sides[599]==23 and slots[261,11]==1200
+fail_fill=False
+run('cc_muster_quote',51)
+assert regval(37)==1 and regval(43)==6000,budget_row(30,49)
+men,invoice,_,prepay=budget_row(32,35)
+leader=regval(46)
+offers={t:fac[3,2600+t]*3375 for t in range(261,281) if fac[3,2600+t]}
+run('cc_field_launch',51,5)
+assert field('state')==1 and field('leader')==leader and size[600]==men+1
+assert slots[0,9999]==1000 and slots[257,11]==34000
+assert sum(15000-slots[t,11] for t in offers)==invoice-8000
+assert all(0<=15000-slots[t,11]<=q for t,q in offers.items())
+assert [fac[3,k] for k in range(467,472)]==[invoice-8000,2000,6000,invoice,prepay]
+assert party[600,470]==leader and party[600,472]==prepay*168
+before=snapshot()
+run('cc_field_launch',51,5)
+assert before==snapshot()
+run('cc_prepaid',600,leader+1,100)
+assert regval(0)==100 and party[600,472]==prepay*168
+run('cc_prepaid',600,leader,100)
+assert regval(0)==0 and party[600,472]==prepay*168-100
+clock_hours+=337
+run('cc_prepaid',600,leader,100)
+assert regval(0)==100 and party[600,472]==0
+clock_hours-=1
+party[600,472]=50
+run('cc_prepaid',600,leader,100)
+assert regval(0)==50 and party[600,472]==0
+print('Muster funding, failed spawn, binding, receipt, duplicate click and wage credit passed')
+
+# No test funding. Real uneven wallets, no foreign sponsor or player gold.
+muster_fixture()
+fac[3,464]=fac[3,465]=0
+for t in range(261,281): slots[t,11]=7500+100*(t-261)
+wallets={t:slots[t,11] for t in range(261,281)}
+run('cc_muster_quote',51)
+assert regval(37)==1 and regval(43)==regval(44)==0
+invoice=regval(33)
+run('cc_field_launch',51,5)
+assert field('state')==1 and field('pledged')>2
+assert sum(wallets[t]-slots[t,11] for t in wallets)==invoice==fac[3,467]
+assert slots[0,9999]==3000 and slots[257,11]==40000
+party[51,54],party[51,64]=600,25
+clock_hours=51
+distances[600,51]=2
+attack_orders.clear()
+stacks[600]=[(62,1,0)]
+run('cc_field_tick')
+assert not attack_orders and not field('attempt')
+stacks[600]=[(62,300,0)]
+run('cc_field_tick')
+run('cc_field_tick')
+assert attack_orders==[(600,51)]
+sides[51]=17
+party[51,54]=-1
+party[600,8]=0
+day+=1
+run('cc_field_tick')
+assert field('state')==2 and field('checked')>2
+assert sum(wallets[t]-slots[t,11] for t in wallets)==invoice
+print('Live wallets, advantage-only assault, handover with multiple pledges passed')

@@ -687,3 +687,13 @@ mno_cc_field_king|末 代 君 主 率 军 复 位 。
 mno_cc_field_heir|宣 称 者 率 军 即 位 。
 mno_cc_field_cancel|取 消 。
 mno_cc_field_exit|返 回
+mno_cc_screening|合 格 {reg35} 。 排 除 ： 身 份 或 被 俘 转 投 {reg30} ， 守 誓 {reg31} ， 阵 营 {reg32} ， 持 城 {reg33} ， 部 队 {reg34} 。
+mno_cc_muster_open|4 . 5G 实 付 募 兵 测 试 （ 仅 限 弃 档 ）
+mno_cc_muster_receipt|旧 臣 {reg20} ， 玩 家 {reg21} ， 外 援 {reg22} 。 共 {reg23} ， 含 预 付 军 饷 {reg24} 。
+menu_cc_muster|仅 限 弃 档 ！ 斯 瓦 迪 亚 将 败 给 维 吉 亚 ， 原 王 军 解 散 。 ^ 由 {s3} 攻 打 {s2} ， 守 方 战 力 {reg48} 。 ^ 目 标 {reg30} % ， 雇 佣 兵 {reg31} % ， 募 兵 {reg32} 人 ， 费 用 {reg33} ， 缺 {reg34} 。 ^ 旧 臣 {reg40} 人 认 捐 {reg41} ， 测 试 财 富 下 限 {reg44} 。 ^ 玩 家 出 资 {reg42} ， 持 有 {reg45} 。 外 援 开 关 {reg47} ， {s4} 出 资 {reg43} 。 ^ 确 认 后 应 用 测 试 下 限 并 实 际 扣 款 ， 测 试 后 请 弃 档 。
+mno_cc_muster_gift|切 换 玩 家 出 资
+mno_cc_muster_aid|切 换 外 援
+mno_cc_muster_seed|切 换 测 试 补 款 （ 出 资 旧 臣 财 富 补 至 15000 ）
+mno_cc_muster_confirm|确 认 亡 国 、 扣 款 并 出 兵
+mno_cc_muster_locked|无 法 出 兵 ， 请 检 查 会 议 、 携 地 、 玩 家 余 额 和 缺 款 。
+mno_cc_muster_back|取 消
