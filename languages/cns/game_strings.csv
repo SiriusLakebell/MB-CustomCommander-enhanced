@@ -3368,3 +3368,6 @@ str_cc_notes_any|全 部 地 点
 str_cc_notes_town|城 市
 str_cc_notes_castle|城 堡
 str_cc_notes_village|村 庄
+str_cc_aid_finished|你 出 资 修 建 的 {s4} 的 {s0} 已 完 工 。
+str_cc_aid_changed|条 件 已 变 ， 未 扣 款 。
+str_cc_aid_started|已 支 付 建 设 费 用 ， 完 工 后 结 算 好 感 。

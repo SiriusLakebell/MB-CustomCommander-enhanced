@@ -3745,6 +3745,9 @@ str_cc_notes_any = 3743
 str_cc_notes_town = 3744
 str_cc_notes_castle = 3745
 str_cc_notes_village = 3746
-str_strings_end = 3747
+str_cc_aid_finished = 3747
+str_cc_aid_changed = 3748
+str_cc_aid_started = 3749
+str_strings_end = 3750
 
 

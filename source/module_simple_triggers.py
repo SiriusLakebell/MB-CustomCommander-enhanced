@@ -3025,6 +3025,7 @@ simple_triggers = [
         (val_add, ":improvement_level", 1), # upgrade 1 level
         (party_set_slot, ":center_no", ":improvement_no", ":improvement_level"),
         (call_script, "script_get_improvement_details", ":improvement_no", ":center_no", ":improvement_level"),
+        (call_script, "script_cc_aid_finish", ":center_no", ":improvement_no", ":cur_improevemnt_end_time"),
         (try_begin),
           (party_slot_eq, ":center_no", slot_town_lord, "trp_player"),
           (str_store_party_name, s4, ":center_no"),

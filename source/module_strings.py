@@ -4698,3 +4698,6 @@ We apologize sincerely if you contributed your suggestions and feedback but were
 
 from cc_notes import notes_strings
 strings[-1:-1] = notes_strings
+
+from cc_aid import aid_strings
+strings[-1:-1] = aid_strings

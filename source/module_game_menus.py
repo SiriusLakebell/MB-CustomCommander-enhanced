@@ -16829,3 +16829,6 @@ game_menus.extend(first_menus)
 game_menus.extend(land_menus)
 from cc_ui import install as install_navigation
 install_navigation(game_menus)
+
+from cc_aid import install_aid
+install_aid(game_menus)

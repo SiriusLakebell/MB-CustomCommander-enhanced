@@ -58791,3 +58791,6 @@ from cc_land import land_scripts
 scripts.extend(land_scripts)
 from cc_notes import notes_scripts
 scripts.extend(notes_scripts)
+
+from cc_aid import aid_scripts
+scripts.extend(aid_scripts)

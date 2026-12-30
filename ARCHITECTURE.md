@@ -166,3 +166,7 @@ source/cc_ui.py 在菜单注册完成后重排原选项并追加子菜单，保�
 ## 5.2 记录筛选
 
 cc_notes.py 的 cc_notes_scan 以 0 统计、1 应用、2 恢复。用 troop_set_note_available 和 party_set_note_available 暂时改变原生列表，change_screen_notes 打开首条。玩家槽 1683–1686 保存类别、阵营、级别和已应用类别。进入报告、返回筛选或地图空闲时恢复。槽 1687 在招募时记录人物解锁。旧档以同伴职业和队伍历史补判。排除原生隐藏的 trp_knight_1_1_wife。
+
+## 5.3A 代建
+
+cc_aid.py 复用 center_manage 和 center_improve，确认时重算价格。原建筑槽 129–133 不变。中心槽 486–490 各存（原领主 ID 加一）乘 10 加奖励，491–495 保存对应完工编码。原完工触发器调用 cc_aid_finish，核对编码并清除凭据。

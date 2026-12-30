@@ -36,6 +36,13 @@ distances = defaultdict(lambda:99)
 return_wars, return_messages = [], []
 
 def run(name,*args):
+    if name in ('get_improvement_details','get_max_skill_of_player_party'):
+        g[1<<56]=10000 if name=='get_improvement_details' else 4
+        return
+    if name in ('change_player_relation_with_center','change_center_prosperity'):
+        slot=26 if name=='change_player_relation_with_center' else 50
+        party[args[0],slot]=min(99,party[args[0],slot]+args[1])
+        return
     if name == 'troop_get_player_relation':
         g[1<<56] = slots[args[0],22]
         return
@@ -211,7 +218,7 @@ def run(name,*args):
                      23:lambda:args[y-1], 520:lambda:slots[y,z], 522:lambda:fac[y,z],
                      2272:lambda:day, 2173:lambda:realm[y], 2136:lambda:rng.randrange(y,z),
                      2133:lambda:y, 2105:lambda:x+y, 2107:lambda:x*y,
-                     2110:lambda:min(x,y), 2111:lambda:max(x,y), 2112:lambda:max(y,min(x,z-1)),
+                     2119:lambda:y%z,2110:lambda:min(x,y), 2111:lambda:max(x,y), 2112:lambda:max(y,min(x,z-1)),
                      2108:lambda:int(x/y), 2109:lambda:x%y, 2120:lambda:y+z,
                      2121:lambda:y-z}[op]()
                 (g if dest>>56 in (1,2) else loc)[dest] = v
@@ -2425,3 +2432,50 @@ for side in (-1,23,24,28):
         run('cc_notes_scan',2)
         assert all(note_flags.values())
 print('Native records: characters, faction x tier, empty results, reset and discovery passed')
+
+# 5.3A. Native skill and building lookup are fixtures, costs and receipts are compiled.
+def project(c):
+    first_setup()
+    sides[c]=23
+    party[c,7]=261
+    g[global_id('current_town')]=g[global_id('g_encountered_party')]=c
+    slots[0,9999]=30000
+def fund(c,i,price=8000):
+    run('cc_aid_build',c,i,price,261)
+    return g[1<<56]
+for c in [21,50,124]:
+    project(c)
+    assert not fund(c,130,7900)
+    g[global_id('player_has_homage')]=0
+    assert not fund(c,130)
+    fac[23,11]=0
+    sides[c]=24
+    assert not fund(c,130)
+    sides[c]=23
+    party[c,54]=12
+    assert not fund(c,130)
+    party[c,54]=-1
+    assert bool(fund(c,129))==(c==124)
+    assert fund(c,130) and fund(c,132)
+    assert not fund(c,130)
+    due=party[c,130]
+    assert due==1770 and slots[0,9999]==(6000 if c==124 else 14000)
+    run('cc_aid_finish',c,130,due)
+    run('cc_aid_finish',c,130,due)
+    assert slots[261,22]==103 and party[c,26]==3
+    party[c,7]=262
+    run('cc_aid_finish',c,132,due)
+    assert slots[261,22]==103 and slots[262,22]==100 and party[c,26]==6
+project(124)
+party[124,7]=-1
+run('cc_aid_build',124,129,8000,-1)
+assert g[1<<56]==1
+run('cc_aid_finish',124,129,party[124,129])
+assert party[124,26]==3
+project(124)
+party[124,35]=2
+assert not fund(124,130)
+party[124,35]=0
+slots[0,9999]=7999
+assert not fund(124,130)
+print('Sponsorship: realm, oath, siege, cost, parallel construction and one-time completion passed')

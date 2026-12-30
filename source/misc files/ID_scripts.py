@@ -843,5 +843,8 @@ script_cc_land_quote = 841
 script_cc_land_assets = 842
 script_cc_land_settle = 843
 script_cc_notes_scan = 844
+script_cc_aid_allowed = 845
+script_cc_aid_build = 846
+script_cc_aid_finish = 847
 
 
