@@ -128,7 +128,7 @@ def run(name,*args):
     if name == 'lord_get_home_center':
         g[1<<56]=capital
         return
-    use_stacks = name in ("cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
+    use_stacks = name in ("cc_guard_row","guard_list","cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
     ops,jump = scripts[name]
     loc = {}
     def value(x):
@@ -157,7 +157,7 @@ def run(name,*args):
                 if op == 70: ok = shift and x == 42
                 if op == 132: ok = x in sides
                 if op == 154: ok = horse[x]
-                if op == 1507: ok = x >= 255
+                if op == 1507: ok = x >= 255 or (x==0 and name=="cc_guard_row")
                 if op == 32: ok = x > y
                 if op == 30: ok = x >= y
                 if op == 561: ok = party[x,y] >= z
@@ -194,6 +194,18 @@ def run(name,*args):
                 g[1<<56]=600
                 sides[600]=3
                 size[600]=0
+            elif name=='cc_guard_move' and op in (1610,1615):
+                stack=next((s for s in stacks[x] if s[0]==y),None)
+                if op==1615:
+                    assert stack and z<=stack[1]-stack[2]
+                    stack[1]-=z
+                    if not stack[1]: stacks[x].remove(stack)
+                elif stack: stack[1]+=z
+                else: stacks[x].append([y,z,0])
+                g[1<<56]=z
+            elif op==1633: (g if dest>>56==1 else loc)[dest]=guard_room
+            elif op==1275 and name=='guard_name': name_changes.append((x,y))
+            elif op in (2075,2060): pass
             elif op in (1610,1612):
                 size[x]+=z if op==1610 else 1
                 if name in ('cc_field_launch','cc_muster_fill') and op==1610: field_roster.append((y,z))
@@ -2390,7 +2402,7 @@ assert 'mno_view_character_report' in options_in('cc_ui_party')
 for key in ('cc_lab_open','cc_skip_test','cc_test_camp','cc_fc_test','cc_visit_open','status_check','cheat_faction_orders'):
     ops,_=parse(menus.split('mno_'+key+'  ',1)[1].split('  ')[0])
     assert ops[:2]==[(30,[global_id('cheat_mode'),1]),(70,[42])],key
-for prefix in ('menu_cc_order_','mno_cc_order_','menu_cc_notes_','mno_cc_notes_','menu_cc_ui_','mno_cc_ui_','menu_cc_land_','mno_cc_land_'):
+for prefix in ('menu_cc_guard_','mno_cc_guard_','menu_cc_order_','mno_cc_order_','menu_cc_notes_','mno_cc_notes_','menu_cc_ui_','mno_cc_ui_','menu_cc_land_','mno_cc_land_'):
     for key in set(re.findall(prefix+r'\w+',menus)):
         source=menus.split(key+' ',1)[1]
         label=source.split('  ')[1] if prefix.startswith('mno') else source.split()[1]
@@ -2630,3 +2642,152 @@ slots[0,1701],slots[0,1707]=0,1
 run('cc_order_list')
 assert g[(1<<56)+50]==1 and slots[0,1708]==124
 print('Royal orders: authority, solvency, stale terms, payment, pagination and filters passed')
+
+# 5.4A/B. Run native wages and prices, not mocked recruitment costs.
+for key in ('npc_get_troop_wage','game_get_join_cost','get_random_tier_3_troop_of_culture'):
+    scripts[key]=parse(lines[lines.index(key+' -1')+1])
+for key in ('home','list'):
+    scripts['guard_'+key]=parse(menus.split('menu_cc_guard_'+key+' ',1)[1].splitlines()[0].split(' none ')[1])
+for key in ('toggle','take','deposit','row0','mode','limit','target'):
+    scripts['guard_'+key]=menu_ops('mno_cc_guard_'+key)
+assert 'mno_cc_guard_open' in options_in('village')
+R=1<<56
+def guard_setup():
+    global clock_hours,guard_room
+    slots.clear(); party.clear(); g.clear()
+    clock_hours=10
+    guard_room=9
+    g[global_id('current_town')]=g[global_id('g_encountered_party')]=124
+    party[124,120]=21
+    party[21,0]=3
+    party[124,19]=9
+    fac[9,41],fac[9,42]=50,51
+    slots[0,9999]=10000
+    stacks[0]=[[0,1,0],[261,1,0],[52,50,3],[56,5,0]]
+def roster(c=124):
+    rows=dict(divmod(party[c,610+i],128) for i in range(party[c,601]))
+    assert sum(rows.values())==party[c,600] and len(rows)==party[c,601]
+    return rows
+guard_setup()
+for manor,capacity,rate in [(0,30,100),(1000,30,100),(1,60,85),(1001,60,85),(2,100,70)]:
+    party[124,129]=manor
+    run('cc_guard_cap',124)
+    assert (g[R],g[R+1])==(capacity,rate)
+party[124,129]=0
+run('guard_home')
+run('guard_deposit')
+run('guard_list')
+assert g[R+53]==2 and slots[0,1730]==2
+run('guard_row0')
+assert roster()=={52:5}
+run('cc_guard_move',124,0,1,100)
+assert g[R]==0
+run('cc_guard_move',124,0,2,100)
+assert roster()=={52:30} and stacks[0][2]==[52,20,3]
+run('npc_get_troop_wage',52,21)
+base=g[R]*30
+assert base>0
+for manor,rate in enumerate((100,85,70)):
+    party[124,129]=manor
+    run('cc_guard_wage',124)
+    assert g[R]==base*rate//100
+run('cc_guard_tick')
+assert slots[0,443]==base*70//100
+run('cc_guard_move',124,0,2,100)
+assert roster()=={52:47} and stacks[0][2]==[52,3,3]
+run('cc_guard_move',124,0,3,5)
+run('cc_guard_move',124,1,0,100)
+assert roster()=={52:38,56:5}
+guard_room=100
+run('cc_guard_move',124,1,0,100)
+assert roster()=={56:5} and slots[0,9999]==10000
+run('cc_guard_swap',124,125)
+assert not roster() and roster(125)=={56:5}
+print('Village regulars: capacity, menu transfers, wounds, swap and hourly wages passed')
+for culture,row in enumerate([(52,56,53),(72,69,73),(86,89,86),(97,104,98),(112,118,113),(127,131,128)],9):
+    run('cc_guard_pick',culture,0)
+    assert g[R]>0
+    for mode,t in enumerate(row,1):
+        run('cc_guard_pick',culture,mode)
+        assert g[R]==t
+for school,expected in enumerate([{50:5},{50:4,51:3},{50:4,51:4,53:2}]):
+    guard_setup()
+    party[124,132]=school
+    run('guard_home')
+    run('guard_toggle')
+    assert party[124,602]==178 and party[124,603]==30 and party[124,604]==1000
+    party[124,605]=3
+    clock_hours=177
+    run('cc_guard_tick')
+    assert not roster()
+    clock_hours=178
+    run('cc_guard_tick')
+    run('cc_guard_tick')
+    assert roster()==expected,(school,roster(),party[124,608])
+    cost=0
+    for troop,n in expected.items():
+        run('game_get_join_cost',troop)
+        cost+=g[R]*n
+    assert slots[0,9999]==10000-cost and party[124,608]==cost
+    run('guard_home')
+    run('guard_toggle')
+    clock_hours+=168
+    run('cc_guard_tick')
+    assert roster()==expected and slots[0,9999]==10000-cost
+guard_setup()
+party[124,132],party[124,605]=2,3
+party[124,602],party[124,603],party[124,604]=10,1,1000
+for i in range(10):
+    run('cc_guard_tick')
+    assert next(iter(roster()))==[50,51,50,51,53,51,50,51,50,53][i]
+    run('cc_guard_move',124,1,0,1)
+    clock_hours+=168
+for key,value in [(35,2),(39,1),(155,1),(609,1),(604,1),(7,261)]:
+    old=party[124,key]
+    party[124,key]=value
+    run('cc_guard_tick')
+    assert not roster()
+    party[124,key]=old
+    clock_hours+=168
+assert not party[124,602]
+print('Village recruitment: six cultures, weekly tiers, partial quotas, cost and suspension passed')
+
+# Player branch of the actual activation script, stopping before unrelated diplomacy.
+ops,jumps=parse(lines[lines.index('activate_player_faction -1')+1])
+start=next(i for i,block in jumps.items() if ops[i+1]==(31,[ops[0][1][0],5<<56]))
+def extract(code):
+    return parse(' '.join(map(str,[len(code)]+[v for op,a in code for v in [op,len(a),*a]])))
+scripts['guard_name']=extract([ops[0]]+ops[start:jumps[start][-1]+1])
+name_changes=[]
+for custom in (1,0,1):
+    g[global_id('players_kingdom_name_set')]=custom
+    run('guard_name',0)
+assert name_changes==[(16,1)]
+scripts['guard_price']=parse(lines[lines.index('get_improvement_details -1')+1])
+party[124,0]=4
+for lv,price in [(1,8000),(2,12000)]:
+    run('guard_price',129,124,lv)
+    assert g[R]==price
+for lang in ('cns','cnt'):
+    root=Path('languages')/lang
+    factions=dict(line.split('|',1) for line in (root/'factions.csv').read_text(encoding='utf8').splitlines() if '|' in line)
+    assert factions['fac_player_supporters_faction'].strip()!=factions['fac_kingdom_6'].strip()
+    rows=(root/'game_strings.csv').read_text(encoding='utf8').splitlines()
+    for row in Path('strings.txt').read_text(encoding='latin1').splitlines():
+        if row.startswith('str_cc_guard_'):
+            key=row.split()[0]
+            label,=[r for r in rows if r.startswith(key+'|')]
+            assert re.findall(r'{[^}]+}',label)==re.findall(r'{[^}]+}',row)
+guard_setup()
+run('guard_home')
+run('guard_target')
+run('guard_limit')
+run('guard_mode')
+assert [party[124,i] for i in (603,604,605)]==[10,1500,1]
+run('guard_home')
+run('guard_toggle')
+slots[0,9999]=0
+clock_hours+=168
+run('cc_guard_tick')
+assert not roster() and not slots[0,9999]
+print('Village options, manor prices, localization and player kingdom naming passed')

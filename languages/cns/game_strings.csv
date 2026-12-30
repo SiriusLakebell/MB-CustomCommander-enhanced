@@ -3389,3 +3389,15 @@ str_cc_order_reason3|领 主 已 有 自 费 工 程 在 建 。
 str_cc_order_reason4|仅 君 主 可 向 本 国 封 臣 下 令 。
 str_cc_order_reason5|领 地 受 阻 、 归 属 改 变 或 项 目 不 可 用 。
 str_cc_order_reason6|预 留 军 费 后 预 算 不 足 。
+str_cc_guard_off|关 闭
+str_cc_guard_on|开 启
+str_cc_guard_mix|均 衡
+str_cc_guard_foot|步 兵 优 先
+str_cc_guard_shot|远 程 优 先
+str_cc_guard_horse|骑 兵 优 先
+str_cc_guard_in|派 兵 驻 防
+str_cc_guard_out|调 回 驻 军
+str_cc_guard_result|本 次 调 动 {reg0} 人 。
+str_cc_guard_failed|未 能 调 兵 ， 请 检 查 空 位 和 可 用 兵 力 。
+str_cc_guard_manor|二 级 庄 园
+str_cc_guard_manor_info|在 村 中 休 息 时 部 队 军 费 减 半 。^可 驻 军 100 人 ， 军 费 为 城 堡 驻 军 的 70% 。

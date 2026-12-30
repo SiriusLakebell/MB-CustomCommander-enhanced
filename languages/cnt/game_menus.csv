@@ -304,7 +304,7 @@ mno_village_bandits_defeated_cont|你 們 比 我 更 需 要 這 些 東 西 �
 menu_center_manage|{s19}
 mno_center_leave_faction|放 棄 你 對 你 的 君 主 所 發 的 誓 言 ！ 
 mno_castle_sort_troops_and_auto_recruit_troops|整 理 守 軍 順 序 和 自 動 招 募 士 兵 。 
-mno_center_build_manor|建 造 一 個 莊 園 。 
+mno_center_build_manor|建 造 {s3} 。
 mno_center_build_fish_pond|建 造 一 個 {s3}。 
 mno_center_build_watch_tower|建 造 一 個 {s3}。 
 mno_center_build_school|建 造 一 個 {s3}。 
@@ -886,3 +886,22 @@ mno_cc_order_row3|{s6}    {s7}    {s11}
 mno_cc_order_job132|{s6}
 mno_cc_order_row4|{s6}    {s7}    {s11}
 mno_cc_order_job133|{s6}
+menu_cc_guard_home|{s10}　駐 軍 {reg40}/{reg41} 人　周 薪 {reg42} （ 城 堡 的 {reg43}% ）^學 校 {reg48} 級　持 有 {reg51}　距 補 員 {reg47} 小 時^上 次 招 募 {reg49} 人　支 出 {reg50}　軍 餉 另 計^每 周 一 、 二 、 三 階 名 額　無 校 5/0/0　一 級 4/3/0　二 級 4/4/2
+menu_cc_guard_list|{s10}　{s13}　第 {reg54} 頁^駐 軍 {reg40}/{reg41} 人　周 薪 {reg42}　部 隊 空 位 {reg56}^點 選 兵 種 立 即 調 動　僅 列 出 健 康 的 普 通 士 兵
+mno_cc_guard_open|管 理 村 莊 駐 軍 。
+mno_cc_guard_deposit|派 兵 駐 防
+mno_cc_guard_take|查 看 或 調 回 駐 軍
+mno_cc_guard_toggle|本 地 自 動 招 募　{s12}
+mno_cc_guard_target|目 標 {reg44} 人　每 次 增 加 10 人 ， 滿 額 后 循 環
+mno_cc_guard_limit|每 周 招 募 費 上 限 {reg45}　每 次 增 加 500 ， 循 環 調 整
+mno_cc_guard_mode|三 階 兵 傾 向　{s11}
+mno_cc_guard_leave|返 回 村 莊
+mno_cc_guard_batch|每 次 最 多 調 動 {reg52} 人　切 換 1 / 5 / 10 / 100
+mno_cc_guard_prev|上 一 頁
+mno_cc_guard_next|下 一 頁
+mno_cc_guard_back|返 回 駐 軍 管 理
+mno_cc_guard_row0|{s8}　{reg55} 人
+mno_cc_guard_row1|{s8}　{reg55} 人
+mno_cc_guard_row2|{s8}　{reg55} 人
+mno_cc_guard_row3|{s8}　{reg55} 人
+mno_cc_guard_row4|{s8}　{reg55} 人

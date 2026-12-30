@@ -6704,6 +6704,7 @@ simple_triggers = [
   # weekly_wage_accumulated_value
   (1,
    [
+     (call_script, "script_cc_guard_tick"),
      ## the player
      (call_script, "script_calculate_player_faction_wage"),
      (assign, ":cur_player_faction_wage", reg0),

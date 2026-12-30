@@ -4705,3 +4705,6 @@ strings[-1:-1] = [("cc_works","Works/relief")]
 
 from cc_orders import order_strings
 strings[-1:-1] = order_strings
+
+from cc_guard import guard_strings
+strings[-1:-1] = guard_strings

@@ -181,7 +181,8 @@ land_scripts += [
         (assign,":gold",reg(44)),(val_max,":gold",0),(val_sub,":gold",reg(45)),
       (try_end,),
       (eq,":allowed",1),
-      (try_begin,),(lt,":a",walled_centers_end),call("assets"),(try_end,),
+      (try_begin,),(lt,":a",walled_centers_end),call("assets"),
+      (else_try,),(call_script,"script_cc_guard_swap",":a",":b"),(try_end,),
  ]+title+[
       (try_begin,),(gt,":gold",0),(troop_remove_gold,P,":gold"),
       (else_try,),(lt,":gold",0),(store_sub,":gain",0,":gold"),(troop_add_gold,P,":gain"),(try_end,),

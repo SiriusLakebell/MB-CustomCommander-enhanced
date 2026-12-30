@@ -57,7 +57,7 @@ works=[
       (is_between,":i",village_improvements_begin,village_improvements_end),
       (this_or_next|ge,":c",villages_begin),(ge,":i",walled_center_improvements_begin),
       (party_get_slot,":lv",":c",":i"),(is_between,":lv",0,2),
-      (this_or_next|eq,":lv",0),(is_between,":i",slot_center_has_fish_pond,slot_center_has_messenger_post),
+      (this_or_next|eq,":lv",0),(is_between,":i",slot_center_has_manor,slot_center_has_messenger_post),
       (val_add,":lv",1),(call_script,"script_get_improvement_details",":i",":c",":lv"),
       (store_skill_level,":skill","skl_engineer",":t"),(store_sub,":factor",20,":skill"),
       (val_mul,reg0,":factor"),(val_div,reg0,20),

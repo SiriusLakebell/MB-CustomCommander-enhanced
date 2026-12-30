@@ -862,5 +862,14 @@ script_cc_work_swap = 860
 script_cc_order_check = 861
 script_cc_order_sign = 862
 script_cc_order_list = 863
+script_cc_guard_cap = 864
+script_cc_guard_wage = 865
+script_cc_guard_change = 866
+script_cc_guard_swap = 867
+script_cc_guard_row = 868
+script_cc_guard_move = 869
+script_cc_guard_pick = 870
+script_cc_guard_hire = 871
+script_cc_guard_tick = 872
 
 

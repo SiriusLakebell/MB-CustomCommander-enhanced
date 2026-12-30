@@ -4450,7 +4450,9 @@ scripts = [
       (try_begin), # player is resting in center
         (neg|map_free),
         (ge, "$g_last_rest_center", 0),
-        (this_or_next|party_slot_eq, "$g_last_rest_center", slot_center_has_manor, 1),
+        (party_get_slot, ":manor", "$g_last_rest_center", slot_center_has_manor),
+       (val_mod, ":manor", 10),
+       (this_or_next|ge, ":manor", 1),
         (is_between, "$g_last_rest_center", walled_centers_begin, walled_centers_end),
       (else_try), # player is not resting in center
         (try_begin), #mounted troops cost 65% more than the normal cost
@@ -22709,7 +22711,9 @@ scripts = [
      (try_begin),
        (neg|map_free),
        (ge, "$g_last_rest_center", 0),
-       (this_or_next|party_slot_eq, "$g_last_rest_center", slot_center_has_manor, 1),
+       (party_get_slot, ":manor", "$g_last_rest_center", slot_center_has_manor),
+       (val_mod, ":manor", 10),
+       (this_or_next|ge, ":manor", 1),
        (is_between, "$g_last_rest_center", walled_centers_begin, walled_centers_end),
        (val_div, ":nongarrison_wages", 2),#Half payment for nongarrisons
      (try_end),
@@ -33531,8 +33535,16 @@ scripts = [
     
     #Name faction
     (try_begin),
+        (eq, ":liege", "trp_player"),
+        (try_begin,),
+          (neq, "$players_kingdom_name_set", 1),
+          (str_store_troop_name, s0, "trp_player"),
+          (str_store_string, s1, "str_default_kingdom_name"),
+          (faction_set_name, "fac_player_supporters_faction", s1),
+        (try_end,),
+    (else_try,),
         (is_between, ":liege", active_npcs_begin, active_npcs_end),
-        (store_faction_of_troop, ":liege_faction"),
+        (store_faction_of_troop, ":liege_faction", ":liege"),
         (is_between, ":liege_faction", npc_kingdoms_begin, npc_kingdoms_end),
         (faction_get_slot, ":adjective_string", ":liege_faction", slot_faction_adjective),
         (str_store_string, s1, ":adjective_string"),
@@ -36061,6 +36073,11 @@ scripts = [
          (str_store_string, s0, "@Manor"),
          (str_store_string, s1, "@A manor lets you rest at the village and pay your troops half wages while you rest."),
          (assign, reg0, 8000),
+       (else_try),
+         (eq, ":improvement_level", 2),
+         (str_store_string, s0, "str_cc_guard_manor"),
+         (str_store_string, s1, "str_cc_guard_manor_info"),
+         (assign, reg0, 12000),
        (try_end),
      (else_try), # slot_center_has_fish_pond = slot_center_has_smelter = slot_center_has_training_field
        (eq, ":improvement_no", slot_center_has_fish_pond),
@@ -55641,6 +55658,7 @@ scripts = [
           (neq, ":bound_center_lord_2", ":bound_center_lord"),
           (call_script,"script_cc_work_swap",":village_no",":village_no_2"),(eq,reg0,1),
           # already found, exchange now
+          (call_script,"script_cc_guard_swap",":village_no",":village_no_2"),
           (party_set_slot, ":village_no", slot_town_lord, ":village_lord_2"),
           (party_set_slot, ":village_no_2", slot_town_lord, ":village_lord"),
           (call_script, "script_update_troop_notes", ":village_lord"),
@@ -58775,3 +58793,6 @@ scripts.extend(works)
 
 from cc_orders import order_scripts
 scripts.extend(order_scripts)
+
+from cc_guard import scripts_guard
+scripts.extend(scripts_guard)

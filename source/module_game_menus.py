@@ -8655,7 +8655,8 @@ game_menus = [
         ]),
 
       ("village_wait",
-       [(party_slot_eq, "$current_town", slot_center_has_manor, 1),
+       [(party_get_slot, ":manor", "$current_town", slot_center_has_manor),
+        (val_mod, ":manor", 10),(ge, ":manor", 1),
         (party_slot_eq, "$current_town", slot_town_lord, "trp_player"),
         ],
          "Wait here for some time.",
@@ -9179,9 +9180,12 @@ game_menus = [
     ## CC
       ("center_build_manor",[#(eq, reg6, 0),
                              (party_slot_eq, "$g_encountered_party", slot_party_type, spt_village),
-                             (party_slot_eq, "$g_encountered_party", slot_center_has_manor, 0),
+                             (party_get_slot, ":lv", "$g_encountered_party", slot_center_has_manor),
+                             (lt, ":lv", 2),(val_add, ":lv", 1),
+                             (call_script, "script_get_improvement_details", slot_center_has_manor, "$g_encountered_party", ":lv"),
+                             (str_store_string, s3, s0),
                                   ],
-       "Build a manor.",[(assign, "$g_improvement_type", slot_center_has_manor),
+       "Build a {s3}.",[(assign, "$g_improvement_type", slot_center_has_manor),
                          (jump_to_menu, "mnu_center_improve"),]),
       ("center_build_fish_pond",[#(eq, reg6, 0),
                                  (party_slot_eq, "$g_encountered_party", slot_party_type, spt_village),
@@ -16835,3 +16839,6 @@ install_aid(game_menus)
 
 from cc_orders import install_orders
 install_orders(game_menus)
+
+from cc_guard import install_guard
+install_guard(game_menus)

@@ -1,5 +1,5 @@
 stringsfile version 1
-3769
+3781
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3768,4 +3768,16 @@ str_cc_order_running {s0}___{s5}___{reg48}_h_left
 str_cc_order_building {s0}___In_progress___{reg48}_h_left
 str_cc_order_max {s0}___Max_level
 str_cc_order_ready {s0}___Upgrade_to_{reg47}___{reg46}_denars
+str_cc_guard_off Off
+str_cc_guard_on On
+str_cc_guard_mix Balanced
+str_cc_guard_foot Infantry
+str_cc_guard_shot Ranged
+str_cc_guard_horse Cavalry
+str_cc_guard_in Station_troops
+str_cc_guard_out Withdraw_troops
+str_cc_guard_result Transferred_{reg0}_troops.
+str_cc_guard_failed No_transfer._Check_capacity_and_available_troops.
+str_cc_guard_manor Manor_Lv.2
+str_cc_guard_manor_info Rest_here_at_half_pay._House_100_regulars_at_70%_of_castle_wages.
 str_strings_end Strings_end

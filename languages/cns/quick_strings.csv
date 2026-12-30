@@ -517,7 +517,7 @@ qstr_Average|一 般
 qstr_Rich|富 有 
 qstr_Very_Rich|非 常 富 有 
 qstr_Manor|庄 园 
-qstr_A_manor_lets_you_res|有 了 庄 园 ， 你 就 可 以 在 村 子 中 休 息 ， 而 且 在 此 期 间 你 只 用 付 相 当 于 平 时 一 半 的 工 资 给 你 的 部 队 。 
+qstr_A_manor_lets_you_res|有 了 庄 园 ， 你 就 可 以 在 村 子 中 休 息 ， 而 且 在 此 期 间 你 只 用 付 相 当 于 平 时 一 半 的 工 资 给 你 的 部 队 。^可 驻 军 60 人 ， 军 费 为 城 堡 驻 军 的 85% 。
 qstr_Mill|磨 坊 
 qstr_A_mill_increases_the|有 了 磨 坊 ， 就 可 以 使 村 子 以 及 村 子 的 上 级 城 堡 /城 镇 的 繁 荣 度 额 外 提 升 5点 。 
 qstr_Mill_Lv.2|2级 磨 坊 
@@ -539,9 +539,9 @@ qstr_A_prison_tower_reduc|有 了 哨 塔 ， 就 可 以 使 被 俘 获 的 �
 qstr_Prison_Tower_Lv.2|2级 哨 塔 
 qstr_A_prison_tower_Lv.2_|有 了 2级 哨 塔 ， 就 可 以 使 被 俘 获 的 领 主 成 功 逃 跑 的 几 率 降 低 到 1/200。 
 qstr_School|学 校 
-qstr_A_shool_increases_th|有 了 学 校 ， 就 可 以 使 村 民 对 你 的 忠 诚 度 每 月 提 升 1点 。 
+qstr_A_shool_increases_th|有 了 学 校 ， 就 可 以 使 村 民 对 你 的 忠 诚 度 每 月 提 升 1点 。^开 启 本 地 招 募 后 ， 每 周 可 补 4 名 一 阶 兵 和 3 名 二 阶 兵 。
 qstr_School_Lv.2|2级 学 校 
-qstr_A_shool_Lv.2_increas|有 了 2级 学 校 ， 就 可 以 使 村 民 对 你 的 忠 诚 度 每 月 提 升 2点 ， 你 在 村 子 里 招 募 到 的 士 兵 也 更 精 锐 。 
+qstr_A_shool_Lv.2_increas|有 了 2级 学 校 ， 就 可 以 使 村 民 对 你 的 忠 诚 度 每 月 提 升 2点 ， 你 在 村 子 里 招 募 到 的 士 兵 也 更 精 锐 。^开 启 本 地 招 募 后 ， 每 周 可 补 4 名 一 阶 兵 、4 名 二 阶 兵 和 2 名 三 阶 兵 。
 qstr_Barrack|兵 营 
 qstr_A_barrack_shortens_t|有 了 兵 营 ， 招 募 士 兵 的 周 期 会 缩 短 。 
 qstr_Barrack_Lv.2|2级 兵 营 

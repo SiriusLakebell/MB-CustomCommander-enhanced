@@ -3766,6 +3766,18 @@ str_cc_order_running = 3764
 str_cc_order_building = 3765
 str_cc_order_max = 3766
 str_cc_order_ready = 3767
-str_strings_end = 3768
+str_cc_guard_off = 3768
+str_cc_guard_on = 3769
+str_cc_guard_mix = 3770
+str_cc_guard_foot = 3771
+str_cc_guard_shot = 3772
+str_cc_guard_horse = 3773
+str_cc_guard_in = 3774
+str_cc_guard_out = 3775
+str_cc_guard_result = 3776
+str_cc_guard_failed = 3777
+str_cc_guard_manor = 3778
+str_cc_guard_manor_info = 3779
+str_strings_end = 3780
 
 
