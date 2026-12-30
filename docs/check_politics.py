@@ -32,6 +32,13 @@ scripts = {n:parse(lines[lines.index(n+' -1')+1]) for n in names[names.index('cc
 
 relations = {}
 wars = defaultdict(int)
+
+# Regular bandits start at Forest Bandits (11), after both dark templates.
+spawn_ops,_ = parse(lines[lines.index('spawn_bandits -1')+1])
+templates = [args[1] for op,args in spawn_ops if op==1100]
+assert (8<<56)+6 in templates  # looters
+assert all((8<<56)+i not in templates for i in (9,10))
+assert any(op==6 and args[1]==(8<<56)+11 for op,args in spawn_ops)
 distances = defaultdict(lambda:99)
 return_wars, return_messages = [], []
 

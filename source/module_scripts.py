@@ -35685,14 +35685,7 @@ scripts = [
       (spawn_around_party, ":spawn_point", ":bandit_template"),
     (try_end),
      
-    # dark followers
-    (try_begin),
-      (store_num_parties_of_template, ":num_parties", "pt_dark_followers"),
-      (lt,":num_parties",16), 
-      (party_template_get_slot, ":spawn_point", "pt_dark_followers", slot_party_template_lair_spawnpoint),
-      (set_spawn_radius, 3),
-      (spawn_around_party, ":spawn_point", "pt_dark_followers"),
-    (try_end),
+    # Keep the anchor for existing parties, but never replenish Dark Followers.
     (party_template_set_slot, "pt_dark_followers", slot_party_template_lair_party, "p_dark_follower_spawn_point"),
      
     # dark hunters
