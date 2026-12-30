@@ -134,3 +134,7 @@ py -3 docs/check_preferences.py
 cc_h_test 的 cc_h_weak 进入 cc_campaign_weak_fixture。复用 4.5H 初始化成功才设置 fac_neutral 501。cc_campaign_launch 在支付并发令后检查 500、501、斯瓦迪亚及首次出兵，消费标记，再复查目标归属和交战。调用 party_remove_members_with_ratio 100 逆序移除非英雄驻军，加 12 名斯瓦迪亚民兵。未改驻扎领主、俘虏或建政脚本。状态 4 用原王国 496 映射 cc_h_cause1 至 4。
 
 逃兵处理见 module_simple_triggers.py 的 reduce the size of deserters 和 lords recruit deserter parties。两者筛选 deserter_party_template_begin 至 end（不含）。每周人数超过理想值一半时按栈移除约一半非英雄。cc_campaign_fail 留用 pt_kingdom_hero_party，改阵营为 fac_deserters、清除领主队类型并设半径 5 巡逻，不在上述模板范围。
+
+## 4.5J 据点历史与复国记录隔离
+
+cc_window 在开局和每日以天数模 180 取样。常规王国的据点数、累计损失、城市数分别存放在 600–779、780–959、1000–1179。乱军阵营的起事历史另存于对应乱军，领主名册从 1000 加实际领主编号起算。旧据点数 400–579 会侵入 410–499，反过来 cc_fall 的清零也会污染领土变化。维护时同时核对动态索引和固定槽。回归让窗口连续跨越多个周期，检查全部六国的空记录、建政记录和三组历史。

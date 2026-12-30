@@ -903,7 +903,10 @@ politics_scripts.extend([
 ])
 
 # Faction 350..359 census, 360..374 supporter snapshot, 380..382 window,
-# 400..579 and 580..759 daily rings on original kingdoms, 800+ war log on rebels.
+# Regular kingdoms reserve 410..499 for restoration. Rebel war logs are separate.
+FORT_HISTORY, LOSS_HISTORY, CITY_HISTORY = 600, 780, 1000
+assert 499 < FORT_HISTORY and FORT_HISTORY+180 <= LOSS_HISTORY
+assert LOSS_HISTORY+180 <= CITY_HISTORY and CITY_HISTORY+180 <= 1200
 def metric(key):
     return [(store_add, ":k", ":kind", key),
             (troop_get_slot, ":n", ":owner", ":k"), (val_add, ":n", 1),
@@ -949,8 +952,8 @@ politics_scripts += [
  ]),
  ("cc_window", [
     (store_current_day, ":day"),
-    (assign, ":k", ":day"), (val_mod, ":k", 180), (val_add, ":k", 400),
-    (store_add, ":j", ":k", 180),
+    (assign, ":k", ":day"), (val_mod, ":k", 180), (val_add, ":k", FORT_HISTORY),
+    (store_add, ":j", ":k", LOSS_HISTORY-FORT_HISTORY),
     (try_for_range, ":realm", commom_kingdoms_begin, commom_kingdoms_end),
       (assign, ":now", 0), (assign, ":cities", 0),
       (try_for_range, ":p", walled_centers_begin,walled_centers_end),
@@ -958,10 +961,10 @@ politics_scripts += [
         (lt, ":p", towns_end), (val_add, ":cities", 1),
       (try_end,),
       (faction_get_slot, ":lost", ":realm", 380),
-      (assign, ":base", ":k"), (try_begin,), (lt, ":day", 180), (assign, ":base", 400), (try_end,),
+      (assign, ":base", ":k"), (try_begin,), (lt, ":day", 180), (assign, ":base", FORT_HISTORY), (try_end,),
       (faction_get_slot, ":past", ":realm", ":base"), (store_sub, ":net", ":now", ":past"),
       # Regular kingdoms only. City history 1000..1179 mirrors the fort ring.
-      (store_add, ":read", ":base", 600), (store_add, ":write", ":k", 600),
+      (store_add, ":read", ":base", CITY_HISTORY-FORT_HISTORY), (store_add, ":write", ":k", CITY_HISTORY-FORT_HISTORY),
       (faction_get_slot, ":oldcities", ":realm", ":read"),
       (store_sub, ":change", ":cities", ":oldcities"),
       (faction_set_slot, ":realm", 383, ":change"),

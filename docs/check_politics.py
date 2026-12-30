@@ -686,6 +686,9 @@ for t in range(261,381):
     slots[t,2] = 2
 for p,t in [(21,255),(22,261),(62,261),(63,262),(124,263),(125,263)]:
     sides[p],party[p,7] = 23,t
+# 4.5J: cc_window runs even on days without defeats. No history sample can
+# overwrite council, actual restoration (450..455) or expedition state (480..499).
+protected={(f,k):fac[f,k] for f in range(23,29) for k in range(410,500)}
 day = 0
 run('cc_window')
 for day in range(1,181):
@@ -698,6 +701,7 @@ assert (fac[23,381],fac[23,382]) == (8,1)
 day += 1
 run('cc_window')
 assert (fac[23,381],fac[23,382]) == (0,1)
+assert all(fac[key]==v for key,v in protected.items())
 fac[17,313] = 6
 run('cc_war_date',17,0)
 day += 1
@@ -1996,3 +2000,16 @@ sides[50]=17
 run('cc_campaign_tick',23)
 assert fac[23,480]==6 and sides[50]==23 and fac[17,480]==0 and len(return_messages)==1
 print('Weak garrison isolation, unchanged invoice and roster size, hero preservation and restoration passed')
+
+# Keep the genuine handover above while other kingdoms have no restoration.
+snapshot={(f,k):fac[f,k] for f in range(23,29) for k in range(410,500)}
+assert snapshot[23,450]>0 and all(snapshot[f,450]==0 for f in range(24,29))
+for day in range(1001):
+    run('cc_window')
+    if day in (50,80,100,300,600,1000):
+        assert all(fac[key]==v for key,v in snapshot.items())
+        for f in range(23,29):
+            assert fac[f,600+day%180]==sum(sides[p]==f for p in range(21,124))
+            assert fac[f,780+day%180]==fac[f,380]
+            assert fac[f,1000+day%180]==sum(sides[p]==f for p in range(21,50))
+print('1000 days of territorial samples preserved real and empty restoration records')
