@@ -142,3 +142,7 @@ cc_window 在开局和每日以天数模 180 取样。常规王国的据点数�
 ## 4.5K 保存路径
 
 module_simple_triggers 的每日分支在测试目标为零且开启每日存档时调用 cc_auto_save。测试中由 cc_test_tick 选择节点或常规保存。cc_test_camp.py 的 save_scripts 追加在 campaign_scripts 后，保留旧脚本编号。fac_neutral 槽 502 记录请求日加一，初值零。里程碑先结束露营，再请求保存，返回后置 cc_test_report，由 map_free 触发 cc_test_show。操作码 985 无写盘成功回执。docs/watch_save.ps1 独立运行，每半秒检查一次存档元数据，变化时或每十秒记录进程内存，退出时提取日志阶段。可用 -SnapshotLog 参数单独分析已有日志。
+
+## 4.5L 城市进出专项
+
+[cc_town_test.py](source/cc_town_test.py) 由 module_game_menus 接入 town_menu_cheats 和 town。fac_neutral 的 503 存目标城市（0 停止），504 存回到地图的轮数，505 为阶段（1–12 等待地图检查，-1 等待城市回调，13 等待返回确认，0 停止）。零间隔触发器经 map_free 调 cc_visit_tick，再由 start_encounter 走 game_event_party_encounter、castle_outside、town。城市菜单末尾共用 town_leave_ops。重定向优先，失去回调后回到地图即停止。脚本及菜单追加，未增加全局变量。

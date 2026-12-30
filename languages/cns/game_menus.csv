@@ -703,3 +703,7 @@ menu_cc_h_test|仅 限 弃 档 ！ 斯 瓦 迪 亚 将 败 给 维 吉 亚 ， �
 mno_cc_h_confirm|确 认 模 拟 亡 国 并 开 始 筹 资
 mno_cc_h_back|取 消
 mno_cc_h_weak|建 政 专 项 ， 确 认 亡 国 ， 出 兵 后 目 标 普 通 驻 军 换 为 12 名 民 兵
+mno_cc_visit_open|反 复 进 出 城 市 测 试
+menu_cc_visit|仅 限 “ 直 面 人 生 ” 弃 档 。 反 复 进 出 {s2} 可 能 覆 盖 当 前 存 档 。^按 住 左 Shift 再 点 开 始 ， 松 开 停 止 ， 最 多 100 次 。^离 城 时 仍 会 按 设 置 买 粮 、 卖 物 。 次 数 仅 统 计 进 出 ， 存 档 请 查 日 志 。
+mno_cc_visit_start|按 住 左 Shift 开 始 测 试
+mno_cc_visit_cancel|取 消

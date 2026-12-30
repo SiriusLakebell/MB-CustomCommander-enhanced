@@ -819,5 +819,7 @@ script_cc_campaign_guard = 817
 script_cc_campaign_fixture = 818
 script_cc_campaign_weak_fixture = 819
 script_cc_auto_save = 820
+script_cc_visit_stop = 821
+script_cc_visit_tick = 822
 
 

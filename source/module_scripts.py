@@ -58766,3 +58766,5 @@ from cc_campaign import campaign_scripts
 scripts.extend(campaign_scripts)
 from cc_test_camp import save_scripts
 scripts.extend(save_scripts)
+from cc_town_test import visit_scripts
+scripts.extend(visit_scripts)

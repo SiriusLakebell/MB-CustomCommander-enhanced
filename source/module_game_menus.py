@@ -35,6 +35,8 @@ from module_constants import *
 # Note: The first Menu is the initial character creation menu.
 ####################################################################################################################
 
+from cc_town_test import town_leave_ops, town_test_option, town_test_menu, town_test_exit
+
 game_menus = [
 ## CC
 #This needs to be the first window!!!
@@ -9862,6 +9864,13 @@ game_menus = [
           (call_script, "script_music_set_situation_with_culture", mtf_sit_travel),
         (try_end),
         (store_encountered_party, "$current_town"),
+        (try_begin,),
+          (faction_slot_eq, "fac_neutral", 505, -1),
+          (this_or_next|gt, "$quest_auto_menu", 0),
+          (this_or_next|eq, "$g_town_assess_trade_goods_after_rest", 1),
+          (eq, "$g_leave_town", 1),
+          (call_script, "script_cc_visit_stop"),
+        (try_end,),
       ## CC
         (try_begin),
           (party_get_slot, ":center_lord", "$current_town", slot_town_lord),
@@ -10079,7 +10088,7 @@ game_menus = [
 #			(try_end),
 #			(assign, "$last_town_log_entry_checked", "$num_log_entries"),
 #		(try_end),
-        ],
+        ] + town_test_exit,
     [
       ("castle_castle",
       [        
@@ -11204,29 +11213,7 @@ game_menus = [
         (jump_to_menu, "mnu_collect_taxes"),
       ]),
       ("town_leave",[],"Leave...",
-      [
-        (assign, "$g_permitted_to_center",0),
-        (change_screen_return,0),
-        ## CC
-        (try_begin),
-          (party_slot_eq,"$current_town",slot_party_type, spt_town),
-          (try_begin),
-            (eq, "$g_buy_foods_when_leaving", 1),
-            (call_script, "script_auto_buy_food"),
-          (try_end),
-          (try_begin),
-            (eq, "$g_sell_items_when_leaving", 1),
-            (call_script, "script_auto_sell_all"),
-          (try_end),
-        (try_end),
-        #(try_begin),
-          #(party_slot_eq, "$current_town", slot_town_lord, "trp_player"),
-          #(call_script, "script_init_commensalism_troops"),
-          #(call_script, "script_auto_adjust_commensalism_troops" , "p_main_party"),
-          #(call_script, "script_auto_adjust_commensalism_troops" , "$current_town"),
-        #(try_end),
-        ## CC
-      ],"Leave Area."),
+      town_leave_ops,"Leave Area."),
 ## CC
       ("town_cheats_new", [(eq, "$cheat_mode", 1),],
        "Cheat menu.", 
@@ -16570,6 +16557,7 @@ game_menus = [
   ("town_menu_cheats", 0,
    "CHEATS.", "none", [],
     [
+      town_test_option,
       ("town_alley",
       [
         (party_slot_eq,"$current_town",slot_party_type, spt_town),
@@ -16874,3 +16862,4 @@ game_menus = [
 
 from cc_field import contract_menus
 game_menus.extend(contract_menus)
+game_menus.append(town_test_menu)

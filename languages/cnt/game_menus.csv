@@ -703,3 +703,7 @@ menu_cc_h_test|僅 限 棄 檔 ！ 斯 瓦 迪 亞 將 敗 給 維 吉 亞 ， �
 mno_cc_h_confirm|確 認 模 擬 亡 國 並 開 始 籌 資
 mno_cc_h_back|取 消
 mno_cc_h_weak|建 政 專 項 ， 確 認 亡 國 ， 出 兵 後 目 標 普 通 駐 軍 換 為 12 名 民 兵
+mno_cc_visit_open|反 覆 進 出 城 市 測 試
+menu_cc_visit|僅 限 「 直 面 人 生 」 棄 檔 。 反 覆 進 出 {s2} 可 能 覆 蓋 目 前 存 檔 。^按 住 左 Shift 再 點 開 始 ， 鬆 開 停 止 ， 最 多 100 次 。^離 城 時 仍 會 按 設 定 買 糧 、 賣 物 。 次 數 僅 統 計 進 出 ， 存 檔 請 查 日 誌 。
+mno_cc_visit_start|按 住 左 Shift 開 始 測 試
+mno_cc_visit_cancel|取 消

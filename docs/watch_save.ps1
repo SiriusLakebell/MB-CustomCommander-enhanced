@@ -25,11 +25,20 @@ function Read-SaveStages([string]$path) {
     # Include an incomplete last line. Do not copy the game log or player names.
     $pattern = 'Saving game state|Saving Game|Creating new savegame|Saving header|Closing new save|Starting checksum|Performing checksum|Savegame checksum control (?:succeeded|failed)|Backing up old|Removing old backup|Renaming old savegame|Renaming new savegame|Savegame succ[e]+ded|SCRIPT ERROR|ERROR:|RGL ERROR'
     $matchesFound = Select-String -LiteralPath $path -Pattern $pattern -AllMatches
+    $started = 0
+    $completed = 0
     foreach ($hit in $matchesFound) {
+        foreach ($token in $hit.Matches) {
+            if ($token.Value -eq 'Saving Game') { $started++ }
+            if ($token.Value -match '^Savegame succ[e]+ded$') { $completed++ }
+        }
         Write-TraceLine ("log line {0} {1}" -f $hit.LineNumber,($hit.Matches.Value -join ' / '))
     }
     $length = (Get-Item -LiteralPath $path).Length
     Write-TraceLine "log bytes=$length"
+    $summary = "Session saves: started=$started completed=$completed"
+    Write-TraceLine $summary
+    Write-Host $summary
 }
 
 if ($SnapshotLog) {

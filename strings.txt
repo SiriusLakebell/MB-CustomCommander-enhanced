@@ -1,5 +1,5 @@
 stringsfile version 1
-3719
+3721
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3718,4 +3718,6 @@ str_cc_h_cause1 commander_lost_or_captured
 str_cc_h_cause2 target_changed_hands_or_last_holding_lost
 str_cc_h_cause3 expedition_timed_out
 str_cc_h_cause4 peace_with_defenders
+str_cc_visit_progress Town_visits_completed:_{reg40}/100
+str_cc_visit_stop Test_stopped_after_{reg40}_town_visits._Check_saves_in_the_log.
 str_strings_end Strings_end

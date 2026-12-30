@@ -4670,6 +4670,8 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_h_cause2", "target changed hands or last holding lost"),
   ("cc_h_cause3", "expedition timed out"),
   ("cc_h_cause4", "peace with defenders"),
+  ("cc_visit_progress", "Town visits completed: {reg40}/100"),
+  ("cc_visit_stop", "Test stopped after {reg40} town visits. Check saves in the log."),
   ("strings_end", "Strings end"),
 ## CC
 ]

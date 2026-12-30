@@ -116,7 +116,8 @@ def run(name,*args):
                     for loc[dest] in (list(sides) if op == 11 else reversed(range(y,z)) if op==7 else range(y,z)): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
-            if op in (30,31,32,33,132,154,1507,540,541,542,560,561,562):
+            if op in (30,31,32,33,70,132,154,1507,540,541,542,560,561,562):
+                if op == 70: ok = shift and x == 42
                 if op == 132: ok = x in sides
                 if op == 154: ok = horse[x]
                 if op == 1507: ok = x >= 255
@@ -135,6 +136,8 @@ def run(name,*args):
                     if not pending: return False
                     pending = False
             elif op == 1529: slots[x,9999]-=y
+            elif op == 1300: visits.append(x)
+            elif op == 2040: returns.append(x)
             elif op == 1232: del sides[x]
             elif op == 1100:
                 g[1<<56]=600
@@ -2028,3 +2031,52 @@ for day in range(1001):
             assert fac[f,780+day%180]==fac[f,380]
             assert fac[f,1000+day%180]==sum(sides[p]==f for p in range(21,50))
 print('1000 days of territorial samples preserved real and empty restoration records')
+
+# 4.5L: execute the compiled Start option, map ticks and town exit hook.
+menus = Path('menus.txt').read_text(encoding='latin1')
+def menu_ops(key):
+    return parse(menus.split(key+'  ',1)[1].split('  ')[2])
+scripts['visit_start'] = menu_ops('mno_cc_visit_start')
+leave = menu_ops('mno_town_leave')[0]
+assert scripts['visit_start'][0][3:] == leave
+town_ops, town_jump = parse(menus.split('menu_town ',1)[1].splitlines()[0].split(' none ')[1])
+end = next(i for i,b in town_jump.items() if b[-1] == len(town_ops)-1)
+def town_block(i):
+    stop = town_jump[i][-1]+1
+    return town_ops[i:stop],{k-i:[v-i for v in b] for k,b in town_jump.items() if i<=k<stop}
+scripts['visit_exit'] = town_block(end)
+assert scripts['visit_exit'][0][-len(leave)-2:-2] == leave
+redirect = next(i for i in town_jump if town_ops[i+1] == (542,[(6<<56)+3,505,-1]))
+scripts['visit_redirect'] = town_block(redirect)
+g.clear()
+fac.clear()
+party.clear()
+sides[21],party[21,0],distances[0,21],relations[23,16],opponent = 23,3,0,0,-1
+g[global_id('current_town')] = g[global_id('g_encountered_party')] = 21
+g[global_id('cheat_mode')] = 1
+visits,returns,saves,shift = [],[],[],True
+run('visit_start')
+for tick in range(1201):
+    assert fac[3,503] == 21
+    run('cc_visit_tick')
+    if fac[3,505] == -1:
+        run('visit_redirect')
+        run('visit_exit')
+assert visits == [21]*100 and len(returns)==101 and not saves
+assert fac[3,504]==100 and fac[3,503]==fac[3,505]==0
+for shift,party[21,54],relations[23,16],distances[0,21],opponent in (
+        (False,0,0,0,-1),(True,90,0,0,-1),(True,0,-1,0,-1),
+        (True,0,0,4,-1),(True,0,0,0,400)):
+    run('visit_start')
+    run('cc_visit_tick')
+    assert fac[3,503]==0 and not fac[3,504]
+opponent = -1
+run('visit_start')
+for _ in range(12): run('cc_visit_tick')
+assert fac[3,505]==-1
+g[global_id('quest_auto_menu')] = 10
+before = len(returns)
+run('visit_redirect')
+run('visit_exit')
+assert not fac[3,503] and len(returns)==before and not saves
+print('Town test: 100 encounters, native leave, release, siege, hostility, range, battle and quest passed')

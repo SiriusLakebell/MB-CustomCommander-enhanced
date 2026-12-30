@@ -7139,3 +7139,6 @@ simple_triggers.extend([
   (0, [(troop_slot_eq, "trp_player", 1560, 1), (eq, "$g_infinite_camping", 0),
        (eq, "$g_player_is_captive", 0), (map_free,), (jump_to_menu, "mnu_cc_letter")]),
 ])
+
+from cc_town_test import visit_trigger
+simple_triggers.append(visit_trigger)

@@ -3339,3 +3339,5 @@ str_cc_h_cause1|主 帥 失 聯 或 被 俘
 str_cc_h_cause2|目 標 易 主 或 失 城
 str_cc_h_cause3|遠 征 到 期
 str_cc_h_cause4|與 守 方 停 戰
+str_cc_visit_progress|已 完 成 城 市 進 出 {reg40} /100 次
+str_cc_visit_stop|測 試 停 止 ， 共 進 出 城 市 {reg40} 次 。 儲 存 情 況 請 查 日 誌 。

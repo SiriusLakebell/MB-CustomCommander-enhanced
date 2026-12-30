@@ -3716,6 +3716,8 @@ str_cc_h_cause1 = 3714
 str_cc_h_cause2 = 3715
 str_cc_h_cause3 = 3716
 str_cc_h_cause4 = 3717
-str_strings_end = 3718
+str_cc_visit_progress = 3718
+str_cc_visit_stop = 3719
+str_strings_end = 3720
 
 
