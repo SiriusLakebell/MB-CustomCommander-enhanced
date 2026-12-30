@@ -16827,3 +16827,5 @@ game_menus.append(town_test_menu)
 from cc_first_city import first_menus
 game_menus.extend(first_menus)
 game_menus.extend(land_menus)
+from cc_ui import install as install_navigation
+install_navigation(game_menus)

@@ -15,16 +15,16 @@ menu_start_game_3|选 择 剧 本 ：
 menu_tutorial|提 示 ： 点 击 缩 略 图 以 查 看 全 图 。 ^^切 换 到 下 一 张 图 片 ： 右 方 向 键 /下 方 向 键 /下 翻 页 键 ^切 换 到 上 一 张 图 片 ： 左 方 向 键 /上 方 向 键 /上 翻 页 键 ^退 出 全 图 模 式 ： 空 格 键 /回 车 键 /Esc键 /Backspace键 
 mno_go_back_dot|后 退 。 
 menu_reports|角 色 声 望 ： {reg15}， 荣 誉 级 别 ： {reg6}^部 队 士 气 ： {reg8}{reg11?， 部 队 精 力 ： {reg10}:}^部 队 上 限 ： {reg7}， 部 队 俘 虏 上 限 ： {reg12}^^{reg9?下 次 发 工 资 的 时 间 ： ^{s1}:}^{s5}
-mno_action_view_troop_trees|查 看 兵 种 树 。 
-mno_action_view_all_items|所 有 物 品 的 信 息 。 
-mno_action_view_world_map|世 界 地 图 。 
-mno_view_party_size_and_morale_report|部 队 士 气 和 人 数 上 限 。 
-mno_view_character_report|角 色 状 态 。 
-mno_view_npc_mission_report|任 务 简 报 。 
-mno_view_weekly_budget_report|部 队 收 支 。 
-mno_cc_merit|战 功 报 告 。
-mno_cc_politics|政 治 报 告 。
-mno_view_relations_report|与 各 阵 营 及 领 主 的 关 系 。 
+mno_action_view_troop_trees|兵 种 树
+mno_action_view_all_items|物 品 图 鉴
+mno_action_view_world_map|世 界 地 图
+mno_view_party_size_and_morale_report|士 气 与 人 数 上 限
+mno_view_character_report|角 色 状 态
+mno_view_npc_mission_report|同 伴 任 务
+mno_view_weekly_budget_report|每 周 收 支
+mno_cc_merit|战 功 报 告
+mno_cc_politics|政 治 报 告
+mno_view_relations_report|阵 营 与 领 主 关 系
 mno_resume_travelling|继 续 旅 程 。 
 menu_custom_battle_scene|(NO TRANS)
 menu_custom_battle_end|战 斗 结 束 。 {s1}你 的 队 伍 杀 死 了 {reg5}人 ， 敌 人 的 队 伍 杀 死 了 {reg6}人 。 你 杀 死 了 {reg7}人 。 
@@ -71,15 +71,15 @@ menu_companion_report|{s7}{s1}
 menu_character_report|{s9}
 menu_party_size_report|{s1}
 menu_faction_relations_report|{s1}
-menu_camp|营 地 已 经 建 好 了 ， 你 想 要 做 什 么 ？ 
-mno_camp_mod_opition|MOD选 项 。 
-mno_camp_recruit_prisoners|从 俘 虏 中 募 兵 {s1}。 
-mno_camp_manage_bookcase|管 理 你 的 书 柜 。 
-mno_camp_manage_inventory|管 理 部 队 的 物 品 栏 。 
-mno_camp_action|更 多 更 多 事 情 … … 
+menu_camp|营 地^整 顿 部 队、管 理 封 地 或 调 整 模 组 选 项。
+mno_camp_mod_opition|模 组 选 项
+mno_camp_recruit_prisoners|招 募 俘 虏 {s1}
+mno_camp_manage_bookcase|管 理 书 籍
+mno_camp_manage_inventory|整 理 部 队 装 备
+mno_camp_action|其 他 事 务 与 退 休
 mno_camp_exchange_village|和 领 主 们 交 换 村 子 。 
-mno_camp_wait_here|在 这 里 待 一 会 儿 。 
-mno_camp_cheat|作 弊 啦 ！ 
+mno_camp_wait_here|就 地 休 整
+mno_camp_cheat|作 弊 选 项
 menu_camp_cheat|选 择 作 弊 项 目 ： 
 mno_camp_cheat_cc_1|增 加 玩 家 的 金 币 。 
 mno_camp_cheat_cc_2|增 加 玩 家 部 队 的 经 验 。 
@@ -94,7 +94,7 @@ mno_cheat_faction_orders_to_all|作 弊 ： 报 告 所 有 的 调 试 信 息 
 mno_cheat_faction_orders_to_econ|作 弊 ： 报 告 经 济 方 面 的 调 试 信 息 。 
 mno_cheat_faction_orders_to_political|作 弊 ： 报 告 政 治 方 面 的 调 试 信 息 。 
 mno_back_to_camp_menu|返 回 营 地 菜 单 。 
-menu_camp_action|选 择 你 要 做 的 事 ： 
+menu_camp_action|其 他 事 务^阵 营 外 观、角 色 资 料 与 退 休。
 mno_action_modify_factions_color|改 变 各 个 阵 营 的 颜 色 。 
 mno_action_export_import|导 出 /导 入 NPC。 
 mno_remove_ships|移 除 所 有 的 船 。 
@@ -565,7 +565,7 @@ menu_notification_player_faction_political_issue_resolved_for_player|经 过 和
 mno_accept|接 受 任 命 
 mno_decline|拒 绝 任 命 
 menu_start_phase_3|{s16}^^ 当 来 到 {s1}的 酒 馆 的 时 候 ， 你 已 经 疲 惫 不 堪 ， 很 快 就 睡 着 了 。 然 而 ， 在 黎 明 来 临 之 前 你 就 醒 来 了 ， 迫 不 及 待 地 打 量 着 四 周 的 环 境 。 你 大 胆 地 走 上 了 无 人 的 街 头 。 突 然 ， 你 听 到 了 一 个 声 音 ， 脖 子 上 的 汗 毛 不 由 得 全 竖 了 起 来 — — 那 是 刀 剑 出 鞘 的 刺 耳 的 声 音 … … 
-mno_skip|跳 过 这 段 剧 情 ， 并 且 快 速 开 始 游 戏 。 
+mno_skip|快 速 开 局（跳 过 序 章 并 获 得 奖 励）
 menu_start_phase_4|{s11}
 menu_lost_tavern_duel|{s11}
 menu_establish_court|要 将 {s4}建 为 你 的 都 城 需 要 重 新 翻 修 一 番 。 具 体 来 说 ， 你 需 要 一 套 工 具 以 及 一 卷 天 鹅 绒 。 也 许 还 需 要 花 点 时 间 来 让 你 的 一 些 部 下 重 新 部 署 一 下 这 里 。 你 要 继 续 吗 ？ 
@@ -771,3 +771,27 @@ menu_cc_land_detail|与 {s5} 议 价　关 系 {reg41}　首 都 {reg46}（1 为
 menu_cc_land_confirm|确 认 以 {s6} 换 取 {s7}^支 付 {reg50}　实 收 {reg51}　两 地 各 锁 定 30 天^驻 军、俘 虏、箱 中 财 物 及 积 税 随 领 主 走。建 筑 和 附 属 村 不 动。^仅 强 制 换 地 扣 荣 誉 3，对 方 关 系 降 15，其 他 封 臣 关 系 降 2。
 menu_cc_land_done|换 地 完 成。你 已 取 得 {s7} 。
 menu_cc_land_failed|交 易 条 件 已 变，未 移 交 封 地 和 财 物。
+mno_cc_ui_party|人 物 与 部 队
+mno_cc_ui_atlas|地 图 与 图 鉴
+mno_cc_ui_guide|界 面 指 南
+mno_cc_ui_camp_help|界 面 指 南
+mno_cc_ui_party_back|返 回 报 告
+mno_cc_ui_atlas_back|返 回 报 告
+mno_cc_ui_topic_realm|政 治 与 战 功
+mno_cc_ui_topic_crown|王 室 特 权 与 首 城
+mno_cc_ui_topic_trade|交 换 封 地
+mno_cc_ui_topic_travel|部 队 与 营 地
+mno_cc_ui_reports|返 回 报 告
+mno_cc_ui_camp|返 回 营 地
+mno_cc_ui_exit|返 回 大 地 图
+mno_cc_ui_realm_back|返 回 界 面 指 南
+mno_cc_ui_crown_back|返 回 界 面 指 南
+mno_cc_ui_trade_back|返 回 界 面 指 南
+mno_cc_ui_travel_back|返 回 界 面 指 南
+menu_cc_ui_party|人 物 与 部 队^查 看 个 人 经 历、部 队 士 气、同 伴 任 务 和 外 交 关 系。
+menu_cc_ui_atlas|地 图 与 图 鉴^查 看 各 地 位 置、兵 种 晋 升 路 线 与 物 品 资 料。
+menu_cc_ui_guide|界 面 指 南^报 告　查 政 局、战 功、王 室 往 来 和 每 周 收 支。^扎 营　整 顿 部 队、交 换 封 地 或 更 改 设 置。^选 择 下 方 主 题 查 看 操 作 说 明。
+menu_cc_ui_realm|政 治 与 战 功^政 治 报 告 上 方 有 六 个 栏 目，红 色 为 当 前 栏 目，蓝 色 可 点 选。^在 领 主 履 历 中 点 姓 名 查 经 历，在 领 地 分 布 中 点 详 情 查 封 地。^政 局 显 示 内 战 动 向，复 国 显 示 亡 国 势 力 的 行 动。^战 功 和 每 周 收 支 可 从 报 告 首 页 直 接 查 看。
+menu_cc_ui_crown|王 室 特 权 与 首 城^六 国 正 式 封 臣 可 在 报 告 中 查 看 王 室 特 权。有 信 件 时 可 读 密 信。^一 城 之 主　无 城 市，声 望 550，君 主 关 系 30，效 忠 21 天，未 受 赏 战 功 80。^立 约 后 可 等 待 本 国 攻 下 城 市，或 自 选 目 标 与 集 结 地。^五 天 内 每 隔 一 天 再 征 询 空 闲 领 主。有 响 应 后 到 集 结 地 附 近 下 令。
+menu_cc_ui_trade|交 换 封 地^扎 营 后 选 择 交 换 封 地，同 国 同 类 互 换。围 城 和 冷 却 时 不 可 换。^差 价 为 正 须 支 付，为 负 可 收 款。对 方 缺 钱 时 可 少 收 或 免 收。^君 主 驻 地 要 关 系 60。强 制 交 换 会 损 失 荣 誉 和 封 臣 好 感。^两 地 锁 定 30 天。驻 军、俘 虏、箱 中 财 物 随 领 主 走，建 筑 和 附 村 不 动。
+menu_cc_ui_travel|部 队 与 营 地^报 告 中 的 人 物 与 部 队 可 查 士 气、人 数 上 限、任 务 和 关 系。^地 图 与 图 鉴 可 查 兵 种、物 品 和 世 界 地 图。^扎 营 可 休 整、招 募 俘 虏、管 理 书 籍。有 同 伴 时 可 整 理 装 备。^模 组 选 项 可 调 整 玩 法。其 他 事 务 中 可 改 阵 营 颜 色、导 入 导 出 或 退 休。

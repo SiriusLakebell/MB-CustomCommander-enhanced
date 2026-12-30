@@ -194,7 +194,7 @@ def run(name,*args):
             elif op == 1620: sides[x] = y
             elif op == 500: slots[x,y] = z
             elif op == 1: run(names[x], *[value(t) for t in a[1:]])
-            elif op in (2330,729,730,925,926,2124,2320,2322,2335,900,902):
+            elif op in (921,2330,729,730,925,926,2124,2320,2322,2335,900,902):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
@@ -2356,3 +2356,41 @@ assert quote()==2 and not settle(3)
 fac[23,11]=0
 assert settle(3) and slots[0,9998]==-3 and slots[261,22]==-25 and slots[262,22]==98
 print('Fiefs: settlement, capital, decree, assets, waiver, stale terms and cooldown passed')
+
+# Compiled menu navigation and quote previews
+def options_in(menu):
+    return re.findall(r'mno_\w+', menus.split('\nmenu_'+menu+' ',1)[1].splitlines()[1])
+assert options_in('reports')[:4]==['mno_cc_politics','mno_cc_merit','mno_cc_royal_open','mno_cc_read']
+assert 'mno_cc_land_open' in options_in('camp')
+assert 'mno_action_view_all_items' in options_in('cc_ui_atlas')
+assert 'mno_view_character_report' in options_in('cc_ui_party')
+for key in ('cc_lab_open','cc_skip_test','cc_test_camp','cc_fc_test','cc_visit_open','status_check','cheat_faction_orders'):
+    ops,_=parse(menus.split('mno_'+key+'  ',1)[1].split('  ')[0])
+    assert ops[:2]==[(30,[global_id('cheat_mode'),1]),(70,[42])],key
+for prefix in ('menu_cc_ui_','mno_cc_ui_','menu_cc_land_','mno_cc_land_'):
+    for key in set(re.findall(prefix+r'\w+',menus)):
+        source=menus.split(key+' ',1)[1]
+        label=source.split('  ')[1] if prefix.startswith('mno') else source.split()[1]
+        for lang in ('cns','cnt'):
+            rows=(Path('languages')/lang/'game_menus.csv').read_text(encoding='utf8').splitlines()
+            row,=[r for r in rows if r.startswith(key+'|')]
+            def tokens(s): return sorted(re.findall(r'[{][^}]+[}]',s))
+            assert tokens(row)==tokens(label),(key,label,row)
+trade()
+for c in range(23,30):
+    party[c,7]=261
+    party[c,15]=c+500
+for step in ('mine','offers','detail','confirm'):
+    key='menu_cc_land_'+step
+    scripts[key]=parse(menus.split(key+' ',1)[1].splitlines()[0].split(' none ')[1])
+run('menu_cc_land_mine')
+assert slots[0,1677]==21
+run('menu_cc_land_offers')
+assert slots[0,1677]==22 and slots[0,1681]==26
+slots[0,1672]=5
+run('menu_cc_land_offers')
+assert slots[0,1677]==27 and slots[0,1680]==0
+run('menu_cc_land_detail')
+assert slots[0,1673]==261
+run('menu_cc_land_confirm')
+print('Navigation, diagnostic guards, Chinese labels and exchange pagination passed')

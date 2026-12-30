@@ -3080,7 +3080,7 @@ str_cc_skip_marshal_election|不 參 與 元 帥 選 舉 ：
 str_cc_skip_village|不 接 受 村 莊 分 封 ：
 str_cc_skip_castle|不 接 受 城 堡 分 封 ：
 str_cc_skip_town|不 接 受 城 市 分 封 ：
-str_cc_title|政 治 報 告   第 {reg44} 天
+str_cc_title|政 治 報 告　第 {reg44} 天
 str_cc_rulers|君 主 與 宣 稱 者　
 str_cc_lords|領 主 履 歷　
 str_cc_stats|變 動 統 計　
@@ -3107,7 +3107,7 @@ str_cc_dash|-
 str_cc_hint|點 擊 姓 名 查 看 履 歷 ， 點 擊 篩 選 切 換 陣 營 ， 左 右 方 向 鍵 翻 頁 。
 str_cc_prev|上 一 頁　
 str_cc_next|下 一 頁　
-str_cc_back|返 回 領 主 列 表　
+str_cc_back|返 回　
 str_cc_close|關 閉　
 str_cc_page|{reg40} / {reg41}
 str_cc_num|{reg40}
@@ -3133,7 +3133,7 @@ str_cc_combat|作 戰 貢 獻
 str_cc_command|攻 城 指 揮
 str_cc_costs|受 封 村 莊 、 城 堡 、 城 市 分 別 抵 扣 100 、 300 、 600 點 。 轉 陣 營 清 空 未 受 賞 戰 功 。
 str_cc_reason|我 權 衡 了 戰 功 、 聲 望 和 現 有 封 地 。
-str_cc_situation|政 局　
+str_cc_situation|內 戰 局 勢　
 str_cc_core|核 心
 str_cc_bloc|支 持
 str_cc_assets|據 點 分
@@ -3223,7 +3223,7 @@ str_cc_royal_list|王 室 特 權 　
 str_cc_royal_summary|{s1} 　 生 效 {reg40} ／ 3 　 累 計 常 規 授 予 {reg41} 　 累 計 貴 族 補 貼 {reg42}
 str_cc_royal_row|{s1} 　 {s2} 　 到 期 日 {reg40} 　 上 次 補 貼 {reg41}
 str_cc_royal_note|- 1 為 在 位 期 間 。 補 貼 僅 統 計 王 室 向 貴 族 支 付 的 第 納 爾 ， 不 含 玩 家 減 免 。
-str_cc_return|復 國 　
+str_cc_return|復 國 動 向　
 str_cc_fall_day|滅 亡 日
 str_cc_age|已 過
 str_cc_pool|可 聯 絡

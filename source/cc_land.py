@@ -247,7 +247,7 @@ for own,key in [(True,"mine"),(False,"offers")]:
 names = pair+[(str_store_party_name,s6,":a"),(str_store_party_name,s7,":b")]
 land_menus += [
  ("cc_land_detail",0,
-  "Exchange with {s5}   Relation {reg41}   Capital {reg46}^Give {s6}   Value {reg42}   Prosperity {reg53}^Receive {s7}   Value {reg43}   Prosperity {reg54}^Quote {reg44} (+ pay / - receive)   Collectible {reg45}   Purse {reg55}^1 willing, 2 hostile, 3 capital requires 60 relation. Status {reg52}.",
+  "Exchange with {s5}   Relation {reg41}   Capital {reg46}^Give {s6}   Value {reg42}   Prosperity {reg53}^Receive {s7}   Value {reg43}   Prosperity {reg54}^Quote {reg44} (+ pay / - receive)   Collectible {reg45}   Purse {reg55}^Attitude: {s9}",
   "none",names+[
     call("quote",":a",":b"),(assign,reg(52),reg0),
     (try_begin,),(gt,reg(52),0),put(OTHER,reg(40)),put(DUE,reg(44)),put(PAY,reg(45)),

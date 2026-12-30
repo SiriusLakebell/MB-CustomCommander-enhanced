@@ -161,7 +161,7 @@ def cell(label, x, y=":y", size=800, button=None):
             (position_set_x, pos1, x), (position_set_y, pos1, y),
             (overlay_set_position, obj, pos1),
             (position_set_x, pos2, size), (position_set_y, pos2, size),
-            (overlay_set_size, obj, pos2)]
+            (overlay_set_size, obj, pos2)] + ([(overlay_set_color,obj,0x244663)] if button else [])
 
 def heads(labels, xs):
     return sum([cell(k,x,536,785) for k,x in zip(labels.split(),xs)], [])
@@ -186,10 +186,16 @@ load_report = [
     (store_current_day, ":day"),
     (assign, "$cc_prev", -1), (assign, "$cc_next", -1),
     (assign, reg(44), ":day"),
-] + cell("title",500,619,950) + cell("return",176,619,815,"$cc_return") + cell("land",811,619,815,"$cc_land")
-for i,k in enumerate(tabs):
-    load_report += cell(k,170+i*207,577,850,"$cc_"+k)
-load_report += cell("situation",770,577,850,"$cc_situation") + cell("close",900,577,850,"$cc_close") + [
+ ] + cell("title",500,619,950) + cell("close",900,619,790,"$cc_close")
+# Align all six sections and keep child views highlighted under their parent.
+for key,x,views in [("rulers",143,[0]),("lords",306,[1,3]),("stats",448,[2]),
+                    ("land",591,[5,6,7]),("situation",739,[4]),("return",865,[8,9])]:
+    obj = "$cc_"+key
+    load_report += cell(key,x,577,780,obj) + [(try_begin,)]
+    for view in views[:-1]:
+        load_report += [(this_or_next|eq,"$cc_tab",view)]
+    load_report += [(eq,"$cc_tab",views[-1]),(overlay_set_color,obj,0x882710),(try_end,)]
+load_report += [
     (try_begin,),
       (eq, "$cc_tab", 0),
 ] + heads("name role fair tolerant suspicious central martial generous",columns) + [
