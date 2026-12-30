@@ -178,7 +178,7 @@ return_finish = ("cc_return_finish", [
       (store_current_day,":day"), (store_add,":until",":day",180),
       (faction_set_slot,":reb",COOLDOWN,":until"),
       (faction_set_slot,":reb",START,0),
-      (faction_set_slot,":bank",R_REALM,0),
+      (faction_set_slot,":bank",R_REALM,0),(faction_set_slot,":bank",483,0),(faction_set_slot,":bank",480,6),
       (call_script,"script_cc_found",":bank",":host",RESTORE),
       (call_script,"script_cc_return_grants",":bank"),
       (faction_get_slot,":n",":bank",slot_faction_restoration_times), (val_add,":n",1),

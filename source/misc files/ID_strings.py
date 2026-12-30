@@ -3699,6 +3699,18 @@ str_cc_promise = 3697
 str_cc_settled = 3698
 str_cc_ledger_help = 3699
 str_cc_muster_plan = 3700
-str_strings_end = 3701
+str_cc_h_notice = 3701
+str_cc_h_march = 3702
+str_cc_h_failed = 3703
+str_cc_h_survivors = 3704
+str_cc_h_gift = 3705
+str_cc_h_state0 = 3706
+str_cc_h_state1 = 3707
+str_cc_h_state2 = 3708
+str_cc_h_state3 = 3709
+str_cc_h_state4 = 3710
+str_cc_h_state5 = 3711
+str_cc_h_state6 = 3712
+str_strings_end = 3713
 
 

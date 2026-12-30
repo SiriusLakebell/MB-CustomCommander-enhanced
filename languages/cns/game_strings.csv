@@ -3232,7 +3232,7 @@ str_cc_cash|余 资
 str_cc_army|随 军
 str_cc_points|据 点 分
 str_cc_living|暂 无 复 国 议 程
-str_cc_return_note|余 资 、 随 军 和 据 点 分 仅 统 计 有 意 者 ， 尚 未 动 员 。
+str_cc_return_note|余 资 、 随 军 和 据 点 分 仅 统 计 有 意 者 ， 动 员 见 详 情 。
 str_cc_none|无
 str_cc_mock|模 拟 亡 国
 str_cc_return_title|{s1} 　 末 代 君 主 {s2} 　 亡 国 {reg40} 天 　 可 联 络 {reg41} 人 　 有 意 携 故 土 者 {reg42} 人
@@ -3285,7 +3285,7 @@ str_cc_field_capture|{s2} 　 {s3} 　 {s4}^出 兵 后 第 {reg40} 小 时 确 
 str_cc_field_restored|在 {s2} 复 国 ， 距 今 {reg59} 小 时^建 政 君 主 {s4} ， 加 入 领 主 {reg40} 人 ， 补 封 村 庄 {reg41} 处^当 前 归 属 {s5} ， 驻 军 {reg55} ， 本 国 附 属 村 庄 {reg56} / {reg57}^原 远 征 军 现 有 {reg42} 人 ， 俘 虏 {reg43} 人^王 国 活 跃 {reg58} ， 乱 军 已 停 用 {reg44} ， 仍 列 为 围 城 方 {reg54}^旧 臣 {reg45} ， 预 选 {reg46} ， 复 核 通 过 {reg47} ， 夺 城 即 转 驻 守 {reg48}^测 试 后 请 弃 档 。
 str_cc_budget_open|远 征 预 算
 str_cc_budget_back|返 回
-str_cc_budget_gift|切 换 玩 家 出 资
+str_cc_budget_gift|切 换 试 投
 str_cc_budget_switch|切 换 外 援
 str_cc_budget_zone0|远 方
 str_cc_budget_zone1|近 邻
@@ -3322,3 +3322,15 @@ str_cc_promise|可 捐
 str_cc_settled|结 算 日
 str_cc_ledger_help|现 款 和 可 捐 实 时 读 取 。 其 余 为 上 期 ， 净 变 含 其 他 收 支 ， 结 算 日 0 表 示 尚 未 周 结 。
 str_cc_muster_plan|建 议 {reg30} % 档 ， 雇 佣 兵 {reg31} % ， {reg32} 人 ， 费 用 {reg33} ， 缺 {reg34} ， 战 力 比 {reg36} %
+str_cc_h_notice|{s1} 筹 备 复 国 远 征 ， 三 天 内 可 在 政 治 报 告 的 复 国 页 承 诺 出 资 。
+str_cc_h_march|{s1} 的 {s3} 率 军 进 攻 {s2} ， 含 主 帅 {reg20} 人 ， 实 付 {reg21} 。
+str_cc_h_failed|{s1} 第 {reg20} 次 远 征 失 败 ， 会 议 冷 却 {reg21} 天 。 三 败 后 仅 可 携 地 复 国 。
+str_cc_h_survivors|溃 散 的 远 征 军
+str_cc_h_gift|切 换 真 实 承 诺
+str_cc_h_state0|等 待
+str_cc_h_state1|最 快 第 {reg22} 天 出 兵 ， 暂 定 {s4} ， 缺 {reg28} ， 真 实 承 诺 {reg21} （ 0 、 2000 、 5000 ） ， 出 兵 时 足 额 才 扣 款 。
+str_cc_h_state2|第 {reg20} 次 远 征 {s4} ， 实 付 {reg23} ， 玩 家 {reg24} ， 外 援 {reg25} ， 主 动 强 攻 {reg26} 次 。
+str_cc_h_state3|夺 城 待 建 政 ， 原 目 标 {s4} ， 复 核 状 态 {reg27} 。
+str_cc_h_state4|已 败 {reg20} 次 ， 原 因 {reg27} ， 第 {reg22} 天 起 可 重 新 筹 备 会 议 。
+str_cc_h_state5|三 次 远 征 失 败 ， 仍 可 携 地 复 国 。
+str_cc_h_state6|已 复 国

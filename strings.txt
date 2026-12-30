@@ -1,5 +1,5 @@
 stringsfile version 1
-3702
+3714
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3611,7 +3611,7 @@ str_cc_cash Funds
 str_cc_army Men
 str_cc_points Points
 str_cc_living No_active_restoration
-str_cc_return_note Potential_backers_only._No_troops_or_money_committed.
+str_cc_return_note Potential_backers_only._Check_details_for_live_mobilization.
 str_cc_none None
 str_cc_mock Simulation
 str_cc_return_title {s1}__{s2}__Day_{reg40}__Eligible_{reg41}__Local_holders_{reg42}
@@ -3667,7 +3667,7 @@ str_cc_field_restored Restored_at_{s2}_{reg59}h_ago^Sovereign_{s4},_lords_joined
 str_cc_field_pending {s2}_{s3}_{reg40}h._Held_by_rebels._Handover_code_{reg55}^1_succession_or_faction_conflict,_2_captive,_3_army_missing^4_fighting,_5_already_restored_a_kingdom_today.^The_test_stops_after_168_hours.
 str_cc_budget_open Expedition
 str_cc_budget_back Back
-str_cc_budget_gift Cycle_gift
+str_cc_budget_gift Trial_gift
 str_cc_budget_switch Toggle_aid
 str_cc_budget_zone0 Distant
 str_cc_budget_zone1 Nearby
@@ -3701,4 +3701,16 @@ str_cc_promise Pledge
 str_cc_settled Day
 str_cc_ledger_help Cash_and_pledges_are_live._Last_settlement_includes_other_transfers._Day_zero_means_pending.
 str_cc_muster_plan Gate_{reg30}%_/_Mercenaries_{reg31}%_/_{reg32}_men_/_Cost_{reg33}_/_Short_{reg34}_/_Strength_{reg36}%
+str_cc_h_notice {s1}_is_raising_an_expedition._Pledge_via_Restoration_within_three_days.
+str_cc_h_march {s1}:_{s3}_marches_on_{s2}_with_{reg20}_including_commander._Paid_{reg21}.
+str_cc_h_failed {s1}_expedition_{reg20}_failed._Council_cooldown_{reg21}_days._After_three_defeats_only_landed_restoration_remains.
+str_cc_h_survivors Scattered_expedition
+str_cc_h_gift Real_pledge_(cycle)
+str_cc_h_state0 Waiting
+str_cc_h_state1 From_day_{reg22}._Target_{s4},_short_{reg28}._Pledge_{reg21}_(0/2000/5000),_charged_at_departure_if_affordable.
+str_cc_h_state2 March_{reg20}/3_on_{s4}._Paid_{reg23},_player_{reg24},_ally_{reg25}._Assault_requests_{reg26}.
+str_cc_h_state3 Holding_{s4}._Awaiting_handover_({reg27}).
+str_cc_h_state4 Defeats_{reg20},_cause_{reg27}._New_preparations_from_day_{reg22}.
+str_cc_h_state5 Three_defeats._Landed_restoration_only.
+str_cc_h_state6 Restored
 str_strings_end Strings_end

@@ -697,3 +697,8 @@ mno_cc_muster_seed|切 换 测 试 补 款 （ 出 资 旧 臣 财 富 补 至 1
 mno_cc_muster_confirm|确 认 亡 国 、 扣 款 并 出 兵
 mno_cc_muster_locked|无 法 出 兵 ， 请 检 查 会 议 、 携 地 、 玩 家 余 额 和 缺 款 。
 mno_cc_muster_back|取 消
+mno_cc_h_open|自 然 远 征 测 试 （ 仅 限 弃 档 ）
+mno_cc_h_timeout|测 试 用 ， 令 远 征 立 即 到 期
+menu_cc_h_test|仅 限 弃 档 ！ 斯 瓦 迪 亚 将 败 给 维 吉 亚 ， 解 散 王 军 并 转 让 领 地 ， 旧 臣 财 富 设 为 15000 ， 会 议 推 进 至 亡 国 120 天 。 最 快 三 天 后 真 实 出 兵 。
+mno_cc_h_confirm|确 认 模 拟 亡 国 并 开 始 筹 资
+mno_cc_h_back|取 消

@@ -6433,7 +6433,13 @@ dialogs = [
  
  
  
-  [anyone|plyr ,"pretender_discuss_rebellion_2", [],  "I am ready for this struggle.", "pretender_discuss_rebellion_3", []],
+  [anyone|plyr ,"pretender_discuss_rebellion_2", [
+    (assign,":available",1),
+    (try_for_range,":bank",commom_kingdoms_begin,commom_kingdoms_end),
+      (faction_get_slot,":state",":bank",480),(is_between,":state",2,4),
+      (this_or_next|faction_slot_eq,":bank",456,"$g_talk_troop"),
+      (faction_slot_eq,":bank",457,"$g_talk_troop"),(assign,":available",0),
+    (try_end,), (eq,":available",1)],  "I am ready for this struggle.", "pretender_discuss_rebellion_3", []],
   [anyone|plyr ,"pretender_discuss_rebellion_2", [],  "You are right. Perhaps, I should think about this some more.", "pretender_end", []],
 
   

@@ -120,3 +120,11 @@ py -3 docs/check_preferences.py
 ```
 
 若无 py 启动器，直接使用本机 Python 3 解释器。[政治测试](docs/check_politics.py) 解释编译后的指令并模拟部分引擎行为，[偏好测试](docs/check_preferences.py) 覆盖拒封与冷却组合。两者均不验证渲染、实际存档写入或长期 AI 平衡。docs/round*.py 是独立模拟，调整模型不会改变游戏。运行 `python docs/round7.py` 需 NumPy，读取 MOD 根目录 troops.txt 与 party_templates.txt，核对 12 套报价后重建 docs/round7_*.csv。情景及指标见[第七轮](docs/round7.md)。
+
+## 4.5H 自然远征
+
+[cc_campaign.py](source/cc_campaign.py) 由 module_scripts 末尾注册。日触发依次 cc_return_day、cc_return_dispatch、cc_campaign_day。小时触发保留旧试验并单独检查每个状态 2、3 的王国。cc_campaign_launch 复查名单、报价及兵数，cc_muster_pay 第八参区分真实王国和 fac_neutral。账单 467–471 按国记录，队伍 470–472 抵扣军饷。只有弃档入口调用 cc_campaign_fixture。fac_neutral 500 解锁该测试的到期按钮和地图可见性。
+
+- 原王国 faction 480 为状态（0 等待、1 筹资、2 出征、3 占城待交接、4 冷却、5 耗尽、6 建政）。481–489 依次为次数、重开会议日、玩家承诺、队伍、目标、守国、出兵小时、最近交战或下令小时、最早出兵日。490–494 保存主帅阵营、职业、生成标记、待转阵营与所在中心。495–499 为当选人、失败或交接原因、确认占城小时、建政小时、主动请求次数。456–457 锁定主帅与对手，3600 加领主编号保存候补名单。
+- 乱军 faction 480 及远征 party 473 反向指向原国。原生每日清除、同国联盟、无地护送、元帅改令与宣称者任务入口检查远征状态。cc_allow_recall 扩展至在目标城下占优的正式军。战斗胜利后 cc_campaign_guard 转驻守。小时复查按实际领地优先建政，cc_field_restore 允许已无原队且无其他在役队伍的获释主帅。cc_campaign_fail 只在无城且脱战时清理，撤销临时阵营与会议，冷却结束重新积累 60 天。
+- 复国详情复用 $cc_step，模拟页推进、真实名册页承诺，预算页试投独立。测试步骤见 [进度](PROGRESS.md#45h-自然远征)。

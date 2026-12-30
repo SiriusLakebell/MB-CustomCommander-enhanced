@@ -3803,6 +3803,9 @@ scripts = [
                  (eq, ":root_winner_party", "$cc_field_army"),
                  (call_script, "script_cc_field_hold_capture", ":root_winner_party", ":root_defeated_party"),
                (try_end,),
+               (try_begin,), (party_slot_ge,":root_winner_party",473,1),
+                 (call_script,"script_cc_campaign_guard",":root_winner_party",":root_defeated_party"),
+               (try_end,),
                (call_script, "script_move_prisoners_to_defeated_center", ":root_defeated_party", ":winner_faction"), ## CC
                (call_script, "script_cf_reinforce_party", ":root_defeated_party"),
                (call_script, "script_cf_reinforce_party", ":root_defeated_party"),
@@ -24998,6 +25001,11 @@ scripts = [
          (store_current_hours, ":issued"), (val_sub, ":issued", "$cc_field_start"),
          (faction_set_slot, "fac_neutral", 476, ":issued"),
        (try_end,),
+       (try_begin,), (party_get_slot,":bank",":party_no",473),
+         (is_between,":bank",commom_kingdoms_begin,commom_kingdoms_end),
+         (faction_slot_eq,":bank",484,":party_no"),(faction_slot_eq,":bank",485,":center_no"),
+         (store_current_hours,":issued"),(faction_set_slot,":bank",488,":issued"),
+       (try_end,),
      (try_end),
    ]),
   
@@ -25778,6 +25786,7 @@ scripts = [
        (faction_get_slot, ":faction_marshal", ":faction_no", slot_faction_marshall),
        (ge, ":faction_marshal", 0),
        (troop_get_slot, ":marshal_party", ":faction_marshal", slot_troop_leaded_party),
+       (this_or_next|neg|is_between,":faction_no",rebel_kingdoms_begin,rebel_kingdoms_end),(faction_slot_eq,":faction_no",480,0),
        (this_or_next|neq, "$cc_field_state", 1), (neq, ":marshal_party", "$cc_field_army"),
        (party_set_slot, ":marshal_party", slot_party_ai_object, -1),
        (assign, "$g_gathering_new_started", 1),
@@ -25795,6 +25804,7 @@ scripts = [
        (faction_get_slot, ":faction_marshal", ":faction_no", slot_faction_marshall),
        (ge, ":faction_marshal", 0),
        (troop_get_slot, ":marshal_party", ":faction_marshal", slot_troop_leaded_party),
+       (this_or_next|neg|is_between,":faction_no",rebel_kingdoms_begin,rebel_kingdoms_end),(faction_slot_eq,":faction_no",480,0),
        (this_or_next|neq, "$cc_field_state", 1), (neq, ":marshal_party", "$cc_field_army"),
        (party_get_slot, ":party_ai_object", ":marshal_party", slot_party_ai_object),
 
@@ -26914,7 +26924,8 @@ scripts = [
         (gt, ":party_no", 0),
         (party_is_active, ":party_no"),
 
-        (this_or_next|neq, "$cc_field_state", 1), (neq, ":party_no", "$cc_field_army"),
+        (neg|party_slot_ge, ":party_no", 473, 1),
+          (this_or_next|neq, "$cc_field_state", 1), (neq, ":party_no", "$cc_field_army"),
         (call_script, "script_npc_decision_checklist_party_ai", ":troop_no"), #This handles AI for both marshal and other parties        
         (call_script, "script_party_set_ai_state", ":party_no", reg0, reg1),
       (try_end),            
@@ -58751,3 +58762,5 @@ from cc_field import field_scripts
 scripts.extend(field_scripts)
 from cc_budget import budget_scripts
 scripts.extend(budget_scripts)
+from cc_campaign import campaign_scripts
+scripts.extend(campaign_scripts)

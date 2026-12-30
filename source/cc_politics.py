@@ -395,8 +395,25 @@ load_report += cell("inspect",923,size=690,button="$cc_inspect") + [
 for i,k in enumerate([423,424,425,427,426,428,430,432]):
     load_report += [(faction_get_slot,reg(40+i),":bank",k)]
 load_report += cell("election",500,477,695) + [
-    (faction_get_slot,":plan",":bank",433), (val_add,":plan","str_cc_plan0"),
-    (str_store_string,s1,":plan"),
+    (try_begin,), (neq,":bank","fac_neutral"),(faction_get_slot,":state",":bank",480),
+      (is_between,":state",1,7),
+      (faction_get_slot,reg20,":bank",481),(faction_get_slot,reg21,":bank",483),
+      (faction_get_slot,reg22,":bank",482),(faction_get_slot,reg23,":bank",470),
+      (faction_get_slot,reg24,":bank",468),(faction_get_slot,reg25,":bank",469),
+      (faction_get_slot,reg26,":bank",499),(faction_get_slot,reg27,":bank",496),
+      (try_begin,), (eq,":state",1),
+        (faction_get_slot,reg22,":bank",489),
+        (store_troop_gold,":cash","trp_player"),(assign,":offer",reg21),
+        (try_begin,), (lt,":cash",":offer"),(assign,":offer",0),(try_end,),
+        (call_script,"script_cc_budget",":bank",":offer",1),(assign,":target",reg45),
+        (call_script,"script_cc_muster_plan",":bank",reg48,reg44),(assign,reg28,reg34),
+      (else_try,), (faction_get_slot,":target",":bank",485),(try_end,),
+      (str_store_string,s4,"str_cc_none"),
+      (try_begin,), (gt,":target",0),(str_store_party_name,s4,":target"),(try_end,),
+      (store_add,":plan","str_cc_h_state0",":state"),
+    (else_try,),
+      (faction_get_slot,":plan",":bank",433), (val_add,":plan","str_cc_plan0"),
+    (try_end,), (str_store_string,s1,":plan"),
  ] + cell("text",500,449,660) + [
     (assign,":y",394), (assign,":index",0), (store_add,":limit","$cc_offset",8),
  ]
@@ -467,8 +484,11 @@ load_report += [
  ] + cell("budget_open",125,142,735,"$cc_choose") + [(try_end,)] + cell("budget_back",285,142,765,"$cc_prev") + [
     (try_begin,), (gt,":index",8),
  ] + cell("return_next",665,142,765,"$cc_next") + [(try_end,),
+    (assign,"$cc_step",-1),
     (try_begin,), (eq,":bank","fac_neutral"), (ge,"$cheat_mode",1),
- ] + cell("advance",840,142,735,"$cc_step") + [(try_end,),
+ ] + cell("advance",840,142,735,"$cc_step") + [
+    (else_try,), (neq,":bank","fac_neutral"),(faction_slot_eq,":bank",480,1),(neg|is_between,"$cc_votes",2,8),
+ ] + cell("h_gift",840,142,645,"$cc_step") + [(try_end,),
     (else_try,),
       (assign, ":who", "$cc_person"),
       (str_store_troop_name, s1, ":who"),
@@ -535,6 +555,8 @@ click_report += [
     (else_try,), (is_between,"$cc_votes",2,8), (eq,":obj","$cc_next"),
       (try_begin,), (ge,"$cc_votes",5),(val_sub,"$cc_votes",3),
       (else_try,), (val_add,"$cc_votes",3),(try_end,),
+    (else_try,), (neq,"$cc_country","fac_neutral"), (eq,":obj","$cc_step"),
+      (faction_slot_eq,"$cc_country",480,1),(call_script,"script_cc_campaign_gift","$cc_country"),
     (else_try,), (eq,"$cc_country","fac_neutral"), (eq,":obj","$cc_step"), (ge,"$cheat_mode",1),
       (call_script,"script_cc_mock_tick"), (assign,"$cc_offset",0),
     (else_try,), (eq,":obj","$cc_next"), (val_add,"$cc_offset",8),

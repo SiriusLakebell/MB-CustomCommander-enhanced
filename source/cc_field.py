@@ -69,7 +69,7 @@ field_scripts = [
       (troop_set_slot,":t",slot_troop_spawned_before,1),
       (party_add_leader,":army",":t"),
       (try_begin,), (eq,":mode",5),
-        (call_script,"script_cc_muster_pay",":army",":t",":invoice",":pay",":pool",":patron",":aid"),
+        (call_script,"script_cc_muster_pay",":army",":t",":invoice",":pay",":pool",":patron",":aid","fac_neutral"),
       (else_try,),
       (assign,":per_type",120),
       (try_begin,), (ge,":mode",2), (assign,":per_type",300), (try_end,),
@@ -259,6 +259,13 @@ contract_menus.append(("cc_field",0,"{s1}","none",[
      "Launch with one assault request after 24 hours of siege.",[(call_script,"script_cc_field_launch","$cc_field_preview",1),(change_screen_return,)]),
     ("cc_field_elite",debug+[(eq,"$cc_field_state",0),(gt,"$cc_field_preview",0)],
      "Launch with 600 elite troops and one assault request.",[(call_script,"script_cc_field_launch","$cc_field_preview",2),(change_screen_return,)]),
+    ("cc_h_open",debug+[(eq,"$cc_field_state",0),(gt,"$cc_field_preview",0),
+        (call_script,"script_cc_field_stage_ok"),(eq,reg0,1)],
+      "Natural campaign test (disposable save).",[(jump_to_menu,"mnu_cc_h_test")]),
+    ("cc_h_timeout",debug+[(faction_slot_eq,"fac_neutral",500,1),(faction_slot_eq,host,480,2)],
+      "Test only. Advance the campaign deadline to now.",[
+        (store_current_hours,":now"),(val_sub,":now",336),(faction_set_slot,host,487,":now"),
+        (change_screen_return,)]),
     ("cc_muster_open",debug+[(eq,"$cc_field_state",0),(gt,"$cc_field_preview",0),
         (call_script,"script_cc_field_stage_ok"),(eq,reg0,1)],
      "4.5G Paid muster (disposable save only).",[
@@ -315,4 +322,12 @@ contract_menus.append(("cc_muster",0,
     ("cc_muster_locked",debug+[(eq,reg37,0)],"Blocked. Check council, titles, player gold and shortfall.",[
       (jump_to_menu,"mnu_cc_muster")]),
     ("cc_muster_back",[],"Cancel.",[(jump_to_menu,"mnu_cc_field")]),
+ ]))
+
+contract_menus.append(("cc_h_test",0,
+ "Disposable save! Swadia falls to Vaegirs. Remove royal army and transfer fiefs. Seed loyalists with 15000 and advance council to day 120. Real dispatch after three days.",
+ "none",[],[
+    ("cc_h_confirm",debug,"Confirm test defeat and mobilization.",[
+      (call_script,"script_cc_campaign_fixture"),(change_screen_return,)]),
+    ("cc_h_back",[],"Cancel.",[(jump_to_menu,"mnu_cc_field")]),
  ]))

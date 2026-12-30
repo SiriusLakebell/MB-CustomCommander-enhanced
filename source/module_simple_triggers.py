@@ -1348,7 +1348,11 @@ simple_triggers = [
      (call_script, "script_process_kingdom_parties_ai"),
    ]),
 
-  (1, [(eq,"$cc_field_state",1), (call_script,"script_cc_field_tick")]),
+  (1, [(try_begin,), (eq,"$cc_field_state",1), (call_script,"script_cc_field_tick"), (try_end,),
+       (try_for_range,":bank",commom_kingdoms_begin,commom_kingdoms_end),
+         (faction_get_slot,":state",":bank",480),(is_between,":state",2,4),
+         (call_script,"script_cc_campaign_tick",":bank"),
+       (try_end,)]),
 
   # Process siege ai
    (3,
@@ -3367,6 +3371,7 @@ simple_triggers = [
 ##      (try_end),
       (faction_slot_eq, ":cur_kingdom", slot_faction_state, sfs_active),
       (val_add, ":num_active_factions", 1),
+      (this_or_next|neg|is_between,":cur_kingdom",rebel_kingdoms_begin,rebel_kingdoms_end),(faction_slot_eq,":cur_kingdom",480,0),
       (faction_slot_eq, ":cur_kingdom", slot_faction_number_of_parties, 0),
       (assign, ":faction_removed", 0),
       (try_begin),
@@ -5184,12 +5189,14 @@ simple_triggers = [
   (24, [
       (call_script,"script_cc_return_day"),
       (call_script,"script_cc_return_dispatch"),
+      (call_script,"script_cc_campaign_day"),
     ]),
 
   # Evaluate each claimant independently of notification delivery.
   (24, [
       (call_script, "script_cc_window"),
       (try_for_range, ":reb", rebel_kingdoms_begin, rebel_kingdoms_end),
+        (faction_slot_eq,":reb",480,0),
         (try_begin,),
           (faction_slot_eq, ":reb", 342, 1),
           (troop_slot_eq, "trp_player", 1552, ":reb"),
@@ -6356,6 +6363,7 @@ simple_triggers = [
           (gt, ":party_no", 0),
           (party_is_active, ":party_no"),
           # Landless fallback bypasses the strategic slots. Leave the trial army on siege duty.
+          (neg|party_slot_ge, ":party_no", 473, 1),
           (this_or_next|neq, "$cc_field_state", 1), (neq, ":party_no", "$cc_field_army"),
           (party_set_ai_behavior, ":party_no", ai_bhvr_escort_party),
           (party_set_ai_object, ":party_no", ":enemy_capital"),

@@ -809,5 +809,13 @@ script_cc_prorate = 807
 script_cc_muster_pay = 808
 script_cc_prepaid = 809
 script_cc_allow_recall = 810
+script_cc_campaign_gift = 811
+script_cc_campaign_day = 812
+script_cc_campaign_launch = 813
+script_cc_campaign_fail = 814
+script_cc_campaign_siege = 815
+script_cc_campaign_tick = 816
+script_cc_campaign_guard = 817
+script_cc_campaign_fixture = 818
 
 

@@ -143,7 +143,8 @@ def run(name,*args):
                 size[x]+=z if op==1610 else 1
                 if name in ('cc_field_launch','cc_muster_fill') and op==1610: field_roster.append((y,z))
                 if name=='cc_muster_fill' and fail_fill: size[x]-=1
-            elif op in (1103,1106,1603,1669): pass
+            elif op == 1615: size[x]-=z
+            elif op in (1103,1106,1603,1669,1625,1642,1643): pass
             elif op == 985: saves.append(day)
             elif op == 1030: stops.append(day)
             elif op == 1640: engine_orders[x]=y
@@ -1026,8 +1027,8 @@ run('cc_return_day')
 assert fac[23,411]==day and fac[23,421]==0 and fac[24,421]==6
 # Every localization keeps the compiled numeric and string placeholders.
 import re
-for filename, ids in [('game_strings', ('str_cc_ledger','str_cc_muster','str_cc_budget','str_cc_expedition','str_cc_field','str_cc_plan','str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
-                      ('game_menus',('mno_cc_muster','menu_cc_muster','mno_cc_screening','mno_cc_field','menu_cc_handover','menu_cc_field','menu_notification_kingdom_restoration','mno_cc_mock','menu_cc_mock'))]:
+for filename, ids in [('game_strings', ('str_cc_h_','str_cc_ledger','str_cc_muster','str_cc_budget','str_cc_expedition','str_cc_field','str_cc_plan','str_cc_phase','str_cc_return','str_cc_election','str_cc_vote','str_cc_ballot')),
+                      ('game_menus',('mno_cc_h_', 'menu_cc_h_', 'mno_cc_muster','menu_cc_muster','mno_cc_screening','mno_cc_field','menu_cc_handover','menu_cc_field','menu_notification_kingdom_restoration','mno_cc_mock','menu_cc_mock'))]:
     keys=[]
     for lang in ('cns','cnt'):
         raw=(Path('languages')/lang/(filename+'.csv')).read_text(encoding='utf8')
@@ -1815,3 +1816,151 @@ run('cc_field_tick')
 assert field('state')==2 and field('checked')>2
 assert sum(wallets[t]-slots[t,11] for t in wallets)==invoice
 print('Live wallets, advantage-only assault, handover with multiple pledges passed')
+
+# 4.5H: use the disposable setup, then switch cheats off for production ticks.
+def natural_day(d):
+    global day,clock_hours
+    day=d
+    clock_hours=d*24
+    for script in ('cc_return_day','cc_return_dispatch','cc_campaign_day'):
+        run(script)
+
+def natural_fixture():
+    muster_fixture()
+    party[51,61]=23
+    sides.pop(600,None)
+    attached.clear()
+    stacks[50]=[(62,35,5)]
+    run('cc_campaign_fixture')
+    assert (fac[23,480],fac[23,489])==(1,4), [fac[23,k] for k in (21,410,421,422,425,426,433,480,489)]
+    g[global_id('cheat_mode')]=0
+    for amount in [2000,5000,0,2000]:
+        run('cc_campaign_gift',23)
+        assert fac[23,483]==amount and slots[0,9999]==3000
+    natural_day(3)
+    assert fac[23,481]==0 and slots[0,9999]==3000
+
+natural_fixture()
+natural_day(4)
+assert fac[23,480]==2, [fac[23,k] for k in (21,410,421,422,425,426,433,480,489,495)]+[realm[fac[23,422]],slots[fac[23,422],8]]
+
+assert fac[23,468]==2000 and slots[0,9999]==1000 and fac[23,469]==6000
+assert sum(fac[23,k] for k in (467,468,469))==fac[23,470]
+assert fac[17,480]==23 and fac[23,481]==1 and party[600,473]==23
+natural_day(5)
+assert len(return_wars)==1 and slots[0,9999]==1000
+relations[17,24]=-40
+target=fac[23,485]
+party[target,54]=600
+stacks[600]=[(62,300,0)]
+distances[600,target]=1
+run('cc_allow_recall',600,target)
+assert g[1<<56]==0,(target,sides[target],party[600,473],party[target,54],opponent,stacks[target],attached[target],regval(0))
+clock_hours+=1
+run('cc_campaign_tick',23)
+assert fac[23,499]==1
+sides[target]=17
+opponent=target
+run('cc_campaign_tick',23)
+assert fac[23,480]==3
+opponent=-1
+king=fac[23,456]
+slots[king,8]=601
+del sides[600]
+slots[king,10]=-1
+run('cc_campaign_tick',23)
+assert fac[23,480]==3 and not return_messages
+slots[king,8]=-1
+run('cc_campaign_tick',23)
+run('cc_campaign_tick',23)
+assert fac[23,480]==6 and sides[target]==23 and fac[17,480]==0 and len(return_messages)==1
+print('Natural mobilization, actual expense, siege, captive and released handover passed')
+
+natural_fixture()
+fail_fill=True
+natural_day(4)
+fail_fill=False
+assert not fac[23,481] and slots[0,9999]==3000 and 600 not in sides
+slots[0,9999]=1000
+natural_day(5)
+assert fac[23,481]==1 and not fac[23,468] and slots[0,9999]==1000
+for attempt,wait in enumerate((180,300,0),1):
+    assert fac[23,480]==2 and fac[23,481]==attempt
+    relations[17,24]=-40
+    clock_hours=fac[23,487]+336
+    day=clock_hours//24
+    opponent=601
+    run('cc_campaign_tick',23)
+    assert fac[23,480]==2
+    opponent=-1
+    count=size[600]
+    run('cc_campaign_tick',23)
+    assert fac[23,480]==(4 if wait else 5) and fac[23,496]==3
+    assert fac[17,480]==0 and party[600,473]==0 and size[600]==count-1
+    if not wait: break
+    due=day+wait
+    assert fac[23,482]==due
+    natural_day(due-1)
+    assert not fac[23,429]
+    for t in range(261,281): slots[t,11]=15000
+    natural_day(due)
+    assert fac[23,421]==5
+    natural_day(due+59)
+    assert fac[23,480]==0
+    natural_day(due+60)
+    assert fac[23,480]==1
+    for key in list(party):
+        if key[0]==600: del party[key]
+    del sides[600]
+    natural_day(due+63)
+natural_day(day+1)
+natural_day(day+60)
+assert fac[23,480]==5 and fac[23,481]==3 and fac[23,421]==6
+print('Failed fill, wallet recheck, combat timeout, two cooldowns and three attempts passed')
+
+def acquire_land():
+    party[50,7]=261
+    party[50,54]=-1
+    party[50,61]=23
+    wars[24]=1
+    natural_day(day+1)
+    assert fac[23,21]==0 and fac[23,480]==6 and not fac[23,483], [fac[23,k] for k in (421,422,425,426,433,480,481,483,2861,3061,3461)]
+acquire_land()
+assert fac[23,481]==3
+natural_fixture()
+acquire_land()
+assert not fac[23,481] and slots[0,9999]==3000 and return_wars==[(23,24,1)]
+for cause in (1,2,4):
+    natural_fixture()
+    natural_day(4)
+    king=fac[23,456]
+    if cause==1:
+        del sides[600]
+        slots[king,8]=601
+    if cause==2: sides[fac[23,485]]=25
+    if cause==4: relations[17,24]=0
+    run('cc_campaign_tick',23)
+    assert fac[23,480]==4 and fac[23,496]==cause and fac[17,480]==0
+    if cause==1: assert slots[king,8]==601
+    assert fac[17,11]==381 and fac[23,11]==255
+print('Title priority before launch and after three losses, capture, displacement and peace passed')
+
+natural_fixture()
+g[var('tab')]=8
+show(8)
+run('click',fac[23,420])
+show(9)
+click('step')
+assert fac[23,483]==5000
+show(9)
+click('choose')
+show(9)
+assert g[var('step')]==-1
+click('choose')
+assert fac[23,483]==5000 and slots[0,9999]==3000
+for t in range(261,281): slots[t,11]=100
+slots[257,11]=7000
+natural_day(4)
+assert not fac[23,481] and fac[23,480]==1 and not return_wars
+assert slots[257,11]==7000 and slots[0,9999]==3000
+print('Production pledge button, trial separation and insufficient funds passed')
