@@ -1,11 +1,13 @@
 """First city. Permanent award and temporary field orders have separate lifetimes."""
 from header_common import *
+from header_parties import ai_bhvr_hold
 from header_operations import *
 from module_constants import *
 
 P, K, Q = "trp_player", "$players_kingdom", "qst_cc_first_city"
 SERVICE, SINCE, PLEDGE, GOAL, CAMP, PHASE, UNTIL, COUNT, WON, PAGE = range(1640,1650)
 UNIT, ORDER, OBJECT, ISSUED = range(1650,1654)
+INITIAL, ARRIVED, NEXT_CHECK = range(1654,1657)
 ROWS = 1660
 # PLEDGE = 0 idle, kingdom while sworn, -1 fulfilled. PHASE 0 unused,
 # 1 gathering, 2 following, 3 spent. The award survives campaign expiry.
@@ -58,7 +60,7 @@ first_scripts = [
       (is_between,":king",active_npcs_begin,active_npcs_end),
       (try_begin,),(eq,":test",1),(eq,"$cheat_mode",1),(assign,reg(45),1),(try_end,),
       (eq,reg(45),1),put(PLEDGE,K),put(PHASE,0),put(COUNT,0),
-      put(GOAL,0),put(CAMP,0),put(UNTIL,0),
+      put(GOAL,0),put(CAMP,0),put(UNTIL,0),put(INITIAL,0),put(ARRIVED,0),
       (setup_quest_text,Q),(str_store_string,s2,"str_cc_fc_oath"),
       (call_script,"script_start_quest",Q,":king"),
     (try_end,),
@@ -126,11 +128,18 @@ first_scripts = [
     (party_get_slot,":stamp",":party",slot_party_orders_time),
     (troop_set_slot,":lord",UNIT,":party"),(troop_set_slot,":lord",ORDER,":action"),
     (troop_set_slot,":lord",OBJECT,":obj"),(troop_set_slot,":lord",ISSUED,":stamp"),
+    # A lord already patrolling this center still needs a fresh travel order.
+    (try_begin,),at(PHASE,1),(party_slot_eq,":party",slot_party_ai_state,":action"),
+      (party_set_slot,":party",slot_party_ai_object,-1),
+    (try_end,),
     (call_script,"script_party_set_ai_state",":party",":action",":obj"),
+    # Skip the native transition from travel to patrol at distance < 6.
+    (try_begin,),at(PHASE,1),(party_set_slot,":party",slot_party_ai_substate,1),(try_end,),
  ]),
  ("cc_fc_manage", [
     # 0 release, 1 recount and discard superseded orders, 2 depart
     (store_script_param,":mode",1),(assign,":n",0),
+    (assign,":here",0),get(":point",CAMP),
     (try_for_range,":lord",active_npcs_begin,active_npcs_end),
       (troop_get_slot,":party",":lord",UNIT),(gt,":party",0),
       (call_script,"script_cc_fc_owns",":lord",":party"),
@@ -140,7 +149,17 @@ first_scripts = [
         (neg|faction_slot_eq,K,slot_faction_marshall,":lord"),
         (neg|troop_slot_ge,":lord",slot_troop_prisoner_of_party,1),
         (val_add,":n",1),
-        (try_begin,),(eq,":mode",2),
+        (try_begin,),at(PHASE,1),
+          (store_distance_to_party_from_party,":distance",":party",":point"),
+          (party_get_battle_opponent,":enemy",":party"),(le,":enemy",0),
+          (try_begin,),(le,":distance",3),
+            (val_add,":here",1),
+            (party_set_ai_behavior,":party",ai_bhvr_hold),
+          (else_try,),
+            (get_party_ai_behavior,":behavior",":party"),(eq,":behavior",ai_bhvr_hold),
+            (call_script,"script_cc_fc_order",":lord",":party"),
+          (try_end,),
+        (else_try,),(eq,":mode",2),
           (call_script,"script_cc_fc_order",":lord",":party"),
         (try_end,),
       (else_try,),
@@ -149,7 +168,7 @@ first_scripts = [
         (call_script,"script_party_set_ai_state",":party",spai_undefined,-1),
       (try_end,),
     (try_end,),
-    put(COUNT,":n"),
+    put(COUNT,":n"),put(ARRIVED,":here"),
  ]),
  ("cc_fc_release", [
     (try_begin,),
@@ -188,8 +207,12 @@ first_scripts = [
             (this_or_next|ge,":now",":end"),(eq,"$g_player_is_captive",1),
             (call_script,"script_cc_fc_release"),
           (else_try,),
+            # Poll before dropping superseded orders so a new command wins this tick.
+            (try_begin,),at(PHASE,1),get(":next",NEXT_CHECK),(ge,":now",":next"),
+              (call_script,"script_cc_fc_poll"),
+            (try_end,),
             (call_script,"script_cc_fc_manage",1),
-            at(COUNT,0),(call_script,"script_cc_fc_release"),
+            at(PHASE,2),at(COUNT,0),(call_script,"script_cc_fc_release"),
           (try_end,),
         (try_end,),
       (else_try,),(call_script,"script_cc_fc_leave"),
@@ -208,48 +231,15 @@ first_scripts += [
       (call_script,"script_cc_fc_valid",":point",2),(eq,reg0,1),
       (call_script,"script_cc_fc_valid",":city",1),(eq,reg0,1),
       (store_current_hours,":end"),(val_add,":end",120),put(UNTIL,":end"),
-      put(PHASE,1),(assign,":num",0),get(":fame",slot_troop_renown),
-      (try_for_range,":lord",active_npcs_begin,active_npcs_end),
-        (troop_slot_eq,":lord",slot_troop_occupation,slto_kingdom_hero),
-        (store_faction_of_troop,":side",":lord"),(eq,":side",K),
-        (neg|faction_slot_eq,K,slot_faction_leader,":lord"),
-        (neg|faction_slot_eq,K,slot_faction_marshall,":lord"),
-        (neg|troop_slot_ge,":lord",slot_troop_prisoner_of_party,1),
-        (troop_get_slot,":party",":lord",slot_troop_leaded_party),
-        (gt,":party",0),(party_is_active,":party"),
-        (party_slot_eq,":party",slot_party_type,spt_kingdom_hero_party),
-        (store_faction_of_party,":owner",":party"),(eq,":owner",K),
-        (party_get_battle_opponent,":enemy",":party"),(le,":enemy",0),
-        (party_slot_eq,":party",slot_party_following_player,0),
-        (neg|party_slot_ge,":party",slot_party_following_orders_of_troop,1),
-        (party_get_slot,":job",":party",slot_party_ai_state),
-        (this_or_next|eq,":job",spai_patrolling_around_center),
-        (this_or_next|eq,":job",spai_holding_center),
-        (this_or_next|eq,":job",0),(eq,":job",spai_undefined),
-        (party_get_num_companions,":men",":party"),(ge,":men",30),
-        (call_script,"script_npc_decision_checklist_troop_follow_or_not",":lord"),
-        (eq,reg0,0),
-        (call_script,"script_troop_get_player_relation",":lord"),
-        (store_add,":chance",45,reg0),
-        (troop_get_slot,":rank",":lord",slot_troop_renown),
-        (store_sub,":diff",":fame",":rank"),(val_div,":diff",40),
-        (val_clamp,":diff",-15,16),(val_add,":chance",":diff"),
-        (val_div,":men",6),(val_min,":men",20),(val_add,":chance",":men"),
-        (store_distance_to_party_from_party,":away",":party",":point"),
-        (val_div,":away",3),(val_sub,":chance",":away"),
-        (val_clamp,":chance",0,96),(store_random_in_range,":roll",0,100),
-        (lt,":roll",":chance"),
-        (call_script,"script_cc_fc_order",":lord",":party"),(val_add,":num",1),
-      (try_end,),
-      put(COUNT,":num"),(assign,reg0,":num"),(display_message,"str_cc_fc_called"),
-      (try_begin,),(eq,":num",0),put(PHASE,3),(try_end,),
+      put(PHASE,1),(call_script,"script_cc_fc_poll"),(call_script,"script_cc_fc_manage",1),
+      get(reg0,COUNT),put(INITIAL,reg0),(display_message,"str_cc_fc_called"),
     (try_end,),
  ]),
  ("cc_fc_march", [
     (call_script,"script_cc_fc_review"),
     (try_begin,),
  ] + active + [
-      at(PHASE,1),get(":point",CAMP),
+      at(PHASE,1),(troop_slot_ge,P,COUNT,1),get(":point",CAMP),
       (store_distance_to_party_from_party,":dist","p_main_party",":point"),
       (le,":dist",3),put(PHASE,2),
       (store_current_hours,":end"),(val_add,":end",168),put(UNTIL,":end"),
@@ -288,6 +278,44 @@ first_scripts.append(("cc_fc_redeem", [
     (try_begin,),
 ] + award_service + [(try_end,)]))
 
+first_scripts.append(("cc_fc_poll", [
+      (store_current_hours,":now"),(val_add,":now",24),put(NEXT_CHECK,":now"),
+      get(":point",CAMP),get(":fame",slot_troop_renown),
+      (try_for_range,":lord",active_npcs_begin,active_npcs_end),
+        (troop_slot_eq,":lord",UNIT,0),
+        (troop_slot_eq,":lord",slot_troop_occupation,slto_kingdom_hero),
+        (store_faction_of_troop,":side",":lord"),(eq,":side",K),
+        (neg|faction_slot_eq,K,slot_faction_leader,":lord"),
+        (neg|faction_slot_eq,K,slot_faction_marshall,":lord"),
+        (neg|troop_slot_ge,":lord",slot_troop_prisoner_of_party,1),
+        (troop_get_slot,":party",":lord",slot_troop_leaded_party),
+        (gt,":party",0),(party_is_active,":party"),
+        (party_slot_eq,":party",slot_party_type,spt_kingdom_hero_party),
+        (store_faction_of_party,":owner",":party"),(eq,":owner",K),
+        (party_get_battle_opponent,":enemy",":party"),(le,":enemy",0),
+        (party_slot_eq,":party",slot_party_following_player,0),
+        (neg|party_slot_ge,":party",slot_party_following_orders_of_troop,1),
+        (party_get_slot,":job",":party",slot_party_ai_state),
+        (this_or_next|eq,":job",spai_patrolling_around_center),
+        (this_or_next|eq,":job",spai_holding_center),
+        (this_or_next|eq,":job",0),(eq,":job",spai_undefined),
+        (party_get_num_companions,":men",":party"),(ge,":men",30),
+        (call_script,"script_npc_decision_checklist_troop_follow_or_not",":lord"),
+        (eq,reg0,0),
+        (call_script,"script_troop_get_player_relation",":lord"),
+        (store_add,":chance",45,reg0),
+        (troop_get_slot,":rank",":lord",slot_troop_renown),
+        (store_sub,":diff",":fame",":rank"),(val_div,":diff",40),
+        (val_clamp,":diff",-15,16),(val_add,":chance",":diff"),
+        (val_div,":men",6),(val_min,":men",20),(val_add,":chance",":men"),
+        (store_distance_to_party_from_party,":away",":party",":point"),
+        (val_div,":away",3),(val_sub,":chance",":away"),
+        (val_clamp,":chance",0,96),(store_random_in_range,":roll",0,100),
+        (lt,":roll",":chance"),
+        (call_script,"script_cc_fc_order",":lord",":party"),
+      (try_end,),
+ ]))
+
 def label(slot, dest):
     return [get(":place",slot),(try_begin,),
             (is_between,":place",walled_centers_begin,walled_centers_end),
@@ -299,7 +327,7 @@ first_option = ("cc_fc_open",vassal,"Lord of a town",home)
 first_menus = [
  ("cc_first_city",0,
     "Lord of a town^Renown {reg40}/550   Relation {reg41}/30   Days {reg42}/21   Unrewarded merit {reg43}/80   Towns {reg44}^"
-    "{s3}^Target: {s4}    Rally: {s5}^Responding: {reg46}    Hours left: {reg47}^"
+    "{s3}^Target: {s4}    Rally: {s5}^Initial {reg48}   Current {reg46}   Waiting {reg49}    Hours left: {reg47}^"
     "The next town conquered by our realm is yours once sworn. One nationwide call. Marshal orders take precedence.",
     "none",[
       (call_script,"script_cc_fc_review"),(call_script,"script_cc_fc_status"),
@@ -312,7 +340,10 @@ first_menus = [
       (else_try,),at(PHASE,1),(str_store_string,s3,"str_cc_fc_meet"),
       (else_try,),at(PHASE,2),(str_store_string,s3,"str_cc_fc_follow"),
       (else_try,),(str_store_string,s3,"str_cc_fc_spent"),(try_end,),
-      (try_begin,),(eq,reg(46),0),(assign,reg(47),0),(try_end,),
+      get(reg(48),INITIAL),get(reg(49),ARRIVED),
+      (try_begin,),(neg|troop_slot_eq,P,PHASE,1),(assign,reg(49),0),
+        (neg|troop_slot_eq,P,PHASE,2),(assign,reg(47),0),
+      (try_end,),
     ] + label(GOAL,s4) + label(CAMP,s5),[
       ("cc_fc_accept",[(eq,reg(45),1)],"Request the binding promise",
        [(call_script,"script_cc_fc_accept",0)]+home),
@@ -324,7 +355,7 @@ first_menus = [
        [put(PAGE,0),(jump_to_menu,"mnu_cc_fc_points")]),
       ("cc_fc_call",active+[at(PHASE,0),(troop_slot_ge,P,GOAL,1),(troop_slot_ge,P,CAMP,1)],
        "Issue the only call to all lords (5 days)",[(call_script,"script_cc_fc_call")]+home),
-      ("cc_fc_march",active+[at(PHASE,1),get(":point",CAMP),
+      ("cc_fc_march",active+[at(PHASE,1),(troop_slot_ge,P,COUNT,1),get(":point",CAMP),
           (store_distance_to_party_from_party,":dist","p_main_party",":point"),(le,":dist",3)],
        "Lead the army (7 days)",[(call_script,"script_cc_fc_march")]+home),
       ("cc_fc_end",active+[(this_or_next|troop_slot_eq,P,PHASE,1),at(PHASE,2)],

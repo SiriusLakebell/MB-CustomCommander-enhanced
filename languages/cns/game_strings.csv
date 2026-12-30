@@ -3352,7 +3352,7 @@ str_cc_fc_awarded|君 主 兑 现 首 城 之 约 ， 将 {s2} 封 给 了 你 �
 str_cc_fc_done|已 获 封 {s6} 。 一 生 只 能 完 成 一 次 。
 str_cc_fc_need|当 前 无 城 市 且 满 足 四 项 门 槛 后 可 请 命 。
 str_cc_fc_wait|已 获 承 诺 。 可 等 待 本 国 夺 城 ， 或 自 选 目 标 与 集 结 地 。
-str_cc_fc_meet|集 结 中 。 到 集 结 地 附 近 （ 距 离 不 超 过 3 ） 后 下 令 出 征 。
+str_cc_fc_meet|集 结 中 。 空 闲 领 主 每 24 小 时 复 判 。 有 人 响 应 且 距 集 结 地 不 超 过 3 时 可 出 征 。
 str_cc_fc_follow|响 应 的 领 主 正 在 跟 随 你 。
 str_cc_fc_spent|号 召 已 用 ， 首 城 之 约 仍 有 效 。
 str_cc_fc_choose1|选 择 交 战 国 的 城 市

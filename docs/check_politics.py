@@ -2183,7 +2183,7 @@ for case in ('peace','siege','time','changed','manual','lost','march'):
         run('cc_fc_march')
         clock_hours+=168
     run('cc_fc_review')
-    assert slots[0,1645]==3 and not slots[261,1650],case
+    assert slots[0,1645]==(1 if case in ('changed','manual') else 3) and not slots[261,1650],case
     if case=='changed': assert (party[761,4],party[761,5])==(11,762)
     if case=='manual': assert party[761,4]==4
     if case=='lost': assert slots[0,1642]==0 and first_events[-1]==1284
@@ -2195,6 +2195,54 @@ for case in ('peace','siege','time','changed','manual','lost','march'):
         assert slots[0,1643]==22
         run('cc_fc_call')
         assert slots[0,1645]==3
+first_setup()
+size[761]=20
+run('cc_fc_accept',0)
+run('cc_fc_select',21,1)
+run('cc_fc_select',50,2)
+run('cc_fc_call')
+menu='menu_cc_first_city'
+scripts[menu]=parse(menus.split(menu+' ',1)[1].splitlines()[0].split(' none ')[1])
+run(menu)
+assert slots[0,1645]==1 and [g[(1<<56)+i] for i in range(46,50)]==[0,120,0,0]
+size[761]=60
+rng.seed(1)
+clock_hours+=24
+run(menu)
+assert [g[(1<<56)+i] for i in range(46,50)]==[1,96,0,1]
+# Hold on arrival. Only free lords reconsider, once per day before departure.
+first_setup(); muster()
+assert slots[0,1654]==slots[0,1655]==party[761,8]==1 and engine_orders[761]==0
+distances[761,50]=5
+run('cc_fc_review')
+assert slots[0,1655]==0 and engine_orders[761]!=0
+distances[761,50]=3
+size[763]=60
+clock_hours+=23
+run('cc_fc_review')
+assert slots[0,1655]==1 and slots[0,1647]==1 and engine_orders[761]==0
+clock_hours+=1
+rng.seed(1)
+run('cc_fc_review')
+assert slots[0,1647]==2 and slots[0,1654]==1 and slots[263,1650]==763
+assert slots[0,1656]==clock_hours+24
+state=rng.getstate()
+run('cc_fc_review')
+assert rng.getstate()==state
+run('cc_fc_march')
+clock_hours+=24
+run('cc_fc_review')
+assert slots[0,1645]==2 and slots[0,1655]==0 and engine_orders[761]!=0 and slots[0,1656]==clock_hours
+first_setup(); muster()
+party[761,4]=11
+run('cc_fc_review')
+run('cc_fc_march')
+assert slots[0,1645]==1 and slots[0,1647]==0
+size[763]=60
+clock_hours+=24
+rng.seed(1)
+run('cc_fc_review')
+assert slots[0,1647]==1 and slots[263,1650]==763 and party[761,4]==11
 first_setup()
 run('cc_fc_accept',0)
 sides[25]=23

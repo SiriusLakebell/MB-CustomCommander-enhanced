@@ -836,5 +836,6 @@ script_cc_fc_call = 834
 script_cc_fc_march = 835
 script_cc_fc_capture = 836
 script_cc_fc_redeem = 837
+script_cc_fc_poll = 838
 
 

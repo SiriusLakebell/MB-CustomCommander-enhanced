@@ -4683,7 +4683,7 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_fc_done", "Fulfilled at {s6}. This promise is granted only once."),
   ("cc_fc_need", "Petition when you meet all four thresholds and own no town."),
   ("cc_fc_wait", "Sworn. Wait for victory or pick a target and rally point."),
-  ("cc_fc_meet", "Gathering. Come within 3 of the rally point and order the march."),
+  ("cc_fc_meet", "Gathering. Free lords reconsider every 24 hours. Lead volunteers from within 3 of the rally point."),
   ("cc_fc_follow", "Volunteers are following you."),
   ("cc_fc_spent", "Call spent. The promise stands."),
   ("cc_fc_choose1", "Choose a town of an enemy realm"),

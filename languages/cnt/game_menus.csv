@@ -708,7 +708,7 @@ menu_cc_visit|僅 限 「 直 面 人 生 」 棄 檔 。 反 覆 進 出 {s2} �
 mno_cc_visit_start|按 住 左 Shift 開 始 測 試
 mno_cc_visit_cancel|取 消
 mno_cc_fc_open|一 城 之 主
-menu_cc_first_city|一 城 之 主^聲 望 {reg40} / 550 　 君 主 關 係 {reg41} / 30 　 效 忠 {reg42} / 21 天^未 受 賞 戰 功 {reg43} / 80 　 已 有 城 市 {reg44} 座^{s3}^目 標 {s4} 　 集 結 地 {s5}^響 應 {reg46} 人 　 餘 {reg47} 小 時^立 約 後 本 國 下 次 攻 下 的 城 市 必 封 給 你 。 全 國 號 召 僅 一 次 ， 元 帥 軍 令 優 先 。
+menu_cc_first_city|一 城 之 主^聲 望 {reg40} / 550 　 君 主 關 係 {reg41} / 30 　 效 忠 {reg42} / 21 天^未 受 賞 戰 功 {reg43} / 80 　 已 有 城 市 {reg44} 座^{s3}^目 標 {s4} 　 集 結 地 {s5}^首 輪 {reg48} 人 　 當 前 {reg46} 人 　 待 命 {reg49} 人 　 餘 {reg47} 小 時^立 約 後 本 國 下 次 攻 下 的 城 市 必 封 給 你 。 全 國 號 召 僅 一 次 ， 元 帥 軍 令 優 先 。
 mno_cc_fc_accept|向 君 主 請 命 ， 立 下 首 城 之 約
 mno_cc_fc_test|僅 限 棄 檔 ， 跳 過 四 項 門 檻 直 接 立 約
 mno_cc_fc_goal|指 定 敵 國 城 市
