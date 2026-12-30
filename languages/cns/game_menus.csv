@@ -826,10 +826,10 @@ mno_cc_notes_realm5|{s3}
 mno_cc_notes_reb5|{s3}
 mno_cc_notes_realm6|{s3}
 mno_cc_notes_reb6|{s3}
-mno_cc_aid_town|出 资 建 设 本 地 设 施
-mno_cc_aid_village|出 资 建 设 本 村 设 施
+mno_cc_aid_town|出 资 建 设 本 地 设 施 。
+mno_cc_aid_village|出 资 建 设 本 村 设 施 。
 mno_cc_aid_pay|确 认 代 建　支 付 {reg5} 第 纳 尔
-mno_cc_aid_give|捐 助 村 庄
+mno_cc_aid_give|捐 助 村 庄 。
 menu_cc_aid_relief|捐 助 {s0}^持 有 {reg1}    好 感 {reg2}    繁 荣 {reg3}^冷 却 还 剩 {reg4} 小 时    恢 复 约 需 {reg5} 小 时^每 村 14 天 一 次    仅 被 洗 劫 的 村 庄 可 加 速 恢 复
 mno_cc_aid_leave|返 回 村 庄
 mno_cc_aid_tier1|1000 第 纳 尔    好 感 +2    繁 荣 +1    最 多 提 早 1 天
