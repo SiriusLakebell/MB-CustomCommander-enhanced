@@ -6317,7 +6317,7 @@ simple_triggers = [
       (try_begin),
         (eq, "$cc_test_goal", 0),
         (eq, "$g_auto_save", 1),
-        (auto_save),
+        (call_script, "script_cc_auto_save"),
       (try_end),
       (try_begin),
         (eq, "$g_auto_sort_inventory", 1),

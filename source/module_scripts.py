@@ -58764,3 +58764,5 @@ from cc_budget import budget_scripts
 scripts.extend(budget_scripts)
 from cc_campaign import campaign_scripts
 scripts.extend(campaign_scripts)
+from cc_test_camp import save_scripts
+scripts.extend(save_scripts)

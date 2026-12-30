@@ -138,3 +138,7 @@ cc_h_test 的 cc_h_weak 进入 cc_campaign_weak_fixture。复用 4.5H 初始化�
 ## 4.5J 据点历史与复国记录隔离
 
 cc_window 在开局和每日以天数模 180 取样。常规王国的据点数、累计损失、城市数分别存放在 600–779、780–959、1000–1179。乱军阵营的起事历史另存于对应乱军，领主名册从 1000 加实际领主编号起算。旧据点数 400–579 会侵入 410–499，反过来 cc_fall 的清零也会污染领土变化。维护时同时核对动态索引和固定槽。回归让窗口连续跨越多个周期，检查全部六国的空记录、建政记录和三组历史。
+
+## 4.5K 保存路径
+
+module_simple_triggers 的每日分支在测试目标为零且开启每日存档时调用 cc_auto_save。测试中由 cc_test_tick 选择节点或常规保存。cc_test_camp.py 的 save_scripts 追加在 campaign_scripts 后，保留旧脚本编号。fac_neutral 槽 502 记录请求日加一，初值零。里程碑先结束露营，再请求保存，返回后置 cc_test_report，由 map_free 触发 cc_test_show。操作码 985 无写盘成功回执。docs/watch_save.ps1 独立运行，每半秒检查一次存档元数据，变化时或每十秒记录进程内存，退出时提取日志阶段。可用 -SnapshotLog 参数单独分析已有日志。

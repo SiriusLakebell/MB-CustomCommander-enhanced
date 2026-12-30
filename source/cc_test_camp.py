@@ -32,11 +32,11 @@ test_scripts = [
         (assign, "$g_infinite_camping", 0),
         (assign, "$g_player_icon_state", pis_normal),
         (rest_for_hours, 0, 0, 0),
+        (call_script, "script_cc_auto_save"),
         (assign, "$cc_test_report", 1),
-        (auto_save,),
       (else_try,),
         (this_or_next|eq, ":mod", 0), (eq, "$g_auto_save", 1),
-        (auto_save,),
+        (call_script, "script_cc_auto_save"),
       (try_end,),
     (try_end,),
  ]),
@@ -44,5 +44,18 @@ test_scripts = [
     (assign, "$cc_test_report", 0),
     (assign, "$cc_filter", 0), (assign, "$cc_page", 0), (assign, "$cc_tab", 2),
     (start_presentation, "prsnt_cc_politics"),
+ ]),
+]
+
+# Append after campaign scripts to preserve existing script IDs.
+save_scripts = [
+ ("cc_auto_save", [
+    (store_current_day, ":stamp"),
+    (val_add, ":stamp", 1),  # zero means never requested
+    (try_begin,),
+      (neg|faction_slot_eq, "fac_neutral", 502, ":stamp"),
+      (faction_set_slot, "fac_neutral", 502, ":stamp"),
+      (auto_save,),
+    (try_end,),
  ]),
 ]
