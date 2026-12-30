@@ -3734,6 +3734,10 @@ str_cc_fc_follow = 3732
 str_cc_fc_spent = 3733
 str_cc_fc_choose1 = 3734
 str_cc_fc_choose2 = 3735
-str_strings_end = 3736
+str_cc_land_yes = 3736
+str_cc_land_no = 3737
+str_cc_land_cap = 3738
+str_cc_land_na = 3739
+str_strings_end = 3740
 
 

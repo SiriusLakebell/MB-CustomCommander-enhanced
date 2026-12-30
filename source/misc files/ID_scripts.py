@@ -837,5 +837,10 @@ script_cc_fc_march = 835
 script_cc_fc_capture = 836
 script_cc_fc_redeem = 837
 script_cc_fc_poll = 838
+script_cc_land_check = 839
+script_cc_land_value = 840
+script_cc_land_quote = 841
+script_cc_land_assets = 842
+script_cc_land_settle = 843
 
 

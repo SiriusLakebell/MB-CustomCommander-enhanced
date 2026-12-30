@@ -100,7 +100,15 @@ def run(name,*args):
         return
     if name.startswith(('add_notification_menu','diplomacy_', 'set_truce_', 'update_all_notes')):
         return
-    use_stacks = name in ("party_calculate_regular_strength","party_remove_members_with_ratio")
+    if name in ('update_center_notes','update_faction_notes','update_troop_notes'):
+        return
+    if name == 'change_player_honor':
+        slots[0,9998]+=args[0]
+        return
+    if name == 'lord_get_home_center':
+        g[1<<56]=capital
+        return
+    use_stacks = name in ("cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
     ops,jump = scripts[name]
     loc = {}
     def value(x):
@@ -144,6 +152,16 @@ def run(name,*args):
                 if not raw & 0x40000000:
                     if not pending: return False
                     pending = False
+            elif name=='cc_land_assets' and op in (1617,1613,1614,1618,1543,1544,1534):
+                if op==1617: stacks[x].clear(); prisoners[x].clear()
+                if op==1613: stacks[x].append([y,z,0])
+                if op==1614: prisoners[x].append([y,z])
+                if op==1618: stacks[x][-1][2]=z
+                if op==1543: boxes[x,y]=[z,0,0]
+                if op==1544: boxes[x,y][1]=z
+                if op==1534: boxes[x,y][2]=z
+            elif op==1528: slots[x,9999]+=y
+            elif op==1677: pass
             elif op == 1529: slots[x,9999]-=y
             elif op == 1290: pass
             elif op in (1281,1284): first_events.append(op)
@@ -180,7 +198,9 @@ def run(name,*args):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {2149:lambda:slots[y,9999],2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:relations.get((y,z),0), 521:lambda:party[y,z], 2123:lambda:int(y/z),
+                v = {1540:lambda:2,1541:lambda:boxes[y,z][0],1542:lambda:boxes[y,z][1],1537:lambda:boxes[y,z][2],
+                     1651:lambda:len(prisoners[y]),1656:lambda:prisoners[y][z][0],1657:lambda:prisoners[y][z][1],
+                     2149:lambda:slots[y,9999],2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:relations.get((y,z),0), 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
                      1696:lambda:attached[y][z], 1650:lambda:len(stacks[y]) if use_stacks else 1,
                      1652:lambda:stacks[y][z][0] if use_stacks else leaders[y],
@@ -2255,3 +2275,84 @@ for kind in ('targets','points'):
     run(menu)
     assert slots[0,1660]==(28 if kind=='targets' else 55)
 print('First town: eligibility, direct award, allied victory, rally, marshal, expiry and pagination passed')
+
+# 5.2 compiled quotes, handover, cooldown and political cost
+assert names.count('cc_land_commit')==names.count('cc_land_settle')==1
+prisoners=defaultdict(list)
+boxes=defaultdict(lambda:[-1,0,0])
+def trade(a=21,b=22,rel=30):
+    global capital
+    first_setup()
+    capital=-1
+    for i in range(21,310):
+        sides[i]=23
+        party[i,7]=-1
+    for c,l in [(a,0),(b,261)]:
+        party[c,7]=l
+        party[c,50]=50
+        party[c,15]=c+500
+        party[c,120]=50
+        stacks[c]=[]
+        prisoners[c]=[]
+    slots[261,22]=rel
+    slots[261,11]=11500
+    slots[0,1670],slots[0,1671]=a,b
+    slots[0,9999]=80000
+    g[global_id('g_player_court')]=a
+def quote():
+    run('cc_land_quote',slots[0,1670],slots[0,1671])
+    for i,r in [(1673,40),(1674,44),(1675,45)]: slots[0,i]=g[(1<<56)+r]
+    return g[1<<56]
+def settle(mode):
+    slots[0,1676]=mode
+    run('cc_land_settle')
+    return g[1<<56]
+trade()
+party[21,50]=80
+assert quote()==1 and slots[0,1674]==-18000 and slots[0,1675]==5000
+stacks[21]=[[5,12,3],[9,10,0]]
+stacks[22]=[[5,7,1]]
+prisoners[21]=[[270,1]]
+boxes[521,0]=[33,4,12]
+slots[521,9999]=100
+party[21,47]=345
+assert settle(1)==1 and slots[0,9999]==85000 and slots[261,11]==6500
+assert party[21,7]==261 and party[22,7]==0 and party[22,47]==345
+assert g[global_id('g_player_court')]==22 and slots[270,8]==22
+assert stacks[22]==[[5,12,3],[9,10,0]] and stacks[21]==[[5,7,1]]
+assert prisoners[22]==[[270,1]] and not prisoners[21]
+assert boxes[522,0]==[33,4,12] and slots[522,9999]==100 and slots[521,9999]==0
+assert not settle(1)
+slots[0,1670],slots[0,1671]=22,21
+day+=29
+assert not quote()
+day+=1
+assert quote()
+trade(124,125)
+party[124,50]=90
+assert quote()==1 and settle(2)==1 and slots[0,9999]==80000
+trade(21,50)
+assert not quote()
+trade(50,51)
+party[51,54]=20
+assert not quote()
+party[51,54]=-1
+party[51,50]=60
+assert quote()==1 and slots[0,1674]==3000
+slots[0,9999]=20
+assert not settle(1) and party[50,7]==0
+slots[0,9999]=3000
+assert settle(1) and slots[0,9999]==0
+trade()
+fac[23,11]=261
+capital=22
+assert quote()==3 and not settle(1)
+slots[261,22]=60
+assert quote()==1 and slots[0,1674]==19800
+party[22,50]=51
+assert not settle(1)
+trade(rel=-10)
+assert quote()==2 and not settle(3)
+fac[23,11]=0
+assert settle(3) and slots[0,9998]==-3 and slots[261,22]==-25 and slots[262,22]==98
+print('Fiefs: settlement, capital, decree, assets, waiver, stale terms and cooldown passed')

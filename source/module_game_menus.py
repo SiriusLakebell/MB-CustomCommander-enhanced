@@ -35,6 +35,7 @@ from module_constants import *
 # Note: The first Menu is the initial character creation menu.
 ####################################################################################################################
 
+from cc_land import land_open, land_menus
 from cc_town_test import town_leave_ops, town_test_option, town_test_menu, town_test_exit
 
 game_menus = [
@@ -3016,55 +3017,7 @@ game_menus = [
         ]
        ),
       ## CC
-      ("camp_exchange_village",
-      [
-        (assign, ":has_village", 0),
-        (assign, ":end_cond", villages_end),
-        (try_for_range, ":village_no", villages_begin, ":end_cond"),
-          (party_slot_eq, ":village_no", slot_town_lord, "trp_player"),
-          (assign, ":has_village", 1),
-          (assign, ":end_cond", 0), # stop
-        (try_end),
-        (eq, ":has_village", 1),
-      ],
-      "Exchange villages with lords.",
-       [
-        (assign, ":can_exchange", 0),
-        (assign, ":end_cond", villages_end),
-        (try_for_range, ":village_no", villages_begin, ":end_cond"),
-          (party_get_slot, ":village_lord", ":village_no", slot_town_lord),
-          (ge, ":village_lord", 0),
-          (party_get_slot, ":bound_center", ":village_no", slot_village_bound_center),
-          (party_get_slot, ":bound_center_lord", ":bound_center", slot_town_lord),
-          (ge, ":bound_center_lord", 0),
-          (neq, ":bound_center_lord", ":village_lord"),
-          # need to exchange villages
-          (assign, ":end_cond_2", villages_end),
-          (try_for_range, ":village_no_2", villages_begin, ":end_cond_2"),
-            (neq, ":village_no_2", ":village_no"),
-            (party_get_slot, ":village_lord_2", ":village_no_2", slot_town_lord),
-            (eq, ":village_lord_2", ":bound_center_lord"),
-            (party_get_slot, ":bound_center_2", ":village_no_2", slot_village_bound_center),
-            (party_get_slot, ":bound_center_lord_2", ":bound_center_2", slot_town_lord),
-            (ge, ":bound_center_lord_2", 0),
-            (neq, ":bound_center_lord_2", ":bound_center_lord"),
-            (this_or_next|eq, ":village_lord", "trp_player"),
-            (eq, ":village_lord_2", "trp_player"),
-            # stop
-            (assign, ":end_cond", 0), 
-            (assign, ":end_cond_2", 0),
-            (assign, ":can_exchange", 1),
-            (assign, "$temp_3", ":village_no"),
-          (try_end),
-        (try_end),
-        (try_begin),
-          (eq, ":can_exchange", 0),
-          (jump_to_menu, "mnu_no_village_can_exchange"),
-        (else_try),
-          (jump_to_menu, "mnu_exchange_village"),
-        (try_end),
-        ]
-       ),
+      land_open,
       ## CC
       ("camp_wait_here",[],"Wait here for some time.",
        [
@@ -16873,3 +16826,4 @@ game_menus.extend(contract_menus)
 game_menus.append(town_test_menu)
 from cc_first_city import first_menus
 game_menus.extend(first_menus)
+game_menus.extend(land_menus)

@@ -4688,6 +4688,10 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_fc_spent", "Call spent. The promise stands."),
   ("cc_fc_choose1", "Choose a town of an enemy realm"),
   ("cc_fc_choose2", "Choose an unbesieged town or castle of your realm"),
+  ("cc_land_yes", "Willing"),
+  ("cc_land_no", "Refused: negative relation"),
+  ("cc_land_cap", "Capital requires 60 relation"),
+  ("cc_land_na", "Unavailable"),
   ("strings_end", "Strings end"),
 ## CC
 ]

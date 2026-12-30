@@ -1,5 +1,5 @@
 stringsfile version 1
-3737
+3741
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3736,4 +3736,8 @@ str_cc_fc_follow Volunteers_are_following_you.
 str_cc_fc_spent Call_spent._The_promise_stands.
 str_cc_fc_choose1 Choose_a_town_of_an_enemy_realm
 str_cc_fc_choose2 Choose_an_unbesieged_town_or_castle_of_your_realm
+str_cc_land_yes Willing
+str_cc_land_no Refused:_negative_relation
+str_cc_land_cap Capital_requires_60_relation
+str_cc_land_na Unavailable
 str_strings_end Strings_end

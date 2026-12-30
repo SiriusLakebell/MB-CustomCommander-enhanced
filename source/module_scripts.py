@@ -21759,6 +21759,7 @@ scripts = [
 
       (store_faction_of_party, ":old_faction", ":center_no"),
       (party_set_faction, ":center_no", ":faction_no"),
+      (try_begin,), (neq, ":old_faction", ":faction_no"), (party_set_slot, ":center_no", 485, 0), (try_end,),
 
       (try_begin),
         (party_slot_eq, ":center_no", slot_party_type, spt_village),
@@ -55639,7 +55640,8 @@ scripts = [
   ("exchange_villages_between_lords",
     [
       (try_for_range, ":village_no", villages_begin, villages_end),
-        (party_get_slot, ":village_lord", ":village_no", slot_town_lord),
+        (store_current_day, ":trade_day"), (party_get_slot, ":lock", ":village_no", 485), (le, ":lock", ":trade_day"),
+          (party_get_slot, ":village_lord", ":village_no", slot_town_lord),
         (ge, ":village_lord", 1),
         (party_get_slot, ":bound_center", ":village_no", slot_village_bound_center),
         (party_get_slot, ":bound_center_lord", ":bound_center", slot_town_lord),
@@ -55654,6 +55656,7 @@ scripts = [
         (assign, ":end_cond", villages_end),
         (try_for_range, ":village_no_2", villages_begin, ":end_cond"),
           (neq, ":village_no_2", ":village_no"),
+          (store_current_day, ":trade_day"), (party_get_slot, ":lock", ":village_no_2", 485), (le, ":lock", ":trade_day"),
           (party_get_slot, ":village_lord_2", ":village_no_2", slot_town_lord),
           (eq, ":village_lord_2", ":bound_center_lord"),
           (party_get_slot, ":bound_center_2", ":village_no_2", slot_village_bound_center),
@@ -58783,3 +58786,5 @@ from cc_town_test import visit_scripts
 scripts.extend(visit_scripts)
 from cc_first_city import first_scripts
 scripts.extend(first_scripts)
+from cc_land import land_scripts
+scripts.extend(land_scripts)

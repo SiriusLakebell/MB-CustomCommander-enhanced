@@ -3357,3 +3357,7 @@ str_cc_fc_follow|响 应 的 领 主 正 在 跟 随 你 。
 str_cc_fc_spent|号 召 已 用 ， 首 城 之 约 仍 有 效 。
 str_cc_fc_choose1|选 择 交 战 国 的 城 市
 str_cc_fc_choose2|选 择 未 被 围 攻 的 本 国 城 市 或 城 堡
+str_cc_land_yes|可 谈
+str_cc_land_no|关 系 为 负，拒 绝
+str_cc_land_cap|首 都 需 关 系 60
+str_cc_land_na|不 可 交 换
