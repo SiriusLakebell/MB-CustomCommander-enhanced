@@ -1767,6 +1767,46 @@ stacks[600]=[(62,300,0)]
 run('cc_field_tick')
 run('cc_field_tick')
 assert attack_orders==[(600,51)]
+# Recreate a paid assault with a native callback, then a fresh siege clock.
+hook=str((13<<56)+names.index('cc_allow_recall'))
+trigger=next(row for row in Path('simple_triggers.txt').read_text().splitlines()[2:] if hook in row)
+assert float(trigger.split()[0])==3
+ops,_=parse(trigger.split(None,1)[1])
+idx=next(i for i,(op,a) in enumerate(ops) if op==1 and a[0]==int(hook))
+assert ops[idx+1]==(31,[1<<56,1]) and ops[idx+2][1][0]==(13<<56)+names.index('party_set_ai_state')
+opponent=51
+run('cc_field_tick')
+run('field_report')
+assert budget_row(30,33)==(1,1,1,27),budget_row(30,33)
+for mode,army,target in [(4,600,51),(5,601,51),(5,600,50)]:
+    g[global_id('cc_field_mode')]=mode
+    run('cc_allow_recall',army,target)
+    assert regval(0)==1
+run('cc_allow_recall',600,51)
+assert regval(0)==0 and fac[3,474]==1
+stacks[600]=[(62,150,0)]
+run('cc_allow_recall',600,51)
+assert regval(0)==1 and fac[3,475]==1
+party[600,8]=0
+party[51,64]=52
+opponent=-1
+clock_hours=76
+run('cc_field_tick')
+run('field_report')
+assert budget_row(30,35)==(0,0,1,27,1,1)
+assert field('combat')==1 and len(attack_orders)==1
+clock_hours=77
+run('cc_field_tick')
+assert len(attack_orders)==1
+stacks[600]=[(62,300,0)]
+opponent=601
+run('cc_field_tick')
+assert len(attack_orders)==1
+opponent=-1
+run('cc_field_tick')
+run('cc_field_tick')
+assert len(attack_orders)==2 and field('attempt')==53 and field('assault')==1
+print('Paid siege recall isolation, live report, cooldown and assault resumption passed')
 sides[51]=17
 party[51,54]=-1
 party[600,8]=0

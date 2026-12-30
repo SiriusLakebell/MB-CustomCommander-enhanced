@@ -24995,6 +24995,8 @@ scripts = [
        (try_begin,),
          (eq, "$cc_field_state", 1), (eq, ":party_no", "$cc_field_army"),
          (eq, ":center_no", "$cc_field_target"), (assign, "$cc_field_assault", 1),
+         (store_current_hours, ":issued"), (val_sub, ":issued", "$cc_field_start"),
+         (faction_set_slot, "fac_neutral", 476, ":issued"),
        (try_end,),
      (try_end),
    ]),

@@ -808,5 +808,6 @@ script_cc_muster_quote = 806
 script_cc_prorate = 807
 script_cc_muster_pay = 808
 script_cc_prepaid = 809
+script_cc_allow_recall = 810
 
 

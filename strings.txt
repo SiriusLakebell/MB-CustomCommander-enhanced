@@ -3660,7 +3660,7 @@ str_cc_field_timeout Seven_day_limit
 str_cc_field_gone Faction_removed
 str_cc_field_native Native
 str_cc_field_active Active
-str_cc_field_report {s2}__{s3}__{s4}__{reg40}h^Last_troops_{reg41},_distance_{reg42},_daily_checks_{reg43},_resets_{reg47}^Siege_{reg44},_assault_order_{reg45},_vs_fort_{reg46},_other_combat_{reg53}^Hours_near_siege_{reg48},_last_garrison_{reg49},_still_listed_as_besieger_{reg54}^Last_native_strength_{reg50}%,_odds_{reg51}%^Test_request_at_hour_{reg52}_(0_if_none)._Reload_after_test.
+str_cc_field_report {s2}__{s3}__{s4}__{reg40}h^Last_troops_{reg41},_distance_{reg42},_daily_checks_{reg43},_resets_{reg47}^Ever:_siege_{reg44},_order_{reg45},_vs_fort_{reg46},_other_{reg53}^Hours_near_siege_{reg48},_last_garrison_{reg49},_still_listed_as_besieger_{reg54}^Last_native_strength_{reg50}%,_odds_{reg51}%^Latest_request_hour_{reg52}._Live_order_{reg31},_fighting_fort_{reg30}^Combat_samples_{reg32},_last_hour_{reg33}._Paid_recall_blocked_{reg34},_allowed_{reg35}._Reload.
 str_cc_field_elite 600_elite_assault
 str_cc_field_capture {s2}__{s3}__{s4}^Capture_observed_at_hour_{reg40},_{reg59}_hours_since^Request_hour_{reg52},_order_{reg45},_vs_fort_{reg46},_other_combat_{reg53}^Current_owner_{s5},_garrison_{reg55}^Rebel_villages_{reg56}/{reg57},_rebels_active_{reg58}^Still_listed_as_besieger_{reg54}._Reload_after_test.
 str_cc_field_restored Restored_at_{s2}_{reg59}h_ago^Sovereign_{s4},_lords_joined_{reg40},_grants_{reg41}^Now_{s5},_garrison_{reg55},_villages_{reg56}/{reg57}^Original_army_{reg42},_prisoners_{reg43}^Realm_active_{reg58},_rebels_inactive_{reg44},_still_besieger_{reg54}^Former_lords_{reg45},_pledged_{reg46},_eligible_{reg47},_immediate_guard_{reg48}^Reload_after_testing.

@@ -1475,6 +1475,8 @@ simple_triggers = [
             (party_slot_eq, ":party_no", slot_party_ai_state, spai_besieging_center),
             (party_slot_eq, ":party_no", slot_party_ai_object, ":center_no"),
             (party_slot_eq, ":party_no", slot_party_ai_substate, 1),
+            (call_script, "script_cc_allow_recall", ":party_no", ":center_no"),
+            (eq, reg0, 1),
             (call_script, "script_party_set_ai_state", ":party_no", spai_undefined, -1),
             (call_script, "script_party_set_ai_state", ":party_no", spai_besieging_center, ":center_no"),
             #resetting siege begin time if at least 1 party retreats
