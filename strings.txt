@@ -1,5 +1,5 @@
 stringsfile version 1
-3752
+3769
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3751,4 +3751,21 @@ str_cc_aid_finished Your_sponsored_improvement_{s0}_at_{s4}_is_complete.
 str_cc_aid_changed Terms_changed._No_payment_taken.
 str_cc_aid_started Construction_funded._Relations_improve_upon_completion.
 str_cc_works Works/relief
+str_cc_order_reason0 Ready_to_order._The_vassal_pays_immediately.
+str_cc_order_reason1 Requires_an_active_lord,_day_14_and_a_settled_weekly_ledger.
+str_cc_order_reason2 Captive,_no_field_army_or_below_70%_of_ideal_strength.
+str_cc_order_reason3 The_lord_already_funds_a_project.
+str_cc_order_reason4 Only_the_reigning_monarch_may_order_their_own_vassals.
+str_cc_order_reason5 Site_unavailable,_project_active_or_fully_upgraded.
+str_cc_order_reason6 Insufficient_budget_after_military_reserves.
+str_cc_order_ok Order_issued._The_vassal_paid_and_work_has_begun.
+str_cc_order_fail Order_expired._No_money_taken.
+str_cc_order_active Building
+str_cc_order_filter0 Lord-funded_works_only
+str_cc_order_filter1 Show_all
+str_cc_order_idle No_lord-funded_project
+str_cc_order_running {s0}___{s5}___{reg48}_h_left
+str_cc_order_building {s0}___In_progress___{reg48}_h_left
+str_cc_order_max {s0}___Max_level
+str_cc_order_ready {s0}___Upgrade_to_{reg47}___{reg46}_denars
 str_strings_end Strings_end

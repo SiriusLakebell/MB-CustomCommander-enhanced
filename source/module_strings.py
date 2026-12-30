@@ -4702,3 +4702,6 @@ strings[-1:-1] = notes_strings
 from cc_aid import aid_strings
 strings[-1:-1] = aid_strings
 strings[-1:-1] = [("cc_works","Works/relief")]
+
+from cc_orders import order_strings
+strings[-1:-1] = order_strings

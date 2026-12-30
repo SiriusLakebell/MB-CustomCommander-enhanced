@@ -58772,3 +58772,6 @@ from cc_aid import aid_scripts
 scripts.extend(aid_scripts)
 from cc_works import works
 scripts.extend(works)
+
+from cc_orders import order_scripts
+scripts.extend(order_scripts)

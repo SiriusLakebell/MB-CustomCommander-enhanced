@@ -178,3 +178,7 @@ cc_aid.py 的 TIERS 生成菜单和支付参数。cc_aid_donate 复核当前村�
 ## 5.3C 领主建设
 
 cc_works.py 在周结后运行 cc_work_choose，在收税前运行 cc_work_relief。中心槽 497 为出资人 ID 乘 1000 加项目槽，498 为自动换村保护截止日，499 为遇劫风险截止日。领主槽 1690–1693 分别记录在建地点、本期支出、上期支出和下次可救灾日。cc_work_finish 只释放匹配工程，cc_week_close 结转明细。预算取实际周薪与招募支出。熔炉加成写入 get_center_ideal_prosperity。
+
+## 5.3D 领地建设报告
+
+cc_orders.py 在导航整理后插入报告入口。玩家槽 1700–1707 记录阵营、页偏移、据点、领主、项目、报价、等级、在建过滤，1708–1712 为五行据点。cc_order_list 只填本页，cc_order_check 复用 cc_work_price 和 cc_work_budget，cc_order_sign 核对原价和等级后调用 cc_work_start，消费报价。完工走与自主建设相同的触发器。

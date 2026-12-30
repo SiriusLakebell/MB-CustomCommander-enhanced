@@ -791,7 +791,7 @@ mno_cc_ui_travel_back|返 回 界 面 指 南
 menu_cc_ui_party|人 物 与 部 队^查 看 个 人 经 历、部 队 士 气、同 伴 任 务 和 外 交 关 系。
 menu_cc_ui_atlas|地 图 与 图 鉴^查 看 各 地 位 置、兵 种 晋 升 路 线 与 物 品 资 料。
 menu_cc_ui_guide|界 面 指 南^报 告　查 看 政 局 、 战 功 、 王 室 往 来 和 每 周 收 支 。 ^记 录 筛 选　按 阵 营 查 人 物 ， 按 阵 营 和 级 别 查 地 点 。 ^扎 营　整 顿 部 队 、 交 换 封 地 或 更 改 设 置 。
-menu_cc_ui_realm|政 治 与 战 功^政 治 报 告 上 方 有 六 个 栏 目，红 色 为 当 前 栏 目，蓝 色 可 点 选。^在 领 主 履 历 中 点 姓 名 查 经 历，在 领 地 分 布 中 点 详 情 查 封 地。^政 局 显 示 内 战 动 向，复 国 显 示 亡 国 势 力 的 行 动。^战 功 和 每 周 收 支 可 从 报 告 首 页 直 接 查 看。
+menu_cc_ui_realm|政 治 与 战 功^政 治 报 告 上 方 有 六 个 栏 目 ， 蓝 色 可 以 点 选 。^领 主 履 历 点 姓 名 ， 领 地 分 布 点 详 情 。^政 局 查 看 内 战 ， 复 国 查 看 亡 国 势 力 。^报 告 中 的 领 地 建 设 可 查 工 程 ， 君 主 可 下 令 开 工 。
 menu_cc_ui_crown|王 室 特 权 与 首 城^六 国 正 式 封 臣 可 在 报 告 中 查 看 王 室 特 权。有 信 件 时 可 读 密 信。^一 城 之 主　无 城 市，声 望 550，君 主 关 系 30，效 忠 21 天，未 受 赏 战 功 80。^立 约 后 可 等 待 本 国 攻 下 城 市，或 自 选 目 标 与 集 结 地。^五 天 内 每 隔 一 天 再 征 询 空 闲 领 主。有 响 应 后 到 集 结 地 附 近 下 令。
 menu_cc_ui_trade|交 换 封 地^扎 营 后 选 择 交 换 封 地 ， 同 国 同 类 互 换 。 围 城 和 冷 却 时 不 可 换 。^差 价 为 正 须 支 付 ， 为 负 可 收 款 。 对 方 缺 钱 时 可 少 收 或 免 收 。^君 主 驻 地 要 关 系 60 。 强 制 交 换 会 损 失 荣 誉 和 封 臣 好 感 。^两 地 锁 定 30 天 。 驻 军 、 俘 虏 、 箱 中 财 物 随 领 主 走 ， 建 筑 和 附 村 不 动 。
 menu_cc_ui_travel|部 队 与 营 地^报 告 中 的 人 物 与 部 队 可 查 士 气、人 数 上 限、任 务 和 关 系。^地 图 与 图 鉴 可 查 兵 种、物 品 和 世 界 地 图。^扎 营 可 休 整、招 募 俘 虏、管 理 书 籍。有 同 伴 时 可 整 理 装 备。^模 组 选 项 可 调 整 玩 法。其 他 事 务 中 可 改 阵 营 颜 色、导 入 导 出 或 退 休。
@@ -856,3 +856,33 @@ mno_cc_aid_confirm4|确 认 捐 助
 mno_cc_aid_wait4|本 村 仍 在 冷 却    返 回
 mno_cc_aid_short4|第 纳 尔 不 足    返 回
 mno_cc_aid_cancel4|取 消
+mno_cc_order_open|领 地 建 设
+menu_cc_order_realm|领 地 建 设^选 择 王 国 查 看 各 领 主 的 工 程 。^君 主 可 命 本 国 封 臣 自 费 建 造 ， 每 人 同 时 一 项 。^先 预 留 军 费 和 补 员 费 ， 再 计 算 建 设 预 算 。
+mno_cc_order_return|返 回 报 告
+menu_cc_order_list|{s8}    共 {reg50} 处    第 {reg51} 页^选 择 封 地 查 看 建 筑 和 领 主 收 支 。
+mno_cc_order_prev|上 一 页
+mno_cc_order_next|下 一 页
+mno_cc_order_filter|{s12}
+mno_cc_order_back|重 选 王 国
+menu_cc_order_site|{s8}    {s9}^财 富 {reg40}    预 算 {reg41}    上 周 建 设 救 灾 {reg42}^ {s10}^选 择 可 建 项 目 查 看 报 价 和 下 令 条 件 。
+mno_cc_order_directory|返 回 封 地 列 表
+menu_cc_order_quote|{s8}    {s9}    {s0}^领 主 支 付 {reg40}    预 算 {reg41}    工 期 {reg42} 天^ {s1}^ {s10}
+mno_cc_order_sign|下 令 由 封 臣 自 费 开 工
+mno_cc_order_cancel|返 回 建 筑 列 表
+mno_cc_order_realm0|{s6}
+mno_cc_order_realm1|{s6}
+mno_cc_order_realm2|{s6}
+mno_cc_order_realm3|{s6}
+mno_cc_order_realm4|{s6}
+mno_cc_order_realm5|{s6}
+mno_cc_order_realm6|{s6}
+mno_cc_order_row0|{s6}    {s7}    {s11}
+mno_cc_order_job129|{s6}
+mno_cc_order_row1|{s6}    {s7}    {s11}
+mno_cc_order_job130|{s6}
+mno_cc_order_row2|{s6}    {s7}    {s11}
+mno_cc_order_job131|{s6}
+mno_cc_order_row3|{s6}    {s7}    {s11}
+mno_cc_order_job132|{s6}
+mno_cc_order_row4|{s6}    {s7}    {s11}
+mno_cc_order_job133|{s6}

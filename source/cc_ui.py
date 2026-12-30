@@ -45,7 +45,7 @@ def install(menus):
                 menu[5][i]=(item[0],[(ge,"$cheat_mode",1),(key_is_down,key_left_shift)]+item[1],item[2],item[3])
     pages = [
         ("guide","Interface guide^Reports: politics, service, crown and budget.^Camp: rest, prisoners, inventory, books and exchanges.^Choose a topic below."),
-        ("realm","Realm reports^Political report: rulers, lords, changes, land, unrest and restoration.^Click colored entries for details. Choose a lord for their history.^Military service and budget have separate reports."),
+        ("realm","Realm reports^Political report: rulers, lords, changes, land, unrest and restoration.^Click colored entries for details. Choose a lord for their history.^Fief construction lists works and lets monarchs issue orders."),
         ("crown","The crown^Royal privileges appear for sworn vassals of the six realms.^First town: 550 renown, 30 relation, 21 days and 80 unspent merit.^Wait for a conquest or call volunteers. Approach within 3 to march.^Royal correspondence appears when available."),
         ("trade","Exchange fiefs^Camp, then exchange fiefs. Offer the same type within your realm.^Positive quotes cost money. A negative quote may be paid only in part.^Sieges and cooldowns block exchange. Both holdings lock for 30 days.^Garrison and contents move. Buildings and dependent villages stay."),
         ("travel","Party and travel^Character and company: morale, limits, companions and relations.^Maps and reference: world map, troop trees and equipment.^Camp: options, faction colors, import, export and retirement."),

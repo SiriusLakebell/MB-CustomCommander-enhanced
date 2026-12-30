@@ -3749,6 +3749,23 @@ str_cc_aid_finished = 3747
 str_cc_aid_changed = 3748
 str_cc_aid_started = 3749
 str_cc_works = 3750
-str_strings_end = 3751
+str_cc_order_reason0 = 3751
+str_cc_order_reason1 = 3752
+str_cc_order_reason2 = 3753
+str_cc_order_reason3 = 3754
+str_cc_order_reason4 = 3755
+str_cc_order_reason5 = 3756
+str_cc_order_reason6 = 3757
+str_cc_order_ok = 3758
+str_cc_order_fail = 3759
+str_cc_order_active = 3760
+str_cc_order_filter0 = 3761
+str_cc_order_filter1 = 3762
+str_cc_order_idle = 3763
+str_cc_order_running = 3764
+str_cc_order_building = 3765
+str_cc_order_max = 3766
+str_cc_order_ready = 3767
+str_strings_end = 3768
 
 

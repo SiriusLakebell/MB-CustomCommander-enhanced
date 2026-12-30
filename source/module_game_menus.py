@@ -16832,3 +16832,6 @@ install_navigation(game_menus)
 
 from cc_aid import install_aid
 install_aid(game_menus)
+
+from cc_orders import install_orders
+install_orders(game_menus)

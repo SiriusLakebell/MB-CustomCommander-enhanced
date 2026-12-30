@@ -859,5 +859,8 @@ script_cc_work_choose = 857
 script_cc_work_relief = 858
 script_cc_work_value = 859
 script_cc_work_swap = 860
+script_cc_order_check = 861
+script_cc_order_sign = 862
+script_cc_order_list = 863
 
 

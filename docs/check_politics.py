@@ -2383,13 +2383,14 @@ print('Fiefs: settlement, capital, decree, assets, waiver, stale terms and coold
 def options_in(menu):
     return re.findall(r'mno_\w+', menus.split('\nmenu_'+menu+' ',1)[1].splitlines()[1])
 assert options_in('reports')[:4]==['mno_cc_politics','mno_cc_merit','mno_cc_royal_open','mno_cc_read']
+assert options_in('reports')[4]=='mno_cc_order_open'
 assert 'mno_cc_land_open' in options_in('camp')
 assert 'mno_action_view_all_items' in options_in('cc_ui_atlas')
 assert 'mno_view_character_report' in options_in('cc_ui_party')
 for key in ('cc_lab_open','cc_skip_test','cc_test_camp','cc_fc_test','cc_visit_open','status_check','cheat_faction_orders'):
     ops,_=parse(menus.split('mno_'+key+'  ',1)[1].split('  ')[0])
     assert ops[:2]==[(30,[global_id('cheat_mode'),1]),(70,[42])],key
-for prefix in ('menu_cc_notes_','mno_cc_notes_','menu_cc_ui_','mno_cc_ui_','menu_cc_land_','mno_cc_land_'):
+for prefix in ('menu_cc_order_','mno_cc_order_','menu_cc_notes_','mno_cc_notes_','menu_cc_ui_','mno_cc_ui_','menu_cc_land_','mno_cc_land_'):
     for key in set(re.findall(prefix+r'\w+',menus)):
         source=menus.split(key+' ',1)[1]
         label=source.split('  ')[1] if prefix.startswith('mno') else source.split()[1]
@@ -2589,3 +2590,43 @@ party[124,37]=89
 run('cc_work_relief',124)
 assert slots[261,11]==29000 and party[124,50]==31 and not party[124,35] and not party[124,26] and not party[124,496]
 print('Lord works: funding, priorities, receipts, village swaps, profitable relief passed')
+
+def order_quote():
+    works_fixture()
+    for k,v in enumerate([124,261,130,7500,0],1702): slots[0,k]=v
+    run('cc_order_check',261,124,130)
+    assert g[1<<56]==4
+    fac[23,11]=0
+    run('cc_order_check',261,124,130)
+    assert [g[(1<<56)+j] for j in range(3)]==[0,7500,9500]
+for reason in range(7):
+    order_quote()
+    if reason==0: slots[0,1705]=7499
+    if reason==1: slots[261,2]=0
+    if reason==2: size[761]=65
+    if reason==3: slots[261,1690]=50
+    if reason==4: fac[23,11]=255
+    if reason==5: party[124,7]=262
+    if reason==6: slots[261,11]=24000
+    run('cc_order_check',261,124,130)
+    assert g[1<<56]==reason
+    before=slots[261,11]
+    run('cc_order_sign')
+    assert not g[1<<56] and slots[261,11]==before and not party[124,130]
+order_quote()
+run('cc_order_sign')
+assert g[1<<56] and slots[261,11]==22500 and slots[0,9999]==30000 and party[124,130]>10
+run('cc_order_sign')
+assert not g[1<<56] and slots[261,11]==22500
+for c in range(124,400): sides.setdefault(c,24)
+slots[0,1700]=23
+for c in range(51,57): party[c,7]=261
+run('cc_order_list')
+assert g[(1<<56)+50]==7 and slots[0,1708]==51
+slots[0,1701]=5
+run('cc_order_list')
+assert slots[0,1709]==124 and not slots[0,1710]
+slots[0,1701],slots[0,1707]=0,1
+run('cc_order_list')
+assert g[(1<<56)+50]==1 and slots[0,1708]==124
+print('Royal orders: authority, solvency, stale terms, payment, pagination and filters passed')

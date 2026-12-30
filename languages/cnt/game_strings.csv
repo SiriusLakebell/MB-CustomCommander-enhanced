@@ -3372,3 +3372,20 @@ str_cc_aid_finished|你 出 資 修 建 的 {s4} 的 {s0} 已 完 工 。
 str_cc_aid_changed|條 件 已 變 ， 未 扣 款 。
 str_cc_aid_started|已 支 付 建 設 費 用 ， 完 工 後 結 算 好 感 。
 str_cc_works|建 設 救 災
+str_cc_order_active|在 建
+str_cc_order_filter0|只 看 領 主 出 資 的 在 建 項 目
+str_cc_order_filter1|顯 示 全 部
+str_cc_order_ok|已 下 令 ， 封 臣 已 付 款 開 工 。
+str_cc_order_fail|條 件 已 變 ， 未 扣 款 。
+str_cc_order_idle|本 地 暫 無 領 主 出 資 的 在 建 項 目
+str_cc_order_running|{s0}    出 資 {s5}    還 需 約 {reg48} 小 時
+str_cc_order_building|{s0}    在 建    還 需 約 {reg48} 小 時
+str_cc_order_max|{s0}    已 滿 級
+str_cc_order_ready|{s0}    建 至 {reg47} 級    {reg46} 第 納 爾
+str_cc_order_reason0|可 以 下 令 ， 確 認 後 由 封 臣 立 即 付 款 。
+str_cc_order_reason1|須 為 在 任 領 主 ， 已 過 周 結 且 至 少 第 14 天 。
+str_cc_order_reason2|被 俘 、 無 活 動 部 隊 或 兵 力 不 足 七 成 。
+str_cc_order_reason3|領 主 已 有 自 費 工 程 在 建 。
+str_cc_order_reason4|僅 君 主 可 向 本 國 封 臣 下 令 。
+str_cc_order_reason5|領 地 受 阻 、 歸 屬 改 變 或 項 目 不 可 用 。
+str_cc_order_reason6|預 留 軍 費 後 預 算 不 足 。
