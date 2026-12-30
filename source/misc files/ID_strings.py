@@ -3748,6 +3748,7 @@ str_cc_notes_village = 3746
 str_cc_aid_finished = 3747
 str_cc_aid_changed = 3748
 str_cc_aid_started = 3749
-str_strings_end = 3750
+str_cc_works = 3750
+str_strings_end = 3751
 
 

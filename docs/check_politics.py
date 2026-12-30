@@ -43,6 +43,9 @@ distances = defaultdict(lambda:99)
 return_wars, return_messages = [], []
 
 def run(name,*args):
+    if name=='party_get_ideal_size':
+        g[1<<56]=100
+        return
     if name=='village_set_state':
         party[args[0],35]=args[1]
         return
@@ -217,7 +220,7 @@ def run(name,*args):
                 pass  # skip rendering and presentation transitions
             else:
                 if op in (910,912): overlays.append((op,y))
-                v = {1608:lambda:0,1540:lambda:2,1541:lambda:boxes[y,z][0],1542:lambda:boxes[y,z][1],1537:lambda:boxes[y,z][2],
+                v = {424:lambda:1,1608:lambda:0,1540:lambda:2,1541:lambda:boxes[y,z][0],1542:lambda:boxes[y,z][1],1537:lambda:boxes[y,z][2],
                      1651:lambda:len(prisoners[y]),1656:lambda:prisoners[y][z][0],1657:lambda:prisoners[y][z][1],
                      2149:lambda:slots[y,9999],2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:relations.get((y,z),0), 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
@@ -2523,3 +2526,66 @@ for start in (88,89,100):
         run('cc_aid_recover',124,1,10,11)
     assert not any(party[124,i] for i in (35,37,38)) and party[124,9997]
 print('Village aid: hostile, tiers, affordability, local cooldown and immediate recovery passed')
+
+def works_fixture(c=124):
+    project(c)
+    slots[261,11],slots[261,1623],slots[261,1624],slots[261,1626]=30000,3000,2000,day
+    for f in range(13,29): relations[23,f]=0
+    prisoners[c].clear()
+    party[c,120]=50
+    size[c]=80
+def works_result(script,*args):
+    run('cc_work_'+script,*args)
+    return g[1<<56]
+works_fixture()
+assert works_result('budget',261)==9500
+relations[23,24]=-40
+assert works_result('budget',261)==8000
+for i in [8,1690]:
+    slots[261,i]=1
+    assert not works_result('budget',261)
+    slots[261,i]=0
+size[761]=69
+assert not works_result('budget',261)
+size[761]=70
+assert works_result('budget',261)==8000
+assert not works_result('start',261,124,130,7499)
+party[124,499]=day+10
+run('cc_work_choose',261)
+assert party[124,131]>10 and slots[261,11]==22500 and slots[261,1691]==7500 and slots[261,1690]==124
+assert not works_result('start',261,124,130,7500)
+run('cc_work_finish',124,130)
+assert slots[261,1690]==124
+party[124,131],party[124,7]=1,262
+run('cc_work_finish',124,131)
+assert not slots[261,1690] and not party[124,497] and not party[124,26]
+run('cc_week_close',261,4000,3000)
+assert slots[261,1692]==7500 and not slots[261,1691]
+assert not works_result('swap',124,125)
+day+=30
+assert works_result('swap',124,125)
+party[125,50]=21
+assert not works_result('swap',124,125)
+party[125,50]=0
+party[125,130]=200
+assert not works_result('swap',124,125)
+party[125,130]=party[125,131]=2
+assert not works_result('swap',124,125)
+for c,rep,job in [(124,6,130),(50,1,132),(21,6,130),(21,1,132)]:
+    works_fixture(c)
+    if c==21: size[c]=205
+    slots[261,52]=rep
+    run('cc_work_choose',261)
+    assert party[c,job]>10,(c,rep,party[c,497])
+works_fixture()
+party[124,35],party[124,37],party[124,50]=2,89,30
+run('cc_work_relief',124)
+assert slots[261,11]==30000
+party[50,7]=261
+party[124,37]=88
+run('cc_work_relief',124)
+assert slots[261,11]==30000
+party[124,37]=89
+run('cc_work_relief',124)
+assert slots[261,11]==29000 and party[124,50]==31 and not party[124,35] and not party[124,26] and not party[124,496]
+print('Lord works: funding, priorities, receipts, village swaps, profitable relief passed')

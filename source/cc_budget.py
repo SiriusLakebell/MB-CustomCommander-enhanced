@@ -151,6 +151,7 @@ budget_scripts += [
     (store_sub,":net",":now",":last"),(troop_set_slot,":t",1620,":now"),
     (troop_get_slot,":hire",":t",1621),(troop_set_slot,":t",1621,0),
     (troop_set_slot,":t",1622,":income"),(troop_set_slot,":t",1623,":pay"),
+    (troop_get_slot,":works",":t",1691),(troop_set_slot,":t",1692,":works"),(troop_set_slot,":t",1691,0),
     (troop_set_slot,":t",1624,":hire"),(troop_set_slot,":t",1625,":net"),
     (store_current_day,":day"),(troop_set_slot,":t",1626,":day"),
  ]),

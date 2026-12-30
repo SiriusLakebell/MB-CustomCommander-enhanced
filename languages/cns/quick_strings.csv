@@ -527,9 +527,9 @@ qstr_A_training_field_let|有 了 训 练 场 ， 当 你 在 城 堡 里 休 �
 qstr_Training_Field_Lv.2|2级 训 练 场 
 qstr_A_training_field_Lv.|有 了 2级 训 练 场 ， 当 你 在 城 堡 里 休 息 时 ， 你 的 部 队 会 在 每 天 中 午 12点 多 获 得 一 次 日 常 训 练 ， 并 且 可 以 多 获 得 50%的 训 练 经 验 。 
 qstr_Smelter|熔 炉 
-qstr_A_smelter_increases_|有 了 熔 炉 ， 商 人 店 里 出 售 的 武 器 和 盔 甲 的 质 量 就 会 更 好 。 
+qstr_A_smelter_increases_|提 升 商 店 武 器 和 盔 甲 品 质 。 城 市 理 想 繁 荣 度 +3 。
 qstr_Smelter_Lv.2|2级 熔 炉 
-qstr_A_smelter_Lv.2_incre|有 了 2级 熔 炉 ， 商 人 店 里 出 售 的 武 器 和 盔 甲 的 质 量 就 会 更 好 ， 并 且 可 以 让 武 器 商 人 强 化 你 的 武 器 。 
+qstr_A_smelter_Lv.2_incre|提 升 商 店 武 器 和 盔 甲 品 质 ， 可 以 强 化 武 器 和 盔 甲 。 城 市 理 想 繁 荣 度 合 计 +6 。
 qstr_Watch_Tower|了 望 塔 
 qstr_A_watch_tower_lets_t|有 了 了 望 塔 ， 就 可 以 使 村 民 更 早 的 发 出 警 报 ， 并 延 长 敌 人 掠 夺 这 村 子 的 时 间 50%。 
 qstr_Watch_Tower_Lv.2|2级 了 望 塔 

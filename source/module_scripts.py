@@ -23711,6 +23711,8 @@ scripts = [
       (else_try),
         (eq, ":new_state", svs_looted),
         (party_set_extra_text, ":village_no", "@(Looted)"),
+        (store_current_day,":risk_until"),(val_add,":risk_until",60),
+        (party_set_slot,":village_no",499,":risk_until"),
                 
         (party_set_slot, ":village_no", slot_village_raided_by, -1),
         (call_script, "script_change_center_prosperity", ":village_no", -60), 
@@ -36098,7 +36100,7 @@ scripts = [
          (try_begin),
            (eq, ":improvement_level", 1),
            (str_store_string, s0, "@Smelter"),
-           (str_store_string, s1, "@A smelter increases the quality of weapons and armours in merchant's store."),
+           (str_store_string, s1, "@A smelter increases the quality of weapons and armours in merchant's store. Ideal prosperity +3."),
            (assign, reg0, 7000),
          # (else_try),
            # (eq, ":improvement_level", 2),
@@ -36108,7 +36110,7 @@ scripts = [
          (else_try),
            (eq, ":improvement_level", 2),
            (str_store_string, s0, "@Smelter Lv.2"),
-           (str_store_string, s1, "@A smelter Lv.2 increases the quality of weapons and armours in merchant's store and allow the weaponsmith and armorer to reinforce your weapons and armours."),
+           (str_store_string, s1, "@A smelter Lv.2 increases the quality of weapons and armours in merchant's store and allow the weaponsmith and armorer to reinforce your weapons and armours. Ideal prosperity +6."),
            (assign, reg0, 10500),
          (try_end),
        (try_end),
@@ -36382,6 +36384,10 @@ scripts = [
   ("get_center_ideal_prosperity",
     [(store_script_param, ":center_no", 1),
      (assign, ":ideal", 65),
+     (try_begin,),(is_between,":center_no",towns_begin,towns_end),
+       (party_get_slot,":forge",":center_no",slot_center_has_smelter),
+       (val_mod,":forge",10),(val_mul,":forge",3),(val_add,":ideal",":forge"),
+     (try_end,),
 
      (call_script, "script_center_get_goods_availability", ":center_no"),
      (store_mul, ":hardship_index", reg0, 2),
@@ -55633,6 +55639,7 @@ scripts = [
           (party_get_slot, ":bound_center_lord_2", ":bound_center_2", slot_town_lord),
           (ge, ":bound_center_lord_2", 1),
           (neq, ":bound_center_lord_2", ":bound_center_lord"),
+          (call_script,"script_cc_work_swap",":village_no",":village_no_2"),(eq,reg0,1),
           # already found, exchange now
           (party_set_slot, ":village_no", slot_town_lord, ":village_lord_2"),
           (party_set_slot, ":village_no_2", slot_town_lord, ":village_lord"),
@@ -58763,3 +58770,5 @@ scripts.extend(notes_scripts)
 
 from cc_aid import aid_scripts
 scripts.extend(aid_scripts)
+from cc_works import works
+scripts.extend(works)

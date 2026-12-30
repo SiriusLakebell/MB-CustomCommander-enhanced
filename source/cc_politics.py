@@ -432,8 +432,8 @@ for mode,labels,fields,xs,note,toggle in [
    [185,350,461,575,668,767,866],"return_help","ballots"),
   (1,"name old_rating new_rating vote signed_role bound",[2800,3000,2400,2600,2200],
    [185,372,498,630,757,866],"vote_help","ledger"),
-  (8,"name wallet income wages recruiting net promise settled",[11,1622,1623,1624,1625,0,1626],
-   [160,310,405,495,585,675,765,855],"ledger_help","resources")]:
+  (8,"name wallet income wages recruiting works net promise settled",[11,1622,1623,1624,1692,1625,0,1626],
+   [180,302,386,466,546,626,706,786,868],"ledger_help","resources")]:
     load_report += [(try_begin,), (eq,"$cc_votes",mode)]
     load_report += sum([cell(k,x,421,695) for k,x in zip(labels.split(),xs)],[]) + [
       (try_for_range,":t",lords_begin,lords_end),

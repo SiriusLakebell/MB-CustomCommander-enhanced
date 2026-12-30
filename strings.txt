@@ -1,5 +1,5 @@
 stringsfile version 1
-3751
+3752
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3750,4 +3750,5 @@ str_cc_notes_village Villages
 str_cc_aid_finished Your_sponsored_improvement_{s0}_at_{s4}_is_complete.
 str_cc_aid_changed Terms_changed._No_payment_taken.
 str_cc_aid_started Construction_funded._Relations_improve_upon_completion.
+str_cc_works Works/relief
 str_strings_end Strings_end

@@ -174,3 +174,7 @@ cc_aid.py 复用 center_manage 和 center_improve，确认时重算价格。原�
 ## 5.3B 捐助与恢复
 
 cc_aid.py 的 TIERS 生成菜单和支付参数。cc_aid_donate 复核当前村庄、档位、余额和村庄槽 496 的下次可捐小时。process_village_raids 每两小时调用 cc_aid_recover 推进 1 格。捐助仅对已洗劫村庄追加天数乘 12 格。进度 10、51、101 依次换烟、清烟改荒村图标、恢复村庄并清零。
+
+## 5.3C 领主建设
+
+cc_works.py 在周结后运行 cc_work_choose，在收税前运行 cc_work_relief。中心槽 497 为出资人 ID 乘 1000 加项目槽，498 为自动换村保护截止日，499 为遇劫风险截止日。领主槽 1690–1693 分别记录在建地点、本期支出、上期支出和下次可救灾日。cc_work_finish 只释放匹配工程，cc_week_close 结转明细。预算取实际周薪与招募支出。熔炉加成写入 get_center_ideal_prosperity。

@@ -466,6 +466,7 @@ simple_triggers = [
          (val_div, ":cur_debt", 100),
          (troop_set_slot, ":troop_no", slot_troop_player_debt, ":cur_debt"),
          (call_script, "script_calculate_hero_weekly_net_income_and_add_to_wealth", ":troop_no"),#Adding net income
+         (call_script,"script_cc_work_choose",":troop_no"),
        (try_end),
 	   
        (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),
@@ -1702,6 +1703,7 @@ simple_triggers = [
           (assign, ":cur_rents", 0),
           (try_begin),
             (party_slot_eq, ":center_no", slot_party_type, spt_village),
+            (call_script,"script_cc_work_relief",":center_no"),
             (try_begin),
               (party_slot_eq, ":center_no", slot_village_state, svs_normal),
               (assign, ":cur_rents", 1200),
@@ -3025,6 +3027,7 @@ simple_triggers = [
         (val_add, ":improvement_level", 1), # upgrade 1 level
         (party_set_slot, ":center_no", ":improvement_no", ":improvement_level"),
         (call_script, "script_get_improvement_details", ":improvement_no", ":center_no", ":improvement_level"),
+        (call_script,"script_cc_work_finish",":center_no",":improvement_no"),
         (call_script, "script_cc_aid_finish", ":center_no", ":improvement_no", ":cur_improevemnt_end_time"),
         (try_begin),
           (party_slot_eq, ":center_no", slot_town_lord, "trp_player"),

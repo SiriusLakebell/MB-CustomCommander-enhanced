@@ -848,5 +848,16 @@ script_cc_aid_build = 846
 script_cc_aid_finish = 847
 script_cc_aid_recover = 848
 script_cc_aid_donate = 849
+script_cc_aid_advance = 850
+script_cc_work_budget = 851
+script_cc_work_site = 852
+script_cc_work_price = 853
+script_cc_work_spend = 854
+script_cc_work_start = 855
+script_cc_work_finish = 856
+script_cc_work_choose = 857
+script_cc_work_relief = 858
+script_cc_work_value = 859
+script_cc_work_swap = 860
 
 
