@@ -128,3 +128,9 @@ py -3 docs/check_preferences.py
 - 原王国 faction 480 为状态（0 等待、1 筹资、2 出征、3 占城待交接、4 冷却、5 耗尽、6 建政）。481–489 依次为次数、重开会议日、玩家承诺、队伍、目标、守国、出兵小时、最近交战或下令小时、最早出兵日。490–494 保存主帅阵营、职业、生成标记、待转阵营与所在中心。495–499 为当选人、失败或交接原因、确认占城小时、建政小时、主动请求次数。456–457 锁定主帅与对手，3600 加领主编号保存候补名单。
 - 乱军 faction 480 及远征 party 473 反向指向原国。原生每日清除、同国联盟、无地护送、元帅改令与宣称者任务入口检查远征状态。cc_allow_recall 扩展至在目标城下占优的正式军。战斗胜利后 cc_campaign_guard 转驻守。小时复查按实际领地优先建政，cc_field_restore 允许已无原队且无其他在役队伍的获释主帅。cc_campaign_fail 只在无城且脱战时清理，撤销临时阵营与会议，冷却结束重新积累 60 天。
 - 复国详情复用 $cc_step，模拟页推进、真实名册页承诺，预算页试投独立。测试步骤见 [进度](PROGRESS.md#45h-自然远征)。
+
+## 4.5I 建政专项
+
+cc_h_test 的 cc_h_weak 进入 cc_campaign_weak_fixture。复用 4.5H 初始化成功才设置 fac_neutral 501。cc_campaign_launch 在支付并发令后检查 500、501、斯瓦迪亚及首次出兵，消费标记，再复查目标归属和交战。调用 party_remove_members_with_ratio 100 逆序移除非英雄驻军，加 12 名斯瓦迪亚民兵。未改驻扎领主、俘虏或建政脚本。状态 4 用原王国 496 映射 cc_h_cause1 至 4。
+
+逃兵处理见 module_simple_triggers.py 的 reduce the size of deserters 和 lords recruit deserter parties。两者筛选 deserter_party_template_begin 至 end（不含）。每周人数超过理想值一半时按栈移除约一半非英雄。cc_campaign_fail 留用 pt_kingdom_hero_party，改阵营为 fac_deserters、清除领主队类型并设半径 5 巡逻，不在上述模板范围。

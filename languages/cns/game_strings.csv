@@ -3331,6 +3331,11 @@ str_cc_h_state0|等 待
 str_cc_h_state1|最 快 第 {reg22} 天 出 兵 ， 暂 定 {s4} ， 缺 {reg28} ， 真 实 承 诺 {reg21} （ 0 、 2000 、 5000 ） ， 出 兵 时 足 额 才 扣 款 。
 str_cc_h_state2|第 {reg20} 次 远 征 {s4} ， 实 付 {reg23} ， 玩 家 {reg24} ， 外 援 {reg25} ， 主 动 强 攻 {reg26} 次 。
 str_cc_h_state3|夺 城 待 建 政 ， 原 目 标 {s4} ， 复 核 状 态 {reg27} 。
-str_cc_h_state4|已 败 {reg20} 次 ， 原 因 {reg27} ， 第 {reg22} 天 起 可 重 新 筹 备 会 议 。
+str_cc_h_state4|已 败 {reg20} 次 ， {s3} ， 第 {reg22} 天 起 可 重 新 筹 备 会 议 。
 str_cc_h_state5|三 次 远 征 失 败 ， 仍 可 携 地 复 国 。
 str_cc_h_state6|已 复 国
+str_cc_h_weak|专 项 测 试 ， {s2} 普 通 驻 军 已 换 为 12 名 民 兵 。
+str_cc_h_cause1|主 帅 失 联 或 被 俘
+str_cc_h_cause2|目 标 易 主 或 失 城
+str_cc_h_cause3|远 征 到 期
+str_cc_h_cause4|与 守 方 停 战

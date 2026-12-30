@@ -329,5 +329,7 @@ contract_menus.append(("cc_h_test",0,
  "none",[],[
     ("cc_h_confirm",debug,"Confirm test defeat and mobilization.",[
       (call_script,"script_cc_campaign_fixture"),(change_screen_return,)]),
+    ("cc_h_weak",debug,"Handover test: after paid launch replace regular garrison with 12 militia.",[
+      (call_script,"script_cc_campaign_weak_fixture"),(change_screen_return,)]),
     ("cc_h_back",[],"Cancel.",[(jump_to_menu,"mnu_cc_field")]),
  ]))

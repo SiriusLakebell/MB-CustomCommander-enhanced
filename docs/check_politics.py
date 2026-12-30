@@ -18,7 +18,7 @@ def parse(line):
     ops = [(next(it), [next(it) for _ in range(next(it))]) for _ in range(next(it))]
     stack, jump = [], {}
     for i,(op,_) in enumerate(ops):
-        if op in (4,6,11):
+        if op in (4,6,7,11):
             stack.append([i])
         elif op == 5:
             stack[-1].append(i)
@@ -91,6 +91,7 @@ def run(name,*args):
         return
     if name.startswith(('add_notification_menu','diplomacy_', 'set_truce_', 'update_all_notes')):
         return
+    use_stacks = name in ("party_calculate_regular_strength","party_remove_members_with_ratio")
     ops,jump = scripts[name]
     loc = {}
     def value(x):
@@ -106,13 +107,13 @@ def run(name,*args):
             dest = a[0] if a else None
             x = value(dest) if dest is not None and (dest>>56 != 17 or dest in loc) else None
             y,z = ([value(t) for t in a[1:]]+[0,0])[:2]
-            if op in (4,6,11):
+            if op in (4,6,7,11):
                 block = jump[i]
                 if op == 4:
                     for left,right in zip(block,block[1:]):
                         if execute(left+1,right): break
                 else:
-                    for loc[dest] in (list(sides) if op == 11 else range(y,z)): execute(i+1,block[-1])
+                    for loc[dest] in (list(sides) if op == 11 else reversed(range(y,z)) if op==7 else range(y,z)): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
             if op in (30,31,32,33,132,154,1507,540,541,542,560,561,562):
@@ -143,7 +144,10 @@ def run(name,*args):
                 size[x]+=z if op==1610 else 1
                 if name in ('cc_field_launch','cc_muster_fill') and op==1610: field_roster.append((y,z))
                 if name=='cc_muster_fill' and fail_fill: size[x]-=1
-            elif op == 1615: size[x]-=z
+            elif op == 1615:
+                size[x]-=z
+                if name=='party_remove_members_with_ratio':
+                    removed.append((x,y,z))
             elif op in (1103,1106,1603,1669,1625,1642,1643): pass
             elif op == 985: saves.append(day)
             elif op == 1030: stops.append(day)
@@ -162,9 +166,9 @@ def run(name,*args):
                 if op in (910,912): overlays.append((op,y))
                 v = {2149:lambda:slots[y,9999],2290:lambda:engine_orders[y], 2270:lambda:clock_hours, 1680:lambda:opponent, 2281:lambda:distances[y,z], 2170:lambda:5, 2190:lambda:relations.get((y,z),0), 521:lambda:party[y,z], 2123:lambda:int(y/z),
                      2204:lambda:sides[y], 1695:lambda:len(attached[y]),
-                     1696:lambda:attached[y][z], 1650:lambda:len(stacks[y]) if name=="party_calculate_regular_strength" else 1,
-                     1652:lambda:stacks[y][z][0] if name=="party_calculate_regular_strength" else leaders[y],
-                     21:lambda:args[0],2171:lambda:levels[y],1653:lambda:stacks[y][z][1],1654:lambda:stacks[y][z][2], 1601:lambda:size[y], 1602:lambda:captives[y],
+                     1696:lambda:attached[y][z], 1650:lambda:len(stacks[y]) if use_stacks else 1,
+                     1652:lambda:stacks[y][z][0] if use_stacks else leaders[y],
+                     21:lambda:args[0],22:lambda:args[1],2171:lambda:levels[y],1653:lambda:stacks[y][z][1],1654:lambda:stacks[y][z][2], 1601:lambda:size[y], 1602:lambda:captives[y],
                      910:lambda:len(overlays), 912:lambda:len(overlays),
                      2071:lambda:args[0], 2106:lambda:x-y, 2122:lambda:y*z,
                      23:lambda:args[y-1], 520:lambda:slots[y,z], 522:lambda:fac[y,z],
@@ -1825,13 +1829,13 @@ def natural_day(d):
     for script in ('cc_return_day','cc_return_dispatch','cc_campaign_day'):
         run(script)
 
-def natural_fixture():
+def natural_fixture(weak=False):
     muster_fixture()
     party[51,61]=23
     sides.pop(600,None)
     attached.clear()
     stacks[50]=[(62,35,5)]
-    run('cc_campaign_fixture')
+    run('cc_campaign_weak_fixture' if weak else 'cc_campaign_fixture')
     assert (fac[23,480],fac[23,489])==(1,4), [fac[23,k] for k in (21,410,421,422,425,426,433,480,489)]
     g[global_id('cheat_mode')]=0
     for amount in [2000,5000,0,2000]:
@@ -1964,3 +1968,31 @@ natural_day(4)
 assert not fac[23,481] and fac[23,480]==1 and not return_wars
 assert slots[257,11]==7000 and slots[0,9999]==3000
 print('Production pledge button, trial separation and insufficient funds passed')
+
+# 4.5I: the fixture changes only regular garrison stacks after a successful paid launch.
+scripts['party_remove_members_with_ratio']=parse(lines[lines.index('party_remove_members_with_ratio -1')+1])
+removed=[]
+def check_weak(weak,failed=False):
+    global fail_fill
+    natural_fixture(weak)
+    stacks[50]=[(62,20,5),(261,1,0),(51,15,0)]
+    size[50]=36
+    captives[50]=9
+    fail_fill=failed
+    natural_day(4)
+    fail_fill=False
+    assert captives[50]==9 and fac[3,501]==int(weak and failed)
+    if failed:
+        assert not removed and not fac[23,481] and size[50]==36
+        return
+    assert fac[23,485]==50 and sides[50]==24
+    assert size[50]==(13 if weak else 36)
+    return size[600],tuple(fac[23,k] for k in range(467,472))
+normal=check_weak(False)
+check_weak(True,True)
+assert check_weak(True)==normal
+assert removed==[(50,51,15),(50,62,20)]
+sides[50]=17
+run('cc_campaign_tick',23)
+assert fac[23,480]==6 and sides[50]==23 and fac[17,480]==0 and len(return_messages)==1
+print('Weak garrison isolation, unchanged invoice and roster size, hero preservation and restoration passed')

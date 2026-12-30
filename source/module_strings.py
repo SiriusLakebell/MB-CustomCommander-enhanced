@@ -4662,9 +4662,14 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_h_state1", "From day {reg22}. Target {s4}, short {reg28}. Pledge {reg21} (0/2000/5000), charged at departure if affordable."),
   ("cc_h_state2", "March {reg20}/3 on {s4}. Paid {reg23}, player {reg24}, ally {reg25}. Assault requests {reg26}."),
   ("cc_h_state3", "Holding {s4}. Awaiting handover ({reg27})."),
-  ("cc_h_state4", "Defeats {reg20}, cause {reg27}. New preparations from day {reg22}."),
+  ("cc_h_state4", "Defeats {reg20}, {s3}. New preparations from day {reg22}."),
   ("cc_h_state5", "Three defeats. Landed restoration only."),
   ("cc_h_state6", "Restored"),
+  ("cc_h_weak", "Test only. Replaced the regular garrison at {s2} with 12 militia."),
+  ("cc_h_cause1", "commander lost or captured"),
+  ("cc_h_cause2", "target changed hands or last holding lost"),
+  ("cc_h_cause3", "expedition timed out"),
+  ("cc_h_cause4", "peace with defenders"),
   ("strings_end", "Strings end"),
 ## CC
 ]

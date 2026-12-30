@@ -1,5 +1,5 @@
 stringsfile version 1
-3714
+3719
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3710,7 +3710,12 @@ str_cc_h_state0 Waiting
 str_cc_h_state1 From_day_{reg22}._Target_{s4},_short_{reg28}._Pledge_{reg21}_(0/2000/5000),_charged_at_departure_if_affordable.
 str_cc_h_state2 March_{reg20}/3_on_{s4}._Paid_{reg23},_player_{reg24},_ally_{reg25}._Assault_requests_{reg26}.
 str_cc_h_state3 Holding_{s4}._Awaiting_handover_({reg27}).
-str_cc_h_state4 Defeats_{reg20},_cause_{reg27}._New_preparations_from_day_{reg22}.
+str_cc_h_state4 Defeats_{reg20},_{s3}._New_preparations_from_day_{reg22}.
 str_cc_h_state5 Three_defeats._Landed_restoration_only.
 str_cc_h_state6 Restored
+str_cc_h_weak Test_only._Replaced_the_regular_garrison_at_{s2}_with_12_militia.
+str_cc_h_cause1 commander_lost_or_captured
+str_cc_h_cause2 target_changed_hands_or_last_holding_lost
+str_cc_h_cause3 expedition_timed_out
+str_cc_h_cause4 peace_with_defenders
 str_strings_end Strings_end

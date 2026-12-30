@@ -3711,6 +3711,11 @@ str_cc_h_state3 = 3709
 str_cc_h_state4 = 3710
 str_cc_h_state5 = 3711
 str_cc_h_state6 = 3712
-str_strings_end = 3713
+str_cc_h_weak = 3713
+str_cc_h_cause1 = 3714
+str_cc_h_cause2 = 3715
+str_cc_h_cause3 = 3716
+str_cc_h_cause4 = 3717
+str_strings_end = 3718
 
 

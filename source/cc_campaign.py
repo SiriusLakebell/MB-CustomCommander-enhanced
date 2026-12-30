@@ -136,6 +136,16 @@ campaign_scripts = [
     (str_store_faction_name,s1,":bank"),(str_store_party_name,s2,":target"),
     (str_store_troop_name,s3,":king"),(assign,reg20,":men"),(assign,reg21,":invoice"),
     (display_message,"str_cc_h_march"),
+    # Consume the disposable fixture only AFTER funding, roster verification and orders.
+    (try_begin,), (eq,":bank","fac_kingdom_1"),(eq,":n",1),
+      (faction_slot_eq,"fac_neutral",500,1),(faction_slot_eq,"fac_neutral",501,1),
+      (faction_set_slot,"fac_neutral",501,0),
+      (store_faction_of_party,":owner",":target"),(eq,":owner",":enemy"),
+      (party_get_battle_opponent,":opponent",":target"),(lt,":opponent",0),
+      (call_script,"script_party_remove_members_with_ratio",":target",100),
+      (party_add_members,":target","trp_swadian_militia",12),
+      (str_store_party_name,s2,":target"),(display_message,"str_cc_h_weak"),
+    (try_end,),
     (try_end,),
  ]),
  ("cc_campaign_fail", [
@@ -305,5 +315,12 @@ campaign_scripts.append(("cc_campaign_fixture", [
     (call_script,"script_cc_return_scan",":bank",60),
     (call_script,"script_cc_return_scan",":bank",120),
     (call_script,"script_cc_campaign_day"),
+    (try_end,),
+ ]))
+
+campaign_scripts.append(("cc_campaign_weak_fixture", [
+    (try_begin,), (faction_slot_eq,"fac_neutral",500,0),
+      (call_script,"script_cc_campaign_fixture"),
+      (faction_slot_eq,"fac_neutral",500,1),(faction_set_slot,"fac_neutral",501,1),
     (try_end,),
  ]))
