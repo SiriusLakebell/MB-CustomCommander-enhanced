@@ -14,6 +14,24 @@ def add_points(slot, value):
             (val_add, ":points", value),
             (troop_set_slot, ":hero", slot, ":points")]
 
+award_service = [
+      (assign, ":cost", 100),
+      (try_begin,),
+        (is_between, ":center", towns_begin, towns_end), (assign, ":cost", 600),
+      (else_try,),
+        (is_between, ":center", castles_begin, castles_end), (assign, ":cost", 300),
+      (try_end,),
+      (troop_get_slot, ":balance", ":hero", BANK),
+      (val_sub, ":balance", ":cost"), (val_max, ":balance", 0),
+      (troop_set_slot, ":hero", BANK, ":balance"),
+      (is_between, ":center", walled_centers_begin, walled_centers_end),
+      (store_add, ":slot", CAPTURE, ":center"),
+      (troop_set_slot, "trp_player", ":slot", 0),
+      (try_for_range, ":lord", active_npcs_begin, active_npcs_end),
+        (troop_set_slot, ":lord", ":slot", 0),
+      (try_end,),
+]
+
 merit_scripts = [
  ("cc_victory", [
     (store_script_param, ":loser", 1),
@@ -145,21 +163,7 @@ merit_scripts = [
           (troop_slot_eq, ":hero", 1561, 3), (troop_set_slot, ":hero", 1561, 0),
         (try_end,),
       (troop_set_slot, ":hero", 1611, 0),
-      (assign, ":cost", 100),
-      (try_begin,),
-        (is_between, ":center", towns_begin, towns_end), (assign, ":cost", 600),
-      (else_try,),
-        (is_between, ":center", castles_begin, castles_end), (assign, ":cost", 300),
-      (try_end,),
-      (troop_get_slot, ":balance", ":hero", BANK),
-      (val_sub, ":balance", ":cost"), (val_max, ":balance", 0),
-      (troop_set_slot, ":hero", BANK, ":balance"),
-      (is_between, ":center", walled_centers_begin, walled_centers_end),
-      (store_add, ":slot", CAPTURE, ":center"),
-      (troop_set_slot, "trp_player", ":slot", 0),
-      (try_for_range, ":lord", active_npcs_begin, active_npcs_end),
-        (troop_set_slot, ":lord", ":slot", 0),
-      (try_end,),
+] + award_service + [
     (try_end,),
  ]),
  ("cc_score_grant", [

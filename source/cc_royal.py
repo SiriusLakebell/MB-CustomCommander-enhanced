@@ -168,6 +168,7 @@ royal_scripts = [
  ]),
 ]
 
+from cc_first_city import first_option
 open_court = [(jump_to_menu,"mnu_cc_court")]
 lab.insert(-1,("cc_test_offer",debug+vassal,"Test a royal invitation.",[
     (call_script,"script_cc_player_offer",1)] + open_court))
@@ -187,7 +188,7 @@ contract_menus.append(("cc_court",0,
      text,[(call_script,"script_cc_petition",n)] + open_court)
     for n,text in enumerate(["Tax relief (+1 point).","Field payroll (-15%, max 1000/week).",
                               "Priority for one award (+25).","Accept.","Decline."],1)
- ]+[("cc_court_exit",[],"Leave.",[setp(MSG,0),(change_screen_return,)])]))
+  ]+[first_option,("cc_court_exit",[],"Leave.",[setp(MSG,0),(change_screen_return,)])]))
 
 # NPC benefits are actual transfers from the monarch. Only field pay accrues.
 FIELD, LAST_PAID = 1606,1607

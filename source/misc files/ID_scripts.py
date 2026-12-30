@@ -821,5 +821,20 @@ script_cc_campaign_weak_fixture = 819
 script_cc_auto_save = 820
 script_cc_visit_stop = 821
 script_cc_visit_tick = 822
+script_cc_fc_service = 823
+script_cc_fc_status = 824
+script_cc_fc_accept = 825
+script_cc_fc_valid = 826
+script_cc_fc_select = 827
+script_cc_fc_owns = 828
+script_cc_fc_order = 829
+script_cc_fc_manage = 830
+script_cc_fc_release = 831
+script_cc_fc_leave = 832
+script_cc_fc_review = 833
+script_cc_fc_call = 834
+script_cc_fc_march = 835
+script_cc_fc_capture = 836
+script_cc_fc_redeem = 837
 
 

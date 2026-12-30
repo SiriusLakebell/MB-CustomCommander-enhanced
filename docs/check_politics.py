@@ -36,6 +36,15 @@ distances = defaultdict(lambda:99)
 return_wars, return_messages = [], []
 
 def run(name,*args):
+    if name == 'troop_get_player_relation':
+        g[1<<56] = slots[args[0],22]
+        return
+    if name == 'npc_decision_checklist_troop_follow_or_not':
+        g[1<<56] = int(args[0] in marshal_followers)
+        return
+    if name == 'start_quest':
+        first_events.append('start')
+        return
     if name == 'party_set_ai_state':
         p,action,target=args
         if party[p,4]==action and party[p,5]==target:
@@ -136,6 +145,8 @@ def run(name,*args):
                     if not pending: return False
                     pending = False
             elif op == 1529: slots[x,9999]-=y
+            elif op == 1290: pass
+            elif op in (1281,1284): first_events.append(op)
             elif op == 1300: visits.append(x)
             elif op == 2040: returns.append(x)
             elif op == 1232: del sides[x]
@@ -2080,3 +2091,119 @@ run('visit_redirect')
 run('visit_exit')
 assert not fac[3,503] and len(returns)==before and not saves
 print('Town test: 100 encounters, native leave, release, siege, hostility, range, battle and quest passed')
+
+# 5.1: run exported first-city scripts. Simulate only native quest, party and award effects.
+first_events,marshal_followers=[],{264}
+def first_setup():
+    global day,clock_hours,opponent
+    day,clock_hours,opponent=10,240,-1
+    slots.clear(); party.clear(); fac.clear(); g.clear(); first_events.clear()
+    g[global_id('players_kingdom')],g[global_id('player_has_homage')]=23,1
+    fac[23,11],fac[23,8]=255,262
+    slots[0,7],slots[255,22],slots[0,1361]=550,30,80
+    relations[23,24]=-40
+    for town in range(21,124):
+        sides[town],party[town,7]=24 if town<50 else 23,-1
+    for lord in range(261,267):
+        p=lord+500
+        slots[lord,2],realm[lord],slots[lord,10],slots[lord,22]=2,23,p,100
+        party[p,0],party[p,4],sides[p],size[p],distances[p,50]=13,7,23,100,0
+    size[763]=29
+    party[765,4]=11
+    party[766,244]=238
+    run('cc_fc_service')
+    day,clock_hours=31,744
+    distances[0,50]=3
+
+def muster():
+    run('cc_fc_accept',0)
+    assert slots[0,1642]==23 and first_events==['start']
+    run('cc_fc_select',50,1)
+    run('cc_fc_select',21,2)
+    assert slots[0,1643]==slots[0,1644]==0
+    run('cc_fc_select',21,1)
+    run('cc_fc_select',50,2)
+    rng.seed(1)
+    run('cc_fc_call')
+    assert slots[0,1647]==1 and slots[261,1650]==761
+    assert (party[761,4],party[761,5])==(4,50)
+    assert all(not slots[lord,1650] for lord in range(262,267))
+    run('cc_fc_select',22,1)
+    assert slots[0,1643]==21
+
+for key in [(0,7),(255,22),(0,1361),(0,1641)]:
+    first_setup()
+    slots[key]+=1 if key==(0,1641) else -1
+    run('cc_fc_accept',0)
+    run('cc_fc_accept',1)
+    assert not first_events
+first_setup()
+party[21,7]=0
+g[global_id('cheat_mode')]=1
+run('cc_fc_accept',1)
+assert not first_events
+party[21,7]=-1
+slots[0,7]=0
+run('cc_fc_accept',1)
+assert first_events==['start']
+run('cc_fc_leave')
+assert first_events==['start',1284] and slots[0,1640]==0
+for city,leader in ((21,0),(21,261),(22,261)):
+    first_setup(); muster()
+    slots[0,1611]=slots[0,1571]=1
+    slots[0,1361]=780
+    run('cc_fc_capture',50,23)
+    run('cc_fc_capture',21,24)
+    assert slots[0,1642]==23 and party[50,7]==-1
+    distances[0,50]=4
+    run('cc_fc_march')
+    assert slots[0,1645]==1
+    distances[0,50]=3
+    run('cc_fc_march')
+    assert (party[761,4],party[761,5])==(11,0)
+    sides[city],party[city,28]=23,leader
+    run('cc_fc_capture',city,23)
+    assert first_events==['start',1281] and party[city,7]==0 and slots[0,1648]==city
+    assert slots[0,1361]==180 and slots[0,1611]==slots[0,1571]==1
+    assert not slots[261,1650] and party[761,4]==-1
+    party[city,7]=-1
+    run('cc_fc_capture',city,23)
+    run('cc_fc_leave')
+    run('cc_fc_accept',0)
+    assert party[city,7]==-1 and slots[0,1642]==-1 and first_events==['start',1281]
+for case in ('peace','siege','time','changed','manual','lost','march'):
+    first_setup(); muster()
+    if case=='peace': relations[23,24]=0
+    if case=='siege': party[50,54]=77
+    if case=='time': clock_hours+=120
+    if case=='changed': party[761,4],party[761,5]=11,762
+    if case=='manual': party[761,247]=1
+    if case=='lost': g[global_id('players_kingdom')]=24
+    if case=='march':
+        run('cc_fc_march')
+        clock_hours+=168
+    run('cc_fc_review')
+    assert slots[0,1645]==3 and not slots[261,1650],case
+    if case=='changed': assert (party[761,4],party[761,5])==(11,762)
+    if case=='manual': assert party[761,4]==4
+    if case=='lost': assert slots[0,1642]==0 and first_events[-1]==1284
+    else: assert slots[0,1642]==23
+    if case=='peace':
+        assert not slots[0,1643]
+        relations[23,24]=-10
+        run('cc_fc_select',22,1)
+        assert slots[0,1643]==22
+        run('cc_fc_call')
+        assert slots[0,1645]==3
+first_setup()
+run('cc_fc_accept',0)
+sides[25]=23
+run('cc_fc_capture',25,23)
+assert party[25,7]==0 and first_events==['start',1281]
+for kind in ('targets','points'):
+    menu='menu_cc_fc_'+kind
+    scripts[menu]=parse(menus.split(menu+' ',1)[1].splitlines()[0].split(' none ')[1])
+    slots[0,1649]=6
+    run(menu)
+    assert slots[0,1660]==(28 if kind=='targets' else 55)
+print('First town: eligibility, direct award, allied victory, rally, marshal, expiry and pagination passed')

@@ -7471,6 +7471,7 @@ game_menus = [
 		(try_end),
 		
         (call_script, "script_give_center_to_faction", "$g_encountered_party", ":faction_no"),
+        (call_script, "script_cc_fc_capture", "$g_encountered_party", ":faction_no"),
         (call_script, "script_add_log_entry", logent_player_participated_in_siege, "trp_player",  "$g_encountered_party", 0, "$g_encountered_party_faction"),
         ## CC
         (call_script, "script_change_player_relation_with_lords_after_battle"),
@@ -7525,7 +7526,14 @@ game_menus = [
           (neq, "$players_kingdom", "fac_player_supporters_faction"),
           (call_script, "script_give_center_to_faction", "$g_encountered_party", "$players_kingdom"),
           (call_script, "script_order_best_besieger_party_to_guard_center", "$g_encountered_party", "$players_kingdom"),
-          (jump_to_menu, "mnu_castle_taken_2"),
+          (call_script, "script_cc_fc_capture", "$g_encountered_party", "$players_kingdom"),
+          (try_begin,),
+            (party_slot_eq, "$g_encountered_party", slot_town_lord, "trp_player"),
+            (assign, "$auto_enter_town", "$g_encountered_party"),
+            (change_screen_return,),
+          (else_try,),
+            (jump_to_menu, "mnu_castle_taken_2"),
+          (try_end,),
         (else_try),
           (call_script, "script_give_center_to_faction", "$g_encountered_party", "fac_player_supporters_faction"),          
           (call_script, "script_order_best_besieger_party_to_guard_center", "$g_encountered_party", "fac_player_supporters_faction"),
@@ -16863,3 +16871,5 @@ game_menus = [
 from cc_field import contract_menus
 game_menus.extend(contract_menus)
 game_menus.append(town_test_menu)
+from cc_first_city import first_menus
+game_menus.extend(first_menus)

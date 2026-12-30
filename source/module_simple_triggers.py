@@ -7142,3 +7142,8 @@ simple_triggers.extend([
 
 from cc_town_test import visit_trigger
 simple_triggers.append(visit_trigger)
+simple_triggers.append((1, [
+    (call_script, "script_cc_fc_service"),
+    (troop_slot_ge, "trp_player", 1642, 1),
+    (call_script, "script_cc_fc_review"),
+]))

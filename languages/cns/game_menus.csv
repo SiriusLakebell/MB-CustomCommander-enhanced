@@ -707,3 +707,34 @@ mno_cc_visit_open|反 复 进 出 城 市 测 试
 menu_cc_visit|仅 限 “ 直 面 人 生 ” 弃 档 。 反 复 进 出 {s2} 可 能 覆 盖 当 前 存 档 。^按 住 左 Shift 再 点 开 始 ， 松 开 停 止 ， 最 多 100 次 。^离 城 时 仍 会 按 设 置 买 粮 、 卖 物 。 次 数 仅 统 计 进 出 ， 存 档 请 查 日 志 。
 mno_cc_visit_start|按 住 左 Shift 开 始 测 试
 mno_cc_visit_cancel|取 消
+mno_cc_fc_open|一 城 之 主
+menu_cc_first_city|一 城 之 主^声 望 {reg40} / 550 　 君 主 关 系 {reg41} / 30 　 效 忠 {reg42} / 21 天^未 受 赏 战 功 {reg43} / 80 　 已 有 城 市 {reg44} 座^{s3}^目 标 {s4} 　 集 结 地 {s5}^响 应 {reg46} 人 　 余 {reg47} 小 时^立 约 后 本 国 下 次 攻 下 的 城 市 必 封 给 你 。 全 国 号 召 仅 一 次 ， 元 帅 军 令 优 先 。
+mno_cc_fc_accept|向 君 主 请 命 ， 立 下 首 城 之 约
+mno_cc_fc_test|仅 限 弃 档 ， 跳 过 四 项 门 槛 直 接 立 约
+mno_cc_fc_goal|指 定 敌 国 城 市
+mno_cc_fc_camp|选 择 集 结 地
+mno_cc_fc_call|向 全 国 领 主 发 出 唯 一 一 次 号 召 ， 集 结 五 天
+mno_cc_fc_march|下 令 出 征 ， 随 军 七 天
+mno_cc_fc_end|提 前 解 散 ， 号 召 不 退 还
+mno_cc_fc_return|返 回 王 室 特 权
+mno_cc_fc_exit|离 开
+menu_cc_fc_targets|{s3}^可 选 {reg40} 处 　 第 {reg41} 页
+mno_cc_fc_targets_0|{s6}
+mno_cc_fc_targets_1|{s6}
+mno_cc_fc_targets_2|{s6}
+mno_cc_fc_targets_3|{s6}
+mno_cc_fc_targets_4|{s6}
+mno_cc_fc_targets_5|{s6}
+mno_cc_fc_targets_next|下 一 页
+mno_cc_fc_targets_prev|上 一 页
+mno_cc_fc_targets_back|返 回
+menu_cc_fc_points|{s3}^可 选 {reg40} 处 　 第 {reg41} 页
+mno_cc_fc_points_0|{s6}
+mno_cc_fc_points_1|{s6}
+mno_cc_fc_points_2|{s6}
+mno_cc_fc_points_3|{s6}
+mno_cc_fc_points_4|{s6}
+mno_cc_fc_points_5|{s6}
+mno_cc_fc_points_next|下 一 页
+mno_cc_fc_points_prev|上 一 页
+mno_cc_fc_points_back|返 回

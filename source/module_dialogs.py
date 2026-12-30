@@ -11223,6 +11223,7 @@ dialogs = [
 
      (call_script, "script_player_join_faction", "$g_talk_troop_faction"),
      (assign, "$player_has_homage", 1),
+     (call_script, "script_cc_fc_service"),
      (call_script, "script_change_player_relation_with_troop", "$g_talk_troop", 3),
      ]],
 
@@ -14614,6 +14615,7 @@ dialogs = [
       (call_script, "script_abort_quest", "qst_join_faction", 0),
     (try_end),
     (assign, "$player_has_homage" ,1),
+    (call_script, "script_cc_fc_service"),
     (assign, "$g_player_banner_granted", 1),
     (assign, "$g_invite_faction", 0),
     (assign, "$g_invite_faction_lord", 0),

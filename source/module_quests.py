@@ -430,5 +430,6 @@ quests = [
   "{!}The Guildmaster of {s4} has asked you to deal with the leader of desert bandits."
   ),
   ## CC
+ ("cc_first_city", "Lord of a town", 0, "{!}."),
  ("quests_end", "Quests End", 0, "{!}."),
 ]

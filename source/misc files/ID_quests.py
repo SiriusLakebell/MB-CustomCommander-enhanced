@@ -94,7 +94,8 @@ qst_deal_with_steppe_bandit = 92
 qst_deal_with_sea_raider = 93
 qst_deal_with_mountain_bandit = 94
 qst_deal_with_desert_bandit = 95
-qst_quests_end = 96
+qst_cc_first_city = 96
+qst_quests_end = 97
 qsttag_deliver_message = 504403158265495552
 qsttag_deliver_message_to_enemy_lord = 504403158265495553
 qsttag_raise_troops = 504403158265495554
@@ -191,6 +192,7 @@ qsttag_deal_with_steppe_bandit = 504403158265495644
 qsttag_deal_with_sea_raider = 504403158265495645
 qsttag_deal_with_mountain_bandit = 504403158265495646
 qsttag_deal_with_desert_bandit = 504403158265495647
-qsttag_quests_end = 504403158265495648
+qsttag_cc_first_city = 504403158265495648
+qsttag_quests_end = 504403158265495649
 
 

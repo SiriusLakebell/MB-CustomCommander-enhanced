@@ -1,5 +1,5 @@
 questsfile version 1
-97
+98
 qst_deliver_message Deliver_Message_to_{s13} 2 {!}{s9}_asked_you_to_take_a_message_to_{s13}._{s13}_was_at_{s4}_when_you_were_given_this_quest. 
 qst_deliver_message_to_enemy_lord Deliver_Message_to_{s13} 2 {!}{s9}_asked_you_to_take_a_message_to_{s13}_of_{s15}._{s13}_was_at_{s4}_when_you_were_given_this_quest. 
 qst_raise_troops Raise_{reg1}_{s14} 2 {!}{s9}_asked_you_to_raise_{reg1}_{s14}_and_bring_them_to_him. 
@@ -96,4 +96,5 @@ qst_deal_with_steppe_bandit Deal_with_the_leader_of_steppe_bandits 0 {!}The_Guil
 qst_deal_with_sea_raider Deal_with_the_leader_of_sea_raiders 0 {!}The_Guildmaster_of_{s4}_has_asked_you_to_deal_with_the_leader_of_sea_raiders. 
 qst_deal_with_mountain_bandit Deal_with_the_leader_of_mountain_bandits 0 {!}The_Guildmaster_of_{s4}_has_asked_you_to_deal_with_the_leader_of_mountain_bandits. 
 qst_deal_with_desert_bandit Deal_with_the_leader_of_desert_bandits 0 {!}The_Guildmaster_of_{s4}_has_asked_you_to_deal_with_the_leader_of_desert_bandits. 
+qst_cc_first_city Lord_of_a_town 0 {!}. 
 qst_quests_end Quests_End 0 {!}. 

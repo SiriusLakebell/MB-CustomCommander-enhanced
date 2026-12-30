@@ -146,3 +146,11 @@ module_simple_triggers 的每日分支在测试目标为零且开启每日存档
 ## 4.5L 城市进出专项
 
 [cc_town_test.py](source/cc_town_test.py) 由 module_game_menus 接入 town_menu_cheats 和 town。fac_neutral 的 503 存目标城市（0 停止），504 存回到地图的轮数，505 为阶段（1–12 等待地图检查，-1 等待城市回调，13 等待返回确认，0 停止）。零间隔触发器经 map_free 调 cc_visit_tick，再由 start_encounter 走 game_event_party_encounter、castle_outside、town。城市菜单末尾共用 town_leave_ops。重定向优先，失去回调后回到地图即停止。脚本及菜单追加，未增加全局变量。
+
+## 5.1 一城之主
+
+[cc_first_city.py](source/cc_first_city.py) 经 cc_royal 的 cc_court 进入。新菜单和脚本追加，qst_cc_first_city 放在 quests_end 前。使用原生任务日志，立约时登记，完成或离开阵营时移除。建议新档。
+
+玩家 troop 槽 1640–1649 依次保存任职国、起始日、承诺国（0 未立约，-1 已兑现）、目标、集结地、号召阶段（0 可用、1 集结、2 随行、3 用尽）、到期小时、响应人数、获封城市和翻页偏移。1660–1665 是当页候选。每位响应者 1650–1653 存原部队、任务行为、对象和原军令时间。每小时核对效忠、战争和军令，检查身份、对象和时间后才解除任务命令。原生 NPC 决策保留元帅分支在前。部队变更命令后不强拉回来。
+
+地图战斗和玩家主攻、助战菜单在攻城移交后调用 cc_fc_capture。只处理承诺国新夺、尚未分配的城市。调用原生 give_center_to_lord，复核玩家归属后完成任务。cc_merit 的 award_service 共享战功扣减与攻城记录清理，首城不消费其他优先权。自攻跳过二次请封。测试见 [5.1](docs/phase51-test.md)。

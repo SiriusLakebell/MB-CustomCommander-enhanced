@@ -3718,6 +3718,22 @@ str_cc_h_cause3 = 3716
 str_cc_h_cause4 = 3717
 str_cc_visit_progress = 3718
 str_cc_visit_stop = 3719
-str_strings_end = 3720
+str_cc_fc_oath = 3720
+str_cc_fc_none = 3721
+str_cc_fc_release = 3722
+str_cc_fc_cancelled = 3723
+str_cc_fc_reselect = 3724
+str_cc_fc_called = 3725
+str_cc_fc_led = 3726
+str_cc_fc_awarded = 3727
+str_cc_fc_done = 3728
+str_cc_fc_need = 3729
+str_cc_fc_wait = 3730
+str_cc_fc_meet = 3731
+str_cc_fc_follow = 3732
+str_cc_fc_spent = 3733
+str_cc_fc_choose1 = 3734
+str_cc_fc_choose2 = 3735
+str_strings_end = 3736
 
 

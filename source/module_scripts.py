@@ -3707,6 +3707,7 @@ scripts = [
                (call_script, "script_faction_inflict_war_damage_on_faction", ":winner_faction", ":fortress_faction", ":damage"),
                
                (call_script, "script_give_center_to_faction", ":root_defeated_party", ":winner_faction"),
+               (call_script, "script_cc_fc_capture", ":root_defeated_party", ":winner_faction"),
                (try_begin),
                  (eq, ":defeated_faction", "fac_player_supporters_faction"),
                  (call_script, "script_add_notification_menu", "mnu_notification_center_lost", ":root_defeated_party", ":winner_faction"),
@@ -33411,6 +33412,7 @@ scripts = [
       (call_script, "script_check_and_finish_active_army_quests_for_faction", "$players_kingdom"),
       (assign, ":old_kingdom", "$players_kingdom"),
       (assign, ":old_has_homage", "$player_has_homage"),
+      (call_script,"script_cc_fc_leave"),
       (troop_set_slot, "trp_player", 1561, 0),
       (troop_set_slot, "trp_player", 1571, 0),
       (assign, "$players_kingdom", 0),
@@ -44186,6 +44188,7 @@ scripts = [
         (eq, ":bride", "trp_player"),
         (call_script, "script_player_join_faction", ":groom_faction"),
         (assign, "$player_has_homage", 1),
+        (call_script, "script_cc_fc_service"),
     (else_try),
         (eq, ":groom", "trp_player"),
 		
@@ -45049,6 +45052,16 @@ scripts = [
         (str_store_string, s14, "str_i_am_answering_the_marshals_summons"),
         (str_store_string, s16, "str_the_marshal_has_issued_a_summons"),
       (try_end),
+
+    # Volunteer orders yield to native campaigns and direct commands above.
+    (else_try,),
+      (gt, ":party_no", 0),
+      (troop_slot_eq, ":troop_no", 1650, ":party_no"),
+      (eq, ":faction_no", "$players_kingdom"),
+      (call_script, "script_cc_fc_owns", ":troop_no", ":party_no"),
+      (eq, reg0, 1),
+      (troop_get_slot, ":action", ":troop_no", 1651),
+      (troop_get_slot, ":object", ":troop_no", 1652),
 
     #Support a nearby ally who is on the offensive        
     (else_try),    
@@ -58768,3 +58781,5 @@ from cc_test_camp import save_scripts
 scripts.extend(save_scripts)
 from cc_town_test import visit_scripts
 scripts.extend(visit_scripts)
+from cc_first_city import first_scripts
+scripts.extend(first_scripts)

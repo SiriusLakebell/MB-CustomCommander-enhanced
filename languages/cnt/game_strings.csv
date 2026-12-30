@@ -3341,3 +3341,19 @@ str_cc_h_cause3|遠 征 到 期
 str_cc_h_cause4|與 守 方 停 戰
 str_cc_visit_progress|已 完 成 城 市 進 出 {reg40} /100 次
 str_cc_visit_stop|測 試 停 止 ， 共 進 出 城 市 {reg40} 次 。 儲 存 情 況 請 查 日 誌 。
+str_cc_fc_oath|君 主 已 承 諾 將 本 國 下 一 座 攻 下 的 城 市 封 給 你 。 可 在 報 告 中 的 王 室 特 權 裡 打 開 一 城 之 主 ， 自 選 目 標 和 集 結 地 。
+str_cc_fc_none|未 選
+str_cc_fc_release|首 城 號 召 已 結 束 ， 響 應 領 主 解 除 臨 時 軍 令 。
+str_cc_fc_cancelled|效 忠 結 束 ， 首 城 之 約 解 除 。
+str_cc_fc_reselect|原 目 標 已 失 效 ， 可 重 選 敵 城 ， 首 城 之 約 仍 有 效 。
+str_cc_fc_called|有 {reg0} 位 領 主 響 應 首 城 號 召 。
+str_cc_fc_led|你 率 軍 攻 下 {s2} ， 君 主 如 約 將 該 城 封 給 了 你 。
+str_cc_fc_awarded|君 主 兌 現 首 城 之 約 ， 將 {s2} 封 給 了 你 。
+str_cc_fc_done|已 獲 封 {s6} 。 一 生 只 能 完 成 一 次 。
+str_cc_fc_need|目 前 無 城 市 且 滿 足 四 項 門 檻 後 可 請 命 。
+str_cc_fc_wait|已 獲 承 諾 。 可 等 待 本 國 奪 城 ， 或 自 選 目 標 與 集 結 地 。
+str_cc_fc_meet|集 結 中 。 到 集 結 地 附 近 （ 距 離 不 超 過 3 ） 後 下 令 出 征 。
+str_cc_fc_follow|響 應 的 領 主 正 在 跟 隨 你 。
+str_cc_fc_spent|號 召 已 用 ， 首 城 之 約 仍 有 效 。
+str_cc_fc_choose1|選 擇 交 戰 國 的 城 市
+str_cc_fc_choose2|選 擇 未 被 圍 攻 的 本 國 城 市 或 城 堡

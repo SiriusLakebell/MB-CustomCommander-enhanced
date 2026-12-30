@@ -246,3 +246,6 @@ menu_cc_handover = 244
 menu_cc_muster = 245
 menu_cc_h_test = 246
 menu_cc_visit = 247
+menu_cc_first_city = 248
+menu_cc_fc_targets = 249
+menu_cc_fc_points = 250
