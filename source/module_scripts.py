@@ -27637,7 +27637,8 @@ scripts = [
       (party_add_members, "p_main_party", ":troop_no", 1),
       (str_store_troop_name, s6, ":troop_no"),
       (display_message, "@{s6} has joined your party."),
-      (troop_set_note_available, ":troop_no", 1),    
+      (troop_set_note_available, ":troop_no", 1),
+      (troop_set_slot, ":troop_no", 1687, 1),
       
       (try_begin),  
         (is_between, ":troop_no", companions_begin, companions_end),
@@ -58788,3 +58789,5 @@ from cc_first_city import first_scripts
 scripts.extend(first_scripts)
 from cc_land import land_scripts
 scripts.extend(land_scripts)
+from cc_notes import notes_scripts
+scripts.extend(notes_scripts)

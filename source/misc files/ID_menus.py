@@ -262,3 +262,6 @@ menu_cc_ui_realm = 260
 menu_cc_ui_crown = 261
 menu_cc_ui_trade = 262
 menu_cc_ui_travel = 263
+menu_cc_notes_filter = 264
+menu_cc_notes_realm = 265
+menu_cc_notes_extra = 266

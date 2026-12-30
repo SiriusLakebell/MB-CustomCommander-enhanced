@@ -3358,6 +3358,13 @@ str_cc_fc_spent|號 召 已 用 ， 首 城 之 約 仍 有 效 。
 str_cc_fc_choose1|選 擇 交 戰 國 的 城 市
 str_cc_fc_choose2|選 擇 未 被 圍 攻 的 本 國 城 市 或 城 堡
 str_cc_land_yes|可 談
-str_cc_land_no|關 係 為 負，拒 絕
+str_cc_land_no|關 係 為 負 ， 拒 絕
 str_cc_land_cap|首 都 需 關 係 60
 str_cc_land_na|不 可 交 換
+str_cc_notes_all|所 有 陣 營
+str_cc_notes_other|其 他 陣 營 及 無 所 屬
+str_cc_notes_people|人 物
+str_cc_notes_any|全 部 地 點
+str_cc_notes_town|城 市
+str_cc_notes_castle|城 堡
+str_cc_notes_village|村 莊

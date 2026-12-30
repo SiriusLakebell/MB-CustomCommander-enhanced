@@ -842,5 +842,6 @@ script_cc_land_value = 840
 script_cc_land_quote = 841
 script_cc_land_assets = 842
 script_cc_land_settle = 843
+script_cc_notes_scan = 844
 
 

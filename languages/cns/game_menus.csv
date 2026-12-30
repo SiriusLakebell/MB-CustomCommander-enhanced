@@ -746,13 +746,13 @@ mno_cc_land_offers_prev|上 一 页
 mno_cc_land_offers_next|下 一 页
 mno_cc_land_offers_back|重 选 自 己 的 封 地
 mno_cc_land_accept|按 实 付 金 额 成 交
-mno_cc_land_short|钱 款 不 足，返 回 候 选 列 表
+mno_cc_land_short|钱 款 不 足 ， 返 回 候 选 列 表
 mno_cc_land_waive|免 收 全 部 差 价
 mno_cc_land_force|以 君 主 身 份 强 制 交 换
 mno_cc_land_back|返 回 候 选 列 表
 mno_cc_land_seal|签 订 换 地 协 议
 mno_cc_land_decree|颁 布 强 制 换 地 令 并 承 担 代 价
-mno_cc_land_cancel|取 消，返 回 议 价
+mno_cc_land_cancel|取 消 ， 返 回 议 价
 mno_cc_land_leave|返 回 营 地
 mno_cc_land_retry|重 新 选 择
 mno_cc_land_mine_0|{s6}　繁 荣 {reg52}
@@ -765,12 +765,12 @@ mno_cc_land_mine_3|{s6}　繁 荣 {reg52}
 mno_cc_land_offers_3|{s6}　{s7}　关 系 {reg41}　差 价 {reg44}　{s9}
 mno_cc_land_mine_4|{s6}　繁 荣 {reg52}
 mno_cc_land_offers_4|{s6}　{s7}　关 系 {reg41}　差 价 {reg44}　{s9}
-menu_cc_land_mine|交 换 封 地　选 择 要 让 出 的 领 地^同 国 同 类 互 换。围 城、受 灾 村 庄 和 冷 却 中 的 封 地 暂 不 列 出。^可 选 {reg50} 处　第 {reg51} 页
-menu_cc_land_offers|以 {s8} 换 取 同 类 封 地^差 价 为 正 需 支 付，为 负 应 收。选 择 领 地 查 看 实 付 金 额。^候 选 {reg50} 处　第 {reg51} 页
-menu_cc_land_detail|与 {s5} 议 价　关 系 {reg41}　首 都 {reg46}（1 为 是）^让 出 {s6}　估 值 {reg42}　繁 荣 {reg53}^换 入 {s7}　估 值 {reg43}　繁 荣 {reg54}^差 价 {reg44}（正 付 负 收）　可 实 收 {reg45}　持 有 {reg55}^对 方 态 度　{s9}
-menu_cc_land_confirm|确 认 以 {s6} 换 取 {s7}^支 付 {reg50}　实 收 {reg51}　两 地 各 锁 定 30 天^驻 军、俘 虏、箱 中 财 物 及 积 税 随 领 主 走。建 筑 和 附 属 村 不 动。^仅 强 制 换 地 扣 荣 誉 3，对 方 关 系 降 15，其 他 封 臣 关 系 降 2。
-menu_cc_land_done|换 地 完 成。你 已 取 得 {s7} 。
-menu_cc_land_failed|交 易 条 件 已 变，未 移 交 封 地 和 财 物。
+menu_cc_land_mine|交 换 封 地　　选 择 要 让 出 的 领 地^^同 国 同 类 互 换 。^被 围 据 点 、 受 灾 村 庄 和 冷 却 中 的 封 地 暂 不 列 出 。^^可 选 {reg50} 处　　第 {reg51} 页
+menu_cc_land_offers|以 {s8} 换 取 同 类 封 地^正 数 为 你 需 支 付 的 差 价　　负 数 为 对 方 应 付 的 差 价^选 择 封 地 查 看 实 付 金 额^^候 选 {reg50} 处　　第 {reg51} 页
+menu_cc_land_detail|与 {s5} 议 价　　关 系 {reg41}　　首 都 {reg46} （ 1 为 是 ）^^让 出 {s6}　　估 值 {reg42}　　繁 荣 {reg53}^换 入 {s7}　　估 值 {reg43}　　繁 荣 {reg54}^^差 价 {reg44} （ 正 付 负 收 ） 　　可 实 收 {reg45}　　持 有 {reg55}^对 方 态 度　{s9}
+menu_cc_land_confirm|确 认 以 {s6} 换 取 {s7}^^支 付 {reg50}　　实 收 {reg51}　　两 地 各 锁 定 30 天^^驻 军 、 俘 虏 、 箱 中 财 物 及 积 税 随 领 主 转 移 。^建 筑 与 附 属 村 庄 留 在 原 地 。^^仅 强 制 交 换 时 扣 除 荣 誉 3 点 。^对 方 关 系 降 低 15 点 ， 其 他 封 臣 关 系 降 低 2 点 。
+menu_cc_land_done|换 地 完 成 。 你 已 取 得 {s7} 。
+menu_cc_land_failed|交 易 条 件 已 变 ， 未 移 交 封 地 和 财 物 。
 mno_cc_ui_party|人 物 与 部 队
 mno_cc_ui_atlas|地 图 与 图 鉴
 mno_cc_ui_guide|界 面 指 南
@@ -790,8 +790,39 @@ mno_cc_ui_trade_back|返 回 界 面 指 南
 mno_cc_ui_travel_back|返 回 界 面 指 南
 menu_cc_ui_party|人 物 与 部 队^查 看 个 人 经 历、部 队 士 气、同 伴 任 务 和 外 交 关 系。
 menu_cc_ui_atlas|地 图 与 图 鉴^查 看 各 地 位 置、兵 种 晋 升 路 线 与 物 品 资 料。
-menu_cc_ui_guide|界 面 指 南^报 告　查 政 局、战 功、王 室 往 来 和 每 周 收 支。^扎 营　整 顿 部 队、交 换 封 地 或 更 改 设 置。^选 择 下 方 主 题 查 看 操 作 说 明。
+menu_cc_ui_guide|界 面 指 南^报 告　查 看 政 局 、 战 功 、 王 室 往 来 和 每 周 收 支 。 ^记 录 筛 选　按 阵 营 查 人 物 ， 按 阵 营 和 级 别 查 地 点 。 ^扎 营　整 顿 部 队 、 交 换 封 地 或 更 改 设 置 。
 menu_cc_ui_realm|政 治 与 战 功^政 治 报 告 上 方 有 六 个 栏 目，红 色 为 当 前 栏 目，蓝 色 可 点 选。^在 领 主 履 历 中 点 姓 名 查 经 历，在 领 地 分 布 中 点 详 情 查 封 地。^政 局 显 示 内 战 动 向，复 国 显 示 亡 国 势 力 的 行 动。^战 功 和 每 周 收 支 可 从 报 告 首 页 直 接 查 看。
 menu_cc_ui_crown|王 室 特 权 与 首 城^六 国 正 式 封 臣 可 在 报 告 中 查 看 王 室 特 权。有 信 件 时 可 读 密 信。^一 城 之 主　无 城 市，声 望 550，君 主 关 系 30，效 忠 21 天，未 受 赏 战 功 80。^立 约 后 可 等 待 本 国 攻 下 城 市，或 自 选 目 标 与 集 结 地。^五 天 内 每 隔 一 天 再 征 询 空 闲 领 主。有 响 应 后 到 集 结 地 附 近 下 令。
-menu_cc_ui_trade|交 换 封 地^扎 营 后 选 择 交 换 封 地，同 国 同 类 互 换。围 城 和 冷 却 时 不 可 换。^差 价 为 正 须 支 付，为 负 可 收 款。对 方 缺 钱 时 可 少 收 或 免 收。^君 主 驻 地 要 关 系 60。强 制 交 换 会 损 失 荣 誉 和 封 臣 好 感。^两 地 锁 定 30 天。驻 军、俘 虏、箱 中 财 物 随 领 主 走，建 筑 和 附 村 不 动。
+menu_cc_ui_trade|交 换 封 地^扎 营 后 选 择 交 换 封 地 ， 同 国 同 类 互 换 。 围 城 和 冷 却 时 不 可 换 。^差 价 为 正 须 支 付 ， 为 负 可 收 款 。 对 方 缺 钱 时 可 少 收 或 免 收 。^君 主 驻 地 要 关 系 60 。 强 制 交 换 会 损 失 荣 誉 和 封 臣 好 感 。^两 地 锁 定 30 天 。 驻 军 、 俘 虏 、 箱 中 财 物 随 领 主 走 ， 建 筑 和 附 村 不 动 。
 menu_cc_ui_travel|部 队 与 营 地^报 告 中 的 人 物 与 部 队 可 查 士 气、人 数 上 限、任 务 和 关 系。^地 图 与 图 鉴 可 查 兵 种、物 品 和 世 界 地 图。^扎 营 可 休 整、招 募 俘 虏、管 理 书 籍。有 同 伴 时 可 整 理 装 备。^模 组 选 项 可 调 整 玩 法。其 他 事 务 中 可 改 阵 营 颜 色、导 入 导 出 或 退 休。
+menu_cc_notes_filter|记 录 筛 选　　{s2}^所 属 阵 营　{s1}　　符 合 {reg40} 项^^先 选 择 阵 营 和 类 别 ， 再 打 开 记 录 。 ^回 到 大 地 图 后 恢 复 完 整 列 表 。
+menu_cc_notes_realm|选 择 所 属 阵 营
+menu_cc_notes_extra|选 择 叛 军 或 其 他 阵 营
+mno_cc_notes_open|记 录 筛 选
+mno_cc_notes_view|打 开 记 录　{s2} （ {reg40} ）
+mno_cc_notes_side|选 择 阵 营
+mno_cc_notes_people|人 物
+mno_cc_notes_kind0|地 点　全 部 级 别
+mno_cc_notes_kind1|地 点　城 市
+mno_cc_notes_kind2|地 点　城 堡
+mno_cc_notes_kind3|地 点　村 庄
+mno_cc_notes_reset|清 除 筛 选
+mno_cc_notes_exit|返 回 报 告
+mno_cc_notes_all|所 有 阵 营
+mno_cc_notes_player|玩 家 王 国
+mno_cc_notes_more|叛 军 及 其 他 阵 营
+mno_cc_notes_other|其 他 阵 营 及 无 所 属
+mno_cc_notes_back_realm|返 回 筛 选
+mno_cc_notes_back_extra|返 回 阵 营
+mno_cc_notes_realm1|{s3}
+mno_cc_notes_reb1|{s3}
+mno_cc_notes_realm2|{s3}
+mno_cc_notes_reb2|{s3}
+mno_cc_notes_realm3|{s3}
+mno_cc_notes_reb3|{s3}
+mno_cc_notes_realm4|{s3}
+mno_cc_notes_reb4|{s3}
+mno_cc_notes_realm5|{s3}
+mno_cc_notes_reb5|{s3}
+mno_cc_notes_realm6|{s3}
+mno_cc_notes_reb6|{s3}

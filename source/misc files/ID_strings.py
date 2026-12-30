@@ -3738,6 +3738,13 @@ str_cc_land_yes = 3736
 str_cc_land_no = 3737
 str_cc_land_cap = 3738
 str_cc_land_na = 3739
-str_strings_end = 3740
+str_cc_notes_all = 3740
+str_cc_notes_other = 3741
+str_cc_notes_people = 3742
+str_cc_notes_any = 3743
+str_cc_notes_town = 3744
+str_cc_notes_castle = 3745
+str_cc_notes_village = 3746
+str_strings_end = 3747
 
 

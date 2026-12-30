@@ -1,5 +1,5 @@
 stringsfile version 1
-3741
+3748
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3740,4 +3740,11 @@ str_cc_land_yes Willing
 str_cc_land_no Refused:_negative_relation
 str_cc_land_cap Capital_requires_60_relation
 str_cc_land_na Unavailable
+str_cc_notes_all All_factions
+str_cc_notes_other Unaffiliated
+str_cc_notes_people Characters
+str_cc_notes_any All_places
+str_cc_notes_town Towns
+str_cc_notes_castle Castles
+str_cc_notes_village Villages
 str_strings_end Strings_end

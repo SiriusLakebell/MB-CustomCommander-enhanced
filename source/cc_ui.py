@@ -1,6 +1,7 @@
 """Navigation layer. Keep the original option checks, actions and menu IDs."""
 from header_operations import *
 from header_triggers import key_left_shift
+from cc_notes import notes_menus, notes_option, restore
 
 def link(key, label, target):
     return ("cc_ui_"+key, [], label, [(jump_to_menu,"mnu_"+target)])
@@ -9,6 +10,7 @@ def guide(key,source):
     return ("cc_ui_"+key,[],"Interface guide",[(troop_set_slot,"trp_player",1682,source),(jump_to_menu,"mnu_cc_ui_guide")])
 
 def install(menus):
+    next(m for m in menus if m[0]=="reports")[4].extend([(try_begin,)]+restore+[(try_end,)])
     index = dict((m[0],m[5]) for m in menus)
     reports, camp = index["reports"], index["camp"]
     def take(items,key):
@@ -25,7 +27,7 @@ def install(menus):
             "view_npc_mission_report","view_relations_report"])
     section("atlas","Maps and reference",["action_view_world_map","action_view_troop_trees","action_view_all_items"])
     order = [take(reports,k) for k in ("cc_politics","cc_merit","cc_royal_open","cc_read","view_weekly_budget_report")]
-    order += [link("party","Character and company","cc_ui_party"),link("atlas","Maps and reference","cc_ui_atlas"),
+    order += [notes_option,link("party","Character and company","cc_ui_party"),link("atlas","Maps and reference","cc_ui_atlas"),
               guide("guide",0)]
     exit_report = take(reports,"resume_travelling")
     reports[:] = order + reports + [exit_report]
@@ -59,3 +61,4 @@ def install(menus):
         else:
             options=[link(key+"_back","Back to guide","cc_ui_guide")]
         menus.append(("cc_ui_"+key,0,body,"none",[],options))
+    menus.extend(notes_menus)

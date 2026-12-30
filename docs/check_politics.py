@@ -163,6 +163,7 @@ def run(name,*args):
             elif op==1528: slots[x,9999]+=y
             elif op==1677: pass
             elif op == 1529: slots[x,9999]-=y
+            elif op in (1095,1097): note_flags[op,x]=y
             elif op == 1290: pass
             elif op in (1281,1284): first_events.append(op)
             elif op == 1300: visits.append(x)
@@ -2367,7 +2368,7 @@ assert 'mno_view_character_report' in options_in('cc_ui_party')
 for key in ('cc_lab_open','cc_skip_test','cc_test_camp','cc_fc_test','cc_visit_open','status_check','cheat_faction_orders'):
     ops,_=parse(menus.split('mno_'+key+'  ',1)[1].split('  ')[0])
     assert ops[:2]==[(30,[global_id('cheat_mode'),1]),(70,[42])],key
-for prefix in ('menu_cc_ui_','mno_cc_ui_','menu_cc_land_','mno_cc_land_'):
+for prefix in ('menu_cc_notes_','mno_cc_notes_','menu_cc_ui_','mno_cc_ui_','menu_cc_land_','mno_cc_land_'):
     for key in set(re.findall(prefix+r'\w+',menus)):
         source=menus.split(key+' ',1)[1]
         label=source.split('  ')[1] if prefix.startswith('mno') else source.split()[1]
@@ -2394,3 +2395,33 @@ run('menu_cc_land_detail')
 assert slots[0,1673]==261
 run('menu_cc_land_confirm')
 print('Navigation, diagnostic guards, Chinese labels and exchange pagination passed')
+
+# Notes use native IDs. Count-only scans must not change any availability.
+note_flags={}
+first_setup()
+realm.update({i:24 for i in range(239,508)})
+realm[0]=15
+realm[261]=realm[388]=23
+slots[239,2]=5
+slots[240,1687]=1
+slots[0,1683],slots[0,1684]=1,23
+run('cc_notes_scan',0)
+assert not note_flags and g[1<<56]==4 and g[(1<<56)+1]==0
+run('cc_notes_scan',1)
+assert {i for (op,i),v in note_flags.items() if v}=={0,239,261,388}
+assert (1095,387) not in note_flags and (1095,241) not in note_flags
+assert note_flags[1095,240]==0
+run('cc_notes_scan',2)
+assert all(note_flags.values()) and not slots[0,1686]
+slots[0,1683]=3
+for p in range(21,287): sides[p]=23 if p%2 else 24
+for side in (-1,23,24,28):
+    for tier,(lo,hi) in enumerate([(21,287),(21,50),(50,124),(124,287)]):
+        slots[0,1684],slots[0,1685]=side,tier
+        expected=[p for p in range(lo,hi) if side==-1 or sides[p]==side]
+        run('cc_notes_scan',1)
+        assert g[1<<56]==len(expected) and g[(1<<56)+1]==next(iter(expected),-1)
+        assert sorted(i for (op,i),v in note_flags.items() if op==1097 and v)==expected
+        run('cc_notes_scan',2)
+        assert all(note_flags.values())
+print('Native records: characters, faction x tier, empty results, reset and discovery passed')

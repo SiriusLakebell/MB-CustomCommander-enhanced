@@ -4695,3 +4695,6 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("strings_end", "Strings end"),
 ## CC
 ]
+
+from cc_notes import notes_strings
+strings[-1:-1] = notes_strings

@@ -7147,3 +7147,6 @@ simple_triggers.append((1, [
     (troop_slot_ge, "trp_player", 1642, 1),
     (call_script, "script_cc_fc_review"),
 ]))
+
+from cc_notes import notes_trigger
+simple_triggers.append(notes_trigger)
