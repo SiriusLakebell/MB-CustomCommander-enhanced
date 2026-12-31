@@ -24891,28 +24891,8 @@ scripts = [
         (else_try),
           (eq, ":ai_state", spai_raiding_around_center),
           (party_slot_eq, ":party_no", slot_party_ai_substate, 0),
-          (assign, ":selected_village", 0),
-          (try_for_range, ":enemy_village_no", villages_begin, villages_end),
-            (eq, ":selected_village", 0),
-            (store_faction_of_party, ":enemy_village_faction", ":enemy_village_no"),
-            (try_begin),
-              (party_slot_eq, ":enemy_village_no", slot_town_lord, "trp_player"),
-              (store_relation, ":reln", "fac_player_supporters_faction", ":faction_no"),
-            (else_try),
-              (store_relation, ":reln", ":enemy_village_faction", ":faction_no"),
-            (try_end),
-            (lt, ":reln", 0),
-            (store_distance_to_party_from_party, ":dist", ":enemy_village_no", ":party_no"),
-            (lt, ":dist", 15),
-            (party_slot_eq, ":enemy_village_no", slot_village_state, 0), #village is not already raided
-            #CHANGE STATE TO RAID THIS VILLAGE
-            (assign, ":selected_village", ":enemy_village_no"),
-          (try_end),
-          (try_begin),
-            (eq, ":selected_village", 0),
-            (is_between, ":ai_object", villages_begin, villages_end),
-            (assign, ":selected_village", ":ai_object"),
-          (try_end),
+          (call_script,"script_cc_raid_pick",":party_no",":ai_object"),
+          (assign,":selected_village",reg0),
           (try_begin),
             (gt, ":selected_village", 0),
             (call_script, "script_party_set_ai_state", ":party_no", spai_raiding_around_center, ":selected_village"),
@@ -24927,6 +24907,8 @@ scripts = [
             (party_set_ai_target_position, ":party_no", pos2),
             (party_set_ai_object, ":party_no", ":selected_village"),
             (party_set_slot, ":party_no", slot_party_ai_substate, 1),
+          (else_try,),
+            (call_script,"script_cc_raid_abort",":party_no",":ai_object"),
           (try_end),
         (else_try),
           (eq, ":ai_state", spai_raiding_around_center),#substate is 1
@@ -24935,6 +24917,8 @@ scripts = [
             (lt, ":distance", 2),
             (try_begin),
               (party_slot_eq, ":ai_object", slot_village_state, 0),
+              (call_script,"script_cc_raid_review",":party_no",":ai_object"),
+              (gt,reg0,0),
               (call_script, "script_village_set_state", ":ai_object", svs_being_raided),
               (party_set_slot, ":ai_object", slot_village_raided_by, ":party_no"),
               (call_script,"script_cc_def_start",":ai_object",":party_no"),
@@ -24957,8 +24941,7 @@ scripts = [
             (else_try),
               (party_slot_eq, ":ai_object", slot_village_state, svs_being_raided),
             (else_try),
-              #if anything other than being_raided leave
-              (party_set_slot, ":party_no", slot_party_ai_substate, 0),
+              (call_script,"script_cc_raid_abort",":party_no",":ai_object"),
             (try_end),
           (try_end),
         (else_try),
@@ -44726,6 +44709,7 @@ scripts = [
       (faction_slot_eq, ":faction_no", slot_faction_ai_state, sfai_raiding_village),
       (faction_get_slot, ":faction_object", ":faction_no", slot_faction_ai_object),
         
+      (call_script,"script_cc_raid_review",":party_no",":faction_object"),(gt,reg0,0),
       (assign, ":action", spai_raiding_around_center),
       (assign, ":object", ":faction_object"),
       (try_begin),
@@ -44907,6 +44891,10 @@ scripts = [
         (assign, ":orders_are_appropriate", 0),
       (try_end),
       
+      (try_begin,),(eq,":orders_type",spai_raiding_around_center),
+        (call_script,"script_cc_raid_review",":party_no",":orders_object"),(eq,reg0,0),
+        (assign,":orders_are_appropriate",0),
+      (try_end,),
       (eq, ":orders_are_appropriate", 1),
       
       (assign, ":action", ":orders_type"),
@@ -45313,6 +45301,7 @@ scripts = [
       (assign, ":target_village", -1),
       (assign, ":score_to_beat", 0), #based on relation
       
+      (call_script,"script_cc_raid_force",":party_no"),(assign,":raid_power",reg0),
       (try_for_range, ":possible_target", villages_begin, villages_end),
         (store_faction_of_party, ":village_faction", ":possible_target"),
         (store_relation, ":relation", ":village_faction", ":faction_no"),
@@ -45323,6 +45312,8 @@ scripts = [
         (call_script, "script_troop_get_relation_with_troop", ":troop_no", ":town_lord"),
         (assign, ":village_score", reg0),
         
+        (call_script,"script_cc_raid_rate",":party_no",":possible_target",":raid_power"),(gt,reg0,0),
+        (val_mul,":village_score",reg0),(val_div,":village_score",100),
         (lt, ":village_score", ":score_to_beat"),
         (assign, ":score_to_beat", ":village_score"),
         (assign, ":target_village", ":possible_target"),
@@ -45359,6 +45350,7 @@ scripts = [
       (assign, ":score_to_beat", 0),
       (assign, ":target_village", -1),
       
+      (call_script,"script_cc_raid_force",":party_no"),(assign,":raid_power",reg0),
       (try_for_range, ":possible_target", villages_begin, villages_end),
         (store_faction_of_party, ":village_faction", ":possible_target"),
         (store_relation, ":relation", ":village_faction", ":faction_no"),
@@ -45371,6 +45363,8 @@ scripts = [
         (store_distance_to_party_from_party, ":distance", ":party_no", ":possible_target"),
         (val_sub, reg17, ":distance"),
         
+        (call_script,"script_cc_raid_rate",":party_no",":possible_target",":raid_power"),(gt,reg0,0),
+        (val_mul,reg17,reg0),(val_div,reg17,100),
         (gt, reg17, ":score_to_beat"),
         (assign, ":score_to_beat", reg17),
         (assign, ":target_village", ":possible_target"),
@@ -45397,6 +45391,7 @@ scripts = [
         (assign, ":score_to_beat", 0),
         (assign, ":target_village", -1),
         
+        (call_script,"script_cc_raid_force",":party_no"),(assign,":raid_power",reg0),
         (try_for_range, ":possible_target", villages_begin, villages_end),
             (store_faction_of_party, ":village_faction", ":possible_target"),
             (store_relation, ":relation", ":village_faction", ":faction_no"),
@@ -45407,6 +45402,8 @@ scripts = [
 
             (store_distance_to_party_from_party, ":distance", ":party_no", ":possible_target"),
             (val_sub, ":village_prosperity", ":distance"),            
+            (call_script,"script_cc_raid_rate",":party_no",":possible_target",":raid_power"),(gt,reg0,0),
+            (val_mul,":village_prosperity",reg0),(val_div,":village_prosperity",100),
             (gt, ":village_prosperity", ":score_to_beat"),
             
             (assign, ":score_to_beat", ":village_prosperity"),
@@ -45455,11 +45452,14 @@ scripts = [
         (assign, ":target_village", -1),
         (assign, ":score_to_beat", 50),
         
+        (call_script,"script_cc_raid_force",":party_no"),(assign,":raid_power",reg0),
         (try_for_range, ":possible_target_village", villages_begin, villages_end),
             (store_faction_of_party, ":village_faction", ":possible_target_village"),        
             (eq, ":village_faction", ":faction_to_attack"),            
             (neg|party_slot_eq, ":possible_target_village", slot_village_state, svs_looted),            
             (store_distance_to_party_from_party, ":distance", ":party_no", ":possible_target_village"),            
+            (call_script,"script_cc_raid_rate",":party_no",":possible_target_village",":raid_power"),(gt,reg0,0),
+            (store_sub,":penalty",100,reg0),(val_div,":penalty",2),(val_add,":distance",":penalty"),
             (lt, ":distance", ":score_to_beat"),
             
             (assign, ":score_to_beat", ":distance"),
@@ -48845,12 +48845,21 @@ scripts = [
       (store_script_param, ":attack_by_faction", 2),
       (store_script_param, ":all_vassals_included", 3),
       
+      (store_faction_of_troop,":raid_side",":troop_no"),
+      (faction_get_slot,":raid_lord",":raid_side",slot_faction_marshall),
+      (try_begin,),(lt,":raid_lord",0),(assign,":raid_lord",":troop_no"),(try_end,),
+      (troop_get_slot,":raid_party",":raid_lord",slot_troop_leaded_party),
+      (call_script,"script_cc_raid_force",":raid_party"),(assign,":raid_power",reg0),
       (assign, ":result", -1),
       (assign, ":score_to_beat", 0),
       
       (try_for_range, ":center_no", centers_begin, centers_end),            
         (call_script, "script_npc_decision_checklist_evaluate_enemy_center_for_attack",    ":troop_no", ":center_no", ":attack_by_faction", ":all_vassals_included"),
         (assign, ":score", reg0),
+        (try_begin,),(gt,":score",0),(is_between,":center_no",villages_begin,villages_end),
+          (call_script,"script_cc_raid_rate",":raid_party",":center_no",":raid_power"),
+          (val_mul,":score",reg0),(val_div,":score",100),
+        (try_end,),
                 
         (gt, ":score", ":score_to_beat"),
         
@@ -58880,3 +58889,6 @@ scripts.extend(reorg_scripts)
 
 from cc_works import swap_scripts
 scripts.extend(swap_scripts)
+
+from cc_raids import raid_scripts
+scripts.extend(raid_scripts)

@@ -128,7 +128,7 @@ def run(name,*args):
     if name == 'lord_get_home_center':
         g[1<<56]=capital
         return
-    use_stacks = name in ("cc_def_release","cc_guard_row","guard_list","cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
+    use_stacks = name.startswith("cc_raid_") or name in ("cc_def_release","cc_guard_row","guard_list","cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
     ops,jump = scripts[name]
     loc = {}
     def value(x):
@@ -200,7 +200,7 @@ def run(name,*args):
                 if op==1613: stacks[x].append([y,z,0])
                 if op==1660: shelter[x]=y
                 if op==1661: shelter[x]=-1
-            elif name.startswith('cc_def_') and op in (1609,1694,1630):
+            elif name.startswith(('cc_def_','cc_raid_')) and op in (1609,1694,1630):
                 loc[dest]=templates[y] if op==1609 else shelter[y] if op==1694 else sum(n for t,n,w in stacks[y] if t==z)
             elif op == 1100:
                 g[1<<56]=600
@@ -3344,3 +3344,113 @@ assert swap_run()==(261,262)
 day=101
 assert swap_run()==(262,261)
 print('Autonomous exchanges, startup, day 89/90, independent locks and realm changes passed')
+
+# 5.4E-5. Exercise the compiled NPC arrival path, not just the scoring helpers.
+native_lines=Path('scripts.txt').read_bytes().decode('latin1').splitlines()
+for key in ('process_hero_ai','npc_decision_checklist_party_ai','find_center_to_attack_alt'):
+    scripts[key]=parse(native_lines[3+2*names.index(key)])
+def raid_calls(script):
+    return [names[a[0]%(1<<56)] for op,a in scripts[script][0] if op==1]
+assert raid_calls('npc_decision_checklist_party_ai').count('cc_raid_rate')==4
+assert raid_calls('npc_decision_checklist_party_ai').count('cc_raid_review')==2
+assert 'cc_raid_rate' in raid_calls('find_center_to_attack_alt')
+def raid_setup():
+    global sides,distances,opponent,shelter,clock_hours,engine_orders,attack_orders,templates
+    guard_setup()
+    clock_hours=240
+    sides={501:23,124:24,125:24,21:24}
+    relations.clear()
+    relations[24,23]=relations[23,24]=-20
+    distances=defaultdict(lambda:99,{(501,124):1,(124,501):1})
+    shelter=defaultdict(lambda:-1)
+    templates,engine_orders,attack_orders={},{},[]
+    opponent=-1
+    party[124,7],party[124,50]=262,50
+    slots[261,10]=501
+    party[501,0],party[501,4],party[501,5],party[501,8]=13,5,124,1
+    stacks[501]=[[261,1,0],[52,20,0]]
+def raid_result(k,*args):
+    run('cc_raid_'+k,*args)
+    return g[R]
+raid_setup()
+for ratio,expected in [(0,0),(69,0),(70,15),(99,15),(100,55),(149,55),(150,85),(199,85),(200,100)]:
+    assert raid_result('weight',ratio,0,50)==expected
+assert raid_result('weight',100,5,90)>raid_result('weight',100,0,50)>raid_result('weight',100,4,10)
+assert raid_result('review',501,124)==100
+run('cc_guard_change',124,52,60)
+assert raid_result('review',501,124)==0 and raid_result('pick',501,124)==0
+distances[125,501]=5
+assert raid_result('pick',501,124)==125
+party[124,609]=600
+assert raid_result('review',501,124)==100
+party[124,609]=0
+base=raid_result('force',501)
+sides[502]=23
+slots[263,10]=502
+party[502,0],party[502,4],party[502,5]=13,11,501
+distances[502,501]=3
+stacks[502]=[[263,1,0],[52,300,20]]
+assert raid_result('force',501)==base*8 and raid_result('review',501,124)==100
+for table,index,value in [(sides,502,24),(distances,(502,501),4),(party,(502,5),599),(shelter,502,21)]:
+    old=table[index]
+    table[index]=value
+    assert raid_result('force',501)==base
+    table[index]=old
+opponent=599
+assert raid_result('force',501)==base
+opponent=-1
+sides.pop(502)
+# A reinforcement arriving after selection vetoes the raid before state and notifications.
+run('process_hero_ai',261)
+assert party[501,4]==-1 and not party[124,35] and not party[124,609] and not party[124,730]
+assert party[501,741]==124 and party[501,742]==252
+stacks[501][1][1]=200
+clock_hours=251
+assert raid_result('review',501,124)==0 and raid_result('review',501,125)==100
+clock_hours=252
+assert raid_result('review',501,124)==100
+party[501,4],party[501,5],party[501,8]=5,124,1
+run('process_hero_ai',261)
+assert party[124,35]==1 and party[124,34]==501 and party[124,609]==600
+run('process_hero_ai',261)
+assert party[124,733]+party[124,730]==1
+assert raid_result('review',501,124)==100
+raid_setup()
+party[501,8]=0
+run('cc_guard_change',124,52,60)
+run('process_hero_ai',261)
+assert party[501,4]==-1 and not party[124,35] and not party[124,609]
+raid_setup()
+relations[24,23]=0
+run('process_hero_ai',261)
+assert not party[124,35] and party[501,4]==-1
+raid_setup()
+run('cc_guard_change',124,52,20)
+for hours in range(0,1200,12):
+    clock_hours=hours
+    party[124,131]=0
+    plain=raid_result('review',501,124)
+    clock_hours+=11
+    assert raid_result('review',501,124)==plain
+    party[124,131]=2
+    assert raid_result('review',501,124)<=plain
+print('Raid willingness, allies, target switch, ownership, arrival veto and restart passed')
+
+# Keep native campaign scores fixed to isolate the marshal's final ranking.
+raid_setup()
+realm[261]=23
+fac[23,8]=261
+evaluate='npc_decision_checklist_evaluate_enemy_center_for_attack'
+scripts[evaluate]=([(23,[17<<56,2]),(521,[R,17<<56,9998])],{})
+party[21,9998],party[124,9998],party[125,9998]=40,100,80
+for include in (0,1):
+    run('find_center_to_attack_alt',261,1,include)
+    assert (g[R],g[R+1])==(124,100)
+run('cc_guard_change',124,52,60)
+run('find_center_to_attack_alt',261,1,1)
+assert (g[R],g[R+1])==(125,80)
+run('cc_guard_change',125,52,60)
+run('find_center_to_attack_alt',261,1,0)
+assert (g[R],g[R+1])==(21,40)
+del scripts[evaluate]
+print('Marshal raid rankings and unaffected fortress scores passed')

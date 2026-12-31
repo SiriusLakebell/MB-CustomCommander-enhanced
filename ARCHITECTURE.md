@@ -223,3 +223,7 @@ cc_defense 使用村庄槽 730–736 分别累计迎战、守住、失守、撤�
 ## 5.4E-3 自主换村
 
 exchange_villages_between_lords 在 game_start 传 0，每日触发器传 1。仅后者成交写入两村槽 739（到期日）和 740（成交阵营）。[cc_works.py](source/cc_works.py) 中 cc_work_candidate 检查两村，cc_work_swap 核对工程和驻军，cc_guard_swap 再交换名册。cc_work_unlock 在原生改属、叛乱及复国交接后核对阵营，每日检查前再复核。5.2 的 cc_land_check 只读原有换地锁 485。
+
+## 5.4E-5 NPC 洗劫
+
+[source/cc_raids.py](source/cc_raids.py) 由 module_scripts 末尾引入。cc_raid_force 每轮选村只扫描一次领主，cc_raid_rate 复用 cc_def_power。npc_decision_checklist_party_ai 的四条自主选村分支与 find_center_to_attack_alt 的元帅村庄评分都读取意愿。命令及抵达用 cc_raid_review。process_hero_ai 子状态 0 调 cc_raid_pick，子状态 1 在 village_set_state 前复核。cc_raid_abort 通过原生状态切换解除任务，进攻队槽 741、742 记录最后放弃的村庄及截止小时。已由本队发起的洗劫不重复判定。

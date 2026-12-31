@@ -900,5 +900,11 @@ script_cc_def_release = 898
 script_cc_def_merge = 899
 script_cc_work_unlock = 900
 script_cc_work_candidate = 901
+script_cc_raid_force = 902
+script_cc_raid_weight = 903
+script_cc_raid_rate = 904
+script_cc_raid_review = 905
+script_cc_raid_pick = 906
+script_cc_raid_abort = 907
 
 
