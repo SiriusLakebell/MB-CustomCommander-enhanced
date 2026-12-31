@@ -15151,6 +15151,7 @@ game_menus = [
             (store_faction_of_party, ":cur_faction", ":cur_party"),
             (eq, ":cur_faction", "fac_player_supporters_faction"),
             (party_set_faction, ":cur_party", "$g_notification_menu_var1"),
+            (call_script,"script_cc_work_unlock",":cur_party"),
           (try_end),
           (assign, "$players_kingdom", "$g_notification_menu_var1"),
           (try_begin),

@@ -218,3 +218,8 @@ cc_defense 使用村庄槽 730–736 分别累计迎战、守住、失守、撤�
 ## 5.4E-2 失村整编
 
 [source/cc_reorg.py](source/cc_reorg.py) 与 cc_guard_tick、cc_def_tick 配合。村槽 738 保存名册原主编号加一，随协议交换移动。held 拦截尚未整编的异主名册。留村部分按小时先核对，外出部分等脱战扣除伤亡再处理。领主槽 1750 是待归队兵种数，1751 起按兵种与人数成对存放。cc_def_release 在原生计薪前核对领队及俘虏状态，未交付时计入 443。村庄战绩不随队移动。
+
+
+## 5.4E-3 自主换村
+
+exchange_villages_between_lords 在 game_start 传 0，每日触发器传 1。仅后者成交写入两村槽 739（到期日）和 740（成交阵营）。[cc_works.py](source/cc_works.py) 中 cc_work_candidate 检查两村，cc_work_swap 核对工程和驻军，cc_guard_swap 再交换名册。cc_work_unlock 在原生改属、叛乱及复国交接后核对阵营，每日检查前再复核。5.2 的 cc_land_check 只读原有换地锁 485。

@@ -5837,7 +5837,7 @@ simple_triggers = [
   # exchange villages between lords by the bound_center
   (24, 
     [
-      (call_script, "script_exchange_villages_between_lords"),
+      (call_script, "script_exchange_villages_between_lords", 1),
     ]),
    
   # create kingdom_caravan by town, not by faction

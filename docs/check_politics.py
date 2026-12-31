@@ -1532,7 +1532,9 @@ for mode,king,rival in ((3,255,381),(4,381,255)):
     if mode==4:
         party[50,7]=262  # acquired a castle since the pledge
         slots[263,8]=777  # captured volunteer
+    party[124,739],party[124,740]=day+90,24
     run('cc_field_tick')
+    assert not party[124,739] and not party[124,740]
     assert field('state')==2 and not field('wait') and fac[23,21]==0 and fac[17,21]==2
     assert fac[23,11]==king and fac[17,11]==rival and slots[rival,2]==9
     assert slots[king,10]==600 and slots[king,28]==1 and realm[king]==sides[600]==23
@@ -3283,3 +3285,62 @@ sides[124]=24
 run('cc_def_tick',124)
 assert party[124,713]==24 and roster()=={52:3} and not slots[0,1750]
 print('Lost village survivors, capacity, payroll, delayed delivery and retained title passed')
+
+# 5.4E-3. Run the actual daily exchange script and its startup variant.
+swap_key='exchange_villages_between_lords'
+scripts[swap_key]=parse(Path('scripts.txt').read_bytes().decode('latin1').splitlines()[3+2*names.index(swap_key)])
+def swap_setup():
+    global day,opponent
+    patrol_setup()
+    day=100
+    opponent=-1
+    realm[262]=23
+    sides[21]=sides[22]=sides[124]=sides[125]=23
+    party[21,7],party[22,7]=262,261
+    party[124,120],party[125,120]=21,22
+    party[125,7]=262
+    run('cc_guard_change',124,50,4)
+    run('cc_guard_change',125,52,6)
+def swap_run(daily=1):
+    run('exchange_villages_between_lords',daily)
+    return (party[124,7],party[125,7])
+swap_setup()
+assert swap_run(0)==(262,261)
+assert not party[124,739] and not party[125,739]
+for village in (124,125):
+    for k,val in [(739,101),(485,101),(498,101),(609,600),(35,1),(39,51),(155,2),(130,201),(50,21)]:
+        swap_setup()
+        party[village,k]=val
+        party[village,740]=23
+        assert swap_run()==(261,262),(village,k)
+swap_setup()
+sides[125]=24
+assert swap_run()==(261,262)
+swap_setup()
+assert swap_run()==(262,261)
+assert roster()=={52:6} and roster(125)=={50:4}
+assert party[124,738]==263 and party[125,738]==262
+assert party[124,739]==party[125,739]==190 and party[124,740]==party[125,740]==23
+assert not party[124,485] and not party[125,485]
+g[global_id('players_kingdom')]=23
+run('cc_land_check',124)
+assert g[R]==3
+party[21,7],party[22,7]=261,262
+day=189
+assert swap_run()==(262,261)
+party[126,120],party[127,120]=21,22
+party[126,7],party[127,7]=262,261
+assert swap_run()==(262,261) and party[126,7]==261 and party[127,7]==262
+day=190
+assert swap_run()==(261,262) and party[124,739]==280
+run('cc_work_unlock',124)
+assert party[124,739]==280
+sides[124]=24
+run('cc_work_unlock',124)
+assert not party[124,739] and not party[124,740] and party[125,739]==280
+swap_setup()
+party[124,739],party[124,740],party[125,498]=100,23,101
+assert swap_run()==(261,262)
+day=101
+assert swap_run()==(262,261)
+print('Autonomous exchanges, startup, day 89/90, independent locks and realm changes passed')

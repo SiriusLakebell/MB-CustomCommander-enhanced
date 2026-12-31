@@ -877,7 +877,7 @@ scripts = [
       (try_end),
       
       (set_show_messages, 0),
-      (call_script, "script_exchange_villages_between_lords"), # do not display message
+      (call_script, "script_exchange_villages_between_lords", 0), # do not display message
       (set_show_messages, 1),
       
       (try_for_range, ":cur_center", walled_centers_begin, walled_centers_end),     
@@ -21781,6 +21781,7 @@ scripts = [
 
       (store_faction_of_party, ":old_faction", ":center_no"),
       (party_set_faction, ":center_no", ":faction_no"),
+      (call_script,"script_cc_work_unlock",":center_no"),
       (try_begin,), (neq, ":old_faction", ":faction_no"), (party_set_slot, ":center_no", 485, 0), (try_end,),
 
       (try_begin),
@@ -21904,9 +21905,11 @@ scripts = [
       (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),
         (party_slot_eq, ":center_no", slot_town_lord, ":troop_no"),
         (party_set_faction, ":center_no", ":faction_no"),
+      (call_script,"script_cc_work_unlock",":center_no"),
         (try_for_range, ":village_no", villages_begin, villages_end),
           (party_slot_eq, ":village_no", slot_village_bound_center, ":center_no"),
           (party_set_faction, ":village_no", ":faction_no"),
+          (call_script,"script_cc_work_unlock",":village_no"),
           (party_get_slot, ":farmer_party_no", ":village_no", slot_village_farmer_party),
           (try_begin),
             (gt, ":farmer_party_no", 0),
@@ -22189,16 +22192,20 @@ scripts = [
       (try_begin),
         (eq, ":lord_troop_id", -1), #Lord troop ID -1 is only used when a player is deferring assignment of a fief
         (party_set_faction, ":center_no", "$players_kingdom"),
+        (call_script,"script_cc_work_unlock",":center_no"),
       (else_try),
         (eq, ":lord_troop_id", "trp_player"),
         (gt, "$players_kingdom", 0),
         (party_set_faction, ":center_no", "$players_kingdom"),
+        (call_script,"script_cc_work_unlock",":center_no"),
       (else_try),
         (eq, ":lord_troop_id", "trp_player"),
         (neg|is_between, "$players_kingdom", kingdoms_begin, kingdoms_end),
         (party_set_faction, ":center_no", "fac_player_supporters_faction"),
+        (call_script,"script_cc_work_unlock",":center_no"),
       (else_try),
         (party_set_faction, ":center_no", ":lord_troop_faction"),
+        (call_script,"script_cc_work_unlock",":center_no"),
       (try_end),
       (try_begin,),
         (is_between, ":lord_troop_id", lords_begin, lords_end),
@@ -50502,6 +50509,7 @@ scripts = [
       (store_faction_of_party, ":old_faction", ":center_no"),
       (party_set_slot, ":center_no", slot_center_ex_faction, ":old_faction"),
       (party_set_faction, ":center_no", ":faction_no"),
+      (call_script,"script_cc_work_unlock",":center_no"),
 
       (try_begin),
         (party_slot_eq, ":center_no", slot_party_type, spt_village),
@@ -55677,35 +55685,45 @@ scripts = [
   
   ("exchange_villages_between_lords",
     [
+      (store_script_param, ":daily", 1),
+      (store_current_day, ":trade_day"),
+      (store_add, ":expiry", ":trade_day", 90),
       (try_for_range, ":village_no", villages_begin, villages_end),
-        (store_current_day, ":trade_day"), (party_get_slot, ":lock", ":village_no", 485), (le, ":lock", ":trade_day"),
-          (party_get_slot, ":village_lord", ":village_no", slot_town_lord),
-        (ge, ":village_lord", 1),
+        (call_script, "script_cc_work_unlock", ":village_no"),
+      (try_end,),
+      (try_for_range, ":village_no", villages_begin, villages_end),
+        (call_script, "script_cc_work_candidate", ":village_no", ":trade_day"),
+        (eq, reg0, 1),
+        (party_get_slot, ":village_lord", ":village_no", slot_town_lord),
         (party_get_slot, ":bound_center", ":village_no", slot_village_bound_center),
         (party_get_slot, ":bound_center_lord", ":bound_center", slot_town_lord),
-        (ge, ":bound_center_lord", 1),
+        (is_between, ":bound_center_lord", active_npcs_begin, active_npcs_end),
         (neq, ":bound_center_lord", ":village_lord"),
-        # (store_troop_faction, ":village_lord_faction", ":village_lord"),
-        # (store_troop_faction, ":bound_center_lord_faction", ":bound_center_lord"),
-        # (eq, ":village_lord_faction", ":bound_center_lord_faction"),
-        (store_troop_faction, ":village_lord_faction", ":village_lord"),
-        (is_between, ":village_lord_faction", kingdoms_begin, kingdoms_end),
-        # need to exchange villages
+        (store_faction_of_party, ":village_lord_faction", ":village_no"),
         (assign, ":end_cond", villages_end),
         (try_for_range, ":village_no_2", villages_begin, ":end_cond"),
-          (neq, ":village_no_2", ":village_no"),
-          (store_current_day, ":trade_day"), (party_get_slot, ":lock", ":village_no_2", 485), (le, ":lock", ":trade_day"),
           (party_get_slot, ":village_lord_2", ":village_no_2", slot_town_lord),
           (eq, ":village_lord_2", ":bound_center_lord"),
+          (store_faction_of_party, ":other", ":village_no_2"),
+          (eq, ":other", ":village_lord_faction"),
+          (call_script, "script_cc_work_candidate", ":village_no_2", ":trade_day"),
+          (eq, reg0, 1),
           (party_get_slot, ":bound_center_2", ":village_no_2", slot_village_bound_center),
           (party_get_slot, ":bound_center_lord_2", ":bound_center_2", slot_town_lord),
-          (ge, ":bound_center_lord_2", 1),
+          (is_between, ":bound_center_lord_2", active_npcs_begin, active_npcs_end),
           (neq, ":bound_center_lord_2", ":bound_center_lord"),
           (call_script,"script_cc_work_swap",":village_no",":village_no_2"),(eq,reg0,1),
           # already found, exchange now
           (call_script,"script_cc_guard_swap",":village_no",":village_no_2"),
           (party_set_slot, ":village_no", slot_town_lord, ":village_lord_2"),
           (party_set_slot, ":village_no_2", slot_town_lord, ":village_lord"),
+          (try_begin,),
+            (eq, ":daily", 1),
+            (party_set_slot, ":village_no", 739, ":expiry"),
+            (party_set_slot, ":village_no_2", 739, ":expiry"),
+            (party_set_slot, ":village_no", 740, ":village_lord_faction"),
+            (party_set_slot, ":village_no_2", 740, ":village_lord_faction"),
+          (try_end,),
           (call_script, "script_update_troop_notes", ":village_lord"),
           (call_script, "script_update_troop_notes", ":village_lord_2"),
           (call_script, "script_update_center_notes", ":village_no"),
@@ -55720,7 +55738,7 @@ scripts = [
         (try_end),
       (try_end),
   ]),
-  
+
   ("get_given_xp_by_trainer_level", 
     [
       (store_script_param, ":trainer_level", 1),
@@ -58859,3 +58877,6 @@ scripts.extend(village_scripts)
 
 from cc_reorg import reorg_scripts
 scripts.extend(reorg_scripts)
+
+from cc_works import swap_scripts
+scripts.extend(swap_scripts)

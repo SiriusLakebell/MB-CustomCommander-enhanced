@@ -898,5 +898,7 @@ script_cc_vg_works = 896
 script_cc_def_queue = 897
 script_cc_def_release = 898
 script_cc_def_merge = 899
+script_cc_work_unlock = 900
+script_cc_work_candidate = 901
 
 

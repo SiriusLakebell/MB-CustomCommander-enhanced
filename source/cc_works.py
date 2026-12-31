@@ -197,3 +197,27 @@ works=[
     (try_end,),(assign,reg0,":ok"),
  ]),
 ]
+
+# Autonomous swaps only. The player settlement script never reads 739.
+swap_scripts=[
+ ("cc_work_unlock",[arg(":v",1),
+    (try_begin,),(is_between,":v",villages_begin,villages_end),(party_slot_ge,":v",739,1),
+      (store_faction_of_party,":f",":v"),(neg|party_slot_eq,":v",740,":f"),
+      (party_set_slot,":v",739,0),(party_set_slot,":v",740,0),
+    (try_end,)]),
+ ("cc_work_candidate",[arg(":v",1),arg(":day",2),(assign,reg0,0),
+    (try_begin,),(party_get_slot,":until",":v",739),(le,":until",":day"),
+      (party_get_slot,":until",":v",485),(le,":until",":day"),
+      (party_get_slot,":lord",":v",slot_town_lord),(is_between,":lord",active_npcs_begin,active_npcs_end),
+      (store_faction_of_troop,":f",":lord"),(is_between,":f",kingdoms_begin,kingdoms_end),
+      (store_faction_of_party,":side",":v"),(eq,":side",":f"),
+      (party_slot_eq,":v",slot_village_state,svs_normal),
+      (neg|party_slot_ge,":v",slot_village_infested_by_bandits,1),
+      (neg|party_slot_ge,":v",slot_center_has_bandits,1),
+      (party_get_slot,":parent",":v",slot_village_bound_center),
+      (is_between,":parent",walled_centers_begin,walled_centers_end),
+      (store_faction_of_party,":side",":parent"),(eq,":side",":f"),
+      (neg|party_slot_ge,":parent",slot_center_is_besieged_by,1),
+      (assign,reg0,1),
+    (try_end,)]),
+]
