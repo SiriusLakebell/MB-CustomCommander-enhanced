@@ -2946,7 +2946,7 @@ str_faction_king_female_title_4 Queen_{s0}
 str_faction_king_female_title_5 Queen_{s0}
 str_faction_king_female_title_6 Sultan_{s0}
 str_name_kingdom_text What_will_be_the_name_of_your_kingdom?
-str_default_kingdom_name {s0}'s_Kingdom
+str_default_kingdom_name Kingdom_of_Calradia
 str_lord_defects_ordinary Lord_Defects^^{s1}_has_renounced_{reg4?her:his}_allegiance_to_the_{s3},_and_joined_the_{s2}
 str_lord_defects_player Lord_Defects^^{s1}_has_renounced_{reg4?her:his}_allegiance_to_the_{s3}._He_has_tentatively_joined_your_kingdom._You_may_go_to_your_court_to_receive_a_pledge,_if_you_wish.
 str_lord_defects_player_faction Lord_Defects^^{s1}_has_renounced_{reg4?her:his}_allegiance_to_the_{s3}._He_has_tentatively_joined_your_kingdom._You_may_go_to_your_court_to_receive_a_pledge,_if_you_wish.
@@ -3779,8 +3779,8 @@ str_cc_guard_out {s10}___/___Regulars_{reg40}_of_{reg41}
 str_cc_guard_title Transfer_regulars____/____Weekly_pay_{reg42}
 str_cc_guard_amount Maximum_per_click
 str_cc_guard_number {reg52}
-str_cc_guard_send {s8}___x_{reg55}____>____Station
-str_cc_guard_pull Withdraw____<____{s8}___x_{reg55}
+str_cc_guard_send <_Station___{s8}___x_{reg55}
+str_cc_guard_pull {s8}___x_{reg55}___Withdraw_>
 str_cc_guard_empty No_eligible_soldiers
 str_cc_guard_page {reg53}_/_{reg54}
 str_cc_guard_prev Previous

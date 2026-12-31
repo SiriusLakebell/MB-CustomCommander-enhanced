@@ -49,7 +49,7 @@ factions = [
   ("player_faction","Player Faction",0, 0.9, [], []),
 ## CC
   #changed name so that can tell difference if shows up on map
-  ("player_supporters_faction","Player's Supporters",0, 0.9, [("player_faction",1.00),("outlaws",-0.05),("peasant_rebels", -0.1),("deserters", -0.02)], [], 0xFF4433),
+  ("player_supporters_faction","Kingdom of Calradia",0, 0.9, [("player_faction",1.00),("outlaws",-0.05),("peasant_rebels", -0.1),("deserters", -0.02)], [], 0xFF4433),
   
   ("kingdom_1_noble_rebels",  "Swadian Rebels",   0, 0.9, default_kingdom_relations, [], 0x996633),
   ("kingdom_2_noble_rebels",  "Vaegir Rebels",    0, 0.9, default_kingdom_relations, [], 0x6666CC),

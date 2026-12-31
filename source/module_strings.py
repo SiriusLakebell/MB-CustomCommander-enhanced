@@ -3774,7 +3774,7 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ## CC
   
   ("name_kingdom_text", "What will be the name of your kingdom?"),
-  ("default_kingdom_name", "{s0}'s Kingdom"),
+  ("default_kingdom_name", "Kingdom of Calradia"),
 
   #Defector joining
   ("lord_defects_ordinary", "Lord Defects^^{s1} has renounced {reg4?her:his} allegiance to the {s3}, and joined the {s2}"),

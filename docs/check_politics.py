@@ -2813,7 +2813,7 @@ def guard_action(index):
     run('guard_click',handle)
     draw_guard()
 draw_guard()
-guard_action(11)  # left next
+guard_action(11)  # field party next
 guard_action(1)   # one at a time
 guard_action(5)
 assert roster()=={55:1} and slots[0,1720]==5
@@ -2842,7 +2842,7 @@ run('options_name')
 assert name_changes==[(16,7)]
 for lang in ('cns','cnt'):
     labels=dict(r.split('|',1) for r in (Path('languages')/lang/'game_menus.csv').read_text(encoding='utf8').splitlines() if '|' in r)
-    assert all(labels[key].endswith(' '*64+'\u3000') for key in options_in('village'))
+    assert all(labels[key].endswith(' '*56+'\u3000') for key in options_in('village'))
     assert not labels['mno_collect_taxes_qst'].endswith('\u3000')
 assert options_in('cc_guard_home')==['mno_cc_guard_transfer','mno_cc_guard_settings','mno_cc_guard_leave']
 print('Guard portraits, two-way transfer, batch, paging and options rename protection passed')

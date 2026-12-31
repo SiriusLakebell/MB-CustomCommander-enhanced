@@ -2573,7 +2573,7 @@ str_faction_king_female_title_4|{s0}女 王　
 str_faction_king_female_title_5|{s0}女 王　
 str_faction_king_female_title_6|{s0}苏 丹　
 str_name_kingdom_text|你 的 王 国 的 名 字 ？ 
-str_default_kingdom_name|{s0}王 国 
+str_default_kingdom_name|卡 拉 迪 亚 王 国
 str_lord_defects_ordinary|领 主 背 叛 ^^{s1}已 经 放 弃 了 {reg4?她 :他 }对 {s3}的 效 忠 ， 加 入 了 {s2}。 
 str_lord_defects_player|领 主 背 叛 ^^{s1}已 经 放 弃 了 {reg4?她 :他 }对 {s3}的 效 忠 。 他 已 经 暂 时 加 入 你 的 王 国 。 你 可 以 去 你 的 领 主 大 厅 接 受 宣 誓 ， 如 果 你 愿 意 的 话 。 
 str_lord_defects_player_faction|领 主 背 叛 ^^{s1}已 经 放 弃 了 {reg4?她 :他 }对 {s3}的 效 忠 。 他 已 经 暂 时 加 入 你 的 王 国 。 你 可 以 去 你 的 领 主 大 厅 接 受 宣 誓 ， 如 果 你 愿 意 的 话 。 
@@ -3404,8 +3404,8 @@ str_cc_guard_out|{s10}　驻 军 {reg40} / {reg41}
 str_cc_guard_title|调 动 驻 军　　驻 军 周 薪 {reg42}
 str_cc_guard_amount|单 次 调 动 上 限
 str_cc_guard_number|{reg52}
-str_cc_guard_send|{s8}　{reg55} 人　派 驻 >
-str_cc_guard_pull|< 调 回　{s8}　{reg55} 人
+str_cc_guard_send|< 派 驻　{s8}　{reg55} 人
+str_cc_guard_pull|{s8}　{reg55} 人　调 回 >
 str_cc_guard_empty|暂 无 可 调 动 的 士 兵
 str_cc_guard_page|{reg53} / {reg54}
 str_cc_guard_prev|上 一 页
