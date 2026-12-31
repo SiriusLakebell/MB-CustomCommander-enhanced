@@ -215,6 +215,8 @@ def run(name,*args):
                 elif stack: stack[1]+=z
                 else: stacks[x].append([y,z,0])
                 g[1<<56]=z
+            elif op==1561: loc[dest]=upgrade_edges[y][z]
+            elif op==991: loc[dest]=y*y*100  # engine level boundary fixture
             elif op==1633: (g if dest>>56==1 else loc)[dest]=guard_room
             elif op==939 and name=='guard_list':
                 overlays.append((op,a[-1]))
@@ -2864,7 +2866,7 @@ for lang in ('cns','cnt'):
     labels=dict(r.split('|',1) for r in (Path('languages')/lang/'game_menus.csv').read_text(encoding='utf8').splitlines() if '|' in r)
     assert all(labels[key].endswith(' '*56+'\u3000') for key in options_in('village'))
     assert not labels['mno_collect_taxes_qst'].endswith('\u3000')
-assert options_in('cc_guard_home')==['mno_cc_guard_transfer','mno_cc_guard_settings','mno_cc_guard_leave']
+assert options_in('cc_guard_home')==['mno_cc_guard_transfer','mno_cc_guard_settings','mno_cc_guard_school','mno_cc_guard_leave']
 print('Guard portraits, two-way transfer, batch, paging and options rename protection passed')
 
 
@@ -3107,3 +3109,67 @@ distances[600,124]=0
 run('cc_def_tick',124)
 assert hints[124]=='Village guard   5^  unit50   5'
 print('Village map tooltip totals, stacks, range exit, swap, raid status and return passed')
+
+# 5.4E-1: real troop edges and native upgrade scripts, simulated engine XP boundaries.
+upgrade_edges=[tuple(map(int,row.split()[-2:])) for row in troop_rows if row.startswith(b'trp_')]
+troop_ids=[row.split()[0].decode() for row in troop_rows if row.startswith(b'trp_')]
+roots=[troop_ids.index('trp_'+k) for k in ('swadian_recruit','vaegir_recruit','khergit_tribesman','nord_recruit','rhodok_tribesman','sarranid_recruit')]
+for key in ('game_get_upgrade_xp','game_get_upgrade_cost'):
+    scripts[key]=parse(lines[lines.index(key+' -1')+1])
+scripts['guard_switch']=menu_ops('mno_cc_guard_school')
+for i,root in enumerate(roots):
+    for second in filter(bool,upgrade_edges[root]):
+        patrol_setup()
+        party[124,7],party[124,19],party[124,132]=0,9+i,2
+        fac[9+i,41]=root
+        run('cc_guard_change',124,root,4)
+        run('cc_guard_change',124,second,1)
+        run('cc_guard_change',124,roots[i-1],2)
+        run('cc_guard_train',124)
+        assert party[124,722]==0
+        run('guard_switch')
+        day+=7
+        run('cc_guard_school_week')
+        assert party[124,722]==4 and party[124,600]==7 and roster()[roots[i-1]]==2
+        assert roster()[root]==1 and sum(roster().get(t,0) for t in upgrade_edges[second] if t)==1
+        run('game_get_upgrade_cost',root)
+        expected=g[R]*3
+        run('game_get_upgrade_cost',second)
+        expected+=g[R]
+        run('cc_guard_train',124)
+        assert slots[0,9999]==10000-expected and party[124,723]==expected
+        run('guard_switch')
+        assert not party[124,721]
+patrol_setup()
+party[124,132]=1
+run('cc_guard_change',124,50,6)
+slots[261,11]=14000
+run('cc_guard_train',124)
+assert roster()=={50:6}
+slots[261,11]=30000
+day+=7
+run('cc_guard_train',124)
+assert roster()=={50:4,51:2} and slots[261,1621]==30000-slots[261,11]>0
+for key in (35,39,155,609):
+    day+=7
+    party[124,key]=1
+    run('cc_guard_train',124)
+    assert not party[124,722] and roster()=={50:4,51:2}
+    party[124,key]=0
+day+=7
+party[124,7],party[124,721]=0,1
+run('game_get_upgrade_cost',50)
+slots[0,9999]=g[R]
+run('cc_guard_train',124)
+assert party[124,722]==1 and not slots[0,9999]
+run('cc_guard_swap',124,125)
+assert not any(party[v,k] for v in [124,125] for k in (721,722,723))
+for item,lv,minimum,weights in [(132,0,5,(55,85,100)),(132,1,10,(40,75,95)),(129,0,15,(45,95,115)),(129,1,40,(25,70,105))]:
+    for risk,weight in enumerate(weights):
+        party[124,719],party[124,item]=risk,lv
+        for n in [minimum-1,minimum]:
+            party[124,600]=n
+            run('cc_school_score',124,item)
+            assert g[R]==(weight if n==minimum else 0)
+assert weekly.index('cc_work_choose')<weekly.index('cc_guard_school_week')<weekly.index('cc_patrol_week')
+print('School training, six cultures, payment, weekly limits and investment scores passed')

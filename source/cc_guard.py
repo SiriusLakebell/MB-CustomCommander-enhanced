@@ -58,6 +58,7 @@ scripts_guard = [
     (try_end,),
     # New holdings always start with recruitment disabled.
     put(DUE,0),(party_set_slot,":b",DUE,0),
+    (try_for_range,":slot",721,724),put(":slot",0),(party_set_slot,":b",":slot",0),(try_end,),
     (try_begin,),(party_slot_eq,":v",SEEN,1),call("hint",":v"),(try_end,),
     (try_begin,),(party_slot_eq,":b",SEEN,1),call("hint",":b"),(try_end,),
  ]),
@@ -182,6 +183,8 @@ def install_guard(menus):
         (val_min,reg(44),reg(41)),
         (try_begin,),(eq,reg(45),0),(assign,reg(45),1000),(try_end,),
         (store_add,":label","str_cc_guard_mix",reg(46)),(str_store_string,s11,":label"),
+        read(reg(55),722),read(reg(56),723),(str_store_string,s13,"str_cc_guard_off"),
+        (try_begin,),(party_slot_eq,V,721,1),(str_store_string,s13,"str_cc_guard_on"),(try_end,),
         (str_store_string,s12,"str_cc_guard_off"),
         (try_begin,),(gt,reg(47),0),(str_store_string,s12,"str_cc_guard_on"),
           (store_current_hours,":now"),(val_sub,reg(47),":now"),(val_max,reg(47),0),(try_end,),
@@ -191,9 +194,12 @@ def install_guard(menus):
           (troop_set_slot,P,1720,0),(troop_set_slot,P,1721,0),(troop_set_slot,P,1722,5),
           (start_presentation,"prsnt_cc_guard_view")]),
         button("settings",[],"Recruitment settings   {s12}",[go("settings")]),
+        button("school",[(ge,reg(48),1)],"Weekly paid training   {s13}",[
+          (assign,":v",V)]+safe+[
+          (try_begin,),(party_slot_eq,V,721,1),save(721,0),(else_try,),save(721,1),(try_end,),go("home")]),
         button("leave",[],"Back to village",[(jump_to_menu,"mnu_village")])]
     menus.append(("cc_guard_home",0,
-        "{s10}   Regulars {reg40}/{reg41}   Weekly pay {reg42} ({reg43}% of castle)^Last check hired {reg49} for {reg50}. Wages are separate.",
+        "{s10}   Regulars {reg40}/{reg41}   Weekly pay {reg42} ({reg43}% of castle)^Last check hired {reg49} for {reg50}. Wages are separate.^School {reg48}   Last week trained {reg55} for {reg56}.^Weekly upgrade limits I to II / II to III   Lv.1  2/0   Lv.2  3/1",
         "none",status,home))
     settings=[
         button("toggle",[],"Automatic recruitment   {s12}",[

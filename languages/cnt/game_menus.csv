@@ -889,7 +889,7 @@ mno_cc_order_job133|{s6}
 mno_cc_guard_open|管 理 村 莊 駐 軍 。                                                        　
 mno_cc_guard_leave|返 回 村 莊
 mno_cc_guard_back|返 回 駐 軍 管 理
-menu_cc_guard_home|{s10}　駐 軍 {reg40}/{reg41} 人　周 薪 {reg42} （ 城 堡 的 {reg43}% ）^上 次 招 募 {reg49} 人　支 出 {reg50}　軍 餉 另 計
+menu_cc_guard_home|{s10}　駐 軍 {reg40}/{reg41} 人　周 薪 {reg42} （ 城 堡 的 {reg43}% ）^上 次 招 募 {reg49} 人　支 出 {reg50}　軍 餉 另 計^學 校 {reg48} 級　上 周 訓 練 {reg55} 人　支 出 {reg56}^每 周 一 升 二 / 二 升 三　 一 級 2 / 0　 二 級 3 / 1
 mno_cc_guard_transfer|調 動 駐 軍
 mno_cc_guard_settings|自 動 招 募 設 置　（{s12}）
 menu_cc_guard_settings|{s10}　自 動 招 募　{s12}^學 校 {reg48} 級　持 有 {reg51}　剩 余 {reg47} 小 時 （ 關 閉 時 為 0 ）^每 周 一 、 二 、 三 階 名 額　無 校 5/0/0　一 級 4/3/0　二 級 4/4/2
@@ -899,3 +899,4 @@ mno_cc_guard_limit|調 整 每 周 招 募 預 算　{reg45}　（ 每 次 加 5
 mno_cc_guard_mode|切 換 三 階 兵 傾 向　{s11}
 mno_village_collect_taxes_qst|為 {s1}{reg5?繼 續 征 稅 :征 稅 }。                                                        　
 mno_village_reports|CHEAT! Show reports.                                                        　
+mno_cc_guard_school|切 換 學 校 付 費 訓 練　（{s13}）

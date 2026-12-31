@@ -202,3 +202,7 @@ cc_orders.py 在导航整理后插入报告入口。玩家槽 1700–1707 记录
 ## 村庄地图提示
 
 game_event_detect_party 和 game_event_undetect_party 只对村庄写入侦察标记 720。cc_guard_hint 读取 600、601、609 和 610 起的兵种栈，用 s58、s59 和临时保存还原的 reg60 组合 party_set_extra_text。保留 pf_hide_defenders，避免混入农民。名册增减、换村、出村和回收时按标记刷新。村庄状态变更及阵营变化取消洗劫时同步刷新。脱离侦察后只保留原生状态。回归模拟引擎事件，未模拟实际视距和渲染。
+
+## 5.4E-1 学校
+
+[source/cc_school.py](source/cc_school.py) 在周结工程之后、NPC 招募之前按村调用 cc_guard_train。721 为玩家授权开关，722、723 为上次周结训练人数与费用，724 为结算日加一。读取文化一阶兵根节点的两条升级分支，先处理二阶再处理一阶。费用走 game_get_upgrade_cost，NPC 写入 1621，军饷继续按小时结算。cc_school_score 返回工程基础分，cc_work_choose 继续处理首次建设、性格、预算和跨辖区折扣。

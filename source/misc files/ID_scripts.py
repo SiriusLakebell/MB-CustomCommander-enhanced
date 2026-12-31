@@ -888,5 +888,9 @@ script_cc_patrol_target = 886
 script_cc_patrol_hire = 887
 script_cc_patrol_week = 888
 script_cc_guard_hint = 889
+script_cc_guard_promote = 890
+script_cc_guard_train = 891
+script_cc_guard_school_week = 892
+script_cc_school_score = 893
 
 

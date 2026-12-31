@@ -22204,6 +22204,10 @@ scripts = [
         (is_between, ":lord_troop_id", lords_begin, lords_end),
         (troop_set_slot, ":lord_troop_id", 1304, 0), # reset landless streak
       (try_end,),
+      (try_begin,),(is_between,":center_no",villages_begin,villages_end),
+        (neg|party_slot_eq,":center_no",slot_town_lord,":lord_troop_id"),
+        (party_set_slot,":center_no",721,0),(party_set_slot,":center_no",722,0),(party_set_slot,":center_no",723,0),
+      (try_end,),
       (party_set_slot, ":center_no", slot_town_lord, ":lord_troop_id"),
 
       (try_begin),
@@ -58846,3 +58850,6 @@ scripts.extend(patrol_scripts)
 
 from cc_guard import hint_scripts
 scripts.extend(hint_scripts)
+
+from cc_school import school_scripts
+scripts.extend(school_scripts)

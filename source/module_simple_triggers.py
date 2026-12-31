@@ -469,6 +469,7 @@ simple_triggers = [
          (call_script, "script_calculate_hero_weekly_net_income_and_add_to_wealth", ":troop_no"),#Adding net income
          (call_script,"script_cc_work_choose",":troop_no"),
        (try_end),
+       (call_script,"script_cc_guard_school_week"),
        (call_script,"script_cc_patrol_week"),
 	   
        (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),

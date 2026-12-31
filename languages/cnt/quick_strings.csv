@@ -539,9 +539,9 @@ qstr_A_prison_tower_reduc|有 了 哨 塔 ， 就 可 以 使 被 俘 獲 的 �
 qstr_Prison_Tower_Lv.2|2級 哨 塔 
 qstr_A_prison_tower_Lv.2_|有 了 2級 哨 塔 ， 就 可 以 使 被 俘 獲 的 領 主 成 功 逃 跑 的 幾 率 降 低 到 1/200。 
 qstr_School|學 校 
-qstr_A_shool_increases_th|有 了 學 校 ， 就 可 以 使 村 民 對 你 的 忠 誠 度 每 月 提 升 1點 。^開 啟 本 地 招 募 后 ， 每 周 可 補 4 名 一 階 兵 和 3 名 二 階 兵 。
+qstr_A_shool_increases_th|有 了 學 校 ， 就 可 以 使 村 民 對 你 的 忠 誠 度 每 月 提 升 1點 。^開 啟 本 地 招 募 后 ， 每 周 可 補 4 名 一 階 兵 和 3 名 二 階 兵 。^每 周 可 付 費 訓 練 2 名 本 地 一 階 駐 軍 至 二 階 。
 qstr_School_Lv.2|2級 學 校 
-qstr_A_shool_Lv.2_increas|有 了 2級 學 校 ， 就 可 以 使 村 民 對 你 的 忠 誠 度 每 月 提 升 2點 ， 你 在 村 子 裡 招 募 到 的 士 兵 也 更 精 銳 。^開 啟 本 地 招 募 后 ， 每 周 可 補 4 名 一 階 兵 、4 名 二 階 兵 和 2 名 三 階 兵 。
+qstr_A_shool_Lv.2_increas|有 了 2級 學 校 ， 就 可 以 使 村 民 對 你 的 忠 誠 度 每 月 提 升 2點 ， 你 在 村 子 裡 招 募 到 的 士 兵 也 更 精 銳 。^開 啟 本 地 招 募 后 ， 每 周 可 補 4 名 一 階 兵 、4 名 二 階 兵 和 2 名 三 階 兵 。^每 周 可 付 費 訓 練 本 地 士 兵　3 名 一 升 二　1 名 二 升 三 。
 qstr_Barrack|兵 營 
 qstr_A_barrack_shortens_t|有 了 兵 營 ， 招 募 士 兵 的 周 期 會 縮 短 。 
 qstr_Barrack_Lv.2|2級 兵 營 
