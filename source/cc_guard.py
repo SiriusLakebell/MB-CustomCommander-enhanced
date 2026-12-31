@@ -5,6 +5,7 @@ from module_constants import *
 
 P,M,V = "trp_player","p_main_party","$current_town"
 TOTAL,STACKS,DUE,TARGET,LIMIT,MODE,STEP,LAST_N,LAST_COST,AWAY = range(600,610)
+TAG = 738  # roster owner + 1, independent of transient title changes
 SEEN = 720  # engine detect/undetect callbacks, independent of permanent map icons
 BASE = 610  # dense stacks, troop * 128 + count
 def call(n,*a): return (call_script,"script_cc_guard_"+n)+a
@@ -12,7 +13,10 @@ def arg(k,i): return (store_script_param,k,i)
 def get(k,i): return (party_get_slot,k,":v",i)
 def put(i,k): return (party_set_slot,":v",i,k)
 v = [arg(":v",1)]
-safe = [(is_between,":v",villages_begin,villages_end),(party_slot_eq,":v",slot_town_lord,P),
+def held(c):
+    return [(party_get_slot,":holder",c,slot_town_lord),(val_add,":holder",1),
+            (this_or_next|party_slot_eq,c,TAG,0),(party_slot_eq,c,TAG,":holder")]
+safe = [(is_between,":v",villages_begin,villages_end)]+held(":v")+[(party_slot_eq,":v",slot_town_lord,P),
         (party_slot_eq,":v",slot_village_state,svs_normal),
         (neg|party_slot_ge,":v",slot_village_infested_by_bandits,1),
         (neg|party_slot_ge,":v",slot_center_has_bandits,1),(party_slot_eq,":v",AWAY,0)]
@@ -35,7 +39,9 @@ scripts_guard = [
  ]),
  # Private mutation. Callers validate troop, capacity and actual engine transfer.
  ("cc_guard_change",v+[
-    arg(":t",2),arg(":delta",3),get(":count",STACKS),(store_add,":end",BASE,":count"),
+    arg(":t",2),arg(":delta",3),
+    (try_begin,),(gt,":delta",0),(party_slot_eq,":v",TAG,0),
+      get(":tag",slot_town_lord),(val_add,":tag",1),put(TAG,":tag"),(try_end,),get(":count",STACKS),(store_add,":end",BASE,":count"),
     (assign,":at",":end"),(assign,":n",0),
     (try_for_range,":i",BASE,":end"),
       get(":row",":i"),(store_div,":id",":row",128),(eq,":id",":t"),
@@ -56,6 +62,7 @@ scripts_guard = [
     (try_for_range,":i",TOTAL,":n"),
       get(":x",":i"),(party_get_slot,":y",":b",":i"),put(":i",":y"),(party_set_slot,":b",":i",":x"),
     (try_end,),
+    get(":tag",TAG),(party_get_slot,":other",":b",TAG),put(TAG,":other"),(party_set_slot,":b",TAG,":tag"),
     # New holdings always start with recruitment disabled.
     put(DUE,0),(party_set_slot,":b",DUE,0),
     (try_for_range,":slot",721,724),put(":slot",0),(party_set_slot,":b",":slot",0),(try_end,),
@@ -121,7 +128,14 @@ scripts_guard += [
  ]),
  ("cc_guard_tick",[
     (try_for_range,":v",villages_begin,villages_end),
+      (party_slot_ge,":v",TAG,1),(party_slot_eq,":v",AWAY,0),
+      get(":old",TAG),(val_sub,":old",1),(neg|party_slot_eq,":v",slot_town_lord,":old"),
+      (call_script,"script_cc_def_merge",":v",":old"),
+    (try_end,),
+    (try_for_range,":v",villages_begin,villages_end),
       (this_or_next|party_slot_ge,":v",TOTAL,1),(party_slot_ge,":v",DUE,1),
+      (try_begin,),(party_slot_eq,":v",TAG,0),(party_slot_eq,":v",AWAY,0),
+        get(":owner",slot_town_lord),(val_add,":owner",1),put(TAG,":owner"),(try_end,),
       get(":away",AWAY),(try_begin,),(gt,":away",0),(call_script,"script_cc_def_tick",":v"),(try_end,),
       get(":owner",slot_town_lord),
       (try_begin,),(party_slot_ge,":v",AWAY,1),get(":owner",712),(try_end,),
@@ -131,6 +145,9 @@ scripts_guard += [
       call("wage",":v"),(troop_get_slot,":w",":owner",slot_troop_accumulated_weekly_wage),
       (val_add,":w",reg0),(troop_set_slot,":owner",slot_troop_accumulated_weekly_wage,":w"),
     (try_end,),
+    (try_begin,),(troop_slot_ge,P,1750,1),(call_script,"script_cc_def_release",P),(try_end,),
+    (try_for_range,":lord",active_npcs_begin,active_npcs_end),(troop_slot_ge,":lord",1750,1),
+      (call_script,"script_cc_def_release",":lord"),(try_end,),
  ]),
 ]
 
@@ -196,7 +213,7 @@ def install_guard(menus):
         button("settings",[],"Recruitment settings   {s12}",[go("settings")]),
         button("school",[(ge,reg(48),1)],"Weekly paid training   {s13}",[
           (assign,":v",V)]+safe+[
-          (try_begin,),(party_slot_eq,V,721,1),save(721,0),(else_try,),save(721,1),(try_end,),go("home")]),
+          (try_begin,),(party_slot_eq,V,721,1),save(721,0),(else_try,),save(TAG,1),save(721,1),(try_end,),go("home")]),
         button("leave",[],"Back to village",[(jump_to_menu,"mnu_village")])]
     menus.append(("cc_guard_home",0,
         "{s10}   Regulars {reg40}/{reg41}   Weekly pay {reg42} ({reg43}% of castle)^Last check hired {reg49} for {reg50}. Wages are separate.^School {reg48}   Last week trained {reg55} for {reg56}.^Weekly upgrade limits I to II / II to III   Lv.1  2/0   Lv.2  3/1",
@@ -205,7 +222,7 @@ def install_guard(menus):
         button("toggle",[],"Automatic recruitment   {s12}",[
           (try_begin,),(party_slot_ge,V,DUE,1),save(DUE,0),
           (else_try,),(store_current_hours,":now"),(val_add,":now",168),
-            save(TARGET,reg(44)),save(LIMIT,reg(45)),save(DUE,":now"),(try_end,),go("settings")]),
+            save(TARGET,reg(44)),save(LIMIT,reg(45)),save(TAG,1),save(DUE,":now"),(try_end,),go("settings")]),
         button("target",[],"Target   {reg44}   (+10, wraps)",[
           (val_add,reg(44),10),(try_begin,),(gt,reg(44),reg(41)),(assign,reg(44),10),(try_end,),
           save(TARGET,reg(44)),go("settings")]),

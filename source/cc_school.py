@@ -1,5 +1,6 @@
 """Weekly local training. Use native upgrade edges and price the source troop."""
 from header_common import *
+from cc_guard import held
 from header_operations import *
 from module_constants import *
 from cc_guard import arg,get,put,v,BASE,STACKS,TOTAL,AWAY,P,call
@@ -27,7 +28,7 @@ school_scripts=[
  ("cc_guard_train",v+[
     (store_current_day,":today"),(val_add,":today",1),
     (try_begin,),(neg|party_slot_eq,":v",DAY,":today"),put(DAY,":today"),put(COUNT,0),put(COST,0),
-      get(":school",slot_center_has_school),(val_mod,":school",10),(ge,":school",1),
+      ]+held(":v")+[get(":school",slot_center_has_school),(val_mod,":school",10),(ge,":school",1),
       (party_slot_ge,":v",TOTAL,1),(party_slot_eq,":v",AWAY,0),(party_slot_eq,":v",slot_village_state,svs_normal),
       (neg|party_slot_ge,":v",slot_village_infested_by_bandits,1),(neg|party_slot_ge,":v",slot_center_has_bandits,1),
       get(":culture",slot_center_culture),(ge,":culture","fac_culture_1"),(le,":culture","fac_culture_6"),

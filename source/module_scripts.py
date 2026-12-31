@@ -58856,3 +58856,6 @@ scripts.extend(school_scripts)
 
 from cc_villages import village_scripts
 scripts.extend(village_scripts)
+
+from cc_reorg import reorg_scripts
+scripts.extend(reorg_scripts)

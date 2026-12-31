@@ -3,7 +3,7 @@ from header_common import *
 from header_operations import *
 from header_parties import *
 from module_constants import *
-from cc_guard import SEEN,P,M,TOTAL,STACKS,BASE,AWAY,DUE,get,put,arg,v
+from cc_guard import held,SEEN,P,M,TOTAL,STACKS,BASE,AWAY,DUE,get,put,arg,v
 
 PHASE,FORT,LORD,SIDE,COVER,LOSS,HOME = range(710,717)
 PT="pt_cc_guard"
@@ -55,7 +55,7 @@ scripts_defense=[
  ("cc_def_power",v+[(assign,":s",0)]+rows+unit(":t")+[
     (val_mul,":power",":n"),(val_add,":s",":power"),(try_end,),call("bonus",":v",":s")]),
  ("cc_def_bandits",v+[arg(":b",2),(assign,":blocked",0),
-    (try_begin,),(party_slot_ge,":v",TOTAL,1),(party_slot_eq,":v",AWAY,0),
+    (try_begin,)]+held(":v")+[(party_slot_ge,":v",TOTAL,1),(party_slot_eq,":v",AWAY,0),
       (party_slot_eq,":v",slot_village_state,svs_normal),
       (store_character_level,":num",P),(val_add,":num",10),(val_mul,":num",12),(val_div,":num",10),
       ]+unit(":b")+[(val_mul,":power",":num"),call("power",":v"),(ge,reg0,":power"),
@@ -72,7 +72,7 @@ scripts_defense=[
         (assign,":best",":d"),(assign,reg0,":c"),(try_end,),
     (try_end,)]),
  ("cc_def_start",v+[arg(":r",2),
-    (try_begin,),(party_slot_eq,":v",AWAY,0),(party_slot_ge,":v",TOTAL,1),
+    (try_begin,)]+held(":v")+[(party_slot_eq,":v",AWAY,0),(party_slot_ge,":v",TOTAL,1),
       (store_faction_of_party,":f",":v"),get(":lord",slot_town_lord),
       (set_spawn_radius,0),(spawn_around_party,":v",PT),(assign,":p",reg0),
       (gt,":p",0),(party_is_active,":p"),(party_set_faction,":p",":f"),
@@ -100,32 +100,31 @@ scripts_defense=[
           (val_sub,":left",":n"),(call_script,"script_cc_guard_change",":v",":t",":left"),
         (try_end,),
         get(":phase",PHASE),get(":f",SIDE),get(":owner",LORD),(store_faction_of_party,":now",":v"),
-        (assign,":lost",0),(try_begin,),(this_or_next|neq,":f",":now"),
-          (neg|party_slot_eq,":v",slot_town_lord,":owner"),(assign,":lost",1),put(DUE,0),(try_end,),
         (try_begin,),(party_slot_eq,":v",TOTAL,0)]+wiped+detach+[(remove_party,":p")]+clear+notice("lost")+[
-        (else_try,),(eq,":lost",0),(party_slot_eq,":v",slot_village_state,svs_normal)
+        (else_try,),(neg|party_slot_eq,":v",slot_town_lord,":owner")]+detach+[(remove_party,":p")]+clear+[
+          call("merge",":v",":owner"),
+        (else_try,),
+          (try_begin,),(neq,":f",":now"),(assign,":f",":now"),put(SIDE,":f"),(party_set_faction,":p",":f"),(try_end,),
+          (try_begin,),(party_slot_eq,":v",slot_village_state,svs_normal)
           ]+finish(1,1)+[put(PENDING,0)]+detach+[(store_distance_to_party_from_party,":d",":p",":v"),
           (try_begin,),(lt,":d",2),(remove_party,":p")]+clear+notice("back")+[
           (else_try,),put(PHASE,4)]+order(ai_bhvr_travel_to_party,":v")+[(try_end,),
-        (else_try,),(eq,":lost",0),(eq,":phase",1),(party_slot_eq,":v",slot_village_state,svs_being_raided),
+        (else_try,),(eq,":phase",1),(party_slot_eq,":v",slot_village_state,svs_being_raided),
           get(":r",slot_village_raided_by),(ge,":r",0),(party_is_active,":r"),
           (store_distance_to_party_from_party,":d",":r",":v"),(lt,":d",raid_distance)
           ]+order(ai_bhvr_attack_party,":r")+[
-        (else_try,),(try_begin,),(eq,":lost",1),put(PENDING,0),
-          (else_try,),(party_slot_eq,":v",slot_village_state,svs_looted)]+finish(1,2)+[(try_end,),get(":old",FORT),(assign,":dest",-1),
+        (else_try,),(try_begin,),(party_slot_eq,":v",slot_village_state,svs_looted)]+finish(1,2)+[(try_end,),get(":old",FORT),(assign,":dest",-1),
           (try_begin,)]+accessible(":old")+[(assign,":dest",":old"),
           (else_try,),call("fort",":v",":p"),(assign,":dest",reg0),put(FORT,":dest"),(try_end,),
           (try_begin,),(lt,":dest",1)]+detach+[
-            (try_begin,),(eq,":lost",1),(remove_party,":p")]+clear+wipe+notice("lost")+[
-            (else_try,),put(PHASE,4)]+order(ai_bhvr_travel_to_party,":v")+[(try_end,),
+            put(PHASE,4)]+order(ai_bhvr_travel_to_party,":v")+[
           (else_try,),(store_distance_to_party_from_party,":d",":p",":dest"),(lt,":d",2),
-            (try_begin,),(eq,":lost",1)]+detach+rows+[(party_force_add_members,":dest",":t",":n"),(try_end,),
-              (remove_party,":p")]+clear+wipe+notice("merge")+[
-            (else_try,),(party_get_attached_to,":at",":p"),(neq,":at",":dest")]+detach+[
+            (try_begin,),(party_get_attached_to,":at",":p"),(neq,":at",":dest")]+detach+[
               (party_attach_to_party,":p",":dest")]+notice("safe")+[(try_end,),put(PHASE,3),put(PENDING,0),
           (else_try,)]+detach+[put(PHASE,2)]+order(ai_bhvr_travel_to_party,":dest")+[(try_end,),
         (try_end,),
       (try_end,),
+        (try_end,),
     (else_try,)]+wiped+clear+wipe+notice("lost")+[(try_end,),
     (try_begin,),(party_slot_eq,":v",AWAY,0),(party_slot_eq,":v",SEEN,1),
       (call_script,"script_cc_guard_hint",":v"),(try_end,)]),
@@ -139,4 +138,4 @@ defense_strings=[("cc_def_"+k,t) for k,t in [
  ("name","{s17} guard"),("run","The guard of {s17} is escorting villagers to safety."),
  ("safe","The guard of {s17} reached shelter."),("fight","The guard of {s17} is fighting the raiders."),
  ("lost","The guard of {s17} has been lost."),("back","The guard of {s17} has returned."),
- ("merge","The former guard of {s17} joined a friendly garrison."),("bandits","The guard of {s17} repelled bandits.")]]
+ ("merge","Your former guard at {s17} has been reassigned."),("bandits","The guard of {s17} repelled bandits.")]]

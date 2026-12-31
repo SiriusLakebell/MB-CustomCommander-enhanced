@@ -1,5 +1,6 @@
 """Weekly local recruitment for NPC village owners."""
 from header_common import *
+from cc_guard import held
 from header_operations import *
 from module_constants import *
 from cc_guard import v, arg, get, put, call, P, TOTAL, STEP, AWAY
@@ -65,7 +66,7 @@ patrol_scripts=[
     (try_end,),
  ]),
  ("cc_patrol_hire",v+[
-    (try_begin,),get(":lord",slot_town_lord),(is_between,":lord",active_npcs_begin,active_npcs_end),
+    (try_begin,)]+held(":v")+[get(":lord",slot_town_lord),(is_between,":lord",active_npcs_begin,active_npcs_end),
       (neq,":lord",P),(store_faction_of_troop,":side",":lord"),(store_faction_of_party,":f",":v"),(eq,":side",":f"),
       (party_slot_eq,":v",AWAY,0),(party_slot_eq,":v",slot_village_state,svs_normal),
       (neg|party_slot_ge,":v",slot_village_infested_by_bandits,1),(neg|party_slot_ge,":v",slot_center_has_bandits,1),

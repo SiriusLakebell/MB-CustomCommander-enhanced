@@ -1,5 +1,6 @@
 """Voluntary and royal fief exchanges. All quotes are rechecked before settlement."""
 from header_common import *
+from cc_guard import held
 from header_operations import *
 from module_constants import *
 
@@ -28,7 +29,7 @@ land_scripts = [
       (neg|party_slot_ge,":c",slot_center_is_besieged_by,1),
       (try_begin,),(lt,":c",towns_end),(assign,reg0,1),
       (else_try,),(lt,":c",castles_end),(assign,reg0,2),
-      (else_try,),(party_slot_eq,":c",slot_village_state,svs_normal),(party_slot_eq,":c",609,0),
+      (else_try,),(party_slot_eq,":c",slot_village_state,svs_normal),(party_slot_eq,":c",609,0)]+held(":c")+[
         (party_get_slot,":parent",":c",slot_village_bound_center),
         (is_between,":parent",walled_centers_begin,walled_centers_end),
         (neg|party_slot_ge,":parent",slot_center_is_besieged_by,1),(assign,reg0,3),

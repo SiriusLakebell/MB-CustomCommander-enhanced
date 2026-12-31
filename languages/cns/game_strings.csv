@@ -3418,7 +3418,7 @@ str_cc_def_safe|{s17} 驻 军 已 抵 达 避 难 据 点
 str_cc_def_fight|{s17} 驻 军 正 在 迎 击 劫 掠 者
 str_cc_def_lost|{s17} 驻 军 已 失 散
 str_cc_def_back|{s17} 驻 军 已 返 回 村 庄
-str_cc_def_merge|{s17} 原 驻 军 已 编 入 友 方 据 点
+str_cc_def_merge|{s17} 原 驻 军 已 由 你 接 收 整 编
 str_cc_def_bandits|{s17} 驻 军 击 退 了 强 盗
 str_cc_guard_here|^本 村 驻 军　{reg59} 人
 str_cc_guard_away|^驻 军 在 外　{reg59} 人

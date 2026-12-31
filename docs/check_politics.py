@@ -128,7 +128,7 @@ def run(name,*args):
     if name == 'lord_get_home_center':
         g[1<<56]=capital
         return
-    use_stacks = name in ("cc_guard_row","guard_list","cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
+    use_stacks = name in ("cc_def_release","cc_guard_row","guard_list","cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
     ops,jump = scripts[name]
     loc = {}
     def value(x):
@@ -2937,6 +2937,9 @@ assert party[124,735]==1
 assert 600 in sides and not roster() and not party[124,609]
 defense_setup(2,90)
 party[124,7]=265
+g[global_id("players_kingdom")]=9
+party[21,7]=0
+size[21]=0
 distances[600,21]=0
 stacks[21]=[]
 run('cc_def_tick',124)
@@ -3160,7 +3163,7 @@ for key in (35,39,155,609):
     assert not party[124,722] and roster()=={50:4,51:2}
     party[124,key]=0
 day+=7
-party[124,7],party[124,721]=0,1
+party[124,7],party[124,721],party[124,738]=0,1,1
 run('game_get_upgrade_cost',50)
 slots[0,9999]=g[R]
 run('cc_guard_train',124)
@@ -3229,3 +3232,54 @@ click('prev')
 show(11)
 scripts['cc_sync_politics']=sync_backup
 print('Village reports, counters, access and navigation passed')
+
+# 5.4E-2. Losing a title disbands the original guard, without a free transfer.
+patrol_setup()
+opponent=-1
+party[22,7],party[23,7],party[23,54]=261,261,999
+party[125,7],party[125,120]=261,22
+size[22]=98
+stacks[22],stacks[23],stacks[761]=[],[],[[261,1,0]]
+party[761,0]=13
+run('cc_guard_change',125,50,29)
+run('cc_guard_change',124,51,6)
+run('cc_guard_change',124,52,2)
+party[124,7],sides[124],party[124,721]=-1,24,1
+run('cc_guard_tick')
+assert not roster() and roster(125)=={50:29,51:1}
+assert stacks[22]==[[52,2,0]] and not stacks[23] and stacks[761][-1]==[51,5,0]
+assert not any(party[124,k] for k in (602,609,721,738)) and not slots[261,1750]
+run('cc_guard_tick')
+assert len(stacks[761])==2
+patrol_setup()
+slots[261,8]=888
+run('cc_guard_change',124,50,12)
+run('cc_guard_change',124,52,4)
+party[124,7]=262
+run('cc_guard_tick')
+assert not roster() and slots[261,1750]==2 and slots[261,443]>0
+run('cc_def_queue',261,50,8)
+slots[261,8]=-1
+party[761,0]=13
+stacks[761]=[[262,1,0]]
+run('cc_guard_tick')
+assert len(stacks[761])==1 and slots[261,1750]==2
+stacks[761][0][0]=261
+run('cc_guard_tick')
+assert stacks[761][1:]==[[50,20,0],[52,4,0]] and not slots[261,1750]
+defense_setup(30,2)
+g[global_id('players_kingdom')]=23
+party[124,7]=265
+sides[124]=24
+opponent=501
+run('cc_guard_tick')
+assert roster()=={52:30} and party[124,609]==600
+stacks[600][0][1]=11
+opponent=-1
+run('cc_guard_tick')
+assert not roster() and 600 not in sides and stacks[0][-1]==[52,11,0]
+defense_setup(3,90)
+sides[124]=24
+run('cc_def_tick',124)
+assert party[124,713]==24 and roster()=={52:3} and not slots[0,1750]
+print('Lost village survivors, capacity, payroll, delayed delivery and retained title passed')

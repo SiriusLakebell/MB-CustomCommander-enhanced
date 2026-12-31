@@ -3799,7 +3799,7 @@ str_cc_def_safe The_guard_of_{s17}_reached_shelter.
 str_cc_def_fight The_guard_of_{s17}_is_fighting_the_raiders.
 str_cc_def_lost The_guard_of_{s17}_has_been_lost.
 str_cc_def_back The_guard_of_{s17}_has_returned.
-str_cc_def_merge The_former_guard_of_{s17}_joined_a_friendly_garrison.
+str_cc_def_merge Your_former_guard_at_{s17}_has_been_reassigned.
 str_cc_def_bandits The_guard_of_{s17}_repelled_bandits.
 str_cc_guard_summary Village_guard___{reg60}
 str_cc_guard_absent Village_guard___0___(deployed)

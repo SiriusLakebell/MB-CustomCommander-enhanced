@@ -213,3 +213,8 @@ game_event_detect_party 和 game_event_undetect_party 只对村庄写入侦察�
 [source/cc_villages.py](source/cc_villages.py) 由 cc_politics 的页签 10–13 调用。打开页面时按现属阵营扫描村庄，详情仅计算当前页。阵营槽 1199 暂存可点击行，每次绘制汇总时重置。cc_vg_units 读取 719、722 与驻军名册，沿用 cc_patrol_funds、cc_patrol_target、cc_guard_cap 和 cc_guard_wage。cc_vg_works 读取 129–133 及 499 减 60。
 
 cc_defense 使用村庄槽 730–736 分别累计迎战、守住、失守、撤离、掩护生效、撤离途中覆灭、击退强盗。737 标记待决迎战 1 或撤离 2，结算或清理后归零。cc_def_loss 消费一次性掩护标记，cc_def_tick 检查幸存和返村。验收时比较连续开关报告、读档、同次洗劫结算前后的计数。
+
+
+## 5.4E-2 失村整编
+
+[source/cc_reorg.py](source/cc_reorg.py) 与 cc_guard_tick、cc_def_tick 配合。村槽 738 保存名册原主编号加一，随协议交换移动。held 拦截尚未整编的异主名册。留村部分按小时先核对，外出部分等脱战扣除伤亡再处理。领主槽 1750 是待归队兵种数，1751 起按兵种与人数成对存放。cc_def_release 在原生计薪前核对领队及俘虏状态，未交付时计入 443。村庄战绩不随队移动。

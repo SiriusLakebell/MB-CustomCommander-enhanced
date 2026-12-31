@@ -895,5 +895,8 @@ script_cc_school_score = 893
 script_cc_vg_summary = 894
 script_cc_vg_units = 895
 script_cc_vg_works = 896
+script_cc_def_queue = 897
+script_cc_def_release = 898
+script_cc_def_merge = 899
 
 
