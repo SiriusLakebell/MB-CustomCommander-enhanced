@@ -871,5 +871,14 @@ script_cc_guard_move = 869
 script_cc_guard_pick = 870
 script_cc_guard_hire = 871
 script_cc_guard_tick = 872
+script_cc_def_join = 873
+script_cc_def_bonus = 874
+script_cc_def_field = 875
+script_cc_def_power = 876
+script_cc_def_bandits = 877
+script_cc_def_fort = 878
+script_cc_def_start = 879
+script_cc_def_tick = 880
+script_cc_def_loss = 881
 
 

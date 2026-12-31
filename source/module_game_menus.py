@@ -9644,6 +9644,7 @@ game_menus = [
 			(call_script, "script_diplomacy_party_attacks_neutral", "p_main_party", "$current_town"),
 		  (try_end),	
 		  
+          (call_script,"script_cc_def_start","$current_town","p_main_party"),
           (rest_for_hours, 3, 5, 1), #rest while attackable (3 hours will be extended by the trigger)
           (change_screen_return),
            ]),
@@ -9684,8 +9685,13 @@ game_menus = [
                 
         (assign, ":money_gained", 50),
         (party_get_slot, ":prosperity", "$current_town", slot_town_prosperity),
+        (assign,":goods",30),
+        (try_begin,),(party_slot_eq,"$current_town",715,36),
+          (val_sub,":prosperity",24),(val_max,":prosperity",0),(assign,":goods",18),
+        (try_end,),
         (store_mul, ":prosperity_of_village_mul_5", ":prosperity", 5),
         (val_add, ":money_gained", ":prosperity_of_village_mul_5"),
+        (val_mul,":money_gained",":goods"),(val_div,":money_gained",30),
         (call_script, "script_troop_add_gold", "trp_player", ":money_gained"),
 		
         (assign, ":morale_increase", 3),
@@ -9715,10 +9721,13 @@ game_menus = [
           (jump_to_menu, "mnu_close"),
           (call_script, "script_calculate_amount_of_cattle_can_be_stolen", "$current_town"),
           (assign, ":max_cattle", reg0),
+          (assign,":goods",30),
+          (try_begin,),(party_slot_eq,"$current_town",715,36),(assign,":goods",18),(try_end,),
           (val_mul, ":max_cattle", 3),
           (val_div, ":max_cattle", 2),
           (party_get_slot, ":num_cattle", "$current_town", slot_village_number_of_cattle),
           (val_min, ":max_cattle", ":num_cattle"),
+          (val_mul,":max_cattle",":goods"),(val_div,":max_cattle",30),
           (val_add, ":max_cattle", 1),
           (store_random_in_range, ":random_value", 0, ":max_cattle"),
           (try_begin),
@@ -9773,7 +9782,7 @@ game_menus = [
           (try_end),
 		  #end of changes
 
-          (troop_add_merchandise,"trp_temp_troop",itp_type_goods,30),
+          (troop_add_merchandise,"trp_temp_troop",itp_type_goods,":goods"),
           (troop_sort_inventory, "trp_temp_troop"),
           (change_screen_loot, "trp_temp_troop"),
         ]),

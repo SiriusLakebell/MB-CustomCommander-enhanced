@@ -3789,6 +3789,14 @@ str_cc_guard_result = 3787
 str_cc_guard_failed = 3788
 str_cc_guard_manor = 3789
 str_cc_guard_manor_info = 3790
-str_strings_end = 3791
+str_cc_def_name = 3791
+str_cc_def_run = 3792
+str_cc_def_safe = 3793
+str_cc_def_fight = 3794
+str_cc_def_lost = 3795
+str_cc_def_back = 3796
+str_cc_def_merge = 3797
+str_cc_def_bandits = 3798
+str_strings_end = 3799
 
 

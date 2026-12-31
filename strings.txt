@@ -1,5 +1,5 @@
 stringsfile version 1
-3792
+3800
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3791,4 +3791,12 @@ str_cc_guard_result Transferred_{reg0}_troops.
 str_cc_guard_failed No_transfer._Check_capacity_and_available_troops.
 str_cc_guard_manor Manor_Lv.2
 str_cc_guard_manor_info Rest_here_at_half_pay._House_100_regulars_at_70%_of_castle_wages.
+str_cc_def_name {s17}_guard
+str_cc_def_run The_guard_of_{s17}_is_escorting_villagers_to_safety.
+str_cc_def_safe The_guard_of_{s17}_reached_shelter.
+str_cc_def_fight The_guard_of_{s17}_is_fighting_the_raiders.
+str_cc_def_lost The_guard_of_{s17}_has_been_lost.
+str_cc_def_back The_guard_of_{s17}_has_returned.
+str_cc_def_merge The_former_guard_of_{s17}_joined_a_friendly_garrison.
+str_cc_def_bandits The_guard_of_{s17}_repelled_bandits.
 str_strings_end Strings_end

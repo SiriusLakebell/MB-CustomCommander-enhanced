@@ -185,6 +185,10 @@ cc_orders.py 在导航整理后插入报告入口。玩家槽 1700–1707 记录
 
 ## 5.4A/B 正规驻军
 
-[source/cc_guard.py](source/cc_guard.py) 在 install_orders 后向 village 插入入口。村庄槽 600–609 依次为总人数、栈数、下次补员小时（0 关闭）、目标、预算、偏好、招募游标、上批人数及花费、撤离预留。610–709 为紧密名册，每栈存兵种 ID × 128 加人数，删除时用末栈填空。[双栏调兵](source/cc_guard_view.py) 使用玩家槽 1720–1722 保存随行部队（右）、驻军（左）分页偏移和批量。trp_temp_array_c 的 0–18 存按钮，25–36 存对应栈序号，40 起映射健康主队栈。每次调动后重建，画像采用 tableau_game_party_window。村庄主菜单仅在简繁翻译尾部增加 56 个半角空格和一个全角空格，税务选项单独使用 village_collect_taxes_qst，避免移动城镇菜单。调兵按引擎返回的实际数量记账。cc_land_settle 和原生换村调用 cc_guard_swap。
+[source/cc_guard.py](source/cc_guard.py) 在 install_orders 后向 village 插入入口。村庄槽 600–609 依次为总人数、栈数、下次补员小时（0 关闭）、目标、预算、偏好、招募游标、上批人数及花费、外出部队编号。610–709 为紧密名册，每栈存兵种 ID × 128 加人数，删除时用末栈填空。[双栏调兵](source/cc_guard_view.py) 使用玩家槽 1720–1722 保存随行部队（右）、驻军（左）分页偏移和批量。trp_temp_array_c 的 0–18 存按钮，25–36 存对应栈序号，40 起映射健康主队栈。每次调动后重建，画像采用 tableau_game_party_window。村庄主菜单仅在简繁翻译尾部增加 56 个半角空格和一个全角空格，税务选项单独使用 village_collect_taxes_qst，避免移动城镇菜单。调兵按引擎返回的实际数量记账。cc_land_settle 和原生换村调用 cc_guard_swap。
 
 原逐小时工资触发器先运行 cc_guard_tick，按需招募，再按上级城堡或城市调用 npc_get_troop_wage 并折算庄园比例，直接累加领主槽 443，勿在周报重复扣费。庄园与学校读槽个位数。activate_player_faction 在玩家分支复用 str_default_kingdom_name，保留原命名标记。mod_options 加载时重置输入框句柄和玩家槽 1723，仅在玩家为在位君主、输入框有效且本次确有非空编辑时写回，不再设置首次命名标记。回归入口见 docs/check_politics.py 末尾。
+
+## 5.4C 驻军出村
+
+[source/cc_defense.py](source/cc_defense.py) 在领主和玩家写入洗劫者后调用 cc_def_start。609 存地图队 ID，710 为迎战、撤离、暂驻、返程（1–4），711–715 依次存目标据点、出村领主、原阵营、洗劫者 ID 加一、繁荣损失。pt_cc_guard 的 716 反查村庄。cc_guard_tick 在补员前核验模板和反向引用，战斗期间跳过回收。按原栈倒序扣减，保留名册作计薪依据。cc_def_join 仅参与本村本轮交战。process_village_raids 读 slot_town_prosperity 后调用 cc_def_loss，玩家战利品菜单正文与继续按钮分别读取 715。新一轮洗劫重置 714、715。

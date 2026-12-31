@@ -204,3 +204,5 @@ party_templates = [
 
   ("leaded_looters","Band of robbers",icon_axeman|carries_goods(8)|pf_quest_party,0,fac_neutral,bandit_personality,[(trp_looter_leader,1,1),(trp_looter,3,3)]),
 ]
+
+party_templates.append(("cc_guard","Village guard",icon_axeman|pf_show_faction|pf_dont_attack_civilians,0,fac_neutral,soldier_personality,[]))

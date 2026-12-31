@@ -3439,9 +3439,11 @@ scripts = [
 
           #(call_script, "script_party_count_fit_for_battle", "p_collective_ally"),
           (call_script, "script_party_calculate_strength", "p_collective_ally", 0),
+          (call_script,"script_cc_def_field",":root_defender_party",reg0),
           (assign, ":defender_strength", reg0),
           #(call_script, "script_party_count_fit_for_battle", "p_collective_enemy"),
           (call_script, "script_party_calculate_strength", "p_collective_enemy", 0),
+          (call_script,"script_cc_def_field",":root_attacker_party",reg0),
           (assign, ":attacker_strength", reg0),
 
           (store_div, ":defender_strength", ":defender_strength", 20),
@@ -21305,6 +21307,7 @@ scripts = [
         (party_is_active, ":party_no"),
         (party_get_battle_opponent, ":opponent",":party_no"),
         (lt, ":opponent", 0), #party is not itself involved in a battle
+        (party_get_template_id,":guard_pt",":party_no"),
         (party_get_attached_to, ":attached_to",":party_no"),
         (lt, ":attached_to", 0), #party is not attached to another party
         (get_party_ai_behavior, ":behavior", ":party_no"),
@@ -21366,6 +21369,15 @@ scripts = [
         (try_end),
 
         (try_begin),
+          (eq,":guard_pt","pt_cc_guard"),
+          (try_begin,),(eq,":besiege_mode",0),
+            (call_script,"script_cc_def_join",":party_no","$g_enemy_party",":reln_with_player",":reln_with_enemy",":enemy_side"),
+            (assign,":side",reg0),(ge,":side",0),(party_quick_attach_to_current_battle,":party_no",":side"),
+            (str_store_party_name,s1,":party_no"),
+            (try_begin,),(eq,":side",0),(display_message,"str_s1_joined_battle_friend"),
+            (else_try,),(display_message,"str_s1_joined_battle_enemy"),(try_end,),
+          (try_end,),
+        (else_try,),
           (eq, ":besiege_mode", 0),
           (lt, ":reln_with_player", 0),
           (gt, ":reln_with_enemy", 0),
@@ -23711,6 +23723,7 @@ scripts = [
         (party_set_slot, ":village_no", slot_village_raided_by, -1),
       (else_try),
         (eq, ":new_state", svs_being_raided),
+        (party_set_slot,":village_no",714,0),(party_set_slot,":village_no",715,0),
         (party_set_extra_text, ":village_no", "@(Being Raided)"),
       (else_try),
         (eq, ":new_state", svs_looted),
@@ -23719,8 +23732,10 @@ scripts = [
         (party_set_slot,":village_no",499,":risk_until"),
                 
         (party_set_slot, ":village_no", slot_village_raided_by, -1),
-        (call_script, "script_change_center_prosperity", ":village_no", -60), 
-		(val_add, "$newglob_total_prosperity_from_villageloot", -60),
+        (assign,":damage",-60),
+        (try_begin,),(party_slot_eq,":village_no",715,36),(assign,":damage",-36),(try_end,),
+        (call_script, "script_change_center_prosperity", ":village_no", ":damage"),
+		(val_add, "$newglob_total_prosperity_from_villageloot", ":damage"),
 
         (try_begin), #optional - lowers the relationship between a lord and his liege if his fief is looted
             (eq, 5, 0),
@@ -23838,6 +23853,9 @@ scripts = [
              (party_set_slot, ":village_no", slot_village_smoke_added, 0),
              (party_clear_particle_systems, ":village_no"),                          
            (else_try),
+             (party_slot_eq,":village_no",710,1),
+             (party_get_battle_opponent,":foe",":raider_party"),(ge,":foe",0),
+           (else_try,),
              (assign, ":raid_progress_increase", 11),
              (party_get_slot, ":looter_party", ":village_no", slot_village_raided_by),
              ## CC
@@ -23887,10 +23905,12 @@ scripts = [
 
                #give loot gold to raid leader
                (troop_get_slot, ":raid_leader_gold", ":raid_leader", slot_troop_wealth),
-               (party_get_slot, ":village_prosperity", ":village_no"),
-               (store_mul, ":value_of_loot", ":village_prosperity", 60), #average is 3000
+               (party_get_slot, ":village_prosperity", ":village_no",slot_town_prosperity),
+               (call_script,"script_cc_def_loss",":village_no",":looter_party"),
+               (store_sub,":headstart",60,reg0),(val_mul,":headstart",100),(val_div,":headstart",60),
+               (store_mul, ":value_of_loot", ":village_prosperity", reg0), #average is 3000
                (val_add, ":raid_leader_gold", ":value_of_loot"),
-               (troop_set_slot, ":raid_leader", slot_troop_wealth, ":raid_leader_gold"),                              
+               (try_begin,),(neq,":raid_leader","trp_player"),(troop_set_slot, ":raid_leader", slot_troop_wealth, ":raid_leader_gold"),(try_end,),
                
                #take loot gold from village lord #new 1.126
                (try_begin),
@@ -23906,7 +23926,7 @@ scripts = [
                (party_set_slot, ":village_no", slot_center_accumulated_tariffs, 0), #new 1.126
 
                (party_set_slot, ":village_no", slot_village_raid_progress, 0),
-               (party_set_slot, ":village_no", slot_village_recover_progress, 0),
+               (party_set_slot, ":village_no", slot_village_recover_progress, ":headstart"),
                (try_begin),
                  (store_faction_of_party, ":village_faction", ":village_no"),
                  (this_or_next|party_slot_eq, ":village_no", slot_town_lord, "trp_player"),
@@ -24887,6 +24907,7 @@ scripts = [
               (party_slot_eq, ":ai_object", slot_village_state, 0),
               (call_script, "script_village_set_state", ":ai_object", svs_being_raided),
               (party_set_slot, ":ai_object", slot_village_raided_by, ":party_no"),
+              (call_script,"script_cc_def_start",":ai_object",":party_no"),
               (try_begin),
                 (store_faction_of_party, ":village_faction", ":ai_object"),
                 (this_or_next|party_slot_eq, ":ai_object", slot_town_lord, "trp_player"),
@@ -34250,6 +34271,7 @@ scripts = [
          (else_try),
            (assign, ":bandit_troop", "trp_forest_bandit"),
          (try_end),
+         (call_script,"script_cc_def_bandits",":village_no",":bandit_troop"),(eq,reg0,0),
          (party_set_slot, ":village_no", slot_village_infested_by_bandits, ":bandit_troop"),
          #Reduce prosperity of the village by 3: reduce to -1
          (call_script, "script_change_center_prosperity", ":village_no", -1),
@@ -58796,3 +58818,6 @@ scripts.extend(order_scripts)
 
 from cc_guard import scripts_guard
 scripts.extend(scripts_guard)
+
+from cc_defense import scripts_defense
+scripts.extend(scripts_defense)

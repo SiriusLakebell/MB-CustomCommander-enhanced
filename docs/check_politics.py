@@ -190,6 +190,18 @@ def run(name,*args):
             elif op == 1300: visits.append(x)
             elif op == 2040: returns.append(x)
             elif op == 1232: del sides[x]
+            elif name.startswith('cc_def_') and op in (1607,1639,1660,1661,1613,1100):
+                if op==1100:
+                    g[1<<56]=600
+                    stacks[600]=[]
+                    templates[600]=y
+                    shelter[600]=-1
+                    sides[600]=3
+                if op==1613: stacks[x].append([y,z,0])
+                if op==1660: shelter[x]=y
+                if op==1661: shelter[x]=-1
+            elif name.startswith('cc_def_') and op in (1609,1694,1630):
+                loc[dest]=templates[y] if op==1609 else shelter[y] if op==1694 else sum(n for t,n,w in stacks[y] if t==z)
             elif op == 1100:
                 g[1<<56]=600
                 sides[600]=3
@@ -2752,6 +2764,8 @@ for i in range(10):
     assert next(iter(roster()))==[50,51,50,51,53,51,50,51,50,53][i]
     run('cc_guard_move',124,1,0,1)
     clock_hours+=168
+templates=defaultdict(int)
+sides={}
 for key,value in [(35,2),(39,1),(155,1),(609,1),(604,1),(7,261)]:
     old=party[124,key]
     party[124,key]=value
@@ -2846,3 +2860,74 @@ for lang in ('cns','cnt'):
     assert not labels['mno_collect_taxes_qst'].endswith('\u3000')
 assert options_in('cc_guard_home')==['mno_cc_guard_transfer','mno_cc_guard_settings','mno_cc_guard_leave']
 print('Guard portraits, two-way transfer, batch, paging and options rename protection passed')
+
+
+# 5.4C. Move simulated parties between real compiled orders and hourly callbacks.
+key='party_calculate_regular_strength'
+scripts[key]=parse(lines[lines.index(key+' -1')+1])
+R=1<<56
+def defense_setup(n,enemy):
+    global templates,shelter,opponent,sides,distances,engine_orders,attack_orders
+    guard_setup()
+    templates,shelter,engine_orders,attack_orders={},{},{},[]
+    sides=defaultdict(int,{124:9,21:9,22:9,501:10})
+    distances=defaultdict(lambda:8)
+    opponent=-1
+    stacks[501]=[[52,enemy,0]]
+    run('cc_guard_change',124,52,n)
+    party[124,35],party[124,34]=1,501
+    run('cc_def_start',124,501)
+    assert party[124,609]==600 and stacks[600]==[[52,n,0]]
+defense_setup(30,2)
+assert party[124,710]==1 and attack_orders[-1]==(600,501)
+for raid,player,enemy,side in [(501,0,-10,0),(0,-20,10,2),(502,10,-10,-1)]:
+    party[124,34]=raid
+    run('cc_def_join',600,501,player,enemy,2)
+    assert g[R]==side
+party[124,34]=501
+party[124,131]=2
+distances[600,124]=0
+run('cc_def_field',600,100)
+assert g[R]==130
+opponent=501
+party[124,35]=0
+run('cc_def_tick',124)
+assert party[124,609]==600
+opponent=-1
+stacks[600][0][1]=21
+run('cc_def_tick',124)
+assert 600 not in sides and roster()=={52:21} and not party[124,609]
+party[124,35]=0
+run('cc_def_bandits',124,52)
+assert g[R]==1
+defense_setup(3,90)
+assert party[124,710]==2 and attack_orders[-1]==(600,21)
+party[21,54]=501
+run('cc_def_tick',124)
+assert attack_orders[-1]==(600,22)
+distances[600,22]=1
+run('cc_def_tick',124)
+assert shelter[600]==22 and party[124,710]==3
+run('cc_def_loss',124,501)
+assert g[R]==36
+run('cc_def_loss',124,501)
+assert g[R]==60
+party[124,35]=0
+run('cc_def_tick',124)
+assert shelter[600]==-1 and party[124,710]==4 and attack_orders[-1]==(600,124)
+distances[600,124]=1
+run('cc_def_tick',124)
+assert roster()=={52:3} and not party[124,609]
+defense_setup(2,90)
+run('cc_def_loss',124,501)
+assert g[R]==60
+templates[600]=-1
+run('cc_def_tick',124)
+assert 600 in sides and not roster() and not party[124,609]
+defense_setup(2,90)
+party[124,7]=265
+distances[600,21]=0
+stacks[21]=[]
+run('cc_def_tick',124)
+assert stacks[21]==[[52,2,0]] and not roster() and 600 not in sides
+print('Village defense, tower, bandits, evacuation, relief, casualties and ownership passed')

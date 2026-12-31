@@ -179,6 +179,7 @@ works=[
  ("cc_work_swap",[
     arg(":a",1),arg(":b",2),(assign,":ok",0),(store_current_day,":day"),
     (try_begin,),
+      (party_slot_eq,":a",609,0),(party_slot_eq,":b",609,0),
       (party_get_slot,":la",":a",PROTECT),(le,":la",":day"),
       (party_get_slot,":lb",":b",PROTECT),(le,":lb",":day"),
       (party_get_slot,":pa",":a",slot_town_prosperity),(party_get_slot,":pb",":b",slot_town_prosperity),

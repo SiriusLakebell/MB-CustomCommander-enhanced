@@ -3412,3 +3412,11 @@ str_cc_guard_prev|上 一 页
 str_cc_guard_next|下 一 页
 str_cc_guard_exit|返 回
 str_cc_guard_tip|金 色 数 字 为 单 次 上 限　点 击 蓝 字 派 驻　点 击 绿 字 调 回　仅 可 调 动 健 康 普 通 兵
+str_cc_def_name|{s17} 驻 军
+str_cc_def_run|{s17} 驻 军 正 在 掩 护 村 民 撤 离
+str_cc_def_safe|{s17} 驻 军 已 抵 达 避 难 据 点
+str_cc_def_fight|{s17} 驻 军 正 在 迎 击 劫 掠 者
+str_cc_def_lost|{s17} 驻 军 已 失 散
+str_cc_def_back|{s17} 驻 军 已 返 回 村 庄
+str_cc_def_merge|{s17} 原 驻 军 已 编 入 友 方 据 点
+str_cc_def_bandits|{s17} 驻 军 击 退 了 强 盗

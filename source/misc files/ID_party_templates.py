@@ -80,3 +80,4 @@ pt_desert_bandit_lair = 78
 pt_looter_lair = 79
 pt_bandit_lair_templates_end = 80
 pt_leaded_looters = 81
+pt_cc_guard = 82

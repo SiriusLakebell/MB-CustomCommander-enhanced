@@ -134,8 +134,10 @@ scripts_guard += [
  ("cc_guard_tick",[
     (try_for_range,":v",villages_begin,villages_end),
       (this_or_next|party_slot_ge,":v",TOTAL,1),(party_slot_ge,":v",DUE,1),
+      get(":away",AWAY),(try_begin,),(gt,":away",0),(call_script,"script_cc_def_tick",":v"),(try_end,),
       get(":owner",slot_town_lord),
-      (try_begin,),(eq,":owner",P),(party_slot_ge,":v",DUE,1),call("hire",":v"),
+      (try_begin,),(party_slot_ge,":v",AWAY,1),get(":owner",712),(try_end,),
+      (try_begin,),(eq,":away",0),(eq,":owner",P),(party_slot_ge,":v",DUE,1),call("hire",":v"),
       (else_try,),(neq,":owner",P),put(DUE,0),(try_end,),
       (party_slot_ge,":v",TOTAL,1),(this_or_next|eq,":owner",P),(is_between,":owner",active_npcs_begin,active_npcs_end),
       call("wage",":v"),(troop_get_slot,":w",":owner",slot_troop_accumulated_weekly_wage),
