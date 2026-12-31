@@ -273,18 +273,18 @@ mno_siege_defender_troops_join_battle|坐 鎮 指 揮 ， 讓 你 的 部 隊 �
 menu_siege_join_defense|{s4}^^ 我 軍 傷 亡 ： {s8}^^ 盟 軍 傷 亡 ： {s9}^^ 敵 軍 傷 亡 ： {s10}
 menu_enter_your_own_castle|{s10}
 menu_village|{s10}{s12}^{s11}^{s6}{s7}
-mno_Meet_with_village_elder|會 見 村 長 。 
-mno_village_manage|管 理 這 個 村 莊 。 
-mno_recruit_volunteers|征 募 志 願 兵 。 
-mno_village_center|前 往 村 中 心 。 
+mno_Meet_with_village_elder|會 見 村 長 。                                                                　
+mno_village_manage|管 理 這 個 村 莊 。                                                                　
+mno_recruit_volunteers|征 募 志 願 兵 。                                                                　
+mno_village_center|前 往 村 中 心 。                                                                　
 mno_village_center_door|村 莊 中 心 的 大 門 。 
-mno_village_buy_food|向 村 民 購 買 給 養 。 
-mno_village_attack_bandits|進 攻 強 盜 。 
-mno_village_wait|在 這 裡 待 一 會 兒 。 
+mno_village_buy_food|向 村 民 購 買 給 養 。                                                                　
+mno_village_attack_bandits|進 攻 強 盜 。                                                                　
+mno_village_wait|在 這 裡 待 一 會 兒 。                                                                　
 mno_collect_taxes_qst|為 {s1}{reg5?繼 續 征 稅 :征 稅 }。 
-mno_train_peasants_against_bandits_qst|訓 練 這 些 農 民 。 
-mno_village_hostile_action|做 一 些 帶 有 敵 意 的 事 情 。 
-mno_village_leave|離 開 … … 
+mno_train_peasants_against_bandits_qst|訓 練 這 些 農 民 。                                                                　
+mno_village_hostile_action|做 一 些 帶 有 敵 意 的 事 情 。                                                                　
+mno_village_leave|離 開 … …                                                                　
 menu_village_trade|你 朝 市 場 走 去 。 
 mno_auto_trade|自 動 交 易 。 
 mno_trade_with_the_peasants|和 村 民 交 易 。 
@@ -827,9 +827,9 @@ mno_cc_notes_reb5|{s3}
 mno_cc_notes_realm6|{s3}
 mno_cc_notes_reb6|{s3}
 mno_cc_aid_town|出 資 建 設 本 地 設 施 。
-mno_cc_aid_village|出 資 建 設 本 村 設 施 。
+mno_cc_aid_village|出 資 建 設 本 村 設 施 。                                                                　
 mno_cc_aid_pay|確 認 代 建　支 付 {reg5} 第 納 爾
-mno_cc_aid_give|捐 助 村 莊 。
+mno_cc_aid_give|捐 助 村 莊 。                                                                　
 menu_cc_aid_relief|捐 助 {s0}^持 有 {reg1}    好 感 {reg2}    繁 榮 {reg3}^冷 卻 還 剩 {reg4} 小 時    恢 復 約 需 {reg5} 小 時^每 村 14 天 一 次    僅 被 洗 劫 的 村 莊 可 加 速 恢 復
 mno_cc_aid_leave|返 回 村 莊
 mno_cc_aid_tier1|1000 第 納 爾    好 感 +2    繁 榮 +1    最 多 提 早 1 天
@@ -886,22 +886,16 @@ mno_cc_order_row3|{s6}    {s7}    {s11}
 mno_cc_order_job132|{s6}
 mno_cc_order_row4|{s6}    {s7}    {s11}
 mno_cc_order_job133|{s6}
-menu_cc_guard_home|{s10}　駐 軍 {reg40}/{reg41} 人　周 薪 {reg42} （ 城 堡 的 {reg43}% ）^學 校 {reg48} 級　持 有 {reg51}　距 補 員 {reg47} 小 時^上 次 招 募 {reg49} 人　支 出 {reg50}　軍 餉 另 計^每 周 一 、 二 、 三 階 名 額　無 校 5/0/0　一 級 4/3/0　二 級 4/4/2
-menu_cc_guard_list|{s10}　{s13}　第 {reg54} 頁^駐 軍 {reg40}/{reg41} 人　周 薪 {reg42}　部 隊 空 位 {reg56}^點 選 兵 種 立 即 調 動　僅 列 出 健 康 的 普 通 士 兵
-mno_cc_guard_open|管 理 村 莊 駐 軍 。
-mno_cc_guard_deposit|派 兵 駐 防
-mno_cc_guard_take|查 看 或 調 回 駐 軍
-mno_cc_guard_toggle|本 地 自 動 招 募　{s12}
-mno_cc_guard_target|目 標 {reg44} 人　每 次 增 加 10 人 ， 滿 額 后 循 環
-mno_cc_guard_limit|每 周 招 募 費 上 限 {reg45}　每 次 增 加 500 ， 循 環 調 整
-mno_cc_guard_mode|三 階 兵 傾 向　{s11}
+mno_cc_guard_open|管 理 村 莊 駐 軍 。                                                                　
 mno_cc_guard_leave|返 回 村 莊
-mno_cc_guard_batch|每 次 最 多 調 動 {reg52} 人　切 換 1 / 5 / 10 / 100
-mno_cc_guard_prev|上 一 頁
-mno_cc_guard_next|下 一 頁
 mno_cc_guard_back|返 回 駐 軍 管 理
-mno_cc_guard_row0|{s8}　{reg55} 人
-mno_cc_guard_row1|{s8}　{reg55} 人
-mno_cc_guard_row2|{s8}　{reg55} 人
-mno_cc_guard_row3|{s8}　{reg55} 人
-mno_cc_guard_row4|{s8}　{reg55} 人
+menu_cc_guard_home|{s10}　駐 軍 {reg40}/{reg41} 人　周 薪 {reg42} （ 城 堡 的 {reg43}% ）^上 次 招 募 {reg49} 人　支 出 {reg50}　軍 餉 另 計
+mno_cc_guard_transfer|調 動 駐 軍
+mno_cc_guard_settings|自 動 招 募 設 置　（{s12}）
+menu_cc_guard_settings|{s10}　自 動 招 募　{s12}^學 校 {reg48} 級　持 有 {reg51}　剩 余 {reg47} 小 時 （ 關 閉 時 為 0 ）^每 周 一 、 二 、 三 階 名 額　無 校 5/0/0　一 級 4/3/0　二 級 4/4/2
+mno_cc_guard_toggle|切 換 自 動 招 募　當 前 {s12}
+mno_cc_guard_target|調 整 駐 軍 目 標　{reg44} 人　（ 每 次 加 10 ）
+mno_cc_guard_limit|調 整 每 周 招 募 預 算　{reg45}　（ 每 次 加 500 ）
+mno_cc_guard_mode|切 換 三 階 兵 傾 向　{s11}
+mno_village_collect_taxes_qst|為 {s1}{reg5?繼 續 征 稅 :征 稅 }。                                                                　
+mno_village_reports|CHEAT! Show reports.                                                                　

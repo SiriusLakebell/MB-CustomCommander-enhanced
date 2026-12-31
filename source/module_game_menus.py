@@ -8679,7 +8679,7 @@ game_menus = [
           ]),
       
       
-      ("collect_taxes_qst",[(party_slot_eq, "$current_town", slot_village_state, 0),
+      ("village_collect_taxes_qst",[(party_slot_eq, "$current_town", slot_village_state, 0),
                             (neg|party_slot_ge, "$current_town", slot_village_infested_by_bandits, 1),
                             (check_quest_active, "qst_collect_taxes"),
                             (quest_get_slot, ":quest_giver_troop", "qst_collect_taxes", slot_quest_giver_troop),
@@ -8706,7 +8706,7 @@ game_menus = [
        [(jump_to_menu,"mnu_village_hostile_action"),
            ]),
       
-      ("village_reports",[(eq, "$cheat_mode", 1),], "{!}CHEAT! Show reports.",
+      ("village_reports",[(eq, "$cheat_mode", 1),], "CHEAT! Show reports.",
        [(jump_to_menu,"mnu_center_reports"),
            ]),
       ("village_leave",[],"Leave...",

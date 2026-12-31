@@ -204,7 +204,12 @@ def run(name,*args):
                 else: stacks[x].append([y,z,0])
                 g[1<<56]=z
             elif op==1633: (g if dest>>56==1 else loc)[dest]=guard_room
-            elif op==1275 and name=='guard_name': name_changes.append((x,y))
+            elif op==939 and name=='guard_list':
+                overlays.append((op,a[-1]))
+                g[dest]=len(overlays)
+            elif op==2318 and name=='options_name':
+                if empty_name: return False
+            elif op==1275 and name in ('guard_name','options_name'): name_changes.append((x,y))
             elif op in (2075,2060): pass
             elif op in (1610,1612):
                 size[x]+=z if op==1610 else 1
@@ -2646,9 +2651,9 @@ print('Royal orders: authority, solvency, stale terms, payment, pagination and f
 # 5.4A/B. Run native wages and prices, not mocked recruitment costs.
 for key in ('npc_get_troop_wage','game_get_join_cost','get_random_tier_3_troop_of_culture'):
     scripts[key]=parse(lines[lines.index(key+' -1')+1])
-for key in ('home','list'):
+for key in ('home','settings'):
     scripts['guard_'+key]=parse(menus.split('menu_cc_guard_'+key+' ',1)[1].splitlines()[0].split(' none ')[1])
-for key in ('toggle','take','deposit','row0','mode','limit','target'):
+for key in ('toggle','transfer','mode','limit','target'):
     scripts['guard_'+key]=menu_ops('mno_cc_guard_'+key)
 assert 'mno_cc_guard_open' in options_in('village')
 R=1<<56
@@ -2675,10 +2680,15 @@ for manor,capacity,rate in [(0,30,100),(1000,30,100),(1,60,85),(1001,60,85),(2,1
     assert (g[R],g[R+1])==(capacity,rate)
 party[124,129]=0
 run('guard_home')
-run('guard_deposit')
+view=next(i for i,line in enumerate(ui) if line.startswith('prsnt_cc_guard_view '))
+for i,key in enumerate(('guard_list','guard_click'),1):
+    scripts[key]=parse(ui[view+i].split(maxsplit=1)[1])
+run('guard_transfer')
+overlays.clear()
 run('guard_list')
-assert g[R+53]==2 and slots[0,1730]==2
-run('guard_row0')
+assert [slots[1029,i] for i in (40,41)]==[2,3]
+assert sum(op==939 for op,_ in overlays)==2
+run('guard_click',slots[1029,5])
 assert roster()=={52:5}
 run('cc_guard_move',124,0,1,100)
 assert g[R]==0
@@ -2791,3 +2801,48 @@ clock_hours+=168
 run('cc_guard_tick')
 assert not roster() and not slots[0,9999]
 print('Village options, manor prices, localization and player kingdom naming passed')
+guard_setup()
+run('guard_transfer')
+stacks[0]=[[i,10,0] for i in range(50,56)]
+def draw_guard():
+    overlays.clear()
+    run('guard_list')
+def guard_action(index):
+    handle=slots[1029,index]
+    assert handle>0
+    run('guard_click',handle)
+    draw_guard()
+draw_guard()
+guard_action(11)  # left next
+guard_action(1)   # one at a time
+guard_action(5)
+assert roster()=={55:1} and slots[0,1720]==5
+guard_action(12)
+assert not roster() and stacks[0][-1]==[55,10,0]
+guard_action(10)
+assert slots[0,1720]==0
+panel=next(i for i,line in enumerate(ui) if line.startswith('prsnt_mod_options '))
+load_ops,_=parse(ui[panel+1].split(maxsplit=1)[1])
+ops,jumps=parse(ui[panel+3].split(maxsplit=1)[1])
+assert (500,[5<<56,1723,0]) in load_ops
+assert (500,[5<<56,1723,1]) in ops
+assert all(a[0]!=global_id('players_kingdom_name_set') for op,a in ops if op==2133)
+write=next(i for i,(op,a) in enumerate(ops) if op==1275)
+begin=max(i for i,b in jumps.items() if i<write<b[-1] and ops[i][0]==4)
+scripts['options_name']=extract(ops[begin:jumps[begin][-1]+1])
+name_changes.clear()
+empty_name=False
+for changed,box,state,lord in [(0,-1,2,0),(0,10,0,0),(1,-1,0,0),(1,10,2,0),(1,10,0,261),(1,10,0,0)]:
+    slots[0,1723]=changed
+    g[global_id('g_presentation_obj_admin_panel_24')]=box
+    fac[16,21],fac[16,11]=state,lord
+    run('options_name')
+empty_name=True
+run('options_name')
+assert name_changes==[(16,7)]
+for lang in ('cns','cnt'):
+    labels=dict(r.split('|',1) for r in (Path('languages')/lang/'game_menus.csv').read_text(encoding='utf8').splitlines() if '|' in r)
+    assert all(labels[key].endswith(' '*64+'\u3000') for key in options_in('village'))
+    assert not labels['mno_collect_taxes_qst'].endswith('\u3000')
+assert options_in('cc_guard_home')==['mno_cc_guard_transfer','mno_cc_guard_settings','mno_cc_guard_leave']
+print('Guard portraits, two-way transfer, batch, paging and options rename protection passed')

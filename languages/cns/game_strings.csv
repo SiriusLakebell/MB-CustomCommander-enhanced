@@ -3395,9 +3395,20 @@ str_cc_guard_mix|均 衡
 str_cc_guard_foot|步 兵 优 先
 str_cc_guard_shot|远 程 优 先
 str_cc_guard_horse|骑 兵 优 先
-str_cc_guard_in|派 兵 驻 防
-str_cc_guard_out|调 回 驻 军
 str_cc_guard_result|本 次 调 动 {reg0} 人 。
 str_cc_guard_failed|未 能 调 兵 ， 请 检 查 空 位 和 可 用 兵 力 。
 str_cc_guard_manor|二 级 庄 园
 str_cc_guard_manor_info|在 村 中 休 息 时 部 队 军 费 减 半 。^可 驻 军 100 人 ， 军 费 为 城 堡 驻 军 的 70% 。
+str_cc_guard_in|随 行 部 队　空 位 {reg56}
+str_cc_guard_out|{s10}　驻 军 {reg40} / {reg41}
+str_cc_guard_title|调 动 驻 军　　驻 军 周 薪 {reg42}
+str_cc_guard_amount|单 次 调 动 上 限
+str_cc_guard_number|{reg52}
+str_cc_guard_send|{s8}　{reg55} 人　派 驻 >
+str_cc_guard_pull|< 调 回　{s8}　{reg55} 人
+str_cc_guard_empty|暂 无 可 调 动 的 士 兵
+str_cc_guard_page|{reg53} / {reg54}
+str_cc_guard_prev|上 一 页
+str_cc_guard_next|下 一 页
+str_cc_guard_exit|返 回
+str_cc_guard_tip|金 色 数 字 为 单 次 上 限　点 击 蓝 字 派 驻　点 击 绿 字 调 回　仅 可 调 动 健 康 普 通 兵

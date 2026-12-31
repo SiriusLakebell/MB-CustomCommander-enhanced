@@ -15089,7 +15089,9 @@ presentations = [
           (overlay_set_position, "$g_presentation_obj_admin_panel_23", pos1),
         (try_end),
 
-        # rename your kingdom
+        # Shared admin handles and string registers survive other screens.
+        (assign, "$g_presentation_obj_admin_panel_24", -1),
+        (troop_set_slot, "trp_player", 1723, 0),
         (try_begin),
           (eq, "$players_kingdom_name_set", 1),
           (faction_slot_eq, "fac_player_supporters_faction", slot_faction_state, sfs_active),
@@ -15192,8 +15194,14 @@ presentations = [
           (try_end),
         (else_try),
           (eq, ":object", "$g_presentation_obj_admin_panel_1"),
-          (faction_set_name, "fac_player_supporters_faction", s7),
-          (assign, "$players_kingdom_name_set", 1),
+          (try_begin,),
+            (troop_slot_eq, "trp_player", 1723, 1),
+            (ge, "$g_presentation_obj_admin_panel_24", 0),
+            (faction_slot_eq, "fac_player_supporters_faction", slot_faction_state, sfs_active),
+            (faction_slot_eq, "fac_player_supporters_faction", slot_faction_leader, "trp_player"),
+            (neg|str_is_empty, s7),
+            (faction_set_name, "fac_player_supporters_faction", s7),
+          (try_end,),
           (presentation_set_duration, 0),
         (else_try),
           (eq, ":object", "$g_presentation_obj_admin_panel_17"),
@@ -15293,7 +15301,9 @@ presentations = [
           (assign, "$g_party_vigor", 0),
         (else_try),
           (eq, ":object", "$g_presentation_obj_admin_panel_24"),
+          (ge, ":object", 0),
           (str_store_string, s7, s0),
+          (troop_set_slot, "trp_player", 1723, 1),
         (else_try),
           (eq, ":object", "$g_presentation_obj_admin_panel_26"),
           (start_presentation, "prsnt_battle_options"),
@@ -23168,3 +23178,6 @@ presentations.append(politics_report)
 
 from cc_merit import merit_report
 presentations.append(merit_report)
+
+from cc_guard_view import guard_view
+presentations.append(guard_view)

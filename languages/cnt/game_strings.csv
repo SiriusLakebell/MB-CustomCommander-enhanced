@@ -3395,9 +3395,20 @@ str_cc_guard_mix|均 衡
 str_cc_guard_foot|步 兵 優 先
 str_cc_guard_shot|遠 程 優 先
 str_cc_guard_horse|騎 兵 優 先
-str_cc_guard_in|派 兵 駐 防
-str_cc_guard_out|調 回 駐 軍
 str_cc_guard_result|本 次 調 動 {reg0} 人 。
 str_cc_guard_failed|未 能 調 兵 ， 請 檢 查 空 位 和 可 用 兵 力 。
 str_cc_guard_manor|二 級 莊 園
 str_cc_guard_manor_info|在 村 中 休 息 時 部 隊 軍 費 減 半 。^可 駐 軍 100 人 ， 軍 費 為 城 堡 駐 軍 的 70% 。
+str_cc_guard_in|隨 行 部 隊　空 位 {reg56}
+str_cc_guard_out|{s10}　駐 軍 {reg40} / {reg41}
+str_cc_guard_title|調 動 駐 軍　　駐 軍 周 薪 {reg42}
+str_cc_guard_amount|單 次 調 動 上 限
+str_cc_guard_number|{reg52}
+str_cc_guard_send|{s8}　{reg55} 人　派 駐 >
+str_cc_guard_pull|< 調 回　{s8}　{reg55} 人
+str_cc_guard_empty|暫 無 可 調 動 的 士 兵
+str_cc_guard_page|{reg53} / {reg54}
+str_cc_guard_prev|上 一 頁
+str_cc_guard_next|下 一 頁
+str_cc_guard_exit|返 回
+str_cc_guard_tip|金 色 數 字 為 單 次 上 限　點 擊 藍 字 派 駐　點 擊 綠 字 調 回　僅 可 調 動 健 康 普 通 兵

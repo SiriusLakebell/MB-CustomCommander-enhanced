@@ -148,16 +148,23 @@ guard_strings = [
  ("cc_guard_off","Off"),("cc_guard_on","On"),
  ("cc_guard_mix","Balanced"),("cc_guard_foot","Infantry"),
  ("cc_guard_shot","Ranged"),("cc_guard_horse","Cavalry"),
- ("cc_guard_in","Station troops"),("cc_guard_out","Withdraw troops"),
+ ("cc_guard_in","Field party   /   Space {reg56}"),
+ ("cc_guard_out","{s10}   /   Regulars {reg40} of {reg41}"),
+ ("cc_guard_title","Transfer regulars    /    Weekly pay {reg42}"),
+ ("cc_guard_amount","Maximum per click"),
+ ("cc_guard_number","{reg52}"),
+ ("cc_guard_send","{s8}   x {reg55}    >    Station"),
+ ("cc_guard_pull","Withdraw    <    {s8}   x {reg55}"),
+ ("cc_guard_empty","No eligible soldiers"),
+ ("cc_guard_page","{reg53} / {reg54}"),
+ ("cc_guard_prev","Previous"),("cc_guard_next","Next"),
+ ("cc_guard_exit","Back"),
+ ("cc_guard_tip","Click a blue or green row to transfer healthy regulars. Gold selects the batch size."),
  ("cc_guard_result","Transferred {reg0} troops."),
  ("cc_guard_failed","No transfer. Check capacity and available troops."),
  ("cc_guard_manor","Manor Lv.2"),
  ("cc_guard_manor_info","Rest here at half pay. House 100 regulars at 70% of castle wages."),
 ]
-OUT,PAGE,AMOUNT = reg(57),reg(58),reg(59)
-def keep():
-    return [(troop_set_slot,P,1720+i,r) for i,r in enumerate((OUT,PAGE,AMOUNT))]
-restore = [(troop_get_slot,r,P,1720+i) for i,r in enumerate((OUT,PAGE,AMOUNT))]
 def go(n): return (jump_to_menu,"mnu_cc_guard_"+n)
 def button(k,cond,title,ops): return ("cc_guard_"+k,cond,title,ops)
 def read(r,i): return (party_get_slot,r,V,i)
@@ -181,53 +188,29 @@ def install_guard(menus):
         (try_begin,),(gt,reg(47),0),(str_store_string,s12,"str_cc_guard_on"),
           (store_current_hours,":now"),(val_sub,reg(47),":now"),(val_max,reg(47),0),(try_end,),
     ]
-    home=[]
-    for n,key in enumerate(["deposit","take"]):
-        home.append(button(key,[],["Station troops","Inspect or withdraw troops"][n],
-            [(assign,OUT,n),(assign,PAGE,0),(assign,AMOUNT,5)]+keep()+[go("list")]))
-    home += [
+    home=[
+        button("transfer",[],"Move regulars",[
+          (troop_set_slot,P,1720,0),(troop_set_slot,P,1721,0),(troop_set_slot,P,1722,5),
+          (start_presentation,"prsnt_cc_guard_view")]),
+        button("settings",[],"Recruitment settings   {s12}",[go("settings")]),
+        button("leave",[],"Back to village",[(jump_to_menu,"mnu_village")])]
+    menus.append(("cc_guard_home",0,
+        "{s10}   Regulars {reg40}/{reg41}   Weekly pay {reg42} ({reg43}% of castle)^Last check hired {reg49} for {reg50}. Wages are separate.",
+        "none",status,home))
+    settings=[
         button("toggle",[],"Automatic recruitment   {s12}",[
           (try_begin,),(party_slot_ge,V,DUE,1),save(DUE,0),
           (else_try,),(store_current_hours,":now"),(val_add,":now",168),
-            save(TARGET,reg(44)),save(LIMIT,reg(45)),save(DUE,":now"),(try_end,),go("home")]),
+            save(TARGET,reg(44)),save(LIMIT,reg(45)),save(DUE,":now"),(try_end,),go("settings")]),
         button("target",[],"Target   {reg44}   (+10, wraps)",[
           (val_add,reg(44),10),(try_begin,),(gt,reg(44),reg(41)),(assign,reg(44),10),(try_end,),
-          save(TARGET,reg(44)),go("home")]),
+          save(TARGET,reg(44)),go("settings")]),
         button("limit",[],"Weekly hiring limit   {reg45}   (+500, wraps)",[
           (val_add,reg(45),500),(try_begin,),(gt,reg(45),3000),(assign,reg(45),500),(try_end,),
-          save(LIMIT,reg(45)),go("home")]),
+          save(LIMIT,reg(45)),go("settings")]),
         button("mode",[],"Tier III preference   {s11}",[
-          (val_add,reg(46),1),(val_mod,reg(46),4),save(MODE,reg(46)),go("home")]),
-        button("leave",[],"Back to village",[(jump_to_menu,"mnu_village")])]
-    menus.append(("cc_guard_home",0,
-        "{s10}   Regulars {reg40}/{reg41}   Weekly pay {reg42} ({reg43}% of castle)^School {reg48}   Funds {reg51}   Next check in {reg47} h^Last check hired {reg49} for {reg50}. Wages are separate.^Weekly tiers I/II/III by school   5/0/0   4/3/0   4/4/2",
-        "none",status,home))
-    rows=[]
-    for i in range(5):
-        select=[(store_add,":i",PAGE,i),(lt,":i",reg(53)),
-                (try_begin,),(eq,OUT,0),(val_add,":i",1730),(troop_get_slot,":i",P,":i"),(try_end,)]
-        rows.append(button("row%d"%i,select+[call("row",V,OUT,":i"),
-            (gt,reg0,0),(gt,reg1,0),(str_store_troop_name,s8,reg0),(assign,reg(55),reg1)],
-            "{s8}   {reg55}",select+[call("move",V,OUT,":i",AMOUNT),
-            (try_begin,),(gt,reg0,0),(display_message,"str_cc_guard_result"),
-            (else_try,),(display_message,"str_cc_guard_failed"),(try_end,)]+keep()+[go("list")]))
-    rows += [
-        button("batch",[],"Transfer up to {reg52}   (1 / 5 / 10 / 100)",[
-          (try_begin,),(eq,AMOUNT,1),(assign,AMOUNT,5),
-          (else_try,),(eq,AMOUNT,5),(assign,AMOUNT,10),
-          (else_try,),(eq,AMOUNT,10),(assign,AMOUNT,100),
-          (else_try,),(assign,AMOUNT,1),(try_end,)]+keep()+[go("list")]),
-        button("prev",[(gt,PAGE,0)],"Previous",[(val_sub,PAGE,5)]+keep()+[go("list")]),
-        button("next",[(store_add,":next",PAGE,5),(lt,":next",reg(53))],"Next",[(val_add,PAGE,5)]+keep()+[go("list")]),
+          (val_add,reg(46),1),(val_mod,reg(46),4),save(MODE,reg(46)),go("settings")]),
         button("back",[],"Back to regulars",[go("home")])]
-    menus.append(("cc_guard_list",0,
-        "{s10}   {s13}   Page {reg54}^Regulars {reg40}/{reg41}   Weekly pay {reg42}   Party space {reg56}^Select a stack to transfer immediately. Only healthy regulars are listed.",
-        "none",status+restore+[
-          (party_get_free_companions_capacity,reg(56),M),(assign,reg(52),AMOUNT),
-          (try_begin,),(eq,OUT,1),read(reg(53),STACKS),(str_store_string,s13,"str_cc_guard_out"),
-          (else_try,),(assign,reg(53),0),(party_get_num_companion_stacks,":end",M),
-            (try_for_range,":i",0,":end"),call("row",V,0,":i"),(gt,reg1,0),
-              (store_add,":slot",1730,reg(53)),(troop_set_slot,P,":slot",":i"),(val_add,reg(53),1),
-            (try_end,),(str_store_string,s13,"str_cc_guard_in"),(try_end,),
-          (try_begin,),(ge,PAGE,reg(53)),(val_sub,PAGE,5),(val_max,PAGE,0),(try_end,),
-          (store_div,reg(54),PAGE,5),(val_add,reg(54),1)]+keep(),rows))
+    menus.append(("cc_guard_settings",0,
+        "{s10}   Recruitment   {s12}^School {reg48}   Funds {reg51}   Hours to check (0 if off)   {reg47}^Weekly tiers I/II/III by school   5/0/0   4/3/0   4/4/2",
+        "none",status,settings))

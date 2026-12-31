@@ -1,5 +1,5 @@
 stringsfile version 1
-3781
+3792
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3774,8 +3774,19 @@ str_cc_guard_mix Balanced
 str_cc_guard_foot Infantry
 str_cc_guard_shot Ranged
 str_cc_guard_horse Cavalry
-str_cc_guard_in Station_troops
-str_cc_guard_out Withdraw_troops
+str_cc_guard_in Field_party___/___Space_{reg56}
+str_cc_guard_out {s10}___/___Regulars_{reg40}_of_{reg41}
+str_cc_guard_title Transfer_regulars____/____Weekly_pay_{reg42}
+str_cc_guard_amount Maximum_per_click
+str_cc_guard_number {reg52}
+str_cc_guard_send {s8}___x_{reg55}____>____Station
+str_cc_guard_pull Withdraw____<____{s8}___x_{reg55}
+str_cc_guard_empty No_eligible_soldiers
+str_cc_guard_page {reg53}_/_{reg54}
+str_cc_guard_prev Previous
+str_cc_guard_next Next
+str_cc_guard_exit Back
+str_cc_guard_tip Click_a_blue_or_green_row_to_transfer_healthy_regulars._Gold_selects_the_batch_size.
 str_cc_guard_result Transferred_{reg0}_troops.
 str_cc_guard_failed No_transfer._Check_capacity_and_available_troops.
 str_cc_guard_manor Manor_Lv.2

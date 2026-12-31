@@ -275,4 +275,4 @@ menu_cc_order_list = 273
 menu_cc_order_site = 274
 menu_cc_order_quote = 275
 menu_cc_guard_home = 276
-menu_cc_guard_list = 277
+menu_cc_guard_settings = 277

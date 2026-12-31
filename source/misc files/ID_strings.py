@@ -3774,10 +3774,21 @@ str_cc_guard_shot = 3772
 str_cc_guard_horse = 3773
 str_cc_guard_in = 3774
 str_cc_guard_out = 3775
-str_cc_guard_result = 3776
-str_cc_guard_failed = 3777
-str_cc_guard_manor = 3778
-str_cc_guard_manor_info = 3779
-str_strings_end = 3780
+str_cc_guard_title = 3776
+str_cc_guard_amount = 3777
+str_cc_guard_number = 3778
+str_cc_guard_send = 3779
+str_cc_guard_pull = 3780
+str_cc_guard_empty = 3781
+str_cc_guard_page = 3782
+str_cc_guard_prev = 3783
+str_cc_guard_next = 3784
+str_cc_guard_exit = 3785
+str_cc_guard_tip = 3786
+str_cc_guard_result = 3787
+str_cc_guard_failed = 3788
+str_cc_guard_manor = 3789
+str_cc_guard_manor_info = 3790
+str_strings_end = 3791
 
 
