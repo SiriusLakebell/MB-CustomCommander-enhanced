@@ -206,3 +206,10 @@ game_event_detect_party 和 game_event_undetect_party 只对村庄写入侦察�
 ## 5.4E-1 学校
 
 [source/cc_school.py](source/cc_school.py) 在周结工程之后、NPC 招募之前按村调用 cc_guard_train。721 为玩家授权开关，722、723 为上次周结训练人数与费用，724 为结算日加一。读取文化一阶兵根节点的两条升级分支，先处理二阶再处理一阶。费用走 game_get_upgrade_cost，NPC 写入 1621，军饷继续按小时结算。cc_school_score 返回工程基础分，cc_work_choose 继续处理首次建设、性格、预算和跨辖区折扣。
+
+
+## 5.4E-4 村庄报告
+
+[source/cc_villages.py](source/cc_villages.py) 由 cc_politics 的页签 10–13 调用。打开页面时按现属阵营扫描村庄，详情仅计算当前页。阵营槽 1199 暂存可点击行，每次绘制汇总时重置。cc_vg_units 读取 719、722 与驻军名册，沿用 cc_patrol_funds、cc_patrol_target、cc_guard_cap 和 cc_guard_wage。cc_vg_works 读取 129–133 及 499 减 60。
+
+cc_defense 使用村庄槽 730–736 分别累计迎战、守住、失守、撤离、掩护生效、撤离途中覆灭、击退强盗。737 标记待决迎战 1 或撤离 2，结算或清理后归零。cc_def_loss 消费一次性掩护标记，cc_def_tick 检查幸存和返村。验收时比较连续开关报告、读档、同次洗劫结算前后的计数。

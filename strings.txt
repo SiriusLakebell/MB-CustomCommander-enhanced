@@ -1,5 +1,5 @@
 stringsfile version 1
-3807
+3846
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3806,4 +3806,43 @@ str_cc_guard_absent Village_guard___0___(deployed)
 str_cc_guard_line {s58}^__{s59}___{reg60}
 str_cc_guard_text {s58}
 str_cc_guard_status {s59}^{s58}
+str_cc_vg_open Village_development
+str_cc_vg_realm Realm
+str_cc_vg_villages Villages
+str_cc_vg_staffed Guarded
+str_cc_vg_men Guards
+str_cc_vg_avg Average
+str_cc_vg_school School
+str_cc_vg_manor Manor
+str_cc_vg_tower Tower
+str_cc_vg_fight Sorties
+str_cc_vg_win Held
+str_cc_vg_loss Lost
+str_cc_vg_flee Evacuated
+str_cc_vg_cover Covered
+str_cc_vg_wiped Overrun
+str_cc_vg_bandit Repelled
+str_cc_vg_place Village
+str_cc_vg_cap Cap
+str_cc_vg_one I
+str_cc_vg_two II
+str_cc_vg_three III
+str_cc_vg_other Other
+str_cc_vg_risk Risk
+str_cc_vg_goal Goal
+str_cc_vg_wage Pay
+str_cc_vg_trained Trained
+str_cc_vg_mill Mill
+str_cc_vg_post Post
+str_cc_vg_raid Raid_day
+str_cc_vg_job Building
+str_cc_vg_none -
+str_cc_vg_work {s2}
+str_cc_vg_basis Mean_per_guarded_village._Buildings_count_villages_with_completed_facilities.
+str_cc_vg_result Village_totals_by_current_realm._Pending_sorties_have_no_result_yet.
+str_cc_vg_unitnote Risk_0_to_2._Current_recruitment_goal._Promotions_last_week.
+str_cc_vg_worknote Completed_levels._Raid_day_-1_means_no_record.
+str_cc_vg_battles Guard_history
+str_cc_vg_units Guard_details
+str_cc_vg_build Village_works
 str_strings_end Strings_end

@@ -4714,3 +4714,6 @@ strings[-1:-1] = defense_strings
 
 from cc_guard import hint_strings
 strings[-1:-1] = hint_strings
+
+from cc_villages import village_strings
+strings[-1:-1] = village_strings

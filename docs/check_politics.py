@@ -335,7 +335,7 @@ def click(key):
 
 overlays = []
 show(0)
-assert len(overlays) == 8+8+12*8+1
+assert len(overlays) == 9+8+12*8+1
 click('situation')
 show(4)
 click('lords')
@@ -2906,7 +2906,9 @@ stacks[600][0][1]=21
 run('cc_def_tick',124)
 assert 600 not in sides and roster()=={52:21} and not party[124,609]
 party[124,35]=0
+assert party[124,730]==party[124,731]==1
 run('cc_def_bandits',124,52)
+assert party[124,736]==1
 assert g[R]==1
 defense_setup(3,90)
 assert party[124,710]==2 and attack_orders[-1]==(600,21)
@@ -2919,7 +2921,7 @@ assert shelter[600]==22 and party[124,710]==3
 run('cc_def_loss',124,501)
 assert g[R]==36
 run('cc_def_loss',124,501)
-assert g[R]==60
+assert g[R]==60 and party[124,733]==party[124,734]==1
 party[124,35]=0
 run('cc_def_tick',124)
 assert shelter[600]==-1 and party[124,710]==4 and attack_orders[-1]==(600,124)
@@ -2931,6 +2933,7 @@ run('cc_def_loss',124,501)
 assert g[R]==60
 templates[600]=-1
 run('cc_def_tick',124)
+assert party[124,735]==1
 assert 600 in sides and not roster() and not party[124,609]
 defense_setup(2,90)
 party[124,7]=265
@@ -3173,3 +3176,56 @@ for item,lv,minimum,weights in [(132,0,5,(55,85,100)),(132,1,10,(40,75,95)),(129
             assert g[R]==(weight if n==minimum else 0)
 assert weekly.index('cc_work_choose')<weekly.index('cc_guard_school_week')<weekly.index('cc_patrol_week')
 print('School training, six cultures, payment, weekly limits and investment scores passed')
+
+# Village ledgers, ownership, guarded detail, pagination and navigation.
+defense_setup(30,2)
+stacks[600]=[]
+run('cc_def_tick',124)
+assert [party[124,k] for k in range(730,733)]==[1,0,1]
+defense_setup(30,2)
+run('cc_def_loss',124,501)
+party[124,35]=2
+run('cc_def_tick',124)
+assert party[124,732]==1 and not party[124,737]
+guard_setup()
+sides=defaultdict(int,{124:23,125:23})
+party[124,129],party[124,131],party[124,132],party[124,499]=2,500,501,80
+for t,n in [(50,1),(51,2),(52,3),(55,4)]:
+    run('cc_guard_change',124,t,n)
+party[124,730]=3
+run('cc_vg_summary',23)
+assert [g[R+i] for i in range(41,49)]==[2,1,10,10,1,1,0,3]
+run('cc_vg_units',124)
+assert [g[R+i] for i in range(41,47)]==[10,100,1,2,3,4]
+run('cc_vg_works',124)
+assert [g[R+i] for i in range(41,47)]==[2,0,0,1,0,20]
+sides[124]=24
+run('cc_vg_summary',23)
+assert g[R+41]==1 and g[R+44]==g[R+48]==0
+sides.update({v:23 for v in range(125,135)})
+sync_backup=scripts['cc_sync_politics']
+scripts['cc_sync_politics']=parse('0')
+for cheat,shift in [(0,True),(1,False),(1,True)]:
+    g[global_id('cheat_mode')]=cheat
+    g[var('tab')]=10
+    show(10)
+    click('vg_open')
+    show(10)
+    click('vg_flip')
+    show(11)
+    assert (fac[23,1199]>0)==bool(cheat and shift)
+run('click',fac[23,1199])
+show(12)
+assert g[var('vg_total')]==10
+click('next')
+show(12)
+assert g[var('offset')]==8
+click('vg_flip')
+show(13)
+click('next')
+show(13)
+assert not g[var('offset')]
+click('prev')
+show(11)
+scripts['cc_sync_politics']=sync_backup
+print('Village reports, counters, access and navigation passed')

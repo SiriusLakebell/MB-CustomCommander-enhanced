@@ -3427,3 +3427,42 @@ str_cc_guard_absent|村 庄 驻 军　0 人　（ 驻 军 在 外 ）
 str_cc_guard_line|{s58}^　{s59}　{reg60} 人
 str_cc_guard_text|{s58}
 str_cc_guard_status|{s59}^{s58}
+str_cc_vg_open|村 庄 发 展
+str_cc_vg_realm|阵 营
+str_cc_vg_villages|村 庄
+str_cc_vg_staffed|有 驻 军
+str_cc_vg_men|驻 军
+str_cc_vg_avg|平 均
+str_cc_vg_school|学 校
+str_cc_vg_manor|庄 园
+str_cc_vg_tower|瞭 望 塔
+str_cc_vg_fight|迎 战
+str_cc_vg_win|守 住
+str_cc_vg_loss|失 守
+str_cc_vg_flee|撤 离
+str_cc_vg_cover|掩 护
+str_cc_vg_wiped|途 中 覆 灭
+str_cc_vg_bandit|退 匪
+str_cc_vg_place|村 庄
+str_cc_vg_cap|上 限
+str_cc_vg_one|一 阶
+str_cc_vg_two|二 阶
+str_cc_vg_three|三 阶
+str_cc_vg_other|其 他
+str_cc_vg_risk|风 险
+str_cc_vg_goal|目 标
+str_cc_vg_wage|周 薪
+str_cc_vg_trained|晋 升
+str_cc_vg_mill|磨 坊
+str_cc_vg_post|驿 站
+str_cc_vg_raid|遇 劫 日
+str_cc_vg_job|在 建
+str_cc_vg_none|无
+str_cc_vg_work|{s2}
+str_cc_vg_basis|平 均 只 计 有 驻 军 的 村 庄 　 建 筑 按 已 建 成 的 村 庄 数 统 计
+str_cc_vg_result|按 村 庄 现 属 阵 营 累 计 　 未 决 迎 战 不 计 胜 负 　 退 匪 单 列
+str_cc_vg_unitnote|风 险 从 低 到 高 为 0 至 2 　 目 标 按 当 前 设 置 或 财 力 估 算 　 晋 升 为 上 次 周 结 人 数
+str_cc_vg_worknote|建 筑 显 示 已 建 等 级 　 遇 劫 日 为 最 后 一 次 洗 劫 完 成 日 　 -1 表 示 无 记 录
+str_cc_vg_battles|驻 军 战 绩
+str_cc_vg_units|驻 军 详 情
+str_cc_vg_build|建 设 详 情

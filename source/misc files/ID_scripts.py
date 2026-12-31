@@ -892,5 +892,8 @@ script_cc_guard_promote = 890
 script_cc_guard_train = 891
 script_cc_guard_school_week = 892
 script_cc_school_score = 893
+script_cc_vg_summary = 894
+script_cc_vg_units = 895
+script_cc_vg_works = 896
 
 

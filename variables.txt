@@ -1156,8 +1156,14 @@ cc_offset
 cc_votes
 cc_field_preview
 cc_return
+cc_vg_open
+cc_vg_debug
+cc_vg_flip
+cc_vg_total
 cc_toggle
 cc_step
+cc_vg_parent
+cc_vg_first
 cc_field_assault
 cc_last_return_day
 cc_field_enemy

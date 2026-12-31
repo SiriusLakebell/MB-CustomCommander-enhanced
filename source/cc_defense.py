@@ -7,6 +7,13 @@ from cc_guard import SEEN,P,M,TOTAL,STACKS,BASE,AWAY,DUE,get,put,arg,v
 
 PHASE,FORT,LORD,SIDE,COVER,LOSS,HOME = range(710,717)
 PT="pt_cc_guard"
+# One pending outcome per sortie. 730..736 are lifetime village counters.
+PENDING=737
+def count(i):
+    return [get(":stat",730+i),(val_add,":stat",1),put(730+i,":stat")]
+def finish(mode,i):
+    return [(try_begin,),(party_slot_eq,":v",PENDING,mode),put(PENDING,0)]+count(i)+[(try_end,)]
+wiped=finish(1,2)+finish(2,5)
 def call(n,*a): return (call_script,"script_cc_def_"+n)+a
 def notice(n):
     return [(try_begin,),(party_slot_eq,":v",LORD,P),(str_store_party_name,s17,":v"),
@@ -21,7 +28,7 @@ def accessible(c):
             (store_faction_of_party,":side",c),(eq,":side",":f"),
             (neg|party_slot_ge,c,slot_center_is_besieged_by,1)]
 detach=[(try_begin,),(party_get_attached_to,":at",":p"),(ge,":at",0),(party_detach,":p"),(try_end,)]
-clear=[put(AWAY,0),put(PHASE,0),put(FORT,0)]
+clear=[put(PENDING,0),put(AWAY,0),put(PHASE,0),put(FORT,0)]
 wipe=[put(TOTAL,0),put(STACKS,0)]
 rows=[get(":end",STACKS),(val_add,":end",BASE),(try_for_range,":i",BASE,":end"),
       get(":n",":i"),(store_div,":t",":n",128),(val_mod,":n",128)]
@@ -52,7 +59,7 @@ scripts_defense=[
       (party_slot_eq,":v",slot_village_state,svs_normal),
       (store_character_level,":num",P),(val_add,":num",10),(val_mul,":num",12),(val_div,":num",10),
       ]+unit(":b")+[(val_mul,":power",":num"),call("power",":v"),(ge,reg0,":power"),
-      (assign,":blocked",1),(val_mul,":power",2),
+      (assign,":blocked",1)]+count(6)+[(val_mul,":power",2),
       (try_begin,),(gt,":power",reg0),get(":n",STACKS),(val_sub,":n",1),(val_add,":n",BASE),
         get(":t",":n"),(val_div,":t",128),(call_script,"script_cc_guard_change",":v",":t",-1),
       (try_end,),get(":lord",slot_town_lord),put(LORD,":lord")]+notice("bandits")+[
@@ -76,9 +83,9 @@ scripts_defense=[
       (call_script,"script_party_calculate_regular_strength",":r"),(assign,":enemy",reg0),
       (val_add,":enemy",10),(val_mul,":enemy",4),call("power",":v"),(val_mul,reg0,5),
       (assign,":fort",-1),(try_begin,),(lt,reg0,":enemy"),call("fort",":v",":p"),(assign,":fort",reg0),(try_end,),
-      (try_begin,),(gt,":fort",0),put(PHASE,2),put(FORT,":fort"),(store_add,":key",":r",1),put(COVER,":key")
+      (try_begin,),(gt,":fort",0),put(PENDING,2)]+count(3)+[put(PHASE,2),put(FORT,":fort"),(store_add,":key",":r",1),put(COVER,":key")
         ]+order(ai_bhvr_travel_to_party,":fort")+notice("run")+[
-      (else_try,),put(PHASE,1),(party_set_courage,":p",15)]+order(ai_bhvr_attack_party,":r")+notice("fight")+[
+      (else_try,),put(PENDING,1)]+count(0)+[put(PHASE,1),(party_set_courage,":p",15)]+order(ai_bhvr_attack_party,":r")+notice("fight")+[
       (try_end,),
     (try_end,)]),
  ("cc_def_tick",v+[get(":p",AWAY),
@@ -95,16 +102,17 @@ scripts_defense=[
         get(":phase",PHASE),get(":f",SIDE),get(":owner",LORD),(store_faction_of_party,":now",":v"),
         (assign,":lost",0),(try_begin,),(this_or_next|neq,":f",":now"),
           (neg|party_slot_eq,":v",slot_town_lord,":owner"),(assign,":lost",1),put(DUE,0),(try_end,),
-        (try_begin,),(party_slot_eq,":v",TOTAL,0)]+detach+[(remove_party,":p")]+clear+notice("lost")+[
+        (try_begin,),(party_slot_eq,":v",TOTAL,0)]+wiped+detach+[(remove_party,":p")]+clear+notice("lost")+[
         (else_try,),(eq,":lost",0),(party_slot_eq,":v",slot_village_state,svs_normal)
-          ]+detach+[(store_distance_to_party_from_party,":d",":p",":v"),
+          ]+finish(1,1)+[put(PENDING,0)]+detach+[(store_distance_to_party_from_party,":d",":p",":v"),
           (try_begin,),(lt,":d",2),(remove_party,":p")]+clear+notice("back")+[
           (else_try,),put(PHASE,4)]+order(ai_bhvr_travel_to_party,":v")+[(try_end,),
         (else_try,),(eq,":lost",0),(eq,":phase",1),(party_slot_eq,":v",slot_village_state,svs_being_raided),
           get(":r",slot_village_raided_by),(ge,":r",0),(party_is_active,":r"),
           (store_distance_to_party_from_party,":d",":r",":v"),(lt,":d",raid_distance)
           ]+order(ai_bhvr_attack_party,":r")+[
-        (else_try,),get(":old",FORT),(assign,":dest",-1),
+        (else_try,),(try_begin,),(eq,":lost",1),put(PENDING,0),
+          (else_try,),(party_slot_eq,":v",slot_village_state,svs_looted)]+finish(1,2)+[(try_end,),get(":old",FORT),(assign,":dest",-1),
           (try_begin,)]+accessible(":old")+[(assign,":dest",":old"),
           (else_try,),call("fort",":v",":p"),(assign,":dest",reg0),put(FORT,":dest"),(try_end,),
           (try_begin,),(lt,":dest",1)]+detach+[
@@ -114,18 +122,18 @@ scripts_defense=[
             (try_begin,),(eq,":lost",1)]+detach+rows+[(party_force_add_members,":dest",":t",":n"),(try_end,),
               (remove_party,":p")]+clear+wipe+notice("merge")+[
             (else_try,),(party_get_attached_to,":at",":p"),(neq,":at",":dest")]+detach+[
-              (party_attach_to_party,":p",":dest")]+notice("safe")+[(try_end,),put(PHASE,3),
+              (party_attach_to_party,":p",":dest")]+notice("safe")+[(try_end,),put(PHASE,3),put(PENDING,0),
           (else_try,)]+detach+[put(PHASE,2)]+order(ai_bhvr_travel_to_party,":dest")+[(try_end,),
         (try_end,),
       (try_end,),
-    (else_try,)]+clear+wipe+notice("lost")+[(try_end,),
+    (else_try,)]+wiped+clear+wipe+notice("lost")+[(try_end,),
     (try_begin,),(party_slot_eq,":v",AWAY,0),(party_slot_eq,":v",SEEN,1),
       (call_script,"script_cc_guard_hint",":v"),(try_end,)]),
- ("cc_def_loss",v+[arg(":r",2),(store_add,":key",":r",1),(assign,reg0,60),
+ ("cc_def_loss",v+[arg(":r",2),(store_add,":key",":r",1),(assign,reg0,60)]+finish(1,2)+[
     (try_begin,),(party_slot_eq,":v",COVER,":key"),(party_slot_eq,":v",PHASE,3),
       get(":p",AWAY),(gt,":p",0),(party_is_active,":p"),(party_slot_eq,":p",HOME,":v"),
       (party_get_attached_to,":at",":p"),(gt,":at",0),(party_slot_eq,":v",FORT,":at"),
-      get(":f",SIDE),get(":lord",LORD),(party_slot_eq,":v",slot_town_lord,":lord"),(party_get_template_id,":pt",":p"),(eq,":pt",PT)]+accessible(":at")+[(assign,reg0,36),(try_end,),put(LOSS,reg0),put(COVER,0)]),
+      get(":f",SIDE),get(":lord",LORD),(party_slot_eq,":v",slot_town_lord,":lord"),(party_get_template_id,":pt",":p"),(eq,":pt",PT)]+accessible(":at")+[(assign,reg0,36)]+count(4)+[(try_end,),put(LOSS,reg0),put(COVER,0)]),
 ]
 defense_strings=[("cc_def_"+k,t) for k,t in [
  ("name","{s17} guard"),("run","The guard of {s17} is escorting villagers to safety."),
