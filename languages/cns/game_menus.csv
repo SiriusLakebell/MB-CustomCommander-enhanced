@@ -272,7 +272,7 @@ mno_siege_defender_join_battle|参 加 战 斗 。
 mno_siege_defender_troops_join_battle|坐 镇 指 挥 ， 让 你 的 部 队 攻 击 。 
 menu_siege_join_defense|{s4}^^ 我 军 伤 亡 ： {s8}^^ 盟 军 伤 亡 ： {s9}^^ 敌 军 伤 亡 ： {s10}
 menu_enter_your_own_castle|{s10}
-menu_village|{s10}{s12}^{s11}^{s6}{s7}
+menu_village|{s10}{s12}^{s11}^{s6}{s7}{s57}
 mno_Meet_with_village_elder|会 见 村 长 。                                                        　
 mno_village_manage|管 理 这 个 村 庄 。                                                        　
 mno_recruit_volunteers|征 募 志 愿 兵 。                                                        　

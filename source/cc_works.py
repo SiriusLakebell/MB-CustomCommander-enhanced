@@ -12,8 +12,8 @@ def work(name,*args):
     return (call_script,"script_cc_work_"+name)+args
 
 # reg0 = discretionary budget, reg1 = reason code. No changes on preview.
-works=[
- ("cc_work_budget",[
+def budget_ops(require_idle):
+    return [
     arg(":t",1),(assign,reg0,0),(assign,reg1,1),
     (try_begin,),
       (is_between,":t",active_npcs_begin,active_npcs_end),
@@ -25,7 +25,8 @@ works=[
       (call_script,"script_party_get_ideal_size",":p"),(assign,":need",reg0),
       (assign,reg0,0),(assign,reg1,2),(gt,":need",0),
       (party_get_num_companions,":men",":p"),(val_mul,":men",10),(val_mul,":need",7),(ge,":men",":need"),
-      (assign,reg1,3),(troop_slot_eq,":t",BUSY,0),
+      (assign,reg1,3),
+    ] + ([(troop_slot_eq,":t",BUSY,0)] if require_idle else []) + [
       (assign,":weeks",2),
       (try_for_range,":enemy",kingdoms_begin,kingdoms_end),
         (faction_slot_eq,":enemy",slot_faction_state,sfs_active),
@@ -36,7 +37,10 @@ works=[
       (val_sub,":cash",3000),(val_sub,":cash",":pay"),(val_sub,":cash",":hire"),
       (val_max,":cash",0),(store_div,reg0,":cash",2),(assign,reg1,0),
     (try_end,),
- ]),
+    ]
+
+works=[
+ ("cc_work_budget",budget_ops(True)),
  ("cc_work_site",[
     arg(":t",1),arg(":c",2),(assign,reg0,0),
     (try_begin,),
@@ -107,10 +111,17 @@ works=[
       (assign,":best",0),(assign,":cost",0),
       (try_for_range,":c",centers_begin,centers_end),
         (party_slot_eq,":c",slot_town_lord,":t"),work("site",":t",":c"),(eq,reg0,1),
-        (try_for_range,":i",slot_center_has_fish_pond,slot_center_has_messenger_post),
+        (try_for_range,":i",village_improvements_begin,slot_center_has_messenger_post),
           (assign,":score",0),(assign,":civil",0),
           (try_begin,),(ge,":c",villages_begin),
-            (try_begin,),(eq,":i",slot_center_has_fish_pond),(assign,":score",84),(assign,":civil",1),
+            (try_begin,),(eq,":i",slot_center_has_manor),
+              (party_slot_ge,":c",719,1),(party_get_slot,":count",":c",600),
+              (party_get_slot,":lv",":c",slot_center_has_manor),
+              (try_begin,),(eq,":lv",0),(ge,":count",25),(assign,":score",102),
+              (else_try,),(eq,":lv",1),(ge,":count",50),(party_slot_eq,":c",719,2),(assign,":score",98),(try_end,),
+            (else_try,),(eq,":i",slot_center_has_school),
+              (party_slot_ge,":c",719,1),(party_slot_ge,":c",600,5),(assign,":score",78),
+            (else_try,),(eq,":i",slot_center_has_fish_pond),(assign,":score",84),(assign,":civil",1),
             (else_try,),(eq,":i",slot_center_has_watch_tower),(assign,":score",55),
               (party_get_slot,":until",":c",RAID),(gt,":until",":day"),(assign,":score",125),
             (try_end,),

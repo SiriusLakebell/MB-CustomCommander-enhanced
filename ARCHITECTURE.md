@@ -192,3 +192,9 @@ cc_orders.py 在导航整理后插入报告入口。玩家槽 1700–1707 记录
 ## 5.4C 驻军出村
 
 [source/cc_defense.py](source/cc_defense.py) 在领主和玩家写入洗劫者后调用 cc_def_start。609 存地图队 ID，710 为迎战、撤离、暂驻、返程（1–4），711–715 依次存目标据点、出村领主、原阵营、洗劫者 ID 加一、繁荣损失。pt_cc_guard 的 716 反查村庄。cc_guard_tick 在补员前核验模板和反向引用，战斗期间跳过回收。按原栈倒序扣减，保留名册作计薪依据。cc_def_join 仅参与本村本轮交战。process_village_raids 读 slot_town_prosperity 后调用 cc_def_loss，玩家战利品菜单正文与继续按钮分别读取 715。新一轮洗劫重置 714、715。
+
+## 5.4D NPC 驻防
+
+周薪触发器先运行 [cc_patrol_plan](source/cc_patrol.py)，按村写入风险档 719。洗劫结算先检查原 499 截止日，连续遇劫才更新 717 的高风险截止日。各领主关账、选择工程后，cc_patrol_week 按 2、1、0 扫村。cc_patrol_funds 复用 cc_works.budget_ops(False)，仅免去在建工程限制。招募成功后设村槽 718 为下次允许购买日，扣领主财富、记入 1621，次周转入 1624。军饷仍由 cc_guard_tick 按小时累加。
+
+玩家和 NPC 共用 cc_guard_batch，调用者负责资格、时钟、付款，返回 reg0 人数和 reg1 费用。NPC 采用均衡偏好，不写玩家开关及上批支出。村庄正文使用 s57 与 reg59 显示人数，名册和调兵权限仍独立。回归见 docs/check_politics.py 的 5.4D 段。

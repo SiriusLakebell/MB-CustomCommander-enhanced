@@ -107,27 +107,10 @@ scripts_guard += [
     (try_begin,),get(":due",DUE),(gt,":due",0),(ge,":now",":due"),
       (store_add,":due",":now",168),put(DUE,":due"),put(LAST_N,0),put(LAST_COST,0),
       (try_begin,)]+safe+[
-        get(":culture",slot_center_culture),(ge,":culture","fac_culture_1"),(le,":culture","fac_culture_6"),
-        get(":school",slot_center_has_school),(val_mod,":school",10),
-        get(":step",STEP),get(":mode",MODE),get(":limit",LIMIT),(store_troop_gold,":cash",P),
-        (val_min,":limit",":cash"),call("cap",":v"),get(":target",TARGET),(val_min,":target",reg0),
-        get(":n",TOTAL),(val_sub,":target",":n"),
-        (assign,":period",5),(try_begin,),(eq,":school",1),(assign,":period",7),
-        (else_try,),(eq,":school",2),(assign,":period",10),(try_end,),
-        (val_min,":target",":period"),(val_mod,":step",":period"),(assign,":stop",0),
-        (try_for_range,":unused",0,":target"),(eq,":stop",0),
-          (store_mod,":pos",":step",5),(store_mod,":odd",":step",2),
-          (try_begin,),(eq,":school",2),(eq,":pos",4),call("pick",":culture",":mode"),(assign,":t",reg0),
-          (else_try,),(this_or_next|eq,":school",0),
-            (eq,":odd",0),
-            (faction_get_slot,":t",":culture",slot_faction_tier_1_troop),
-          (else_try,),(faction_get_slot,":t",":culture",slot_faction_tier_2_troop),(try_end,),
-          (assign,":stop",1),(gt,":t",0),(neg|troop_is_hero,":t"),
-          (call_script,"script_game_get_join_cost",":t"),(gt,reg0,0),(le,reg0,":limit"),
-          (val_sub,":limit",reg0),(val_add,":cost",reg0),call("change",":v",":t",1),
-          (val_add,":added",1),(val_add,":step",1),(val_mod,":step",":period"),(assign,":stop",0),
-        (try_end,),
-        (gt,":added",0),(troop_remove_gold,P,":cost"),put(STEP,":step"),put(LAST_N,":added"),put(LAST_COST,":cost"),
+        get(":mode",MODE),get(":limit",LIMIT),get(":target",TARGET),(store_troop_gold,":cash",P),
+        (val_min,":limit",":cash"),call("batch",":v",":target",":limit",":mode"),
+        (assign,":added",reg0),(assign,":cost",reg1),
+        (gt,":added",0),(troop_remove_gold,P,":cost"),put(LAST_N,":added"),put(LAST_COST,":cost"),
       (try_end,),
     (try_end,),(assign,reg0,":added"),(assign,reg1,":cost"),
  ]),
@@ -147,6 +130,8 @@ scripts_guard += [
 ]
 
 guard_strings = [
+ ("cc_guard_here","^Village guard   {reg59}"),
+ ("cc_guard_away","^Village guard away   {reg59}"),
  ("cc_guard_off","Off"),("cc_guard_on","On"),
  ("cc_guard_mix","Balanced"),("cc_guard_foot","Infantry"),
  ("cc_guard_shot","Ranged"),("cc_guard_horse","Cavalry"),
@@ -172,7 +157,14 @@ def button(k,cond,title,ops): return ("cc_guard_"+k,cond,title,ops)
 def read(r,i): return (party_get_slot,r,V,i)
 def save(i,r): return (party_set_slot,V,i,r)
 def install_guard(menus):
-    village = next(m[5] for m in menus if m[0]=="village")
+    menu = next(m for m in menus if m[0]=="village")
+    village = menu[5]
+    menu[4].extend([
+        (str_clear,s57),(try_begin,),(party_slot_ge,V,TOTAL,1),read(reg(59),TOTAL),
+          (try_begin,),(party_slot_ge,V,AWAY,1),(str_store_string,s57,"str_cc_guard_away"),
+          (else_try,),(str_store_string,s57,"str_cc_guard_here"),(try_end,),
+        (try_end,),
+    ])
     pos = next(i for i,o in enumerate(village) if o[0]=="village_manage")
     village.insert(pos+1,button("open",[(assign,":v",V),(eq,V,"$g_encountered_party")]+safe,
         "Manage regulars", [go("home")]))

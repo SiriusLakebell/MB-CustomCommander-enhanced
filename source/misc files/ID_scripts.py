@@ -880,5 +880,12 @@ script_cc_def_fort = 878
 script_cc_def_start = 879
 script_cc_def_tick = 880
 script_cc_def_loss = 881
+script_cc_guard_batch = 882
+script_cc_patrol_funds = 883
+script_cc_patrol_risk = 884
+script_cc_patrol_plan = 885
+script_cc_patrol_target = 886
+script_cc_patrol_hire = 887
+script_cc_patrol_week = 888
 
 

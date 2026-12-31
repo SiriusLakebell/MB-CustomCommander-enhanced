@@ -8352,7 +8352,7 @@ game_menus = [
 
   (
     "village",mnf_enable_hot_keys,
-    "{s10} {s12}^{s11}^{s6}{s7}",
+    "{s10} {s12}^{s11}^{s6}{s7}{s57}",
     "none",
     [
         (assign, "$current_town", "$g_encountered_party"),

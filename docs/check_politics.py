@@ -2931,3 +2931,128 @@ stacks[21]=[]
 run('cc_def_tick',124)
 assert stacks[21]==[[52,2,0]] and not roster() and 600 not in sides
 print('Village defense, tower, bandits, evacuation, relief, casualties and ownership passed')
+
+# 5.4D. Run the same compiled weekly plan, purchase and hourly wage path.
+def patrol_setup():
+    global sides,distances,size,realm,day,prisoners
+    guard_setup()
+    day=21
+    fac.clear()
+    fac[9,41],fac[9,42]=50,51
+    sides=defaultdict(lambda:23,{21:24,761:23})
+    distances=defaultdict(lambda:99)
+    size=defaultdict(int,{761:100})
+    realm=defaultdict(int,{261:23})
+    prisoners=defaultdict(list)
+    relations.clear()
+    relations[23,24]=-20
+    slots[261,2],slots[261,10],slots[261,11]=2,761,30000
+    slots[261,1623],slots[261,1624],slots[261,1626]=3000,2000,day
+    party[124,7],party[124,120]=261,50
+
+trigger=next(row for row in Path('simple_triggers.txt').read_text().splitlines()[2:]
+             if str((13<<56)+names.index('cc_patrol_week')) in row)
+weekly=[names[a[0]%(1<<56)] for op,a in parse(trigger.split(None,1)[1])[0] if op==1]
+assert weekly.index('cc_patrol_plan')<weekly.index('cc_work_choose')<weekly.index('cc_patrol_week')
+for risk,targets in enumerate([(0,5,10,15,15),(0,20,30,40,40),(0,40,50,60,75)]):
+    for budget,target in zip((499,500,2500,7500,15000),targets):
+        run('cc_patrol_target',risk,budget)
+        assert g[R]==target
+patrol_setup()
+run('cc_patrol_plan')
+assert party[124,719]==0
+distances[124,21]=30
+run('cc_patrol_risk',124)
+assert party[124,719]==1
+distances[124,21]=31
+for key,val,risk in [(499,day+1,1),(717,day+1,2),(499,day,0)]:
+    party[124,key]=val
+    run('cc_patrol_risk',124)
+    assert party[124,719]==risk
+    party[124,key]=0
+party[50,54]=800
+run('cc_patrol_risk',124)
+assert party[124,719]==1
+slots[261,1690]=124
+run('cc_patrol_week')
+assert roster()=={50:5}
+run('game_get_join_cost',50)
+cost=g[R]*5
+assert slots[261,11]==30000-cost and slots[261,1621]==cost and slots[0,9999]==10000
+run('cc_patrol_week')
+assert roster()=={50:5} and slots[261,1621]==cost
+run('cc_guard_wage',124)
+wage=g[R]
+run('cc_guard_tick')
+assert wage>0 and slots[261,443]==wage and slots[0,443]==0
+run('cc_week_close',261,4000,wage)
+assert slots[261,1624]==cost and not slots[261,1621]
+for key,val in [(7,0),(7,-1),(35,1),(35,2),(39,1),(155,1),(609,600),(19,0)]:
+    patrol_setup()
+    party[124,key]=val
+    run('cc_patrol_hire',124)
+    assert not roster() and slots[261,11]==30000
+for key,val in [(8,1),(10,0),(2,0),(1626,0),(11,14999)]:
+    patrol_setup()
+    slots[261,key]=val
+    run('cc_patrol_hire',124)
+    assert not roster() and not slots[261,1621]
+patrol_setup()
+size[761]=69
+run('cc_patrol_hire',124)
+assert not roster()
+size[761]=70
+day=13
+run('cc_patrol_hire',124)
+assert not roster()
+day=14
+sides[124]=24
+run('cc_patrol_hire',124)
+assert not roster()
+patrol_setup()
+slots[261,11]=15000
+party[125,7],party[125,19],party[125,719]=261,9,2
+run('cc_patrol_week')
+assert not roster() and roster(125)=={50:5}
+for manor,goal in enumerate((30,60,75)):
+    patrol_setup()
+    party[124,129],party[124,719],party[124,132]=manor,2,2
+    slots[261,11]=80000
+    for week in range(12):
+        run('cc_patrol_hire',124)
+        if not week: assert 8<=party[124,600]<=10 and roster()[50]==4 and roster()[51]==4 and slots[261,1621]<=500
+        day+=7
+    assert party[124,600]==goal
+    party[124,719]=0
+    run('cc_patrol_hire',124)
+    assert party[124,600]==goal
+for count,expected in [(5,132),(25,129)]:
+    patrol_setup()
+    party[124,719],party[124,130],party[124,131]=1,2,2
+    run('cc_guard_change',124,50,count)
+    run('cc_work_choose',261)
+    assert party[124,expected]>10
+print('NPC village guard risk, finance, hiring priority, caps, construction and ledger passed')
+
+# The same NPC roster must actually supply both branches of raid response.
+for enemy,phase in [(2,1),(100,2)]:
+    patrol_setup()
+    templates,shelter,engine_orders,attack_orders={},{},{},[]
+    opponent=-1
+    sides[501]=24
+    stacks[501]=[[50,enemy,0]]
+    distances[124,21]=20
+    for week in range(6):
+        run('cc_patrol_plan')
+        run('cc_patrol_week')
+        day+=7
+    assert roster()=={50:30}
+    party[124,35],party[124,34]=1,501
+    run('cc_def_start',124,501)
+    assert party[124,710]==phase and stacks[600]==[[50,30,0]]
+    assert attack_orders[-1]==(600,501 if phase==1 else 50)
+    party[124,35]=0
+    distances[600,124]=0
+    run('cc_def_tick',124)
+    assert roster()=={50:30} and 600 not in sides and party[124,609]==0
+print('NPC recruitment to actual defense orders and return passed')

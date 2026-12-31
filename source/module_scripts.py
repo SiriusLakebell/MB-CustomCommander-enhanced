@@ -23729,6 +23729,10 @@ scripts = [
         (eq, ":new_state", svs_looted),
         (party_set_extra_text, ":village_no", "@(Looted)"),
         (store_current_day,":risk_until"),(val_add,":risk_until",60),
+        (try_begin,),(party_slot_ge,":village_no",499,1),
+          (party_get_slot,":last_until",":village_no",499),(store_current_day,":raid_day"),(gt,":last_until",":raid_day"),
+          (party_set_slot,":village_no",717,":risk_until"),
+        (try_end,),
         (party_set_slot,":village_no",499,":risk_until"),
                 
         (party_set_slot, ":village_no", slot_village_raided_by, -1),
@@ -58821,3 +58825,6 @@ scripts.extend(scripts_guard)
 
 from cc_defense import scripts_defense
 scripts.extend(scripts_defense)
+
+from cc_patrol import patrol_scripts
+scripts.extend(patrol_scripts)

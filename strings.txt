@@ -1,5 +1,5 @@
 stringsfile version 1
-3800
+3802
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3768,6 +3768,8 @@ str_cc_order_running {s0}___{s5}___{reg48}_h_left
 str_cc_order_building {s0}___In_progress___{reg48}_h_left
 str_cc_order_max {s0}___Max_level
 str_cc_order_ready {s0}___Upgrade_to_{reg47}___{reg46}_denars
+str_cc_guard_here ^Village_guard___{reg59}
+str_cc_guard_away ^Village_guard_away___{reg59}
 str_cc_guard_off Off
 str_cc_guard_on On
 str_cc_guard_mix Balanced

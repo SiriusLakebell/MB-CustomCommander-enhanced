@@ -460,6 +460,7 @@ simple_triggers = [
        (try_end),
        ## CC
    
+       (call_script,"script_cc_patrol_plan"),
        (try_for_range, ":troop_no", active_npcs_begin, active_npcs_end),
          (troop_get_slot, ":cur_debt", ":troop_no", slot_troop_player_debt),#Increasing debt
          (val_mul, ":cur_debt", 101),
@@ -468,6 +469,7 @@ simple_triggers = [
          (call_script, "script_calculate_hero_weekly_net_income_and_add_to_wealth", ":troop_no"),#Adding net income
          (call_script,"script_cc_work_choose",":troop_no"),
        (try_end),
+       (call_script,"script_cc_patrol_week"),
 	   
        (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),
          #If non-player center, adding income to wealth

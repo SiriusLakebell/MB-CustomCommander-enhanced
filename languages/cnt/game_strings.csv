@@ -3420,3 +3420,5 @@ str_cc_def_lost|{s17} 駐 軍 已 失 散
 str_cc_def_back|{s17} 駐 軍 已 返 回 村 莊
 str_cc_def_merge|{s17} 原 駐 軍 已 編 入 友 方 據 點
 str_cc_def_bandits|{s17} 駐 軍 擊 退 了 強 盜
+str_cc_guard_here|^本 村 駐 軍　{reg59} 人
+str_cc_guard_away|^駐 軍 在 外　{reg59} 人
