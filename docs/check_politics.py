@@ -3403,6 +3403,7 @@ sides.pop(502)
 # A reinforcement arriving after selection vetoes the raid before state and notifications.
 run('process_hero_ai',261)
 assert party[501,4]==-1 and not party[124,35] and not party[124,609] and not party[124,730]
+assert party[124,743]==1 and not party[124,744]
 assert party[501,741]==124 and party[501,742]==252
 stacks[501][1][1]=200
 clock_hours=251
@@ -3413,6 +3414,7 @@ party[501,4],party[501,5],party[501,8]=5,124,1
 run('process_hero_ai',261)
 assert party[124,35]==1 and party[124,34]==501 and party[124,609]==600
 run('process_hero_ai',261)
+assert party[124,749]==2 and party[124,747]==party[124,744]==1
 assert party[124,733]+party[124,730]==1
 assert raid_result('review',501,124)==100
 raid_setup()
@@ -3420,10 +3422,11 @@ party[501,8]=0
 run('cc_guard_change',124,52,60)
 run('process_hero_ai',261)
 assert party[501,4]==-1 and not party[124,35] and not party[124,609]
+assert party[124,743]==1
 raid_setup()
 relations[24,23]=0
 run('process_hero_ai',261)
-assert not party[124,35] and party[501,4]==-1
+assert not party[124,743] and not party[124,35] and party[501,4]==-1
 raid_setup()
 run('cc_guard_change',124,52,20)
 for hours in range(0,1200,12):
@@ -3454,3 +3457,55 @@ run('find_center_to_attack_alt',261,1,0)
 assert (g[R],g[R+1])==(21,40)
 del scripts[evaluate]
 print('Marshal raid rankings and unaffected fortress scores passed')
+
+# Committed NPC raids only. Repeated transitions and UI refreshes are idempotent.
+raid_setup()
+sides=defaultdict(int,sides)
+run('process_hero_ai',261)
+assert party[124,749]==1
+def ledger(faction=24):
+    run('cc_raid_ledger',faction)
+    return [g[R+i] for i in range(42,50)]
+run('cc_raid_begin',124)
+run('cc_raid_finish',124,1)
+assert ledger()==[0,1,0,0,0,1,-1,-1]
+run('cc_raid_finish',124,0)
+run('cc_raid_finish',124,2)
+party[124,35]=0
+run('cc_guard_change',124,52,5)
+run('cc_raid_begin',124)
+party[124,609]=600
+assert ledger()==[0,2,1,0,1,1,-1,0]
+run('cc_raid_finish',124,2)
+run('cc_raid_begin',124)
+run('cc_raid_finish',124,2)
+assert ledger()==[0,3,1,2,1,0,100,50]
+sides[124]=23
+assert ledger()==[0,0,0,0,0,0,-1,-1]
+sync_backup=scripts['cc_sync_politics']
+scripts['cc_sync_politics']=parse('0')
+for cheat,shift in [(0,False),(1,True)]:
+    g[global_id('cheat_mode')]=cheat
+    g[var('tab')]=10
+    show(10)
+    click('vg_open')
+    show(10)
+    click('choose')
+    show(14)
+    click('vg_flip')
+    show(10)
+    click('vg_flip')
+    show(11)
+    click('choose')
+    show(14)
+    assert (fac[23,1199]>0)==bool(cheat)
+    if cheat:
+        run('click',fac[23,1199])
+        show(12)
+        click('prev')
+        show(14)
+    click('choose')
+    show(11)
+    assert ledger(23)==[0,3,1,2,1,0,100,50]
+scripts['cc_sync_politics']=sync_backup
+print('NPC raid statistics, ownership, guarded outcomes and report navigation passed')

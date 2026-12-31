@@ -40,41 +40,55 @@ tab,off,debug="$cc_tab","$cc_offset","$cc_vg_debug"
 ROW=1199 # transient faction button, beyond political history
 def report_load(cell):
     out=[(overlay_set_color,"$cc_vg_open",0x882710),(assign,":y",489),(assign,":matches",0),
-         (store_add,":stop",off,8),(try_begin,),(ge,tab,12),(lt,"$cheat_mode",1),(assign,tab,10),(assign,debug,0),(assign,off,0),(assign,":stop",8),(try_end,)]
+         (store_add,":stop",off,8),(try_begin,),(is_between,tab,12,14),(lt,"$cheat_mode",1),(assign,tab,10),(assign,debug,0),(assign,off,0),(assign,":stop",8),(try_end,)]
     for page,labels,xs,numbers,tip,switch in [
       (10,"realm villages staffed men avg school manor tower",[140,298,389,478,573,670,767,861],41,"basis","battles"),
       (11,"realm fight win loss flee cover wiped bandit",[140,298,389,478,573,670,767,861],48,"result","open"),
+      (14,"realm deter starts armed won stopped live armed_rate bare_rate",[133,255,327,399,471,543,622,739,884],42,"raidnote","open"),
       (12,"place men cap one two three other risk goal wage trained",[139,272,339,406,473,540,607,674,741,816,906],41,"unitnote","build"),
       (13,"place manor mill tower school post raid job",[139,285,366,447,528,609,711,855],41,"worknote","units")]:
         out += [(try_begin,),(eq,tab,page)]
         for key,x in zip(labels.split(),xs):
-            out += cell("vg_"+key,x,535,740)
-        if page<12:
+            out += cell("vg_"+key,x,535,675 if page==14 else 740)
+        if page in (10,11,14):
             out += [(try_for_range,":realm",kingdoms_begin,kingdoms_end),(faction_set_slot,":realm",ROW,-1),
-                    (call_script,"script_cc_vg_summary",":realm"),(gt,reg(41),0)]
+                    (call_script,"script_cc_raid_ledger" if page==14 else "script_cc_vg_summary",":realm"),(gt,reg(41),0)]
         else:
             out += [(str_store_faction_name,s1,"$cc_country")]+cell("text",148,152,715)+[
                     (try_for_range,":v",villages_begin,villages_end),(store_faction_of_party,":realm",":v"),(eq,":realm","$cc_country")]
         out += [(val_add,":matches",1),(gt,":matches",off),(le,":matches",":stop")]
-        if page<12:
+        if page in (10,11,14):
             out += [(str_store_faction_name,s1,":realm"),(try_begin,),(eq,debug,1),(ge,"$cheat_mode",1)]+cell("text",140,":y",670,":link")+[
                     (faction_set_slot,":realm",ROW,":link"),(else_try,)]+cell("text",140,size=670)+[(try_end,)]
         else:
             out += [(call_script,"script_cc_vg_units" if page==12 else "script_cc_vg_works",":v"),(str_store_party_name,s1,":v")]+cell("text",139,size=680)
         for i,x in enumerate(xs[1:],numbers):
-            if page==13 and i==47:
+            if page==14 and i>=48:
+                out += [(try_begin,),(lt,reg(i),0)]+cell("vg_dash",x)+[(else_try,),(assign,reg(40),reg(i))]+cell("vg_percent",x,size=715)+[(try_end,)]
+            elif page==13 and i==47:
                 out += cell("vg_work",x,size=700)
             else:
                 out += [(assign,reg(40),reg(i))]+cell("num",x,size=730)
-        out += [(val_sub,":y",36),(try_end,)]+cell("vg_"+tip,500,192,685)+cell("vg_"+switch,476,145,800,"$cc_vg_flip")+[(try_end,)]
-    return out+[(assign,"$cc_vg_total",":matches"),(try_begin,),(gt,":matches",8)]+cell("next",835,145,800,"$cc_next")+[
-        (try_end,),(try_begin,),(ge,tab,12)]+cell("back",300,145,800,"$cc_prev")+[(try_end,)]
+        out += [(val_sub,":y",36),(try_end,)]+cell("vg_"+tip,500,192,660 if page==14 else 685)
+        if page==14:
+            out += cell("vg_raidhelp",500,165,640)
+        if page in (10,11,14):
+            out += cell("vg_"+switch,352,127,790,"$cc_vg_flip")
+            out += cell("vg_battles" if page==14 else "vg_raids",618,127,790,"$cc_choose")
+        else:
+            out += cell("vg_"+switch,476,145,800,"$cc_vg_flip")
+        out += [(try_end,)]
+    return out+[(assign,"$cc_vg_total",":matches"),(try_begin,),(gt,":matches",8)]+cell("next",835,127,800,"$cc_next")+[
+        (try_end,),(try_begin,),(is_between,tab,12,14)]+cell("back",300,145,800,"$cc_prev")+[(try_end,)]
 
-report_click=[(try_begin,),(eq,":obj","$cc_vg_flip"),(store_mod,":odd",tab,2),
+report_click=[(try_begin,),(eq,tab,14),(eq,":obj","$cc_vg_flip"),(assign,tab,10),
+    (else_try,),(eq,tab,14),(eq,":obj","$cc_choose"),(assign,tab,11),
+    (else_try,),(lt,tab,12),(eq,":obj","$cc_choose"),(assign,tab,14),
+    (else_try,),(eq,":obj","$cc_vg_flip"),(store_mod,":odd",tab,2),
     (try_begin,),(eq,":odd",1),(val_sub,tab,1),(else_try,),(val_add,tab,1),(try_end,),
     (else_try,),(eq,":obj","$cc_next"),(val_add,off,8),(try_begin,),(ge,off,"$cc_vg_total"),(assign,off,0),(try_end,),
     (else_try,),(eq,":obj","$cc_prev"),(assign,tab,"$cc_vg_parent"),(assign,off,"$cc_vg_first"),
-    (else_try,),(lt,tab,12),(eq,debug,1),(ge,"$cheat_mode",1),
+    (else_try,),(neg|is_between,tab,12,14),(eq,debug,1),(ge,"$cheat_mode",1),
       (try_for_range,":realm",kingdoms_begin,kingdoms_end),(faction_slot_eq,":realm",ROW,":obj"),
         (assign,"$cc_country",":realm"),(assign,"$cc_vg_parent",tab),(assign,"$cc_vg_first",off),(assign,tab,12),(assign,off,0),
       (try_end,),(try_end,)]
@@ -119,4 +133,20 @@ village_strings=[
     ("cc_vg_battles","Guard history"),
     ("cc_vg_units","Guard details"),
     ("cc_vg_build","Village works"),
+]
+
+village_strings += [
+    ("cc_vg_raids","Raid statistics"),
+    ("cc_vg_deter","Deterred"),
+    ("cc_vg_starts","Started"),
+    ("cc_vg_armed","Guarded"),
+    ("cc_vg_won","Looted"),
+    ("cc_vg_stopped","Stopped"),
+    ("cc_vg_live","Active"),
+    ("cc_vg_armed_rate","Guarded %"),
+    ("cc_vg_bare_rate","Unguarded %"),
+    ("cc_vg_percent","{reg40}%"),
+    ("cc_vg_dash","-"),
+    ("cc_vg_raidnote","NPC raids by current village realm. Guarded at start. Rates exclude active raids."),
+    ("cc_vg_raidhelp","Deterred counts abandoned orders due to guards. A dash means no resolved raids."),
 ]

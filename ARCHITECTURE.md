@@ -227,3 +227,7 @@ exchange_villages_between_lords 在 game_start 传 0，每日触发器传 1。�
 ## 5.4E-5 NPC 洗劫
 
 [source/cc_raids.py](source/cc_raids.py) 由 module_scripts 末尾引入。cc_raid_force 每轮选村只扫描一次领主，cc_raid_rate 复用 cc_def_power。npc_decision_checklist_party_ai 的四条自主选村分支与 find_center_to_attack_alt 的元帅村庄评分都读取意愿。命令及抵达用 cc_raid_review。process_hero_ai 子状态 0 调 cc_raid_pick，子状态 1 在 village_set_state 前复核。cc_raid_abort 通过原生状态切换解除任务，进攻队槽 741、742 记录最后放弃的村庄及截止小时。已由本队发起的洗劫不重复判定。
+
+### NPC 洗劫统计
+
+村庄槽 743–749 依次为劝退、开抢、得手、中断、有防开抢、有防得手和本次状态（0 空闲、1 无防、2 有防）。cc_raids.py 的 rate 用 reg1 标识驻军否决，只有 process_hero_ai 执行 abort 时计劝退。登记进攻方后、cc_def_start 前调用 cc_raid_begin。village_set_state 和转阵营直接中止路径调用 cc_raid_finish，消费本次状态防止重复结算。cc_villages.py 第 14 页调用 cc_raid_ledger，reg41–49 返回村数、劝退、开抢、有防、得手、中断、进行中和两组得手率，空样本返回 -1。

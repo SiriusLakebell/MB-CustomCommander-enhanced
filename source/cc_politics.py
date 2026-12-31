@@ -197,7 +197,7 @@ for key,x,views in [("rulers",143,[0]),("lords",306,[1,3]),("stats",448,[2]),
     load_report += [(eq,"$cc_tab",views[-1]),(overlay_set_color,obj,0x882710),(try_end,)]
 from cc_villages import report_load, report_click
 load_report += cell("vg_open",140,619,790,"$cc_vg_open") + [
-    (try_begin,),(is_between,"$cc_tab",10,14),
+    (try_begin,),(is_between,"$cc_tab",10,15),
 ] + report_load(cell) + [
     (else_try,),
       (eq, "$cc_tab", 0),
@@ -552,7 +552,7 @@ click_report += [
   (else_try,),(eq,":obj","$cc_vg_open"),(assign,"$cc_tab",10),(assign,"$cc_offset",0),
     (assign,"$cc_vg_debug",0),(try_begin,),(ge,"$cheat_mode",1),(key_is_down,key_left_shift),
     (assign,"$cc_vg_debug",1),(try_end,),
-  (else_try,),(is_between,"$cc_tab",10,14),
+  (else_try,),(is_between,"$cc_tab",10,15),
 ] + report_click + [
   (else_try,), (eq,"$cc_tab",8),
     (try_for_range,":bank",commom_kingdoms_begin,commom_kingdoms_end),

@@ -42,7 +42,7 @@ weight=[arg(":ratio",1),arg(":rep",2),arg(":prosperity",3),(assign,reg0,0),
     (try_end,)]
 
 # Zero vetoes a target. Positive weights also scale its native desirability.
-rate=pv+[arg(":power",3),(assign,":result",0),
+rate=pv+[arg(":power",3),(assign,":result",0),(assign,reg1,0),
     (try_begin,),(is_between,":v",villages_begin,villages_end),(gt,":p",0),(party_is_active,":p"),
       (party_get_num_companion_stacks,":rows",":p"),(gt,":rows",0),
       (party_slot_eq,":v",slot_village_state,svs_normal),
@@ -60,7 +60,8 @@ rate=pv+[arg(":power",3),(assign,":result",0),
         (party_stack_get_troop_id,":lord",":p",0),(troop_get_slot,":rep",":lord",slot_lord_reputation_type),
         get(":wealth",slot_town_prosperity),raid("weight",":power",":rep",":wealth"),
         (val_mod,":seed",100),(assign,":result",0),
-        (try_begin,),(lt,":seed",reg0),(assign,":result",reg0),(try_end,),
+        (try_begin,),(lt,":seed",reg0),(assign,":result",reg0),
+        (else_try,),(assign,reg1,1),(try_end,),
       (try_end,),
     (try_end,),(assign,reg0,":result")]
 
@@ -76,9 +77,47 @@ pick=pv+[raid("force",":p"),(assign,":power",reg0),(assign,":best",0),(assign,":
     (try_end,),
     (try_begin,),(eq,":chosen",0),raid("rate",":p",":v",":power"),(gt,reg0,0),(assign,":chosen",":v"),(try_end,),
     (assign,reg0,":chosen")]
-abort=pv+[(store_current_hours,":until"),(val_add,":until",12),
+# On a failed pick, reg1 belongs to the final fallback rating, not the candidate loop.
+abort=pv+[arg(":veto",3),(try_begin,),(eq,":veto",1),(is_between,":v",villages_begin,villages_end),
+    (party_slot_eq,":v",slot_village_state,svs_normal),get(":n",743),(val_add,":n",1),
+    (party_set_slot,":v",743,":n"),(try_end,),(store_current_hours,":until"),(val_add,":until",12),
     (party_set_slot,":p",SKIP,":v"),(party_set_slot,":p",UNTIL,":until"),
     (party_set_slot,":p",slot_party_ai_substate,0),(party_set_slot,":p",slot_party_follow_me,0),
     (call_script,"script_party_set_ai_state",":p",spai_undefined,-1)]
 raid_scripts=[("cc_raid_"+k,ops) for k,ops in [
     ("force",force),("weight",weight),("rate",rate),("review",review),("pick",pick),("abort",abort)]]
+
+# Count committed NPC attempts only. Never count speculative target scans.
+DETER,START,WON,STOP,GUARDED,HELD_WON,LIVE=range(743,750)
+def bump(slot):
+    return [get(":count",slot),(val_add,":count",1),(party_set_slot,":v",slot,":count")]
+
+begin=[arg(":v",1),(try_begin,),(party_slot_eq,":v",LIVE,0)]+bump(START)+[
+    (party_set_slot,":v",LIVE,1),
+    (try_begin,),(party_slot_ge,":v",TOTAL,1),(party_slot_eq,":v",AWAY,0)]+held(":v")+[
+      (party_set_slot,":v",LIVE,2)]+bump(GUARDED)+[(try_end,),(try_end,)]
+finish=[arg(":v",1),arg(":state",2),(try_begin,),(is_between,":v",villages_begin,villages_end),
+    (neq,":state",svs_being_raided),get(":active",LIVE),(gt,":active",0),(party_set_slot,":v",LIVE,0),
+    (try_begin,),(eq,":state",svs_looted)]+bump(WON)+[
+      (try_begin,),(eq,":active",2)]+bump(HELD_WON)+[(try_end,),
+    (else_try,)]+bump(STOP)+[(try_end,),(try_end,)]
+
+# reg41 villages, 42 deterred, 43 starts, 44 guarded starts, 45 won,
+# 46 interrupted, 47 live, 48/49 success percentages among resolved raids.
+ledger=[arg(":realm",1),(assign,":guard_live",0),(assign,":guard_won",0)]
+ledger += [(assign,reg(i),0) for i in range(41,48)]+[
+    (try_for_range,":v",villages_begin,villages_end),(store_faction_of_party,":f",":v"),(eq,":f",":realm"),
+      (val_add,reg(41),1)]
+for i,k in enumerate([DETER,START,GUARDED,WON,STOP],42):
+    ledger += [get(":n",k),(val_add,reg(i),":n")]
+ledger += [get(":n",HELD_WON),(val_add,":guard_won",":n"),get(":live",LIVE),
+      (try_begin,),(gt,":live",0),(val_add,reg(47),1),(try_end,),
+      (try_begin,),(eq,":live",2),(val_add,":guard_live",1),(try_end,),
+    (try_end,),
+    (store_sub,":guard_done",reg(44),":guard_live"),
+    (store_add,":bare_done",reg(45),reg(46)),(val_sub,":bare_done",":guard_done"),
+    (store_sub,":bare_won",reg(45),":guard_won")]
+for i,prefix in [(48,":guard"),(49,":bare")]:
+    ledger += [(assign,reg(i),-1),(try_begin,),(gt,prefix+"_done",0),
+               (store_mul,reg(i),prefix+"_won",100),(val_div,reg(i),prefix+"_done"),(try_end,)]
+raid_scripts += [("cc_raid_begin",begin),("cc_raid_finish",finish),("cc_raid_ledger",ledger)]

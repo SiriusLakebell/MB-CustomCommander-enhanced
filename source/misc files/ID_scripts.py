@@ -906,5 +906,8 @@ script_cc_raid_rate = 904
 script_cc_raid_review = 905
 script_cc_raid_pick = 906
 script_cc_raid_abort = 907
+script_cc_raid_begin = 908
+script_cc_raid_finish = 909
+script_cc_raid_ledger = 910
 
 

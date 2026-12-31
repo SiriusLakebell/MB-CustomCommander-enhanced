@@ -1,5 +1,5 @@
 stringsfile version 1
-3846
+3859
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3845,4 +3845,17 @@ str_cc_vg_worknote Completed_levels._Raid_day_-1_means_no_record.
 str_cc_vg_battles Guard_history
 str_cc_vg_units Guard_details
 str_cc_vg_build Village_works
+str_cc_vg_raids Raid_statistics
+str_cc_vg_deter Deterred
+str_cc_vg_starts Started
+str_cc_vg_armed Guarded
+str_cc_vg_won Looted
+str_cc_vg_stopped Stopped
+str_cc_vg_live Active
+str_cc_vg_armed_rate Guarded_%
+str_cc_vg_bare_rate Unguarded_%
+str_cc_vg_percent {reg40}%
+str_cc_vg_dash -
+str_cc_vg_raidnote NPC_raids_by_current_village_realm._Guarded_at_start._Rates_exclude_active_raids.
+str_cc_vg_raidhelp Deterred_counts_abandoned_orders_due_to_guards._A_dash_means_no_resolved_raids.
 str_strings_end Strings_end

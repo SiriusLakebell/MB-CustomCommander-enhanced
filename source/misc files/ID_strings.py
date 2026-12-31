@@ -3843,6 +3843,19 @@ str_cc_vg_worknote = 3841
 str_cc_vg_battles = 3842
 str_cc_vg_units = 3843
 str_cc_vg_build = 3844
-str_strings_end = 3845
+str_cc_vg_raids = 3845
+str_cc_vg_deter = 3846
+str_cc_vg_starts = 3847
+str_cc_vg_armed = 3848
+str_cc_vg_won = 3849
+str_cc_vg_stopped = 3850
+str_cc_vg_live = 3851
+str_cc_vg_armed_rate = 3852
+str_cc_vg_bare_rate = 3853
+str_cc_vg_percent = 3854
+str_cc_vg_dash = 3855
+str_cc_vg_raidnote = 3856
+str_cc_vg_raidhelp = 3857
+str_strings_end = 3858
 
 

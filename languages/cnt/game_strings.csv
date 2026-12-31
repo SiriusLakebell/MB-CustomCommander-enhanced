@@ -3466,3 +3466,16 @@ str_cc_vg_worknote|建 築 顯 示 已 建 等 級 　 遇 劫 日 為 最 後 �
 str_cc_vg_battles|駐 軍 戰 績
 str_cc_vg_units|駐 軍 詳 情
 str_cc_vg_build|建 設 詳 情
+str_cc_vg_raids|洗 劫 統 計
+str_cc_vg_deter|勸 退
+str_cc_vg_starts|開 搶
+str_cc_vg_armed|有 防
+str_cc_vg_won|得 手
+str_cc_vg_stopped|中 斷
+str_cc_vg_live|進 行 中
+str_cc_vg_armed_rate|有 防 得 手 率
+str_cc_vg_bare_rate|無 防 得 手 率
+str_cc_vg_percent|{reg40}%
+str_cc_vg_dash|-
+str_cc_vg_raidnote|按 現 屬 陣 營 統 計 領 主 洗 劫 　 有 防 為 開 搶 時 有 駐 軍 　 得 手 率 只 計 已 結 束 的 洗 劫
+str_cc_vg_raidhelp|勸 退 只 計 因 駐 軍 放 棄 的 洗 劫 命 令 　 橫 線 表 示 暫 無 已 結 束 的 樣 本
