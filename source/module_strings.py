@@ -4711,3 +4711,6 @@ strings[-1:-1] = guard_strings
 
 from cc_defense import defense_strings
 strings[-1:-1] = defense_strings
+
+from cc_guard import hint_strings
+strings[-1:-1] = hint_strings

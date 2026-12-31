@@ -3799,6 +3799,11 @@ str_cc_def_lost = 3797
 str_cc_def_back = 3798
 str_cc_def_merge = 3799
 str_cc_def_bandits = 3800
-str_strings_end = 3801
+str_cc_guard_summary = 3801
+str_cc_guard_absent = 3802
+str_cc_guard_line = 3803
+str_cc_guard_text = 3804
+str_cc_guard_status = 3805
+str_strings_end = 3806
 
 

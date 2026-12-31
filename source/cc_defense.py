@@ -3,7 +3,7 @@ from header_common import *
 from header_operations import *
 from header_parties import *
 from module_constants import *
-from cc_guard import P,M,TOTAL,STACKS,BASE,AWAY,DUE,get,put,arg,v
+from cc_guard import SEEN,P,M,TOTAL,STACKS,BASE,AWAY,DUE,get,put,arg,v
 
 PHASE,FORT,LORD,SIDE,COVER,LOSS,HOME = range(710,717)
 PT="pt_cc_guard"
@@ -70,6 +70,7 @@ scripts_defense=[
       (set_spawn_radius,0),(spawn_around_party,":v",PT),(assign,":p",reg0),
       (gt,":p",0),(party_is_active,":p"),(party_set_faction,":p",":f"),
       (party_set_slot,":p",HOME,":v"),put(AWAY,":p"),put(SIDE,":f"),put(LORD,":lord"),
+      (try_begin,),(party_slot_eq,":v",SEEN,1),(call_script,"script_cc_guard_hint",":v"),(try_end,),
       (str_store_party_name,s17,":v"),(party_set_name,":p","str_cc_def_name"),
       (party_set_ai_initiative,":p",0)]+rows+[(party_force_add_members,":p",":t",":n"),(try_end,),
       (call_script,"script_party_calculate_regular_strength",":r"),(assign,":enemy",reg0),
@@ -117,7 +118,9 @@ scripts_defense=[
           (else_try,)]+detach+[put(PHASE,2)]+order(ai_bhvr_travel_to_party,":dest")+[(try_end,),
         (try_end,),
       (try_end,),
-    (else_try,)]+clear+wipe+notice("lost")+[(try_end,)]),
+    (else_try,)]+clear+wipe+notice("lost")+[(try_end,),
+    (try_begin,),(party_slot_eq,":v",AWAY,0),(party_slot_eq,":v",SEEN,1),
+      (call_script,"script_cc_guard_hint",":v"),(try_end,)]),
  ("cc_def_loss",v+[arg(":r",2),(store_add,":key",":r",1),(assign,reg0,60),
     (try_begin,),(party_slot_eq,":v",COVER,":key"),(party_slot_eq,":v",PHASE,3),
       get(":p",AWAY),(gt,":p",0),(party_is_active,":p"),(party_slot_eq,":p",HOME,":v"),

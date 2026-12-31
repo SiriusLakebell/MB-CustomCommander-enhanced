@@ -5,6 +5,7 @@ from module_constants import *
 
 P,M,V = "trp_player","p_main_party","$current_town"
 TOTAL,STACKS,DUE,TARGET,LIMIT,MODE,STEP,LAST_N,LAST_COST,AWAY = range(600,610)
+SEEN = 720  # engine detect/undetect callbacks, independent of permanent map icons
 BASE = 610  # dense stacks, troop * 128 + count
 def call(n,*a): return (call_script,"script_cc_guard_"+n)+a
 def arg(k,i): return (store_script_param,k,i)
@@ -48,6 +49,7 @@ scripts_guard = [
       (val_sub,":end",1),get(":row",":end"),put(":at",":row"),put(":end",0),(val_sub,":count",1),
     (try_end,),
     put(STACKS,":count"),get(":total",TOTAL),(val_add,":total",":delta"),put(TOTAL,":total"),
+    (try_begin,),(party_slot_eq,":v",SEEN,1),(party_slot_eq,":v",AWAY,0),call("hint",":v"),(try_end,),
  ]),
  ("cc_guard_swap",v+[arg(":b",2),
     get(":n",STACKS),(party_get_slot,":m",":b",STACKS),(val_max,":n",":m"),(val_add,":n",BASE),
@@ -56,6 +58,8 @@ scripts_guard = [
     (try_end,),
     # New holdings always start with recruitment disabled.
     put(DUE,0),(party_set_slot,":b",DUE,0),
+    (try_begin,),(party_slot_eq,":v",SEEN,1),call("hint",":v"),(try_end,),
+    (try_begin,),(party_slot_eq,":b",SEEN,1),call("hint",":b"),(try_end,),
  ]),
  ("cc_guard_row",v+[arg(":out",2),arg(":i",3),(assign,reg0,-1),(assign,reg1,0),
     (try_begin,),(eq,":out",1),get(":n",STACKS),(is_between,":i",0,":n"),
@@ -208,3 +212,41 @@ def install_guard(menus):
     menus.append(("cc_guard_settings",0,
         "{s10}   Recruitment   {s12}^School {reg48}   Funds {reg51}   Hours to check (0 if off)   {reg47}^Weekly tiers I/II/III by school   5/0/0   4/3/0   4/4/2",
         "none",status,settings))
+
+# Keep native farmers hidden. Only the popup is changed, never the village party.
+hint_strings = [
+ ("cc_guard_summary","Village guard   {reg60}"),
+ ("cc_guard_absent","Village guard   0   (deployed)"),
+ ("cc_guard_line","{s58}^  {s59}   {reg60}"),
+ ("cc_guard_text","{s58}"),
+ ("cc_guard_status","{s59}^{s58}"),
+]
+hint_scripts = [
+ ("cc_guard_hint",v+[
+    get(":state",slot_village_state),(str_clear,s59),
+    (try_begin,),(eq,":state",svs_being_raided),(str_store_string,s59,"@(Being Raided)"),
+    (else_try,),(eq,":state",svs_looted),(str_store_string,s59,"@(Looted)"),
+    (else_try,),(eq,":state",svs_under_siege),(str_store_string,s59,"@(Under Siege)"),
+    (try_end,),
+    (try_begin,),(party_slot_eq,":v",SEEN,1),
+      (assign,":saved",reg60),
+      (try_begin,),(party_slot_ge,":v",AWAY,1),
+        (str_store_string,s58,"str_cc_guard_absent"),
+      (else_try,),get(reg60,TOTAL),(str_store_string,s58,"str_cc_guard_summary"),
+      (try_end,),
+      (try_begin,),(this_or_next|eq,":state",svs_being_raided),(this_or_next|eq,":state",svs_looted),
+        (eq,":state",svs_under_siege),(str_store_string,s58,"str_cc_guard_status"),
+      (try_end,),
+      (try_begin,),(party_slot_eq,":v",AWAY,0),
+        get(":end",STACKS),(val_add,":end",BASE),
+        (try_for_range,":i",BASE,":end"),get(":row",":i"),
+          (store_div,":t",":row",128),(store_mod,reg60,":row",128),
+          (str_store_troop_name,s59,":t"),(str_store_string,s58,"str_cc_guard_line"),
+        (try_end,),
+      (try_end,),
+      (party_set_extra_text,":v","str_cc_guard_text"),(assign,reg60,":saved"),
+    (else_try,),
+      (str_store_string_reg,s58,s59),(party_set_extra_text,":v","str_cc_guard_text"),
+    (try_end,),
+ ]),
+]

@@ -198,3 +198,7 @@ cc_orders.py 在导航整理后插入报告入口。玩家槽 1700–1707 记录
 周薪触发器先运行 [cc_patrol_plan](source/cc_patrol.py)，按村写入风险档 719。洗劫结算先检查原 499 截止日，连续遇劫才更新 717 的高风险截止日。各领主关账、选择工程后，cc_patrol_week 按 2、1、0 扫村。cc_patrol_funds 复用 cc_works.budget_ops(False)，仅免去在建工程限制。招募成功后设村槽 718 为下次允许购买日，扣领主财富、记入 1621，次周转入 1624。军饷仍由 cc_guard_tick 按小时累加。
 
 玩家和 NPC 共用 cc_guard_batch，调用者负责资格、时钟、付款，返回 reg0 人数和 reg1 费用。NPC 采用均衡偏好，不写玩家开关及上批支出。村庄正文使用 s57 与 reg59 显示人数，名册和调兵权限仍独立。回归见 docs/check_politics.py 的 5.4D 段。
+
+## 村庄地图提示
+
+game_event_detect_party 和 game_event_undetect_party 只对村庄写入侦察标记 720。cc_guard_hint 读取 600、601、609 和 610 起的兵种栈，用 s58、s59 和临时保存还原的 reg60 组合 party_set_extra_text。保留 pf_hide_defenders，避免混入农民。名册增减、换村、出村和回收时按标记刷新。村庄状态变更及阵营变化取消洗劫时同步刷新。脱离侦察后只保留原生状态。回归模拟引擎事件，未模拟实际视距和渲染。

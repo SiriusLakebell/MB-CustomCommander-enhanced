@@ -887,5 +887,6 @@ script_cc_patrol_plan = 885
 script_cc_patrol_target = 886
 script_cc_patrol_hire = 887
 script_cc_patrol_week = 888
+script_cc_guard_hint = 889
 
 

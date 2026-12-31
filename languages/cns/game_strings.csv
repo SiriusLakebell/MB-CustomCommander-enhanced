@@ -3422,3 +3422,8 @@ str_cc_def_merge|{s17} 原 驻 军 已 编 入 友 方 据 点
 str_cc_def_bandits|{s17} 驻 军 击 退 了 强 盗
 str_cc_guard_here|^本 村 驻 军　{reg59} 人
 str_cc_guard_away|^驻 军 在 外　{reg59} 人
+str_cc_guard_summary|村 庄 驻 军　{reg60} 人
+str_cc_guard_absent|村 庄 驻 军　0 人　（ 驻 军 在 外 ）
+str_cc_guard_line|{s58}^　{s59}　{reg60} 人
+str_cc_guard_text|{s58}
+str_cc_guard_status|{s59}^{s58}

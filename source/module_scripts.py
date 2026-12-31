@@ -4774,6 +4774,10 @@ scripts = [
   ("game_event_detect_party",
     [
         (store_script_param_1, ":party_id"),
+        (try_begin,),(is_between,":party_id",villages_begin,villages_end),
+          (party_set_slot,":party_id",720,1),
+          (call_script,"script_cc_guard_hint",":party_id"),
+        (try_end,),
         (try_begin),
           (party_slot_eq, ":party_id", slot_party_type, spt_kingdom_hero_party),
           (party_stack_get_troop_id, ":leader", ":party_id", 0),
@@ -4798,6 +4802,10 @@ scripts = [
   ("game_event_undetect_party",
     [
         (store_script_param_1, ":party_id"),
+        (try_begin,),(is_between,":party_id",villages_begin,villages_end),
+          (party_set_slot,":party_id",720,0),
+          (call_script,"script_cc_guard_hint",":party_id"),
+        (try_end,),
         (try_begin),
           (party_slot_eq, ":party_id", slot_party_type, spt_kingdom_hero_party),
           (party_stack_get_troop_id, ":leader", ":party_id", 0),
@@ -22047,6 +22055,8 @@ scripts = [
           (party_slot_eq, ":center_no", slot_village_state, svs_being_raided),          
           (party_set_slot, ":center_no", slot_village_state, svs_normal),
           (party_set_extra_text, ":center_no", "str_empty_string"),
+          (try_begin,),(is_between,":center_no",villages_begin,villages_end),(party_slot_eq,":center_no",720,1),
+            (call_script,"script_cc_guard_hint",":center_no"),(try_end,),
         (try_end),
       (else_try),          
         (party_get_slot, ":besieged_by", ":center_no", slot_center_is_besieged_by),
@@ -22056,6 +22066,8 @@ scripts = [
           (party_slot_eq, ":center_no", slot_village_state, svs_under_siege),          
           (party_set_slot, ":center_no", slot_village_state, svs_normal),
           (party_set_extra_text, ":center_no", "str_empty_string"),
+          (try_begin,),(is_between,":center_no",villages_begin,villages_end),(party_slot_eq,":center_no",720,1),
+            (call_script,"script_cc_guard_hint",":center_no"),(try_end,),
         (try_end),
       (try_end),
             
@@ -23776,6 +23788,9 @@ scripts = [
         (try_end),        
       (try_end),
       (party_set_slot, ":village_no", slot_village_state, ":new_state"),
+      (try_begin,),(is_between,":village_no",villages_begin,villages_end),
+        (party_slot_eq,":village_no",720,1),(call_script,"script_cc_guard_hint",":village_no"),
+      (try_end,),
   ]),
 
 
@@ -58828,3 +58843,6 @@ scripts.extend(scripts_defense)
 
 from cc_patrol import patrol_scripts
 scripts.extend(patrol_scripts)
+
+from cc_guard import hint_scripts
+scripts.extend(hint_scripts)

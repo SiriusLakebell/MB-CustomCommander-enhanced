@@ -245,6 +245,12 @@ def run(name,*args):
             elif op == 1620: sides[x] = y
             elif op == 500: slots[x,y] = z
             elif op == 1: run(names[x], *[value(t) for t in a[1:]])
+            elif name=='cc_guard_hint' and op in (2319,2320,2321,2322,1605):
+                if op==2319: hint_regs[x]=''
+                if op==2320: hint_regs[x]=hint_render(a[1])
+                if op==2321: hint_regs[x]=hint_regs[y]
+                if op==2322: hint_regs[x]='unit'+str(y)
+                if op==1605: hints[x]=hint_render(a[1])
             elif op in (921,2330,729,730,925,926,2124,2320,2322,2335,900,902):
                 pass  # skip rendering and presentation transitions
             else:
@@ -3056,3 +3062,48 @@ for enemy,phase in [(2,1),(100,2)]:
     run('cc_def_tick',124)
     assert roster()=={50:30} and 600 not in sides and party[124,609]==0
 print('NPC recruitment to actual defense orders and return passed')
+
+# Use real detect/undetect callbacks and compiled strings, with simulated map events.
+for key in ('game_event_detect_party','game_event_undetect_party'):
+    scripts[key]=parse(lines[lines.index(key+' -1')+1])
+hint_text={}
+for tag,fn,skip in [(3,'strings.txt',2),(22,'quick_strings.txt',1)]:
+    for index,row in enumerate(Path(fn).read_text('latin1').splitlines()[skip:]):
+        hint_text[(tag<<56)+index]=row.partition(' ')[2].replace('_',' ')
+hint_regs,hints={},{}
+def hint_render(key):
+    return hint_text[key].format(s58=hint_regs.get(58,''),s59=hint_regs.get(59,''),reg60=g[R+60])
+guard_setup()
+g[R+60]=123
+run('game_event_detect_party',124)
+assert hints[124]=='Village guard   0'
+run('cc_guard_move',124,0,2,5)
+run('cc_guard_move',124,0,3,2)
+assert hints[124].split('^')==['Village guard   7','  unit52   5','  unit56   2']
+run('game_event_detect_party',125)
+run('cc_guard_swap',124,125)
+assert hints[124]=='Village guard   0' and 'unit52   5' in hints[125]
+run('game_event_undetect_party',125)
+run('cc_guard_change',125,52,-1)
+assert hints[125]==''
+for state,status in [(1,'(Being Raided)'),(2,'(Looted)'),(5,'(Under Siege)')]:
+    party[125,35]=state
+    run('game_event_detect_party',125)
+    assert hints[125].startswith(status+'^Village guard   6^') and 'unit52   4' in hints[125]
+    run('game_event_undetect_party',125)
+    assert hints[125]==status
+assert g[R+60]==123
+patrol_setup()
+run('game_event_detect_party',124)
+run('cc_patrol_hire',124)
+assert hints[124]=='Village guard   5^  unit50   5'
+party[124,35],party[124,34]=1,501
+sides[501]=24
+stacks[501]=[[50,100,0]]
+run('cc_def_start',124,501)
+assert hints[124]=='(Being Raided)^Village guard   0   (deployed)'
+party[124,35]=0
+distances[600,124]=0
+run('cc_def_tick',124)
+assert hints[124]=='Village guard   5^  unit50   5'
+print('Village map tooltip totals, stacks, range exit, swap, raid status and return passed')
