@@ -97,6 +97,8 @@ cc_muster_pack / fill 由相同 roster 生成。cc_muster_plan 输出 reg30–36
 
 ## 构建与验证
 
+贵族名册和中文名检查使用 Python 3 运行 [docs/check_nobles.py](docs/check_nobles.py)。脚本读取发布版物品、兵种、据点表及简繁语言包，核对同名编号、称号、姓名、固定封地与 [CSV](docs/nobles.csv)。家系、年龄和声望公式按源码手工转写，规则变化时先复查 [调查说明](docs/nobles.md)，再用 `--write` 重建名册。
+
 以仓库根目录为工作目录。保留完整 V1.445 本地副本。批处理固定调用 C:\Python27\python.exe，从 source\misc files 取编译依赖，输出到 source 的上级。以下 PowerShell 命令在临时目录隔离编译。
 
 ```powershell

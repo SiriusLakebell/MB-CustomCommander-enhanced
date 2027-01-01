@@ -1,36 +1,36 @@
 
 itm_no_item|INVALID ITEM 
 itm_no_item_pl|INVALID ITEM 
-itm_tutorial_spear|矛 
-itm_tutorial_spear_pl|矛 
-itm_tutorial_club|木 棒 
-itm_tutorial_club_pl|木 棒 
-itm_tutorial_battle_axe|戰 斗 斧 
-itm_tutorial_battle_axe_pl|戰 斗 斧 
-itm_tutorial_arrows|箭 
-itm_tutorial_arrows_pl|箭 
-itm_tutorial_bolts|弩 箭 
-itm_tutorial_bolts_pl|弩 箭 
-itm_tutorial_short_bow|短 弓 
-itm_tutorial_short_bow_pl|短 弓 
-itm_tutorial_crossbow|弩 
-itm_tutorial_crossbow_pl|弩 
-itm_tutorial_throwing_daggers|飛 刀 
-itm_tutorial_throwing_daggers_pl|飛 刀 
-itm_tutorial_saddle_horse|旅 行 馬 
-itm_tutorial_saddle_horse_pl|旅 行 馬 
-itm_tutorial_shield|箏 形 盾 
-itm_tutorial_shield_pl|箏 形 盾 
-itm_tutorial_staff_no_attack|棍 
-itm_tutorial_staff_no_attack_pl|棍 
-itm_tutorial_staff|棍 
-itm_tutorial_staff_pl|棍 
-itm_tutorial_sword|劍 
-itm_tutorial_sword_pl|劍 
-itm_tutorial_axe|斧 
-itm_tutorial_axe_pl|斧 
-itm_tutorial_dagger|匕 首 
-itm_tutorial_dagger_pl|匕 首 
+itm_tutorial_spear|矛 1 
+itm_tutorial_spear_pl|矛 1 
+itm_tutorial_club|木 棒 1 
+itm_tutorial_club_pl|木 棒 1 
+itm_tutorial_battle_axe|戰 斗 斧 1 
+itm_tutorial_battle_axe_pl|戰 斗 斧 1 
+itm_tutorial_arrows|箭 1 
+itm_tutorial_arrows_pl|箭 1 
+itm_tutorial_bolts|弩 箭 1 
+itm_tutorial_bolts_pl|弩 箭 1 
+itm_tutorial_short_bow|短 弓 1 
+itm_tutorial_short_bow_pl|短 弓 1 
+itm_tutorial_crossbow|弩 1 
+itm_tutorial_crossbow_pl|弩 1 
+itm_tutorial_throwing_daggers|飛 匕 首 1 
+itm_tutorial_throwing_daggers_pl|飛 匕 首 1 
+itm_tutorial_saddle_horse|旅 行 馬 1 
+itm_tutorial_saddle_horse_pl|旅 行 馬 1 
+itm_tutorial_shield|箏 形 盾 1 
+itm_tutorial_shield_pl|箏 形 盾 1 
+itm_tutorial_staff_no_attack|棍 1 
+itm_tutorial_staff_no_attack_pl|棍 1 
+itm_tutorial_staff|棍 2 
+itm_tutorial_staff_pl|棍 2 
+itm_tutorial_sword|劍 1 
+itm_tutorial_sword_pl|劍 1 
+itm_tutorial_axe|斧 1 
+itm_tutorial_axe_pl|斧 1 
+itm_tutorial_dagger|匕 首 1 
+itm_tutorial_dagger_pl|匕 首 1 
 itm_horse_meat|馬 肉 
 itm_horse_meat_pl|馬 肉 
 itm_practice_sword|練 習 劍 
@@ -41,96 +41,96 @@ itm_practice_dagger|練 習 匕 首
 itm_practice_dagger_pl|練 習 匕 首 
 itm_practice_axe|練 習 斧 
 itm_practice_axe_pl|練 習 斧 
-itm_arena_axe|斧 
-itm_arena_axe_pl|斧 
-itm_arena_sword|劍 
-itm_arena_sword_pl|劍 
-itm_arena_sword_two_handed|雙 手 劍 
-itm_arena_sword_two_handed_pl|雙 手 劍 
-itm_arena_lance|騎 槍 
-itm_arena_lance_pl|騎 槍 
-itm_practice_staff|練 習 棍 
-itm_practice_staff_pl|練 習 棍 
-itm_practice_lance|練 習 騎 槍 
-itm_practice_lance_pl|練 習 騎 槍 
+itm_arena_axe|斧 2 
+itm_arena_axe_pl|斧 2 
+itm_arena_sword|劍 2 
+itm_arena_sword_pl|劍 2 
+itm_arena_sword_two_handed|雙 手 劍 1 
+itm_arena_sword_two_handed_pl|雙 手 劍 1 
+itm_arena_lance|騎 槍 1 
+itm_arena_lance_pl|騎 槍 1 
+itm_practice_staff|練 習 棍 1 
+itm_practice_staff_pl|練 習 棍 1 
+itm_practice_lance|練 習 騎 槍 1 
+itm_practice_lance_pl|練 習 騎 槍 1 
 itm_practice_shield|練 習 盾 
 itm_practice_shield_pl|練 習 盾 
-itm_practice_bow|練 習 弓 
-itm_practice_bow_pl|練 習 弓 
+itm_practice_bow|練 習 弓 1 
+itm_practice_bow_pl|練 習 弓 1 
 itm_practice_crossbow|練 習 弩 
 itm_practice_crossbow_pl|練 習 弩 
-itm_practice_javelin|練 習 標 槍 
-itm_practice_javelin_pl|練 習 標 槍 
-itm_practice_javelin_melee|練 習 近 戰 標 槍 
-itm_practice_javelin_melee_pl|練 習 近 戰 標 槍 
-itm_practice_throwing_daggers|飛 刀 
-itm_practice_throwing_daggers_pl|飛 刀 
-itm_practice_throwing_daggers_100_amount|飛 刀 
-itm_practice_throwing_daggers_100_amount_pl|飛 刀 
-itm_practice_horse|練 習 馬 
-itm_practice_horse_pl|練 習 馬 
-itm_practice_saddle_horse|練 習 馬 
-itm_practice_saddle_horse_pl|練 習 馬 
-itm_practice_steppe_horse|練 習 馬 
-itm_practice_steppe_horse_pl|練 習 馬 
-itm_practice_arabian_horse_a|練 習 馬 
-itm_practice_arabian_horse_a_pl|練 習 馬 
-itm_practice_courser|練 習 馬 
-itm_practice_courser_pl|練 習 馬 
+itm_practice_javelin|練 習 標 槍 1 
+itm_practice_javelin_pl|練 習 標 槍 1 
+itm_practice_javelin_melee|練 習 近 戰 標 槍 1 
+itm_practice_javelin_melee_pl|練 習 近 戰 標 槍 1 
+itm_practice_throwing_daggers|練 習 飛 匕 首 1 
+itm_practice_throwing_daggers_pl|練 習 飛 匕 首 1 
+itm_practice_throwing_daggers_100_amount|練 習 飛 匕 首 2 
+itm_practice_throwing_daggers_100_amount_pl|練 習 飛 匕 首 2 
+itm_practice_horse|練 習 馬 1 
+itm_practice_horse_pl|練 習 馬 1 
+itm_practice_saddle_horse|練 習 馬 2 
+itm_practice_saddle_horse_pl|練 習 馬 2 
+itm_practice_steppe_horse|練 習 馬 3 
+itm_practice_steppe_horse_pl|練 習 馬 3 
+itm_practice_arabian_horse_a|練 習 馬 4 
+itm_practice_arabian_horse_a_pl|練 習 馬 4 
+itm_practice_courser|練 習 馬 5 
+itm_practice_courser_pl|練 習 馬 5 
 itm_practice_mace|練 習 錘 
 itm_practice_mace_pl|練 習 錘 
 itm_heavy_practice_mace|重 型 練 習 錘 
 itm_heavy_practice_mace_pl|重 型 練 習 錘 
 itm_heavy_practice_axe|重 型 練 習 斧 
 itm_heavy_practice_axe_pl|重 型 練 習 斧 
-itm_practice_hafted_blade|練 習 用 偃 月 刀 
-itm_practice_hafted_blade_pl|練 習 用 偃 月 刀 
-itm_practice_arrows|練 習 箭 
-itm_practice_arrows_pl|練 習 箭 
-itm_practice_arrows_back|練 習 箭 
-itm_practice_arrows_back_pl|練 習 箭 
-itm_practice_bolts|練 習 弩 箭 
-itm_practice_bolts_pl|練 習 弩 箭 
-itm_practice_arrows_10_amount|練 習 箭 
-itm_practice_arrows_10_amount_pl|練 習 箭 
-itm_practice_arrows_100_amount|練 習 箭 
-itm_practice_arrows_100_amount_pl|練 習 箭 
-itm_practice_bolts_9_amount|練 習 弩 箭 
-itm_practice_bolts_9_amount_pl|練 習 弩 箭 
+itm_practice_hafted_blade|練 習 用 偃 月 刀 1 
+itm_practice_hafted_blade_pl|練 習 用 偃 月 刀 1 
+itm_practice_arrows|練 習 箭 1 
+itm_practice_arrows_pl|練 習 箭 1 
+itm_practice_arrows_back|練 習 箭 2 
+itm_practice_arrows_back_pl|練 習 箭 2 
+itm_practice_bolts|練 習 弩 箭 1 
+itm_practice_bolts_pl|練 習 弩 箭 1 
+itm_practice_arrows_10_amount|練 習 箭 3 
+itm_practice_arrows_10_amount_pl|練 習 箭 3 
+itm_practice_arrows_100_amount|練 習 箭 4 
+itm_practice_arrows_100_amount_pl|練 習 箭 4 
+itm_practice_bolts_9_amount|練 習 弩 箭 2 
+itm_practice_bolts_9_amount_pl|練 習 弩 箭 2 
 itm_practice_boots|訓 練 靴 
 itm_practice_boots_pl|訓 練 靴 
-itm_red_tourney_armor|紅 色 競 技 甲 
-itm_red_tourney_armor_pl|紅 色 競 技 甲 
-itm_blue_tourney_armor|藍 色 競 技 甲 
-itm_blue_tourney_armor_pl|藍 色 競 技 甲 
-itm_green_tourney_armor|綠 色 競 技 甲 
-itm_green_tourney_armor_pl|綠 色 競 技 甲 
+itm_red_tourney_armor|紅 色 競 技 甲 1 
+itm_red_tourney_armor_pl|紅 色 競 技 甲 1 
+itm_blue_tourney_armor|藍 色 競 技 甲 1 
+itm_blue_tourney_armor_pl|藍 色 競 技 甲 1 
+itm_green_tourney_armor|綠 色 競 技 甲 1 
+itm_green_tourney_armor_pl|綠 色 競 技 甲 1 
 itm_gold_tourney_armor|金 色 競 技 甲 
 itm_gold_tourney_armor_pl|金 色 競 技 甲 
-itm_red_tourney_helmet|紅 色 競 技 盔 
-itm_red_tourney_helmet_pl|紅 色 競 技 盔 
-itm_blue_tourney_helmet|藍 色 競 技 盔 
-itm_blue_tourney_helmet_pl|藍 色 競 技 盔 
-itm_green_tourney_helmet|綠 色 競 技 盔 
-itm_green_tourney_helmet_pl|綠 色 競 技 盔 
+itm_red_tourney_helmet|紅 色 競 技 盔 1 
+itm_red_tourney_helmet_pl|紅 色 競 技 盔 1 
+itm_blue_tourney_helmet|藍 色 競 技 盔 1 
+itm_blue_tourney_helmet_pl|藍 色 競 技 盔 1 
+itm_green_tourney_helmet|綠 色 競 技 盔 1 
+itm_green_tourney_helmet_pl|綠 色 競 技 盔 1 
 itm_gold_tourney_helmet|金 色 競 技 盔 
 itm_gold_tourney_helmet_pl|金 色 競 技 盔 
-itm_arena_shield_red|盾 
-itm_arena_shield_red_pl|盾 
-itm_arena_shield_blue|盾 
-itm_arena_shield_blue_pl|盾 
-itm_arena_shield_green|盾 
-itm_arena_shield_green_pl|盾 
-itm_arena_shield_yellow|盾 
-itm_arena_shield_yellow_pl|盾 
+itm_arena_shield_red|紅 色 競 技 盾 
+itm_arena_shield_red_pl|紅 色 競 技 盾 
+itm_arena_shield_blue|藍 色 競 技 盾 
+itm_arena_shield_blue_pl|藍 色 競 技 盾 
+itm_arena_shield_green|綠 色 競 技 盾 
+itm_arena_shield_green_pl|綠 色 競 技 盾 
+itm_arena_shield_yellow|黃 色 競 技 盾 
+itm_arena_shield_yellow_pl|黃 色 競 技 盾 
 itm_arena_armor_white|白 色 競 技 甲 
 itm_arena_armor_white_pl|白 色 競 技 甲 
-itm_arena_armor_red|紅 色 競 技 甲 
-itm_arena_armor_red_pl|紅 色 競 技 甲 
-itm_arena_armor_blue|藍 色 競 技 甲 
-itm_arena_armor_blue_pl|藍 色 競 技 甲 
-itm_arena_armor_green|綠 色 競 技 甲 
-itm_arena_armor_green_pl|綠 色 競 技 甲 
+itm_arena_armor_red|紅 色 競 技 甲 2 
+itm_arena_armor_red_pl|紅 色 競 技 甲 2 
+itm_arena_armor_blue|藍 色 競 技 甲 2 
+itm_arena_armor_blue_pl|藍 色 競 技 甲 2 
+itm_arena_armor_green|綠 色 競 技 甲 2 
+itm_arena_armor_green_pl|綠 色 競 技 甲 2 
 itm_arena_armor_yellow|黃 色 競 技 甲 
 itm_arena_armor_yellow_pl|黃 色 競 技 甲 
 itm_arena_tunic_white|白 色 競 技 短 袍 
@@ -143,12 +143,12 @@ itm_arena_tunic_green|綠 色 競 技 短 袍
 itm_arena_tunic_green_pl|綠 色 競 技 短 袍 
 itm_arena_tunic_yellow|黃 色 競 技 短 袍 
 itm_arena_tunic_yellow_pl|黃 色 競 技 短 袍 
-itm_arena_helmet_red|紅 色 競 技 盔 
-itm_arena_helmet_red_pl|紅 色 競 技 盔 
-itm_arena_helmet_blue|藍 色 競 技 盔 
-itm_arena_helmet_blue_pl|藍 色 競 技 盔 
-itm_arena_helmet_green|綠 色 競 技 盔 
-itm_arena_helmet_green_pl|綠 色 競 技 盔 
+itm_arena_helmet_red|紅 色 競 技 盔 2 
+itm_arena_helmet_red_pl|紅 色 競 技 盔 2 
+itm_arena_helmet_blue|藍 色 競 技 盔 2 
+itm_arena_helmet_blue_pl|藍 色 競 技 盔 2 
+itm_arena_helmet_green|綠 色 競 技 盔 2 
+itm_arena_helmet_green_pl|綠 色 競 技 盔 2 
 itm_arena_helmet_yellow|黃 色 競 技 盔 
 itm_arena_helmet_yellow_pl|黃 色 競 技 盔 
 itm_steppe_helmet_white|白 色 草 原 盔 
@@ -171,122 +171,122 @@ itm_tourney_helm_green|綠 色 賽 場 盔
 itm_tourney_helm_green_pl|綠 色 賽 場 盔 
 itm_tourney_helm_yellow|黃 色 賽 場 盔 
 itm_tourney_helm_yellow_pl|黃 色 賽 場 盔 
-itm_arena_turban_red|競 技 頭 巾 
-itm_arena_turban_red_pl|競 技 頭 巾 
-itm_arena_turban_blue|競 技 頭 巾 
-itm_arena_turban_blue_pl|競 技 頭 巾 
-itm_arena_turban_green|競 技 頭 巾 
-itm_arena_turban_green_pl|競 技 頭 巾 
-itm_arena_turban_yellow|競 技 頭 巾 
-itm_arena_turban_yellow_pl|競 技 頭 巾 
-itm_practice_bolts_r|練 習 弩 箭 
-itm_practice_bolts_r_pl|練 習 弩 箭 
-itm_practice_bolts_b|練 習 弩 箭 
-itm_practice_bolts_b_pl|練 習 弩 箭 
-itm_practice_bolts_g|練 習 弩 箭 
-itm_practice_bolts_g_pl|練 習 弩 箭 
-itm_practice_bolts_y|練 習 弩 箭 
-itm_practice_bolts_y_pl|練 習 弩 箭 
-itm_arena_shield_cav_r|盾 
-itm_arena_shield_cav_r_pl|盾 
-itm_arena_shield_cav_b|盾 
-itm_arena_shield_cav_b_pl|盾 
-itm_arena_shield_cav_g|盾 
-itm_arena_shield_cav_g_pl|盾 
-itm_arena_shield_cav_y|盾 
-itm_arena_shield_cav_y_pl|盾 
-itm_arena_shield_kite_r|盾 
-itm_arena_shield_kite_r_pl|盾 
-itm_arena_shield_kite_b|盾 
-itm_arena_shield_kite_b_pl|盾 
-itm_arena_shield_kite_g|盾 
-itm_arena_shield_kite_g_pl|盾 
-itm_arena_shield_kite_y|盾 
-itm_arena_shield_kite_y_pl|盾 
-itm_arena_shield_round_r|盾 
-itm_arena_shield_round_r_pl|盾 
-itm_arena_shield_round_b|盾 
-itm_arena_shield_round_b_pl|盾 
-itm_arena_shield_round_g|盾 
-itm_arena_shield_round_g_pl|盾 
-itm_arena_shield_round_y|盾 
-itm_arena_shield_round_y_pl|盾 
-itm_arena_shield_round_small_r|盾 
-itm_arena_shield_round_small_r_pl|盾 
-itm_arena_shield_round_small_b|盾 
-itm_arena_shield_round_small_b_pl|盾 
-itm_arena_shield_round_small_g|盾 
-itm_arena_shield_round_small_g_pl|盾 
-itm_arena_shield_round_small_y|盾 
-itm_arena_shield_round_small_y_pl|盾 
-itm_arena_shield_pavise_r|盾 
-itm_arena_shield_pavise_r_pl|盾 
-itm_arena_shield_pavise_b|盾 
-itm_arena_shield_pavise_b_pl|盾 
-itm_arena_shield_pavise_g|盾 
-itm_arena_shield_pavise_g_pl|盾 
-itm_arena_shield_pavise_y|盾 
-itm_arena_shield_pavise_y_pl|盾 
-itm_practice_arrows_r|練 習 箭 
-itm_practice_arrows_r_pl|練 習 箭 
-itm_practice_arrows_b|練 習 箭 
-itm_practice_arrows_b_pl|練 習 箭 
-itm_practice_arrows_g|練 習 箭 
-itm_practice_arrows_g_pl|練 習 箭 
-itm_practice_arrows_y|練 習 箭 
-itm_practice_arrows_y_pl|練 習 箭 
-itm_practice_arrows_r_back|練 習 箭 
-itm_practice_arrows_r_back_pl|練 習 箭 
-itm_practice_arrows_b_back|練 習 箭 
-itm_practice_arrows_b_back_pl|練 習 箭 
-itm_practice_arrows_g_back|練 習 箭 
-itm_practice_arrows_g_back_pl|練 習 箭 
-itm_practice_arrows_y_back|練 習 箭 
-itm_practice_arrows_y_back_pl|練 習 箭 
-itm_practice_staff_r|練 習 棍 
-itm_practice_staff_r_pl|練 習 棍 
-itm_practice_staff_b|練 習 棍 
-itm_practice_staff_b_pl|練 習 棍 
-itm_practice_staff_g|練 習 棍 
-itm_practice_staff_g_pl|練 習 棍 
-itm_practice_staff_y|練 習 棍 
-itm_practice_staff_y_pl|練 習 棍 
-itm_practice_hafted_blade_r|練 習 用 偃 月 刀 
-itm_practice_hafted_blade_r_pl|練 習 用 偃 月 刀 
-itm_practice_hafted_blade_b|練 習 用 偃 月 刀 
-itm_practice_hafted_blade_b_pl|練 習 用 偃 月 刀 
-itm_practice_hafted_blade_g|練 習 用 偃 月 刀 
-itm_practice_hafted_blade_g_pl|練 習 用 偃 月 刀 
-itm_practice_hafted_blade_y|練 習 用 偃 月 刀 
-itm_practice_hafted_blade_y_pl|練 習 用 偃 月 刀 
-itm_practice_lance_r|練 習 騎 槍 
-itm_practice_lance_r_pl|練 習 騎 槍 
-itm_practice_lance_b|練 習 騎 槍 
-itm_practice_lance_b_pl|練 習 騎 槍 
-itm_practice_lance_g|練 習 騎 槍 
-itm_practice_lance_g_pl|練 習 騎 槍 
-itm_practice_lance_y|練 習 騎 槍 
-itm_practice_lance_y_pl|練 習 騎 槍 
-itm_practice_javelin_r|練 習 標 槍 
-itm_practice_javelin_r_pl|練 習 標 槍 
-itm_practice_javelin_r_melee|練 習 近 戰 標 槍 
-itm_practice_javelin_r_melee_pl|練 習 近 戰 標 槍 
-itm_practice_javelin_b|練 習 標 槍 
-itm_practice_javelin_b_pl|練 習 標 槍 
-itm_practice_javelin_b_melee|練 習 近 戰 標 槍 
-itm_practice_javelin_b_melee_pl|練 習 近 戰 標 槍 
-itm_practice_javelin_g|練 習 標 槍 
-itm_practice_javelin_g_pl|練 習 標 槍 
-itm_practice_javelin_g_melee|練 習 近 戰 標 槍 
-itm_practice_javelin_g_melee_pl|練 習 近 戰 標 槍 
-itm_practice_javelin_y|練 習 標 槍 
-itm_practice_javelin_y_pl|練 習 標 槍 
-itm_practice_javelin_y_melee|練 習 近 戰 標 槍 
-itm_practice_javelin_y_melee_pl|練 習 近 戰 標 槍 
-itm_practice_throwing_hammers|練 習 飛 錘 
-itm_practice_throwing_hammers_pl|練 習 飛 錘 
-itm_practice_throwing_hammers_melee|練 習 飛 錘 
-itm_practice_throwing_hammers_melee_pl|練 習 飛 錘 
+itm_arena_turban_red|競 技 頭 巾 1 
+itm_arena_turban_red_pl|競 技 頭 巾 1 
+itm_arena_turban_blue|競 技 頭 巾 2 
+itm_arena_turban_blue_pl|競 技 頭 巾 2 
+itm_arena_turban_green|競 技 頭 巾 3 
+itm_arena_turban_green_pl|競 技 頭 巾 3 
+itm_arena_turban_yellow|競 技 頭 巾 4 
+itm_arena_turban_yellow_pl|競 技 頭 巾 4 
+itm_practice_bolts_r|練 習 弩 箭 3 
+itm_practice_bolts_r_pl|練 習 弩 箭 3 
+itm_practice_bolts_b|練 習 弩 箭 4 
+itm_practice_bolts_b_pl|練 習 弩 箭 4 
+itm_practice_bolts_g|練 習 弩 箭 5 
+itm_practice_bolts_g_pl|練 習 弩 箭 5 
+itm_practice_bolts_y|練 習 弩 箭 6 
+itm_practice_bolts_y_pl|練 習 弩 箭 6 
+itm_arena_shield_cav_r|紅 色 競 技 騎 兵 盾 
+itm_arena_shield_cav_r_pl|紅 色 競 技 騎 兵 盾 
+itm_arena_shield_cav_b|藍 色 競 技 騎 兵 盾 
+itm_arena_shield_cav_b_pl|藍 色 競 技 騎 兵 盾 
+itm_arena_shield_cav_g|綠 色 競 技 騎 兵 盾 
+itm_arena_shield_cav_g_pl|綠 色 競 技 騎 兵 盾 
+itm_arena_shield_cav_y|黃 色 競 技 騎 兵 盾 
+itm_arena_shield_cav_y_pl|黃 色 競 技 騎 兵 盾 
+itm_arena_shield_kite_r|紅 色 競 技 箏 形 盾 
+itm_arena_shield_kite_r_pl|紅 色 競 技 箏 形 盾 
+itm_arena_shield_kite_b|藍 色 競 技 箏 形 盾 
+itm_arena_shield_kite_b_pl|藍 色 競 技 箏 形 盾 
+itm_arena_shield_kite_g|綠 色 競 技 箏 形 盾 
+itm_arena_shield_kite_g_pl|綠 色 競 技 箏 形 盾 
+itm_arena_shield_kite_y|黃 色 競 技 箏 形 盾 
+itm_arena_shield_kite_y_pl|黃 色 競 技 箏 形 盾 
+itm_arena_shield_round_r|紅 色 競 技 圓 盾 
+itm_arena_shield_round_r_pl|紅 色 競 技 圓 盾 
+itm_arena_shield_round_b|藍 色 競 技 圓 盾 
+itm_arena_shield_round_b_pl|藍 色 競 技 圓 盾 
+itm_arena_shield_round_g|綠 色 競 技 圓 盾 
+itm_arena_shield_round_g_pl|綠 色 競 技 圓 盾 
+itm_arena_shield_round_y|黃 色 競 技 圓 盾 
+itm_arena_shield_round_y_pl|黃 色 競 技 圓 盾 
+itm_arena_shield_round_small_r|紅 色 競 技 小 圓 盾 
+itm_arena_shield_round_small_r_pl|紅 色 競 技 小 圓 盾 
+itm_arena_shield_round_small_b|藍 色 競 技 小 圓 盾 
+itm_arena_shield_round_small_b_pl|藍 色 競 技 小 圓 盾 
+itm_arena_shield_round_small_g|綠 色 競 技 小 圓 盾 
+itm_arena_shield_round_small_g_pl|綠 色 競 技 小 圓 盾 
+itm_arena_shield_round_small_y|黃 色 競 技 小 圓 盾 
+itm_arena_shield_round_small_y_pl|黃 色 競 技 小 圓 盾 
+itm_arena_shield_pavise_r|紅 色 競 技 闊 盾 
+itm_arena_shield_pavise_r_pl|紅 色 競 技 闊 盾 
+itm_arena_shield_pavise_b|藍 色 競 技 闊 盾 
+itm_arena_shield_pavise_b_pl|藍 色 競 技 闊 盾 
+itm_arena_shield_pavise_g|綠 色 競 技 闊 盾 
+itm_arena_shield_pavise_g_pl|綠 色 競 技 闊 盾 
+itm_arena_shield_pavise_y|黃 色 競 技 闊 盾 
+itm_arena_shield_pavise_y_pl|黃 色 競 技 闊 盾 
+itm_practice_arrows_r|紅 色 練 習 箭 1 
+itm_practice_arrows_r_pl|紅 色 練 習 箭 1 
+itm_practice_arrows_b|藍 色 練 習 箭 1 
+itm_practice_arrows_b_pl|藍 色 練 習 箭 1 
+itm_practice_arrows_g|綠 色 練 習 箭 1 
+itm_practice_arrows_g_pl|綠 色 練 習 箭 1 
+itm_practice_arrows_y|黃 色 練 習 箭 1 
+itm_practice_arrows_y_pl|黃 色 練 習 箭 1 
+itm_practice_arrows_r_back|紅 色 練 習 箭 2 
+itm_practice_arrows_r_back_pl|紅 色 練 習 箭 2 
+itm_practice_arrows_b_back|藍 色 練 習 箭 2 
+itm_practice_arrows_b_back_pl|藍 色 練 習 箭 2 
+itm_practice_arrows_g_back|綠 色 練 習 箭 2 
+itm_practice_arrows_g_back_pl|綠 色 練 習 箭 2 
+itm_practice_arrows_y_back|黃 色 練 習 箭 2 
+itm_practice_arrows_y_back_pl|黃 色 練 習 箭 2 
+itm_practice_staff_r|練 習 棍 2 
+itm_practice_staff_r_pl|練 習 棍 2 
+itm_practice_staff_b|練 習 棍 3 
+itm_practice_staff_b_pl|練 習 棍 3 
+itm_practice_staff_g|練 習 棍 4 
+itm_practice_staff_g_pl|練 習 棍 4 
+itm_practice_staff_y|練 習 棍 5 
+itm_practice_staff_y_pl|練 習 棍 5 
+itm_practice_hafted_blade_r|練 習 用 偃 月 刀 2 
+itm_practice_hafted_blade_r_pl|練 習 用 偃 月 刀 2 
+itm_practice_hafted_blade_b|練 習 用 偃 月 刀 3 
+itm_practice_hafted_blade_b_pl|練 習 用 偃 月 刀 3 
+itm_practice_hafted_blade_g|練 習 用 偃 月 刀 4 
+itm_practice_hafted_blade_g_pl|練 習 用 偃 月 刀 4 
+itm_practice_hafted_blade_y|練 習 用 偃 月 刀 5 
+itm_practice_hafted_blade_y_pl|練 習 用 偃 月 刀 5 
+itm_practice_lance_r|練 習 騎 槍 2 
+itm_practice_lance_r_pl|練 習 騎 槍 2 
+itm_practice_lance_b|練 習 騎 槍 3 
+itm_practice_lance_b_pl|練 習 騎 槍 3 
+itm_practice_lance_g|練 習 騎 槍 4 
+itm_practice_lance_g_pl|練 習 騎 槍 4 
+itm_practice_lance_y|練 習 騎 槍 5 
+itm_practice_lance_y_pl|練 習 騎 槍 5 
+itm_practice_javelin_r|練 習 標 槍 2 
+itm_practice_javelin_r_pl|練 習 標 槍 2 
+itm_practice_javelin_r_melee|練 習 近 戰 標 槍 2 
+itm_practice_javelin_r_melee_pl|練 習 近 戰 標 槍 2 
+itm_practice_javelin_b|練 習 標 槍 3 
+itm_practice_javelin_b_pl|練 習 標 槍 3 
+itm_practice_javelin_b_melee|練 習 近 戰 標 槍 3 
+itm_practice_javelin_b_melee_pl|練 習 近 戰 標 槍 3 
+itm_practice_javelin_g|練 習 標 槍 4 
+itm_practice_javelin_g_pl|練 習 標 槍 4 
+itm_practice_javelin_g_melee|練 習 近 戰 標 槍 4 
+itm_practice_javelin_g_melee_pl|練 習 近 戰 標 槍 4 
+itm_practice_javelin_y|練 習 標 槍 5 
+itm_practice_javelin_y_pl|練 習 標 槍 5 
+itm_practice_javelin_y_melee|練 習 近 戰 標 槍 5 
+itm_practice_javelin_y_melee_pl|練 習 近 戰 標 槍 5 
+itm_practice_throwing_hammers|練 習 飛 錘 1 
+itm_practice_throwing_hammers_pl|練 習 飛 錘 1 
+itm_practice_throwing_hammers_melee|練 習 飛 錘 2 
+itm_practice_throwing_hammers_melee_pl|練 習 飛 錘 2 
 itm_book_tactics|羅 馬 軍 制 論 
 itm_book_tactics_pl|羅 馬 軍 制 論 
 itm_book_speechcraft|修 辭 學 
@@ -343,10 +343,10 @@ itm_leatherwork|皮 革 制 品
 itm_leatherwork_pl|皮 革 制 品 
 itm_furs|毛 皮 
 itm_furs_pl|毛 皮 
-itm_wine|葡 萄 酒 
-itm_wine_pl|葡 萄 酒 
-itm_ale|麥 芽 酒 
-itm_ale_pl|麥 芽 酒 
+itm_wine|葡 萄 酒 1 
+itm_wine_pl|葡 萄 酒 1 
+itm_ale|麥 芽 酒 1 
+itm_ale_pl|麥 芽 酒 1 
 itm_smoked_fish|熏 魚 
 itm_smoked_fish_pl|熏 魚 
 itm_cheese|奶 酪 
@@ -377,54 +377,54 @@ itm_chicken|雞 肉
 itm_chicken_pl|雞 肉 
 itm_pork|豬 肉 
 itm_pork_pl|豬 肉 
-itm_butter|奶 油 
-itm_butter_pl|奶 油 
+itm_butter|黃 油 
+itm_butter_pl|黃 油 
 itm_siege_supply|補 給 品 
 itm_siege_supply_pl|補 給 品 
-itm_quest_wine|葡 萄 酒 
-itm_quest_wine_pl|葡 萄 酒 
-itm_quest_ale|麥 芽 酒 
-itm_quest_ale_pl|麥 芽 酒 
+itm_quest_wine|葡 萄 酒 2 
+itm_quest_wine_pl|葡 萄 酒 2 
+itm_quest_ale|麥 芽 酒 2 
+itm_quest_ale_pl|麥 芽 酒 2 
 itm_sumpter_horse|馱 馬 
 itm_sumpter_horse_pl|馱 馬 
-itm_saddle_horse|旅 行 馬 
-itm_saddle_horse_pl|旅 行 馬 
+itm_saddle_horse|旅 行 馬 2 
+itm_saddle_horse_pl|旅 行 馬 2 
 itm_steppe_horse|草 原 馬 
 itm_steppe_horse_pl|草 原 馬 
 itm_arabian_horse_a|沙 漠 馬 
 itm_arabian_horse_a_pl|沙 漠 馬 
-itm_courser|駿 馬 
-itm_courser_pl|駿 馬 
-itm_courser_b|駿 馬 
-itm_courser_b_pl|駿 馬 
-itm_courser_g|駿 馬 
-itm_courser_g_pl|駿 馬 
+itm_courser|駿 馬 1 
+itm_courser_pl|駿 馬 1 
+itm_courser_b|駿 馬 2 
+itm_courser_b_pl|駿 馬 2 
+itm_courser_g|駿 馬 3 
+itm_courser_g_pl|駿 馬 3 
 itm_arabian_horse_b|薩 蘭 德 馬 
 itm_arabian_horse_b_pl|薩 蘭 德 馬 
 itm_hunter|獵 馬 
 itm_hunter_pl|獵 馬 
 itm_hunter_black|黑 獵 馬 
 itm_hunter_black_pl|黑 獵 馬 
-itm_warhorse|軍 馬 
-itm_warhorse_pl|軍 馬 
-itm_warhorse_r|軍 馬 
-itm_warhorse_r_pl|軍 馬 
-itm_warhorse_b|軍 馬 
-itm_warhorse_b_pl|軍 馬 
-itm_warhorse_g|軍 馬 
-itm_warhorse_g_pl|軍 馬 
-itm_warhorse_y|軍 馬 
-itm_warhorse_y_pl|軍 馬 
-itm_warhorse_w|軍 馬 
-itm_warhorse_w_pl|軍 馬 
-itm_warhorse_d|軍 馬 
-itm_warhorse_d_pl|軍 馬 
-itm_warhorse_brigandine|鎖 子 鎧 軍 馬 
-itm_warhorse_brigandine_pl|鎖 子 鎧 軍 馬 
-itm_charger|戰 馬 
-itm_charger_pl|戰 馬 
-itm_charger_black|戰 馬 
-itm_charger_black_pl|戰 馬 
+itm_warhorse|軍 馬 1 
+itm_warhorse_pl|軍 馬 1 
+itm_warhorse_r|軍 馬 2 
+itm_warhorse_r_pl|軍 馬 2 
+itm_warhorse_b|軍 馬 3 
+itm_warhorse_b_pl|軍 馬 3 
+itm_warhorse_g|軍 馬 4 
+itm_warhorse_g_pl|軍 馬 4 
+itm_warhorse_y|軍 馬 5 
+itm_warhorse_y_pl|軍 馬 5 
+itm_warhorse_w|軍 馬 6 
+itm_warhorse_w_pl|軍 馬 6 
+itm_warhorse_d|軍 馬 7 
+itm_warhorse_d_pl|軍 馬 7 
+itm_warhorse_brigandine|布 面 甲 軍 馬 
+itm_warhorse_brigandine_pl|布 面 甲 軍 馬 
+itm_charger|戰 馬 1 
+itm_charger_pl|戰 馬 1 
+itm_charger_black|戰 馬 2 
+itm_charger_black_pl|戰 馬 2 
 itm_warhorse_vaegir|維 吉 亞 戰 馬 
 itm_warhorse_vaegir_pl|維 吉 亞 戰 馬 
 itm_warhorse_sarranid|薩 蘭 德 戰 馬 
@@ -443,38 +443,38 @@ itm_heavy_steppe_horse|重 草 原 馬
 itm_heavy_steppe_horse_pl|重 草 原 馬 
 itm_heavy_arabian_horse_a|重 沙 漠 馬 
 itm_heavy_arabian_horse_a_pl|重 沙 漠 馬 
-itm_heavy_courser|重 駿 馬 
-itm_heavy_courser_pl|重 駿 馬 
-itm_heavy_courser_b|重 駿 馬 
-itm_heavy_courser_b_pl|重 駿 馬 
-itm_heavy_courser_g|重 駿 馬 
-itm_heavy_courser_g_pl|重 駿 馬 
+itm_heavy_courser|重 駿 馬 1 
+itm_heavy_courser_pl|重 駿 馬 1 
+itm_heavy_courser_b|重 駿 馬 2 
+itm_heavy_courser_b_pl|重 駿 馬 2 
+itm_heavy_courser_g|重 駿 馬 3 
+itm_heavy_courser_g_pl|重 駿 馬 3 
 itm_heavy_arabian_horse_b|重 薩 蘭 德 馬 
 itm_heavy_arabian_horse_b_pl|重 薩 蘭 德 馬 
 itm_heavy_hunter|重 獵 馬 
 itm_heavy_hunter_pl|重 獵 馬 
 itm_heavy_hunter_black|重 黑 獵 馬 
 itm_heavy_hunter_black_pl|重 黑 獵 馬 
-itm_heavy_warhorse|重 軍 馬 
-itm_heavy_warhorse_pl|重 軍 馬 
-itm_heavy_warhorse_r|重 軍 馬 
-itm_heavy_warhorse_r_pl|重 軍 馬 
-itm_heavy_warhorse_b|重 軍 馬 
-itm_heavy_warhorse_b_pl|重 軍 馬 
-itm_heavy_warhorse_g|重 軍 馬 
-itm_heavy_warhorse_g_pl|重 軍 馬 
-itm_heavy_warhorse_y|重 軍 馬 
-itm_heavy_warhorse_y_pl|重 軍 馬 
-itm_heavy_warhorse_w|重 軍 馬 
-itm_heavy_warhorse_w_pl|重 軍 馬 
-itm_heavy_warhorse_d|重 軍 馬 
-itm_heavy_warhorse_d_pl|重 軍 馬 
-itm_heavy_warhorse_brigandine|重 鎖 子 鎧 軍 馬 
-itm_heavy_warhorse_brigandine_pl|重 鎖 子 鎧 軍 馬 
-itm_heavy_charger|重 戰 馬 
-itm_heavy_charger_pl|重 戰 馬 
-itm_heavy_charger_black|重 戰 馬 
-itm_heavy_charger_black_pl|重 戰 馬 
+itm_heavy_warhorse|重 軍 馬 1 
+itm_heavy_warhorse_pl|重 軍 馬 1 
+itm_heavy_warhorse_r|重 軍 馬 2 
+itm_heavy_warhorse_r_pl|重 軍 馬 2 
+itm_heavy_warhorse_b|重 軍 馬 3 
+itm_heavy_warhorse_b_pl|重 軍 馬 3 
+itm_heavy_warhorse_g|重 軍 馬 4 
+itm_heavy_warhorse_g_pl|重 軍 馬 4 
+itm_heavy_warhorse_y|重 軍 馬 5 
+itm_heavy_warhorse_y_pl|重 軍 馬 5 
+itm_heavy_warhorse_w|重 軍 馬 6 
+itm_heavy_warhorse_w_pl|重 軍 馬 6 
+itm_heavy_warhorse_d|重 軍 馬 7 
+itm_heavy_warhorse_d_pl|重 軍 馬 7 
+itm_heavy_warhorse_brigandine|重 布 面 甲 軍 馬 
+itm_heavy_warhorse_brigandine_pl|重 布 面 甲 軍 馬 
+itm_heavy_charger|重 戰 馬 1 
+itm_heavy_charger_pl|重 戰 馬 1 
+itm_heavy_charger_black|重 戰 馬 2 
+itm_heavy_charger_black_pl|重 戰 馬 2 
 itm_heavy_warhorse_vaegir|重 維 吉 亞 戰 馬 
 itm_heavy_warhorse_vaegir_pl|重 維 吉 亞 戰 馬 
 itm_heavy_warhorse_sarranid|重 薩 蘭 德 戰 馬 
@@ -485,46 +485,46 @@ itm_heavy_warhorse_e|重 鱗 甲 戰 馬
 itm_heavy_warhorse_e_pl|重 鱗 甲 戰 馬 
 itm_heavy_warhorse_plate|重 板 甲 戰 馬 
 itm_heavy_warhorse_plate_pl|重 板 甲 戰 馬 
-itm_arrows|箭 
-itm_arrows_pl|箭 
-itm_khergit_arrows|庫 吉 特 箭 
-itm_khergit_arrows_pl|庫 吉 特 箭 
-itm_barbed_arrows|倒 刺 箭 
-itm_barbed_arrows_pl|倒 刺 箭 
-itm_bodkin_arrows|錐 頭 箭 
-itm_bodkin_arrows_pl|錐 頭 箭 
-itm_flat_headed_arrows|六 兩 箭 
-itm_flat_headed_arrows_pl|六 兩 箭 
-itm_bamboo_arrows|竹 箭 
-itm_bamboo_arrows_pl|竹 箭 
-itm_piercing_arrows_2|透 甲 箭 
-itm_piercing_arrows_2_pl|透 甲 箭 
-itm_vaegir_arrows|維 吉 亞 箭 
-itm_vaegir_arrows_pl|維 吉 亞 箭 
-itm_arrows_back|箭 
-itm_arrows_back_pl|箭 
-itm_khergit_arrows_back|庫 吉 特 箭 
-itm_khergit_arrows_back_pl|庫 吉 特 箭 
-itm_barbed_arrows_back|倒 刺 箭 
-itm_barbed_arrows_back_pl|倒 刺 箭 
-itm_bodkin_arrows_back|錐 頭 箭 
-itm_bodkin_arrows_back_pl|錐 頭 箭 
-itm_flat_headed_arrows_back|六 兩 箭 
-itm_flat_headed_arrows_back_pl|六 兩 箭 
-itm_bamboo_arrows_back|竹 箭 
-itm_bamboo_arrows_back_pl|竹 箭 
-itm_piercing_arrows_2_back|透 甲 箭 
-itm_piercing_arrows_2_back_pl|透 甲 箭 
-itm_vaegir_arrows_back|維 吉 亞 箭 
-itm_vaegir_arrows_back_pl|維 吉 亞 箭 
-itm_bolts|弩 箭 
-itm_bolts_pl|弩 箭 
-itm_steel_bolts|鋼 弩 箭 
-itm_steel_bolts_pl|鋼 弩 箭 
-itm_bolts_2|弩 箭 
-itm_bolts_2_pl|弩 箭 
-itm_steel_bolts_2|鋼 弩 箭 
-itm_steel_bolts_2_pl|鋼 弩 箭 
+itm_arrows|箭 2 
+itm_arrows_pl|箭 2 
+itm_khergit_arrows|庫 吉 特 箭 1 
+itm_khergit_arrows_pl|庫 吉 特 箭 1 
+itm_barbed_arrows|倒 刺 箭 1 
+itm_barbed_arrows_pl|倒 刺 箭 1 
+itm_bodkin_arrows|錐 頭 箭 1 
+itm_bodkin_arrows_pl|錐 頭 箭 1 
+itm_flat_headed_arrows|平 頭 箭 1 
+itm_flat_headed_arrows_pl|平 頭 箭 1 
+itm_bamboo_arrows|竹 箭 1 
+itm_bamboo_arrows_pl|竹 箭 1 
+itm_piercing_arrows_2|透 甲 箭 1 
+itm_piercing_arrows_2_pl|透 甲 箭 1 
+itm_vaegir_arrows|維 吉 亞 箭 1 
+itm_vaegir_arrows_pl|維 吉 亞 箭 1 
+itm_arrows_back|箭 3 
+itm_arrows_back_pl|箭 3 
+itm_khergit_arrows_back|庫 吉 特 箭 2 
+itm_khergit_arrows_back_pl|庫 吉 特 箭 2 
+itm_barbed_arrows_back|倒 刺 箭 2 
+itm_barbed_arrows_back_pl|倒 刺 箭 2 
+itm_bodkin_arrows_back|錐 頭 箭 2 
+itm_bodkin_arrows_back_pl|錐 頭 箭 2 
+itm_flat_headed_arrows_back|平 頭 箭 2 
+itm_flat_headed_arrows_back_pl|平 頭 箭 2 
+itm_bamboo_arrows_back|竹 箭 2 
+itm_bamboo_arrows_back_pl|竹 箭 2 
+itm_piercing_arrows_2_back|透 甲 箭 2 
+itm_piercing_arrows_2_back_pl|透 甲 箭 2 
+itm_vaegir_arrows_back|維 吉 亞 箭 2 
+itm_vaegir_arrows_back_pl|維 吉 亞 箭 2 
+itm_bolts|弩 箭 2 
+itm_bolts_pl|弩 箭 2 
+itm_steel_bolts|鋼 弩 箭 1 
+itm_steel_bolts_pl|鋼 弩 箭 1 
+itm_bolts_2|弩 箭 3 
+itm_bolts_2_pl|弩 箭 3 
+itm_steel_bolts_2|鋼 弩 箭 2 
+itm_steel_bolts_2_pl|鋼 弩 箭 2 
 itm_heavy_bolts|重 型 弩 箭 
 itm_heavy_bolts_pl|重 型 弩 箭 
 itm_cartridges|彈 藥 筒 
@@ -537,12 +537,12 @@ itm_leather_gloves|皮 手 套
 itm_leather_gloves_pl|皮 手 套 
 itm_mail_mittens|鏈 甲 手 套 
 itm_mail_mittens_pl|鏈 甲 手 套 
-itm_scale_gauntlets|魚 鱗 甲 臂 鎧 
-itm_scale_gauntlets_pl|魚 鱗 甲 臂 鎧 
-itm_lamellar_gauntlets|鱗 片 甲 臂 鎧 
-itm_lamellar_gauntlets_pl|鱗 片 甲 臂 鎧 
-itm_gauntlets|臂 鎧 
-itm_gauntlets_pl|臂 鎧 
+itm_scale_gauntlets|鱗 甲 手 套 
+itm_scale_gauntlets_pl|鱗 甲 手 套 
+itm_lamellar_gauntlets|札 甲 手 套 
+itm_lamellar_gauntlets_pl|札 甲 手 套 
+itm_gauntlets|板 甲 手 套 
+itm_gauntlets_pl|板 甲 手 套 
 itm_wrapping_boots|綁 腿 
 itm_wrapping_boots_pl|綁 腿 
 itm_woolen_hose|羊 毛 褲 
@@ -565,8 +565,8 @@ itm_mail_chausses|鏈 甲 護 腿
 itm_mail_chausses_pl|鏈 甲 護 腿 
 itm_splinted_greaves|夾 板 式 護 腿 
 itm_splinted_greaves_pl|夾 板 式 護 腿 
-itm_mail_boots|鏈 甲 靴 
-itm_mail_boots_pl|鏈 甲 靴 
+itm_mail_boots|鏈 甲 靴 1 
+itm_mail_boots_pl|鏈 甲 靴 1 
 itm_iron_greaves|鐵 護 腿 
 itm_iron_greaves_pl|鐵 護 腿 
 itm_black_greaves|黑 護 腿 
@@ -581,20 +581,20 @@ itm_sarranid_boots_c|覆 板 靴
 itm_sarranid_boots_c_pl|覆 板 靴 
 itm_sarranid_boots_d|薩 蘭 德 鏈 甲 靴 
 itm_sarranid_boots_d_pl|薩 蘭 德 鏈 甲 靴 
-itm_sarranid_head_cloth|女 式 頭 布 
-itm_sarranid_head_cloth_pl|女 式 頭 布 
-itm_sarranid_head_cloth_b|女 式 頭 布 
-itm_sarranid_head_cloth_b_pl|女 式 頭 布 
-itm_sarranid_felt_head_cloth|頭 布 
-itm_sarranid_felt_head_cloth_pl|頭 布 
-itm_sarranid_felt_head_cloth_b|頭 布 
-itm_sarranid_felt_head_cloth_b_pl|頭 布 
-itm_lady_dress_ruby|連 衣 裙 
-itm_lady_dress_ruby_pl|連 衣 裙 
-itm_lady_dress_green|連 衣 裙 
-itm_lady_dress_green_pl|連 衣 裙 
-itm_lady_dress_blue|連 衣 裙 
-itm_lady_dress_blue_pl|連 衣 裙 
+itm_sarranid_head_cloth|女 式 頭 布 1 
+itm_sarranid_head_cloth_pl|女 式 頭 布 1 
+itm_sarranid_head_cloth_b|女 式 頭 布 2 
+itm_sarranid_head_cloth_b_pl|女 式 頭 布 2 
+itm_sarranid_felt_head_cloth|頭 布 1 
+itm_sarranid_felt_head_cloth_pl|頭 布 1 
+itm_sarranid_felt_head_cloth_b|頭 布 2 
+itm_sarranid_felt_head_cloth_b_pl|頭 布 2 
+itm_lady_dress_ruby|連 衣 裙 1 
+itm_lady_dress_ruby_pl|連 衣 裙 1 
+itm_lady_dress_green|連 衣 裙 2 
+itm_lady_dress_green_pl|連 衣 裙 2 
+itm_lady_dress_blue|連 衣 裙 3 
+itm_lady_dress_blue_pl|連 衣 裙 3 
 itm_red_dress|紅 色 連 衣 裙 
 itm_red_dress_pl|紅 色 連 衣 裙 
 itm_brown_dress|棕 色 連 衣 裙 
@@ -605,14 +605,14 @@ itm_khergit_lady_dress|庫 吉 特 連 衣 裙
 itm_khergit_lady_dress_pl|庫 吉 特 連 衣 裙 
 itm_khergit_lady_dress_b|庫 吉 特 女 式 皮 裙 
 itm_khergit_lady_dress_b_pl|庫 吉 特 女 式 皮 裙 
-itm_sarranid_lady_dress|薩 蘭 德 連 衣 裙 
-itm_sarranid_lady_dress_pl|薩 蘭 德 連 衣 裙 
-itm_sarranid_lady_dress_b|薩 蘭 德 連 衣 裙 
-itm_sarranid_lady_dress_b_pl|薩 蘭 德 連 衣 裙 
-itm_sarranid_common_dress|薩 蘭 德 裙 
-itm_sarranid_common_dress_pl|薩 蘭 德 裙 
-itm_sarranid_common_dress_b|薩 蘭 德 裙 
-itm_sarranid_common_dress_b_pl|薩 蘭 德 裙 
+itm_sarranid_lady_dress|薩 蘭 德 連 衣 裙 1 
+itm_sarranid_lady_dress_pl|薩 蘭 德 連 衣 裙 1 
+itm_sarranid_lady_dress_b|薩 蘭 德 連 衣 裙 2 
+itm_sarranid_lady_dress_b_pl|薩 蘭 德 連 衣 裙 2 
+itm_sarranid_common_dress|薩 蘭 德 裙 1 
+itm_sarranid_common_dress_pl|薩 蘭 德 裙 1 
+itm_sarranid_common_dress_b|薩 蘭 德 裙 2 
+itm_sarranid_common_dress_b_pl|薩 蘭 德 裙 2 
 itm_courtly_outfit|宮 廷 服 
 itm_courtly_outfit_pl|宮 廷 服 
 itm_nobleman_outfit|貴 族 服 
@@ -627,8 +627,8 @@ itm_rawhide_coat|生 皮 外 套
 itm_rawhide_coat_pl|生 皮 外 套 
 itm_leather_armor|皮 甲 
 itm_leather_armor_pl|皮 甲 
-itm_fur_coat|毛 皮 外 套 
-itm_fur_coat_pl|毛 皮 外 套 
+itm_fur_coat|毛 皮 外 套 1 
+itm_fur_coat_pl|毛 皮 外 套 1 
 itm_coat|外 套 
 itm_coat_pl|外 套 
 itm_leather_coat|皮 外 套 
@@ -637,10 +637,10 @@ itm_mail_coat|鏈 甲 外 套
 itm_mail_coat_pl|鏈 甲 外 套 
 itm_long_mail_coat|長 擺 鏈 甲 外 套 
 itm_long_mail_coat_pl|長 擺 鏈 甲 外 套 
-itm_mail_with_tunic_red|鏈 甲 帶 短 袍 
-itm_mail_with_tunic_red_pl|鏈 甲 帶 短 袍 
-itm_mail_with_tunic_green|鏈 甲 帶 短 袍 
-itm_mail_with_tunic_green_pl|鏈 甲 帶 短 袍 
+itm_mail_with_tunic_red|鏈 甲 帶 短 袍 1 
+itm_mail_with_tunic_red_pl|鏈 甲 帶 短 袍 1 
+itm_mail_with_tunic_green|鏈 甲 帶 短 袍 2 
+itm_mail_with_tunic_green_pl|鏈 甲 帶 短 袍 2 
 itm_hide_coat|獸 皮 外 套 
 itm_hide_coat_pl|獸 皮 外 套 
 itm_merchant_outfit|商 人 服 
@@ -653,10 +653,10 @@ itm_coat_with_cape|斗 篷 外 套
 itm_coat_with_cape_pl|斗 篷 外 套 
 itm_steppe_outfit|草 原 服 
 itm_steppe_outfit_pl|草 原 服 
-itm_nordic_outfit|日 耳 曼 服 
-itm_nordic_outfit_pl|日 耳 曼 服 
-itm_nordic_armor|日 耳 曼 甲 
-itm_nordic_armor_pl|日 耳 曼 甲 
+itm_nordic_outfit|諾 德 服 
+itm_nordic_outfit_pl|諾 德 服 
+itm_nordic_armor|諾 德 甲 
+itm_nordic_armor_pl|諾 德 甲 
 itm_hide_armor|獸 皮 甲 
 itm_hide_armor_pl|獸 皮 甲 
 itm_cloaked_tunic|披 風 短 袍 
@@ -669,8 +669,8 @@ itm_linen_shirt|亞 麻 襯 衫
 itm_linen_shirt_pl|亞 麻 襯 衫 
 itm_wool_coat|羊 毛 外 套 
 itm_wool_coat_pl|羊 毛 外 套 
-itm_dress|連 衣 裙 
-itm_dress_pl|連 衣 裙 
+itm_dress|連 衣 裙 4 
+itm_dress_pl|連 衣 裙 4 
 itm_blue_dress|藍 色 連 衣 裙 
 itm_blue_dress_pl|藍 色 連 衣 裙 
 itm_peasant_dress|農 婦 連 衣 裙 
@@ -681,12 +681,12 @@ itm_shirt|襯 衫
 itm_shirt_pl|襯 衫 
 itm_linen_tunic|亞 麻 短 袍 
 itm_linen_tunic_pl|亞 麻 短 袍 
-itm_short_tunic|紅 色 短 袍 
-itm_short_tunic_pl|紅 色 短 袍 
+itm_short_tunic|紅 色 短 袍 1 
+itm_short_tunic_pl|紅 色 短 袍 1 
 itm_red_shirt|紅 色 襯 衫 
 itm_red_shirt_pl|紅 色 襯 衫 
-itm_red_tunic|紅 色 短 袍 
-itm_red_tunic_pl|紅 色 短 袍 
+itm_red_tunic|紅 色 短 袍 2 
+itm_red_tunic_pl|紅 色 短 袍 2 
 itm_green_tunic|綠 色 短 袍 
 itm_green_tunic_pl|綠 色 短 袍 
 itm_blue_tunic|藍 色 短 袍 
@@ -709,10 +709,10 @@ itm_blue_gambeson|藍 色 軟 甲
 itm_blue_gambeson_pl|藍 色 軟 甲 
 itm_red_gambeson|紅 色 軟 甲 
 itm_red_gambeson_pl|紅 色 軟 甲 
-itm_padded_cloth|棉 袍 
-itm_padded_cloth_pl|棉 袍 
-itm_aketon_green|棉 袍 
-itm_aketon_green_pl|棉 袍 
+itm_padded_cloth|棉 袍 1 
+itm_padded_cloth_pl|棉 袍 1 
+itm_aketon_green|棉 袍 2 
+itm_aketon_green_pl|棉 袍 2 
 itm_leather_jerkin|皮 短 袖 衣 
 itm_leather_jerkin_pl|皮 短 袖 衣 
 itm_nomad_vest|游 牧 背 心 
@@ -731,10 +731,10 @@ itm_byrnie|鏈 鎧
 itm_byrnie_pl|鏈 鎧 
 itm_haubergeon|短 鏈 甲 
 itm_haubergeon_pl|短 鏈 甲 
-itm_lamellar_vest|鱗 甲 背 心 
-itm_lamellar_vest_pl|鱗 甲 背 心 
-itm_lamellar_vest_khergit|庫 吉 特 鱗 甲 背 心 
-itm_lamellar_vest_khergit_pl|庫 吉 特 鱗 甲 背 心 
+itm_lamellar_vest|札 甲 背 心 
+itm_lamellar_vest_pl|札 甲 背 心 
+itm_lamellar_vest_khergit|庫 吉 特 札 甲 背 心 
+itm_lamellar_vest_khergit_pl|庫 吉 特 札 甲 背 心 
 itm_mail_shirt|鏈 甲 衫 
 itm_mail_shirt_pl|鏈 甲 衫 
 itm_mail_hauberk|長 擺 鏈 甲 
@@ -743,20 +743,20 @@ itm_mail_with_surcoat|鏈 甲 帶 罩 衫
 itm_mail_with_surcoat_pl|鏈 甲 帶 罩 衫 
 itm_surcoat_over_mail|帶 罩 衫 鏈 甲 
 itm_surcoat_over_mail_pl|帶 罩 衫 鏈 甲 
-itm_brigandine_red|鎖 子 鎧 
-itm_brigandine_red_pl|鎖 子 鎧 
-itm_lamellar_armor|鱗 片 甲 
-itm_lamellar_armor_pl|鱗 片 甲 
+itm_brigandine_red|布 面 甲 
+itm_brigandine_red_pl|布 面 甲 
+itm_lamellar_armor|札 甲 
+itm_lamellar_armor_pl|札 甲 
 itm_scale_armor|魚 鱗 甲 
 itm_scale_armor_pl|魚 鱗 甲 
-itm_banded_armor|條 紋 甲 
-itm_banded_armor_pl|條 紋 甲 
+itm_banded_armor|帶 狀 甲 
+itm_banded_armor_pl|帶 狀 甲 
 itm_cuir_bouilli|硬 皮 甲 
 itm_cuir_bouilli_pl|硬 皮 甲 
-itm_coat_of_plates|無 袖 板 甲 
-itm_coat_of_plates_pl|無 袖 板 甲 
-itm_coat_of_plates_red|無 袖 板 甲 
-itm_coat_of_plates_red_pl|無 袖 板 甲 
+itm_coat_of_plates|板 甲 衣 1 
+itm_coat_of_plates_pl|板 甲 衣 1 
+itm_coat_of_plates_red|板 甲 衣 2 
+itm_coat_of_plates_red_pl|板 甲 衣 2 
 itm_plate_armor|全 身 板 甲 
 itm_plate_armor_pl|全 身 板 甲 
 itm_black_armor|黑 甲 
@@ -767,22 +767,22 @@ itm_mail_shirt_black|黑 色 鏈 甲 衫
 itm_mail_shirt_black_pl|黑 色 鏈 甲 衫 
 itm_mail_with_surcoat_black|黑 色 鏈 甲 帶 罩 衫 
 itm_mail_with_surcoat_black_pl|黑 色 鏈 甲 帶 罩 衫 
-itm_pelt_coat|毛 皮 外 套 
-itm_pelt_coat_pl|毛 皮 外 套 
+itm_pelt_coat|毛 皮 外 套 2 
+itm_pelt_coat_pl|毛 皮 外 套 2 
 itm_khergit_elite_armor|庫 吉 特 精 銳 甲 
 itm_khergit_elite_armor_pl|庫 吉 特 精 銳 甲 
 itm_vaegir_elite_armor|維 吉 亞 精 銳 甲 
 itm_vaegir_elite_armor_pl|維 吉 亞 精 銳 甲 
 itm_sarranid_elite_armor|薩 蘭 德 精 銳 甲 
 itm_sarranid_elite_armor_pl|薩 蘭 德 精 銳 甲 
-itm_sarranid_dress_a|連 衣 裙 
-itm_sarranid_dress_a_pl|連 衣 裙 
-itm_sarranid_dress_b|連 衣 裙 
-itm_sarranid_dress_b_pl|連 衣 裙 
-itm_sarranid_cloth_robe|舊 長 袍 
-itm_sarranid_cloth_robe_pl|舊 長 袍 
-itm_sarranid_cloth_robe_b|舊 長 袍 
-itm_sarranid_cloth_robe_b_pl|舊 長 袍 
+itm_sarranid_dress_a|連 衣 裙 5 
+itm_sarranid_dress_a_pl|連 衣 裙 5 
+itm_sarranid_dress_b|連 衣 裙 6 
+itm_sarranid_dress_b_pl|連 衣 裙 6 
+itm_sarranid_cloth_robe|舊 長 袍 1 
+itm_sarranid_cloth_robe_pl|舊 長 袍 1 
+itm_sarranid_cloth_robe_b|舊 長 袍 2 
+itm_sarranid_cloth_robe_b_pl|舊 長 袍 2 
 itm_skirmisher_armor|游 擊 射 手 甲 
 itm_skirmisher_armor_pl|游 擊 射 手 甲 
 itm_archers_vest|射 手 棉 背 心 
@@ -801,68 +801,68 @@ itm_burlap_tunic|麻 布 短 袍
 itm_burlap_tunic_pl|麻 布 短 袍 
 itm_heraldic_mail_with_surcoat|紋 章 甲 帶 外 套 
 itm_heraldic_mail_with_surcoat_pl|紋 章 甲 帶 外 套 
-itm_heraldic_mail_with_tunic|紋 章 甲 
-itm_heraldic_mail_with_tunic_pl|紋 章 甲 
-itm_heraldic_mail_with_tunic_b|紋 章 甲 
-itm_heraldic_mail_with_tunic_b_pl|紋 章 甲 
+itm_heraldic_mail_with_tunic|紋 章 甲 1 
+itm_heraldic_mail_with_tunic_pl|紋 章 甲 1 
+itm_heraldic_mail_with_tunic_b|紋 章 甲 2 
+itm_heraldic_mail_with_tunic_b_pl|紋 章 甲 2 
 itm_heraldic_mail_with_tabard|紋 章 甲 帶 罩 袍 
 itm_heraldic_mail_with_tabard_pl|紋 章 甲 帶 罩 袍 
-itm_turret_hat_ruby|硬 邊 女 帽 
-itm_turret_hat_ruby_pl|硬 邊 女 帽 
-itm_turret_hat_blue|硬 邊 女 帽 
-itm_turret_hat_blue_pl|硬 邊 女 帽 
-itm_turret_hat_green|炮 台 帽 
-itm_turret_hat_green_pl|炮 台 帽 
-itm_head_wrappings|包 頭 巾 
-itm_head_wrappings_pl|包 頭 巾 
-itm_court_hat|硬 邊 女 帽 
-itm_court_hat_pl|硬 邊 女 帽 
-itm_wimple_a|包 頭 巾 
-itm_wimple_a_pl|包 頭 巾 
+itm_turret_hat_ruby|硬 邊 女 帽 1 
+itm_turret_hat_ruby_pl|硬 邊 女 帽 1 
+itm_turret_hat_blue|硬 邊 女 帽 2 
+itm_turret_hat_blue_pl|硬 邊 女 帽 2 
+itm_turret_hat_green|托 頦 頭 巾 
+itm_turret_hat_green_pl|托 頦 頭 巾 
+itm_head_wrappings|包 頭 巾 1 
+itm_head_wrappings_pl|包 頭 巾 1 
+itm_court_hat|硬 邊 女 帽 3 
+itm_court_hat_pl|硬 邊 女 帽 3 
+itm_wimple_a|包 頭 巾 2 
+itm_wimple_a_pl|包 頭 巾 2 
 itm_wimple_with_veil|帶 面 紗 頭 巾 
 itm_wimple_with_veil_pl|帶 面 紗 頭 巾 
 itm_straw_hat|草 帽 
 itm_straw_hat_pl|草 帽 
-itm_common_hood|風 帽 
-itm_common_hood_pl|風 帽 
-itm_hood_b|風 帽 
-itm_hood_b_pl|風 帽 
-itm_hood_c|風 帽 
-itm_hood_c_pl|風 帽 
-itm_hood_d|風 帽 
-itm_hood_d_pl|風 帽 
-itm_headcloth|包 頭 巾 
-itm_headcloth_pl|包 頭 巾 
+itm_common_hood|風 帽 1 
+itm_common_hood_pl|風 帽 1 
+itm_hood_b|風 帽 2 
+itm_hood_b_pl|風 帽 2 
+itm_hood_c|風 帽 3 
+itm_hood_c_pl|風 帽 3 
+itm_hood_d|風 帽 4 
+itm_hood_d_pl|風 帽 4 
+itm_headcloth|包 頭 巾 3 
+itm_headcloth_pl|包 頭 巾 3 
 itm_woolen_hood|羊 毛 風 帽 
 itm_woolen_hood_pl|羊 毛 風 帽 
 itm_arming_cap|戰 士 帽 
 itm_arming_cap_pl|戰 士 帽 
 itm_fur_hat|毛 皮 帽 
 itm_fur_hat_pl|毛 皮 帽 
-itm_nomad_cap|游 牧 帽 
-itm_nomad_cap_pl|游 牧 帽 
-itm_nomad_cap_b|游 牧 帽 
-itm_nomad_cap_b_pl|游 牧 帽 
-itm_steppe_cap|草 原 帽 
-itm_steppe_cap_pl|草 原 帽 
-itm_padded_coif|頭 肩 巾 
-itm_padded_coif_pl|頭 肩 巾 
+itm_nomad_cap|游 牧 帽 1 
+itm_nomad_cap_pl|游 牧 帽 1 
+itm_nomad_cap_b|游 牧 帽 2 
+itm_nomad_cap_b_pl|游 牧 帽 2 
+itm_steppe_cap|草 原 帽 1 
+itm_steppe_cap_pl|草 原 帽 1 
+itm_padded_coif|軟 墊 頭 套 
+itm_padded_coif_pl|軟 墊 頭 套 
 itm_woolen_cap|羊 毛 帽 
 itm_woolen_cap_pl|羊 毛 帽 
-itm_felt_hat|氈 帽 
-itm_felt_hat_pl|氈 帽 
-itm_felt_hat_b|氈 帽 
-itm_felt_hat_b_pl|氈 帽 
+itm_felt_hat|氈 帽 1 
+itm_felt_hat_pl|氈 帽 1 
+itm_felt_hat_b|氈 帽 2 
+itm_felt_hat_b_pl|氈 帽 2 
 itm_leather_cap|皮 帽 
 itm_leather_cap_pl|皮 帽 
 itm_female_hood|女 士 頭 巾 
 itm_female_hood_pl|女 士 頭 巾 
-itm_leather_steppe_cap_a|草 原 帽 
-itm_leather_steppe_cap_a_pl|草 原 帽 
-itm_leather_steppe_cap_b|草 原 帽 
-itm_leather_steppe_cap_b_pl|草 原 帽 
-itm_leather_steppe_cap_c|草 原 帽 
-itm_leather_steppe_cap_c_pl|草 原 帽 
+itm_leather_steppe_cap_a|草 原 帽 2 
+itm_leather_steppe_cap_a_pl|草 原 帽 2 
+itm_leather_steppe_cap_b|草 原 帽 3 
+itm_leather_steppe_cap_b_pl|草 原 帽 3 
+itm_leather_steppe_cap_c|草 原 帽 4 
+itm_leather_steppe_cap_c_pl|草 原 帽 4 
 itm_leather_warrior_cap|皮 勇 士 帽 
 itm_leather_warrior_cap_pl|皮 勇 士 帽 
 itm_skullcap|無 邊 盔 
@@ -885,8 +885,8 @@ itm_kettle_hat|鍋 盔
 itm_kettle_hat_pl|鍋 盔 
 itm_spiked_helmet|錐 頂 頭 盔 
 itm_spiked_helmet_pl|錐 頂 頭 盔 
-itm_nordic_helmet|日 爾 曼 盔 
-itm_nordic_helmet_pl|日 爾 曼 盔 
+itm_nordic_helmet|諾 德 盔 
+itm_nordic_helmet_pl|諾 德 盔 
 itm_khergit_lady_hat|庫 吉 特 女 式 帽 
 itm_khergit_lady_hat_pl|庫 吉 特 女 式 帽 
 itm_khergit_lady_hat_b|庫 吉 特 女 式 皮 帽 
@@ -907,26 +907,26 @@ itm_sarranid_mail_coif|薩 蘭 德 鏈 甲 頭 肩 巾
 itm_sarranid_mail_coif_pl|薩 蘭 德 鏈 甲 頭 肩 巾 
 itm_sarranid_veiled_helmet|薩 蘭 德 遮 面 盔 
 itm_sarranid_veiled_helmet_pl|薩 蘭 德 遮 面 盔 
-itm_nordic_archer_helmet|日 耳 曼 皮 盔 
-itm_nordic_archer_helmet_pl|日 耳 曼 皮 盔 
-itm_nordic_veteran_archer_helmet|日 耳 曼 皮 盔 
-itm_nordic_veteran_archer_helmet_pl|日 耳 曼 皮 盔 
-itm_nordic_footman_helmet|日 耳 曼 步 兵 盔 
-itm_nordic_footman_helmet_pl|日 耳 曼 步 兵 盔 
-itm_nordic_fighter_helmet|日 耳 曼 斗 士 盔 
-itm_nordic_fighter_helmet_pl|日 耳 曼 斗 士 盔 
-itm_nordic_huscarl_helmet|日 耳 曼 皇 家 侍 衛 盔 
-itm_nordic_huscarl_helmet_pl|日 耳 曼 皇 家 侍 衛 盔 
-itm_nordic_warlord_helmet|日 耳 曼 戰 神 盔 
-itm_nordic_warlord_helmet_pl|日 耳 曼 戰 神 盔 
+itm_nordic_archer_helmet|諾 德 皮 盔 1 
+itm_nordic_archer_helmet_pl|諾 德 皮 盔 1 
+itm_nordic_veteran_archer_helmet|諾 德 皮 盔 2 
+itm_nordic_veteran_archer_helmet_pl|諾 德 皮 盔 2 
+itm_nordic_footman_helmet|諾 德 步 兵 盔 
+itm_nordic_footman_helmet_pl|諾 德 步 兵 盔 
+itm_nordic_fighter_helmet|諾 德 斗 士 盔 
+itm_nordic_fighter_helmet_pl|諾 德 斗 士 盔 
+itm_nordic_huscarl_helmet|諾 德 皇 家 侍 衛 盔 
+itm_nordic_huscarl_helmet_pl|諾 德 皇 家 侍 衛 盔 
+itm_nordic_warlord_helmet|諾 德 領 主 盔 
+itm_nordic_warlord_helmet_pl|諾 德 領 主 盔 
 itm_vaegir_fur_cap|毛 皮 盔 
 itm_vaegir_fur_cap_pl|毛 皮 盔 
 itm_vaegir_fur_helmet|維 吉 亞 盔 
 itm_vaegir_fur_helmet_pl|維 吉 亞 盔 
 itm_vaegir_spiked_helmet|錐 頂 帽 
 itm_vaegir_spiked_helmet_pl|錐 頂 帽 
-itm_vaegir_lamellar_helmet|鱗 片 護 甲 盔 
-itm_vaegir_lamellar_helmet_pl|鱗 片 護 甲 盔 
+itm_vaegir_lamellar_helmet|札 甲 護 頸 盔 
+itm_vaegir_lamellar_helmet_pl|札 甲 護 頸 盔 
 itm_vaegir_noble_helmet|維 吉 亞 貴 族 盔 
 itm_vaegir_noble_helmet_pl|維 吉 亞 貴 族 盔 
 itm_vaegir_war_helmet|維 吉 亞 戰 盔 
@@ -935,8 +935,8 @@ itm_vaegir_mask|維 吉 亞 面 具 戰 盔
 itm_vaegir_mask_pl|維 吉 亞 面 具 戰 盔 
 itm_bascinet|尖 頂 盔 
 itm_bascinet_pl|尖 頂 盔 
-itm_bascinet_2|帶 面 罩 尖 頂 盔 
-itm_bascinet_2_pl|帶 面 罩 尖 頂 盔 
+itm_bascinet_2|帶 鏈 甲 護 頸 的 尖 頂 盔 
+itm_bascinet_2_pl|帶 鏈 甲 護 頸 的 尖 頂 盔 
 itm_bascinet_3|帶 護 鼻 尖 頂 盔 
 itm_bascinet_3_pl|帶 護 鼻 尖 頂 盔 
 itm_guard_helmet|護 盔 
@@ -953,12 +953,12 @@ itm_wooden_stick|木 枝
 itm_wooden_stick_pl|木 枝 
 itm_cudgel|短 棍 
 itm_cudgel_pl|短 棍 
-itm_club|木 棒 
-itm_club_pl|木 棒 
+itm_club|木 棒 2 
+itm_club_pl|木 棒 2 
 itm_winged_mace|凸 緣 杖 
 itm_winged_mace_pl|凸 緣 杖 
-itm_spiked_mace|尖 頭 杖 
-itm_spiked_mace_pl|尖 頭 杖 
+itm_spiked_mace|尖 頭 錘 1 
+itm_spiked_mace_pl|尖 頭 錘 1 
 itm_military_hammer|軍 用 錘 
 itm_military_hammer_pl|軍 用 錘 
 itm_maul|木 錘 
@@ -975,14 +975,14 @@ itm_long_warhammer|長 桿 巨 錘
 itm_long_warhammer_pl|長 桿 巨 錘 
 itm_pickaxe|鶴 嘴 鋤 
 itm_pickaxe_pl|鶴 嘴 鋤 
-itm_spiked_club|尖 頭 棒 
-itm_spiked_club_pl|尖 頭 棒 
-itm_fighting_pick|格 斗 鋤 
-itm_fighting_pick_pl|格 斗 鋤 
-itm_military_pick|軍 用 鋤 
-itm_military_pick_pl|軍 用 鋤 
-itm_morningstar|釘 頭 錘 
-itm_morningstar_pl|釘 頭 錘 
+itm_spiked_club|尖 頭 棒 1 
+itm_spiked_club_pl|尖 頭 棒 1 
+itm_fighting_pick|格 鬥 鎬 
+itm_fighting_pick_pl|格 鬥 鎬 
+itm_military_pick|軍 用 鎬 
+itm_military_pick_pl|軍 用 鎬 
+itm_morningstar|晨 星 錘 
+itm_morningstar_pl|晨 星 錘 
 itm_sickle|鐮 刀 
 itm_sickle_pl|鐮 刀 
 itm_cleaver|菜 刀 
@@ -991,12 +991,12 @@ itm_knife|小 刀
 itm_knife_pl|小 刀 
 itm_butchering_knife|屠 宰 刀 
 itm_butchering_knife_pl|屠 宰 刀 
-itm_dagger|匕 首 
-itm_dagger_pl|匕 首 
+itm_dagger|匕 首 2 
+itm_dagger_pl|匕 首 2 
 itm_falchion|單 刀 
 itm_falchion_pl|單 刀 
-itm_scimitar|彎 刀 
-itm_scimitar_pl|彎 刀 
+itm_scimitar|彎 刀 1 
+itm_scimitar_pl|彎 刀 1 
 itm_scimitar_b|精 銳 彎 刀 
 itm_scimitar_b_pl|精 銳 彎 刀 
 itm_arabian_sword_a|薩 蘭 德 劍 
@@ -1007,8 +1007,8 @@ itm_sarranid_cavalry_sword|薩 蘭 德 騎 兵 劍
 itm_sarranid_cavalry_sword_pl|薩 蘭 德 騎 兵 劍 
 itm_arabian_sword_d|薩 蘭 德 衛 士 劍 
 itm_arabian_sword_d_pl|薩 蘭 德 衛 士 劍 
-itm_great_sword|巨 劍 
-itm_great_sword_pl|巨 劍 
+itm_great_sword|巨 劍 1 
+itm_great_sword_pl|巨 劍 1 
 itm_sword_of_war|戰 爭 之 劍 
 itm_sword_of_war_pl|戰 爭 之 劍 
 itm_hatchet|短 斧 
@@ -1017,24 +1017,24 @@ itm_hand_axe|手 斧
 itm_hand_axe_pl|手 斧 
 itm_fighting_axe|格 斗 斧 
 itm_fighting_axe_pl|格 斗 斧 
-itm_axe|斧 
-itm_axe_pl|斧 
+itm_axe|斧 3 
+itm_axe_pl|斧 3 
 itm_voulge|長 柄 砍 刀 
 itm_voulge_pl|長 柄 砍 刀 
-itm_battle_axe|戰 斗 斧 
-itm_battle_axe_pl|戰 斗 斧 
+itm_battle_axe|戰 斗 斧 2 
+itm_battle_axe_pl|戰 斗 斧 2 
 itm_war_axe|戰 斧 
 itm_war_axe_pl|戰 斧 
 itm_double_axe|雙 頭 斧 
 itm_double_axe_pl|雙 頭 斧 
-itm_sword_two_handed_b|雙 手 劍 
-itm_sword_two_handed_b_pl|雙 手 劍 
-itm_sword_two_handed_a|巨 劍 
-itm_sword_two_handed_a_pl|巨 劍 
-itm_khergit_sword_two_handed_a|雙 手 彎 刀 
-itm_khergit_sword_two_handed_a_pl|雙 手 彎 刀 
-itm_khergit_sword_two_handed_b|雙 手 彎 刀 
-itm_khergit_sword_two_handed_b_pl|雙 手 彎 刀 
+itm_sword_two_handed_b|雙 手 劍 2 
+itm_sword_two_handed_b_pl|雙 手 劍 2 
+itm_sword_two_handed_a|巨 劍 2 
+itm_sword_two_handed_a_pl|巨 劍 2 
+itm_khergit_sword_two_handed_a|雙 手 彎 刀 1 
+itm_khergit_sword_two_handed_a_pl|雙 手 彎 刀 1 
+itm_khergit_sword_two_handed_b|雙 手 彎 刀 2 
+itm_khergit_sword_two_handed_b_pl|雙 手 彎 刀 2 
 itm_two_handed_cleaver|直 刃 戰 刀 
 itm_two_handed_cleaver_pl|直 刃 戰 刀 
 itm_military_cleaver_b|直 刃 士 兵 刀 
@@ -1049,14 +1049,14 @@ itm_bastard_sword_b|重 型 手 半 劍
 itm_bastard_sword_b_pl|重 型 手 半 劍 
 itm_one_handed_war_axe_a|單 手 斧 
 itm_one_handed_war_axe_a_pl|單 手 斧 
-itm_one_handed_battle_axe_a|單 手 戰 斗 斧 
-itm_one_handed_battle_axe_a_pl|單 手 戰 斗 斧 
+itm_one_handed_battle_axe_a|單 手 戰 斗 斧 1 
+itm_one_handed_battle_axe_a_pl|單 手 戰 斗 斧 1 
 itm_one_handed_war_axe_b|單 手 戰 斧 
 itm_one_handed_war_axe_b_pl|單 手 戰 斧 
-itm_one_handed_battle_axe_b|單 手 戰 斗 斧 
-itm_one_handed_battle_axe_b_pl|單 手 戰 斗 斧 
-itm_one_handed_battle_axe_c|單 手 戰 斗 斧 
-itm_one_handed_battle_axe_c_pl|單 手 戰 斗 斧 
+itm_one_handed_battle_axe_b|單 手 戰 斗 斧 2 
+itm_one_handed_battle_axe_b_pl|單 手 戰 斗 斧 2 
+itm_one_handed_battle_axe_c|單 手 戰 斗 斧 3 
+itm_one_handed_battle_axe_c_pl|單 手 戰 斗 斧 3 
 itm_two_handed_axe|雙 手 斧 
 itm_two_handed_axe_pl|雙 手 斧 
 itm_two_handed_battle_axe_2|雙 手 戰 斧 
@@ -1065,18 +1065,18 @@ itm_shortened_voulge|短 柄 砍 刀
 itm_shortened_voulge_pl|短 柄 砍 刀 
 itm_great_axe|巨 斧 
 itm_great_axe_pl|巨 斧 
-itm_long_axe|長 斧 
-itm_long_axe_pl|長 斧 
-itm_long_axe_alt|長 斧 
-itm_long_axe_alt_pl|長 斧 
-itm_long_axe_b|長 戰 斧 
-itm_long_axe_b_pl|長 戰 斧 
-itm_long_axe_b_alt|長 戰 斧 
-itm_long_axe_b_alt_pl|長 戰 斧 
-itm_long_axe_c|巨 型 長 斧 
-itm_long_axe_c_pl|巨 型 長 斧 
-itm_long_axe_c_alt|巨 型 長 斧 
-itm_long_axe_c_alt_pl|巨 型 長 斧 
+itm_long_axe|長 斧 1 
+itm_long_axe_pl|長 斧 1 
+itm_long_axe_alt|長 斧 2 
+itm_long_axe_alt_pl|長 斧 2 
+itm_long_axe_b|長 戰 斧 1 
+itm_long_axe_b_pl|長 戰 斧 1 
+itm_long_axe_b_alt|長 戰 斧 2 
+itm_long_axe_b_alt_pl|長 戰 斧 2 
+itm_long_axe_c|巨 型 長 斧 1 
+itm_long_axe_c_pl|巨 型 長 斧 1 
+itm_long_axe_c_alt|巨 型 長 斧 2 
+itm_long_axe_c_alt_pl|巨 型 長 斧 2 
 itm_bardiche|月 刃 斧 
 itm_bardiche_pl|月 刃 斧 
 itm_great_bardiche|巨 型 月 刃 斧 
@@ -1097,60 +1097,60 @@ itm_long_war_hammer|長 柄 戰 錘
 itm_long_war_hammer_pl|長 柄 戰 錘 
 itm_shortened_military_scythe|短 柄 軍 用 鐮 
 itm_shortened_military_scythe_pl|短 柄 軍 用 鐮 
-itm_sword_medieval_a|劍 
-itm_sword_medieval_a_pl|劍 
-itm_sword_medieval_b|劍 
-itm_sword_medieval_b_pl|劍 
+itm_sword_medieval_a|劍 3 
+itm_sword_medieval_a_pl|劍 3 
+itm_sword_medieval_b|劍 4 
+itm_sword_medieval_b_pl|劍 4 
 itm_sword_medieval_b_small|短 劍 
 itm_sword_medieval_b_small_pl|短 劍 
-itm_sword_medieval_c|戰 士 劍 
-itm_sword_medieval_c_pl|戰 士 劍 
+itm_sword_medieval_c|戰 士 劍 1 
+itm_sword_medieval_c_pl|戰 士 劍 1 
 itm_sword_medieval_c_small|戰 士 短 劍 
 itm_sword_medieval_c_small_pl|戰 士 短 劍 
-itm_sword_medieval_c_long|戰 士 劍 
-itm_sword_medieval_c_long_pl|戰 士 劍 
+itm_sword_medieval_c_long|戰 士 劍 2 
+itm_sword_medieval_c_long_pl|戰 士 劍 2 
 itm_sword_medieval_d_long|戰 士 長 劍 
 itm_sword_medieval_d_long_pl|戰 士 長 劍 
 itm_sword_medieval_e_long|雅 爾 長 劍 
 itm_sword_medieval_e_long_pl|雅 爾 長 劍 
-itm_sword_viking_1|日 耳 曼 劍 
-itm_sword_viking_1_pl|日 耳 曼 劍 
-itm_sword_viking_2|日 耳 曼 劍 
-itm_sword_viking_2_pl|日 耳 曼 劍 
-itm_sword_viking_2_small|日 耳 曼 短 劍 
-itm_sword_viking_2_small_pl|日 耳 曼 短 劍 
-itm_sword_viking_3|日 耳 曼 戰 劍 
-itm_sword_viking_3_pl|日 耳 曼 戰 劍 
-itm_sword_viking_3_small|日 耳 曼 短 戰 劍 
-itm_sword_viking_3_small_pl|日 耳 曼 短 戰 劍 
+itm_sword_viking_1|諾 德 劍 1 
+itm_sword_viking_1_pl|諾 德 劍 1 
+itm_sword_viking_2|諾 德 劍 2 
+itm_sword_viking_2_pl|諾 德 劍 2 
+itm_sword_viking_2_small|諾 德 短 劍 
+itm_sword_viking_2_small_pl|諾 德 短 劍 
+itm_sword_viking_3|諾 德 戰 劍 
+itm_sword_viking_3_pl|諾 德 戰 劍 
+itm_sword_viking_3_small|諾 德 短 戰 劍 
+itm_sword_viking_3_small_pl|諾 德 短 戰 劍 
 itm_sword_khergit_1|游 牧 彎 刀 
 itm_sword_khergit_1_pl|游 牧 彎 刀 
-itm_sword_khergit_2|彎 刀 
-itm_sword_khergit_2_pl|彎 刀 
-itm_sword_khergit_3|彎 刀 
-itm_sword_khergit_3_pl|彎 刀 
+itm_sword_khergit_2|彎 刀 2 
+itm_sword_khergit_2_pl|彎 刀 2 
+itm_sword_khergit_3|彎 刀 3 
+itm_sword_khergit_3_pl|彎 刀 3 
 itm_sword_khergit_4|重 型 彎 刀 
 itm_sword_khergit_4_pl|重 型 彎 刀 
-itm_mace_1|尖 頭 棒 
-itm_mace_1_pl|尖 頭 棒 
-itm_mace_2|圓 頭 杖 
-itm_mace_2_pl|圓 頭 杖 
-itm_mace_3|尖 頭 杖 
-itm_mace_3_pl|尖 頭 杖 
-itm_mace_4|翼 頭 杖 
-itm_mace_4_pl|翼 頭 杖 
+itm_mace_1|尖 頭 棒 2 
+itm_mace_1_pl|尖 頭 棒 2 
+itm_mace_2|圓 頭 錘 
+itm_mace_2_pl|圓 頭 錘 
+itm_mace_3|尖 頭 錘 2 
+itm_mace_3_pl|尖 頭 錘 2 
+itm_mace_4|翼 頭 錘 
+itm_mace_4_pl|翼 頭 錘 
 itm_club_with_spike_head|尖 頭 棍 
 itm_club_with_spike_head_pl|尖 頭 棍 
 itm_long_spiked_club|長 釘 棒 
 itm_long_spiked_club_pl|長 釘 棒 
-itm_long_hafted_knobbed_mace|長 柄 圓 頭 杖 
-itm_long_hafted_knobbed_mace_pl|長 柄 圓 頭 杖 
-itm_long_hafted_spiked_mace|長 柄 尖 頭 杖 
-itm_long_hafted_spiked_mace_pl|長 柄 尖 頭 杖 
-itm_sarranid_two_handed_mace_1|鐵 杖 
-itm_sarranid_two_handed_mace_1_pl|鐵 杖 
-itm_sarranid_mace_1|鐵 杖 
-itm_sarranid_mace_1_pl|鐵 杖 
+itm_long_hafted_knobbed_mace|長 柄 圓 頭 錘 
+itm_long_hafted_knobbed_mace_pl|長 柄 圓 頭 錘 
+itm_long_hafted_spiked_mace|長 柄 尖 頭 錘 
+itm_long_hafted_spiked_mace_pl|長 柄 尖 頭 錘 
+itm_sarranid_two_handed_mace_1|鐵 錘 1 
+itm_sarranid_two_handed_mace_1_pl|鐵 錘 1 
+itm_sarranid_mace_1|鐵 錘 2 
+itm_sarranid_mace_1_pl|鐵 錘 2 
 itm_sarranid_axe_a|鐵 戰 斗 斧 
 itm_sarranid_axe_a_pl|鐵 戰 斗 斧 
 itm_sarranid_axe_b|鐵 戰 斧 
@@ -1161,16 +1161,16 @@ itm_sarranid_two_handed_axe_b|薩 蘭 德 戰 斧
 itm_sarranid_two_handed_axe_b_pl|薩 蘭 德 戰 斧 
 itm_scythe|長 柄 鐮 刀 
 itm_scythe_pl|長 柄 鐮 刀 
-itm_pitch_fork|耙 子 
-itm_pitch_fork_pl|耙 子 
+itm_pitch_fork|乾 草 叉 
+itm_pitch_fork_pl|乾 草 叉 
 itm_military_fork|軍 用 叉 
 itm_military_fork_pl|軍 用 叉 
 itm_battle_fork|戰 斗 叉 
 itm_battle_fork_pl|戰 斗 叉 
-itm_boar_spear|尖 矛 
-itm_boar_spear_pl|尖 矛 
-itm_jousting_lance|練 習 騎 槍 
-itm_jousting_lance_pl|練 習 騎 槍 
+itm_boar_spear|獵 豬 矛 
+itm_boar_spear_pl|獵 豬 矛 
+itm_jousting_lance|比 武 騎 槍 
+itm_jousting_lance_pl|比 武 騎 槍 
 itm_double_sided_lance|雙 頭 騎 槍 
 itm_double_sided_lance_pl|雙 頭 騎 槍 
 itm_glaive|長 柄 大 刀 
@@ -1179,16 +1179,16 @@ itm_poleaxe|長 柄 斧
 itm_poleaxe_pl|長 柄 斧 
 itm_polehammer|長 柄 錘 
 itm_polehammer_pl|長 柄 錘 
-itm_staff|棍 
-itm_staff_pl|棍 
+itm_staff|棍 3 
+itm_staff_pl|棍 3 
 itm_quarter_staff|鐵 頭 棍 
 itm_quarter_staff_pl|鐵 頭 棍 
 itm_iron_staff|鐵 棍 
 itm_iron_staff_pl|鐵 棍 
 itm_shortened_spear|短 柄 矛 
 itm_shortened_spear_pl|短 柄 矛 
-itm_spear|矛 
-itm_spear_pl|矛 
+itm_spear|矛 2 
+itm_spear_pl|矛 2 
 itm_bamboo_spear|竹 矛 
 itm_bamboo_spear_pl|竹 矛 
 itm_war_spear|戰 矛 
@@ -1197,8 +1197,8 @@ itm_military_scythe|軍 用 鐮
 itm_military_scythe_pl|軍 用 鐮 
 itm_light_lance|輕 型 騎 槍 
 itm_light_lance_pl|輕 型 騎 槍 
-itm_lance|騎 槍 
-itm_lance_pl|騎 槍 
+itm_lance|騎 槍 2 
+itm_lance_pl|騎 槍 2 
 itm_heavy_lance|重 型 騎 槍 
 itm_heavy_lance_pl|重 型 騎 槍 
 itm_long_lance|加 長 騎 槍 
@@ -1207,10 +1207,10 @@ itm_great_lance|巨 型 騎 槍
 itm_great_lance_pl|巨 型 騎 槍 
 itm_steel_lance|鋼 槍 
 itm_steel_lance_pl|鋼 槍 
-itm_pike|槍 
-itm_pike_pl|槍 
-itm_ashwood_pike|灰 木 槍 
-itm_ashwood_pike_pl|灰 木 槍 
+itm_pike|長 槍 
+itm_pike_pl|長 槍 
+itm_ashwood_pike|白 蠟 木 長 槍 
+itm_ashwood_pike_pl|白 蠟 木 長 槍 
 itm_awlpike|錐 頭 槍 
 itm_awlpike_pl|錐 頭 槍 
 itm_awlpike_long|長 錐 頭 槍 
@@ -1219,26 +1219,26 @@ itm_bec_de_corbin_a|戰 錘
 itm_bec_de_corbin_a_pl|戰 錘 
 itm_wooden_shield|木 盾 
 itm_wooden_shield_pl|木 盾 
-itm_nordic_shield|日 爾 曼 盾 
-itm_nordic_shield_pl|日 爾 曼 盾 
+itm_nordic_shield|諾 德 盾 
+itm_nordic_shield_pl|諾 德 盾 
 itm_fur_covered_shield|蒙 皮 盾 
 itm_fur_covered_shield_pl|蒙 皮 盾 
 itm_steel_shield|鋼 盾 
 itm_steel_shield_pl|鋼 盾 
 itm_plate_covered_round_shield|覆 板 圓 盾 
 itm_plate_covered_round_shield_pl|覆 板 圓 盾 
-itm_leather_covered_round_shield|蒙 皮 圓 盾 
-itm_leather_covered_round_shield_pl|蒙 皮 圓 盾 
+itm_leather_covered_round_shield|覆 皮 圓 盾 
+itm_leather_covered_round_shield_pl|覆 皮 圓 盾 
 itm_hide_covered_round_shield|獸 皮 圓 盾 
 itm_hide_covered_round_shield_pl|獸 皮 圓 盾 
-itm_shield_heater_c|扇 形 盾 
-itm_shield_heater_c_pl|扇 形 盾 
+itm_shield_heater_c|扇 形 盾 1 
+itm_shield_heater_c_pl|扇 形 盾 1 
 itm_bull_great_helmet|牛 角 巨 盔 
 itm_bull_great_helmet_pl|牛 角 巨 盔 
-itm_norman_shield_7|箏 形 盾 
-itm_norman_shield_7_pl|箏 形 盾 
-itm_norman_shield_8|箏 形 盾 
-itm_norman_shield_8_pl|箏 形 盾 
+itm_norman_shield_7|箏 形 盾 2 
+itm_norman_shield_7_pl|箏 形 盾 2 
+itm_norman_shield_8|箏 形 盾 3 
+itm_norman_shield_8_pl|箏 形 盾 3 
 itm_tab_shield_round_a|舊 圓 盾 
 itm_tab_shield_round_a_pl|舊 圓 盾 
 itm_tab_shield_round_b|簡 易 圓 盾 
@@ -1253,8 +1253,8 @@ itm_tab_shield_kite_a|舊 箏 形 盾
 itm_tab_shield_kite_a_pl|舊 箏 形 盾 
 itm_tab_shield_kite_b|簡 易 箏 形 盾 
 itm_tab_shield_kite_b_pl|簡 易 箏 形 盾 
-itm_tab_shield_kite_c|箏 形 盾 
-itm_tab_shield_kite_c_pl|箏 形 盾 
+itm_tab_shield_kite_c|箏 形 盾 4 
+itm_tab_shield_kite_c_pl|箏 形 盾 4 
 itm_tab_shield_kite_d|重 型 箏 形 盾 
 itm_tab_shield_kite_d_pl|重 型 箏 形 盾 
 itm_tab_shield_kite_cav_a|騎 手 箏 形 盾 
@@ -1265,8 +1265,8 @@ itm_tab_shield_heater_a|舊 扇 形 盾
 itm_tab_shield_heater_a_pl|舊 扇 形 盾 
 itm_tab_shield_heater_b|簡 易 扇 形 盾 
 itm_tab_shield_heater_b_pl|簡 易 扇 形 盾 
-itm_tab_shield_heater_c|扇 形 盾 
-itm_tab_shield_heater_c_pl|扇 形 盾 
+itm_tab_shield_heater_c|扇 形 盾 2 
+itm_tab_shield_heater_c_pl|扇 形 盾 2 
 itm_tab_shield_heater_d|重 扇 形 盾 
 itm_tab_shield_heater_d_pl|重 扇 形 盾 
 itm_tab_shield_heater_cav_a|騎 手 扇 形 盾 
@@ -1275,16 +1275,16 @@ itm_tab_shield_heater_cav_b|騎 士 扇 形 盾
 itm_tab_shield_heater_cav_b_pl|騎 士 扇 形 盾 
 itm_tab_shield_pavise_a|舊 闊 盾 
 itm_tab_shield_pavise_a_pl|舊 闊 盾 
-itm_tab_shield_pavise_b|平 面 闊 盾 
-itm_tab_shield_pavise_b_pl|平 面 闊 盾 
+itm_tab_shield_pavise_b|簡 易 闊 盾 
+itm_tab_shield_pavise_b_pl|簡 易 闊 盾 
 itm_tab_shield_pavise_c|闊 盾 
 itm_tab_shield_pavise_c_pl|闊 盾 
 itm_tab_shield_pavise_d|重 型 闊 盾 
 itm_tab_shield_pavise_d_pl|重 型 闊 盾 
 itm_tab_shield_pavise_e|塔 盾 
 itm_tab_shield_pavise_e_pl|塔 盾 
-itm_tab_shield_small_round_a|平 面 騎 兵 盾 
-itm_tab_shield_small_round_a_pl|平 面 騎 兵 盾 
+itm_tab_shield_small_round_a|簡 易 騎 兵 盾 
+itm_tab_shield_small_round_a_pl|簡 易 騎 兵 盾 
 itm_tab_shield_small_round_b|圓 騎 兵 盾 
 itm_tab_shield_small_round_b_pl|圓 騎 兵 盾 
 itm_tab_shield_small_round_c|精 銳 騎 兵 盾 
@@ -1293,18 +1293,18 @@ itm_darts|梭 鏢
 itm_darts_pl|梭 鏢 
 itm_war_darts|戰 鏢 
 itm_war_darts_pl|戰 鏢 
-itm_javelin|標 槍 
-itm_javelin_pl|標 槍 
-itm_javelin_melee|標 槍 
-itm_javelin_melee_pl|標 槍 
-itm_throwing_spears|投 矛 
-itm_throwing_spears_pl|投 矛 
-itm_throwing_spear_melee|投 矛 
-itm_throwing_spear_melee_pl|投 矛 
-itm_jarid|短 標 槍 
-itm_jarid_pl|短 標 槍 
-itm_jarid_melee|短 標 槍 
-itm_jarid_melee_pl|短 標 槍 
+itm_javelin|標 槍 1 
+itm_javelin_pl|標 槍 1 
+itm_javelin_melee|標 槍 2 
+itm_javelin_melee_pl|標 槍 2 
+itm_throwing_spears|投 矛 1 
+itm_throwing_spears_pl|投 矛 1 
+itm_throwing_spear_melee|投 矛 2 
+itm_throwing_spear_melee_pl|投 矛 2 
+itm_jarid|短 標 槍 1 
+itm_jarid_pl|短 標 槍 1 
+itm_jarid_melee|短 標 槍 2 
+itm_jarid_melee_pl|短 標 槍 2 
 itm_light_throwing_lances|輕 型 騎 士 投 槍 
 itm_light_throwing_lances_pl|輕 型 騎 士 投 槍 
 itm_throwing_lances|騎 士 投 槍 
@@ -1313,38 +1313,38 @@ itm_throwing_arrows|投 擲 箭
 itm_throwing_arrows_pl|投 擲 箭 
 itm_stones|石 子 
 itm_stones_pl|石 子 
-itm_throwing_knives|飛 刀 
-itm_throwing_knives_pl|飛 刀 
-itm_throwing_knives_melee|飛 刀 
-itm_throwing_knives_melee_pl|飛 刀 
-itm_throwing_daggers|飛 鏢 
-itm_throwing_daggers_pl|飛 鏢 
-itm_throwing_daggers_melee|飛 鏢 
-itm_throwing_daggers_melee_pl|飛 鏢 
-itm_light_throwing_axes|輕 型 飛 斧 
-itm_light_throwing_axes_pl|輕 型 飛 斧 
-itm_light_throwing_axes_melee|輕 型 飛 斧 
-itm_light_throwing_axes_melee_pl|輕 型 飛 斧 
-itm_throwing_axes|飛 斧 
-itm_throwing_axes_pl|飛 斧 
-itm_throwing_axes_melee|飛 斧 
-itm_throwing_axes_melee_pl|飛 斧 
-itm_heavy_throwing_axes|重 型 飛 斧 
-itm_heavy_throwing_axes_pl|重 型 飛 斧 
-itm_heavy_throwing_axes_melee|重 型 飛 斧 
-itm_heavy_throwing_axes_melee_pl|重 型 飛 斧 
-itm_throwing_hammers|飛 錘 
-itm_throwing_hammers_pl|飛 錘 
-itm_throwing_hammers_melee|飛 錘 
-itm_throwing_hammers_melee_pl|飛 錘 
-itm_throwing_swords|投 擲 短 劍 
-itm_throwing_swords_pl|投 擲 短 劍 
-itm_throwing_swords_melee|投 擲 短 劍 
-itm_throwing_swords_melee_pl|投 擲 短 劍 
+itm_throwing_knives|飛 刀 1 
+itm_throwing_knives_pl|飛 刀 1 
+itm_throwing_knives_melee|飛 刀 2 
+itm_throwing_knives_melee_pl|飛 刀 2 
+itm_throwing_daggers|飛 匕 首 2 
+itm_throwing_daggers_pl|飛 匕 首 2 
+itm_throwing_daggers_melee|飛 匕 首 3 
+itm_throwing_daggers_melee_pl|飛 匕 首 3 
+itm_light_throwing_axes|輕 型 飛 斧 1 
+itm_light_throwing_axes_pl|輕 型 飛 斧 1 
+itm_light_throwing_axes_melee|輕 型 飛 斧 2 
+itm_light_throwing_axes_melee_pl|輕 型 飛 斧 2 
+itm_throwing_axes|飛 斧 1 
+itm_throwing_axes_pl|飛 斧 1 
+itm_throwing_axes_melee|飛 斧 2 
+itm_throwing_axes_melee_pl|飛 斧 2 
+itm_heavy_throwing_axes|重 型 飛 斧 1 
+itm_heavy_throwing_axes_pl|重 型 飛 斧 1 
+itm_heavy_throwing_axes_melee|重 型 飛 斧 2 
+itm_heavy_throwing_axes_melee_pl|重 型 飛 斧 2 
+itm_throwing_hammers|飛 錘 1 
+itm_throwing_hammers_pl|飛 錘 1 
+itm_throwing_hammers_melee|飛 錘 2 
+itm_throwing_hammers_melee_pl|飛 錘 2 
+itm_throwing_swords|投 擲 短 劍 1 
+itm_throwing_swords_pl|投 擲 短 劍 1 
+itm_throwing_swords_melee|投 擲 短 劍 2 
+itm_throwing_swords_melee_pl|投 擲 短 劍 2 
 itm_hunting_bow|獵 弓 
 itm_hunting_bow_pl|獵 弓 
-itm_short_bow|短 弓 
-itm_short_bow_pl|短 弓 
+itm_short_bow|短 弓 2 
+itm_short_bow_pl|短 弓 2 
 itm_nomad_bow|游 牧 弓 
 itm_nomad_bow_pl|游 牧 弓 
 itm_long_bow|長 弓 
@@ -1361,38 +1361,38 @@ itm_war_bow|戰 弓
 itm_war_bow_pl|戰 弓 
 itm_steel_long_bow|鋼 弓 
 itm_steel_long_bow_pl|鋼 弓 
-itm_strong_hunting_bow|堅 硬 獵 弓 
-itm_strong_hunting_bow_pl|堅 硬 獵 弓 
-itm_strong_short_bow|堅 硬 短 弓 
-itm_strong_short_bow_pl|堅 硬 短 弓 
-itm_strong_nomad_bow|堅 硬 游 牧 弓 
-itm_strong_nomad_bow_pl|堅 硬 游 牧 弓 
-itm_strong_long_bow|堅 硬 長 弓 
-itm_strong_long_bow_pl|堅 硬 長 弓 
-itm_strong_khergit_bow|堅 硬 庫 吉 特 弓 
-itm_strong_khergit_bow_pl|堅 硬 庫 吉 特 弓 
-itm_strong_triangle_bow|堅 硬 三 角 弓 
-itm_strong_triangle_bow_pl|堅 硬 三 角 弓 
-itm_strong_sarranid_bow|堅 硬 薩 蘭 德 弓 
-itm_strong_sarranid_bow_pl|堅 硬 薩 蘭 德 弓 
-itm_strong_war_bow|堅 硬 戰 弓 
-itm_strong_war_bow_pl|堅 硬 戰 弓 
-itm_strong_steel_long_bow|堅 硬 鋼 弓 
-itm_strong_steel_long_bow_pl|堅 硬 鋼 弓 
+itm_strong_hunting_bow|強 力 獵 弓 
+itm_strong_hunting_bow_pl|強 力 獵 弓 
+itm_strong_short_bow|強 力 短 弓 
+itm_strong_short_bow_pl|強 力 短 弓 
+itm_strong_nomad_bow|強 力 游 牧 弓 
+itm_strong_nomad_bow_pl|強 力 游 牧 弓 
+itm_strong_long_bow|強 力 長 弓 
+itm_strong_long_bow_pl|強 力 長 弓 
+itm_strong_khergit_bow|強 力 庫 吉 特 弓 
+itm_strong_khergit_bow_pl|強 力 庫 吉 特 弓 
+itm_strong_triangle_bow|強 力 三 角 弓 
+itm_strong_triangle_bow_pl|強 力 三 角 弓 
+itm_strong_sarranid_bow|強 力 薩 蘭 德 弓 
+itm_strong_sarranid_bow_pl|強 力 薩 蘭 德 弓 
+itm_strong_war_bow|強 力 戰 弓 
+itm_strong_war_bow_pl|強 力 戰 弓 
+itm_strong_steel_long_bow|強 力 鋼 弓 
+itm_strong_steel_long_bow_pl|強 力 鋼 弓 
 itm_hunting_crossbow|獵 弩 
 itm_hunting_crossbow_pl|獵 弩 
 itm_light_crossbow|輕 弩 
 itm_light_crossbow_pl|輕 弩 
-itm_crossbow|弩 
-itm_crossbow_pl|弩 
+itm_crossbow|弩 2 
+itm_crossbow_pl|弩 2 
 itm_heavy_crossbow|重 弩 
 itm_heavy_crossbow_pl|重 弩 
 itm_sniper_crossbow|攻 城 弩 
 itm_sniper_crossbow_pl|攻 城 弩 
 itm_repeat_crossbow|連 弩 
 itm_repeat_crossbow_pl|連 弩 
-itm_flintlock_pistol|燧 石 發 火 手 槍 
-itm_flintlock_pistol_pl|燧 石 發 火 手 槍 
+itm_flintlock_pistol|燧 發 手 槍 
+itm_flintlock_pistol_pl|燧 發 手 槍 
 itm_torch|火 把 
 itm_torch_pl|火 把 
 itm_lyre|裡 拉 琴 
@@ -1411,22 +1411,22 @@ itm_strange_great_sword|奇 形 長 刀
 itm_strange_great_sword_pl|奇 形 長 刀 
 itm_strange_short_sword|奇 形 短 刀 
 itm_strange_short_sword_pl|奇 形 短 刀 
-itm_court_dress|侍 女 裙 
-itm_court_dress_pl|侍 女 裙 
+itm_court_dress|宮 廷 禮 裙 
+itm_court_dress_pl|宮 廷 禮 裙 
 itm_rich_outfit|華 服 
 itm_rich_outfit_pl|華 服 
-itm_khergit_guard_armor|庫 吉 特 護 甲 
-itm_khergit_guard_armor_pl|庫 吉 特 護 甲 
-itm_felt_steppe_cap|草 原 帶 沿 帽 
-itm_felt_steppe_cap_pl|草 原 帶 沿 帽 
+itm_khergit_guard_armor|庫 吉 特 衛 士 甲 
+itm_khergit_guard_armor_pl|庫 吉 特 衛 士 甲 
+itm_felt_steppe_cap|草 原 氈 帽 
+itm_felt_steppe_cap_pl|草 原 氈 帽 
 itm_khergit_war_helmet|庫 吉 特 戰 盔 
 itm_khergit_war_helmet_pl|庫 吉 特 戰 盔 
 itm_khergit_helmet|庫 吉 特 盔 
 itm_khergit_helmet_pl|庫 吉 特 盔 
-itm_khergit_guard_boots|庫 吉 特 護 靴 
-itm_khergit_guard_boots_pl|庫 吉 特 護 靴 
-itm_khergit_guard_helmet|庫 吉 特 護 盔 
-itm_khergit_guard_helmet_pl|庫 吉 特 護 盔 
+itm_khergit_guard_boots|庫 吉 特 衛 士 靴 
+itm_khergit_guard_boots_pl|庫 吉 特 衛 士 靴 
+itm_khergit_guard_helmet|庫 吉 特 衛 士 盔 
+itm_khergit_guard_helmet_pl|庫 吉 特 衛 士 盔 
 itm_khergit_cavalry_helmet|庫 吉 特 騎 盔 
 itm_khergit_cavalry_helmet_pl|庫 吉 特 騎 盔 
 itm_black_hood|黑 風 帽 
@@ -1443,8 +1443,8 @@ itm_byzantion_helmet_a|拜 占 庭 盔
 itm_byzantion_helmet_a_pl|拜 占 庭 盔 
 itm_magyar_helmet_a|馬 扎 爾 盔 
 itm_magyar_helmet_a_pl|馬 扎 爾 盔 
-itm_rus_helmet_a|鋼 盔 
-itm_rus_helmet_a_pl|鋼 盔 
+itm_rus_helmet_a|羅 斯 盔 
+itm_rus_helmet_a_pl|羅 斯 盔 
 itm_sipahi_helmet_a|西 帕 希 盔 
 itm_sipahi_helmet_a_pl|西 帕 希 盔 
 itm_shahi|薩 希 
@@ -1461,13 +1461,13 @@ itm_bride_crown|花 冠
 itm_bride_crown_pl|花 冠 
 itm_bride_shoes|新 娘 鞋 
 itm_bride_shoes_pl|新 娘 鞋 
-itm_practice_bow_2|練 習 弓 
-itm_practice_bow_2_pl|練 習 弓 
-itm_practice_arrows_2|練 習 箭 
-itm_practice_arrows_2_pl|練 習 箭 
+itm_practice_bow_2|練 習 弓 2 
+itm_practice_bow_2_pl|練 習 弓 2 
+itm_practice_arrows_2|練 習 箭 5 
+itm_practice_arrows_2_pl|練 習 箭 5 
 itm_plate_boots|板 甲 靴 
 itm_plate_boots_pl|板 甲 靴 
-itm_mail_boots_for_tableau|鏈 甲 靴 
-itm_mail_boots_for_tableau_pl|鏈 甲 靴 
+itm_mail_boots_for_tableau|鏈 甲 靴 2 
+itm_mail_boots_for_tableau_pl|鏈 甲 靴 2 
 itm_items_end|Items End 
 itm_items_end_pl|Items End 
