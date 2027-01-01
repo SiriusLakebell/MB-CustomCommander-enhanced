@@ -1,5 +1,5 @@
 stringsfile version 1
-3989
+3990
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3988,4 +3988,5 @@ str_cc_train_stat11 Polearms___{reg37}
 str_cc_train_stat12 Archery___{reg37}
 str_cc_train_stat13 Crossbow___{reg37}
 str_cc_train_stat14 Throwing___{reg37}
+str_cc_cost_locked Cannot_change_tier_while_this_unit_is_in_service.
 str_strings_end Strings_end

@@ -4732,3 +4732,5 @@ strings[-1:-1] = cc_gallery.strings
 
 import cc_kit
 strings[-1:-1] = cc_kit.strings
+
+strings[-1:-1] = [("cc_cost_locked","Cannot change tier while this unit is in service.")]

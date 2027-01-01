@@ -909,7 +909,7 @@ mno_cc_probe_remove|遣 散 随 队 试 验 兵
 mno_cc_probe_back|返 回 作 弊 菜 单
 mno_cc_private_open|私 兵 管 理
 menu_cc_private_list|私 兵 管 理　{reg30} / 3^自 有 城 堡 与 城 市 共 享 十 二 个 名 额。尚 未 开 放 招 募。
-menu_cc_private_edit|私 兵 设 计　{reg20}　已 保 存　{s20}^当 前 力 量 {reg26}　装 备 {reg27} 件^^草 案　{s24}　等 级 {reg30}^力 量 {reg21}　敏 捷 {reg22}^剩 余 技 能 点 {reg31}　熟 练 度 点 {reg32}^保 存 后 共 享 此 设 计。
+menu_cc_private_edit|私 兵 设 计 {reg20}　已 存　{s20}^原 力 量 {reg26}　装 备 {reg27} 件^草 案　{s24}　{reg30} 级　力 {reg21}　敏 {reg22}^剩 余 技 能 点 {reg31}　熟 练 度 点 {reg32}^装 备 价 {reg40}　训 练 {reg44} ＋ 装 备 {reg41} ＝ 招 募 {reg46}^每 人 {reg45} 点　周 薪　野 战 {reg47}　驻 军 {reg48}^现 役 {reg52} 人　换 装 共 {reg57}　仅 试 算
 mno_cc_private_row0|{reg31}　{s31}
 mno_cc_private_row1|{reg32}　{s32}
 mno_cc_private_row2|{reg33}　{s33}
@@ -968,3 +968,7 @@ mno_cc_gallery_1|特 殊 战 利 品 图 鉴
 mno_cc_kit_edit|逐 件 选 装
 mno_cc_kit_rename|兵 种 命 名
 mno_cc_train_open|分 配 技 能 与 熟 练 度
+mno_cc_cost_open|费 用 明 细
+mno_cc_cost_locked|现 役 中，等 级 已 锁 定
+menu_cc_cost_detail|私 兵 费 用 试 算　{reg30} 级　每 人 装 备 价 {reg40}^招 募　训 练 {reg44} ＋ 装 备 {reg41} ＝ {reg46} 第 纳 尔^周 薪　统 御 {reg49}　野 战 {reg47}　驻 军 {reg48}^^现 役　随 军 {reg50}　驻 军 {reg51}　预 计 周 薪 共 {reg58}^新 增 装 备 价 {reg55}　换 装 {reg56} × {reg52} 人 ＝ {reg57}^^每 人 {reg45} 训 练 点　本 据 点 每 周 {reg59} 点^本 地 满 额　{reg60} 人　共 {reg61} 第 纳 尔^自 有 {reg53} 城 {reg54} 堡 满 额　{reg62} 人　共 {reg63} 第 纳 尔^^按 全 部 点 数 用 于 本 兵 种 估 算。仅 供 参 考，不 扣 款、不 招 兵。
+mno_cc_cost_back|返 回 设 计

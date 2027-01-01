@@ -286,3 +286,4 @@ menu_cc_arm_confirm = 284
 menu_cc_arm_list = 285
 menu_cc_arm_detail = 286
 menu_cc_arm_result = 287
+menu_cc_cost_detail = 288

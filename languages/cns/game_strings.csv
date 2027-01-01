@@ -3608,3 +3608,4 @@ str_cc_train_need2|　私 兵 装 备 要 求　力 量 {reg38}　
 str_cc_train_need7|　私 兵 装 备 要 求　左 手 {reg38}　
 str_cc_train_need8|　私 兵 装 备 要 求　强 弓 {reg38}　
 str_cc_train_need10|　私 兵 装 备 要 求　强 掷 {reg38}　
+str_cc_cost_locked|该 兵 种 尚 有 现 役 士 兵，暂 不 能 切 换 等 级。

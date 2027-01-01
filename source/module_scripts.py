@@ -58918,3 +58918,6 @@ scripts.extend(cc_gallery.scripts)
 import cc_kit
 scripts.extend(cc_private.kit_scripts + cc_kit.scripts)
 scripts.append(("cc_arm_requirement",cc_gallery.need))
+
+import cc_cost
+scripts.extend(cc_cost.scripts)

@@ -250,6 +250,12 @@ trp_cc_private_01 至 12（1147–1158）追加在试验兵后，无升级边。
 
 cc_fc_service 在宣誓、婚姻和每小时检查时调用 cc_arm_service。玩家 troop 槽 1950 存文化位掩码，1951 存自立所选位，1952–1959 为类别、起始偏移、总数、选中物品、背包格、前缀、报价和筛选。1960–1974 为五行物品、格号和前缀。背包从 10 起算，界面从 1 编号。cc_arm_research 重新检查领主、格号、物品、前缀、文化、报价和资金后才扣款或清空对应格。docs/check_politics.py 以发布版 troop 清单交叉检查分类，并模拟菜单及结算。引擎实际存档、前缀显示和扣款仍需实测。
 
+### 5.5E 私兵费用试算
+
+[source/cc_cost.py](source/cc_cost.py) 追加 cc_cost_roster、cc_cost_quote 和 mnu_cc_cost_detail。设计页和明细共用报价。cc_cost_roster 复用 cc_private.unit 解析正式模板，用 party_count_members_of_type 汇总主队及领主为玩家的城市、城堡。切档与保存时重新核对人数，不依赖先前报价。保存时仅允许现役兵种保持原等级。
+
+reg19 为正式档位（旧模板为 2，空名额为 0），reg40–41 为全套基础价与装备费，reg44–49 为训练费、训练点、招募费、野战周薪、驻军周薪、统御，reg50–54 为随军、驻军、合计、城数、堡数，reg55–58 为新增基础价、单人换装、总换装、预计现役周薪，reg59–63 为本地训练点、本地人数与费用、全部人数与费用。旧装备从正式九槽或旧预设读入临时变量，逐件匹配后仅清除局部副本。报价不写槽或资金，不接入周结。docs/check_politics.py 的 5.5E 段使用发布版物品价格。
+
 ### 5.5D3 原生悬停要求
 
 module_scripts.game_get_item_extra_text 仅在 prsnt_cc_arm_gallery、prsnt_cc_kit 活动时为装备预留第 0 条附加信息，原有条目顺延一位。cc_gallery.need 编译为 cc_arm_requirement，按 item_get_type 和 item_get_difficulty 写入 s58、reg38，底栏复用相同文字。背包样品按量产基础要求。docs/check_politics.py 对照 item_kinds1.txt 验证两页的附加行及非活动状态，不模拟引擎排版。

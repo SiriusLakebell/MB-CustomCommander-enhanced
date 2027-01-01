@@ -16867,3 +16867,6 @@ game_menus.extend(cc_private.menus)
 import cc_armory
 cc_private.options.insert(-1,cc_armory.opening)
 game_menus.extend(cc_armory.menus)
+
+import cc_cost
+game_menus.extend(cc_cost.menus)

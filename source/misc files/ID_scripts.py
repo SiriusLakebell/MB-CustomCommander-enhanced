@@ -923,5 +923,7 @@ script_cc_arm_kit_commit = 921
 script_cc_arm_kit_check = 922
 script_cc_arm_kit_rows = 923
 script_cc_arm_requirement = 924
+script_cc_cost_roster = 925
+script_cc_cost_quote = 926
 
 

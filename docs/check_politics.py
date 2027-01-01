@@ -133,7 +133,7 @@ def run(name,*args):
     loc = {}
     def value(x):
         if name=='cc_private_apply' and x>>56==19: return x%(1<<56)
-        if name.startswith('cc_arm_') and x>>56==4: return x%(1<<56)
+        if name.startswith(('cc_arm_','cc_cost_')) and x>>56==4: return x%(1<<56)
         if x>>56 == 17: return loc[x]
         if x>>56 in (1,2): return g[x]
         if x>>56 in (3,5,6,9,13): return x % (1<<56)
@@ -212,6 +212,13 @@ def run(name,*args):
                        1541:lambda:arm_bag[z][0],1542:lambda:arm_bag[z][1],
                        2230:lambda:arm_prices[y],2100:lambda:x<<y,2114:lambda:x|y,2115:lambda:x&y}[op]()
                     (g if dest>>56==1 else loc)[dest]=v
+            elif name.startswith('cc_cost_') and op in (1630,2170,2230):
+                if op==1630: v=sum(n for t,n,w in cost_stacks.get(y,[]) if t==z)
+                elif op==2170:
+                    assert y==(19<<56)+1 and z==0
+                    v=cost_leadership
+                else: v=cost_prices[y]
+                (g if dest>>56==1 else loc)[dest]=v
             elif name.startswith('cc_private_') and op in (2172,2176,2170,1540,1541):
                 u=z if op==2170 else y
                 assert 1147<=u<1159 or 1172<=u<1208
@@ -3640,6 +3647,12 @@ print('Private troop compiled orders, signed deltas, gear checks, capacity and l
 
 # 5.5B. Execute the compiled roster, shared saves and template restoration.
 draft_names,draft_strings=defaultdict(str),defaultdict(str)
+cost_stacks={}
+cost_leadership=7
+cost_prices=[]
+for row in Path('item_kinds1.txt').read_text('latin1').splitlines():
+    a=row.split()
+    if a and a[0].startswith('itm_'):cost_prices.append(int(a[6+2*int(a[3])]))
 private_stats=defaultdict(int)
 private_kit=defaultdict(lambda:[-1]*64)
 private_group={}
@@ -4105,3 +4118,74 @@ result_lines=[]
 arm('tooltip',393,0,0)
 assert not result_lines
 print('Native tooltips: all catalogue requirements in both grids, ordinary screens unaffected')
+
+# 5.5E. Read the released base prices, not the mock bag research prices.
+scripts['cc_cost_detail']=parse(menus.split('menu_cc_cost_detail ',1)[1].splitlines()[0].split(' none ')[1])
+for lang in ('cns','cnt'):
+    for file,n in [('game_menus',4),('game_strings',1)]:
+        rows=[line.split('|',1) for line in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_cost_' in line]
+        assert len(rows)==len(dict(rows))==n
+        for key,value in rows:
+            source=menus if file=='game_menus' else Path('strings.txt').read_text('latin1')
+            line=source.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
+            assert sorted(re.findall(r'{[^}]+}',value))==sorted(re.findall(r'{[^}]+}',line)),key
+for key,target in [('open','cc_cost_detail'),('back','cc_private_edit')]:
+    assert menu_ops('mno_cc_cost_'+key)[0][-1][1][0]%(1<<56)==next(i for i,s in enumerate(
+        x for x in menus.splitlines() if x.startswith('menu_')) if s.startswith('menu_'+target+' '))
+def quote_regs(*ids):return tuple(g[R+i] for i in ids)
+def gear(items):
+    for j,v in enumerate(items):slots[0,1980+j]=v
+def quote_state():
+    return ({k:v for k,v in slots.items() if v},repr(cost_stacks),repr(private_kit),tuple(arm_bag))
+def quote():
+    before=quote_state()
+    private('edit')
+    snapshot=quote_regs(*range(44,64))
+    run('cc_cost_detail')
+    assert snapshot==quote_regs(*range(44,64)) and before==quote_state()
+for site in range(21,124):party[site,7]=0 if site in (21,50) else 300
+basic=[563,654,0,0,441,371,0,291,0]
+archer=[711,273,563,654,451,382,0,298,0]
+knight=[613,563,654,0,451,393,0,298,225]
+for step,(fee,points,home,foot,horsepay) in enumerate([(60,1,6,7,13),(130,2,12,16,26),(260,3,20,26,42),(520,6,30,39,65)]):
+    slots[0,1944]=step+1
+    for kit_items,value,field in [(basic,796,foot),(archer,3595,foot),(knight,10943,horsepay)]:
+        gear(kit_items)
+        for site,capacity in [(21,24),(50,12)]:
+            g[town]=site
+            quote()
+            hire=fee+value//20
+            assert quote_regs(40,41,44,45,46,47,48,49)==(value,value//20,fee,points,hire,field,home,7)
+            assert quote_regs(52,53,54,57)==(0,1,1,0)
+            assert quote_regs(59,60,61,62,63)==(capacity,capacity//points,capacity//points*hire,36//points,36//points*hire)
+# The saved grade 36 template remains the source for the active roster.
+gear(basic)
+slots[0,1944]=4
+assert private('save') and g[R+42]==0
+assert private('row0')
+cost_stacks={0:[(1196,30,4),(1197,10,0)],21:[(1196,50,0)],50:[(1196,20,1)],22:[(1196,99,0)],124:[(1196,12,0)]}
+quote()
+assert quote_regs(50,51,52,55,56,57,58)==(30,70,100,0,0,0,30*39+70*30)
+assert not private('tier') and slots[0,1944]==4
+slots[0,1944]=1
+private('save')
+assert slots[0,1902]==4
+slots[0,1944]=4
+gear([654,563]+basic[2:])
+quote()
+assert quote_regs(55,57)==(0,0)
+slots[0,1982]=563
+quote()
+assert quote_regs(55,56,57)==(163,8,800)
+gear(knight)
+quote()
+assert quote_regs(55,56,57,58)==(10943-163-229,527,52700,30*65+70*30)
+party[21,7]=300
+cost_leadership=0
+quote()
+assert quote_regs(47,51,52,53,54,57,62)==(100,20,50,0,1,26350,2)
+slots[0,2009],slots[0,1900],slots[0,1901]=0,1,1
+gear(basic)
+quote()
+assert quote_regs(55,57)==(0,0)
+print('Private quotes: documented prices, wages, capacity, roster locks, equipment multiplicity and read-only checks passed')

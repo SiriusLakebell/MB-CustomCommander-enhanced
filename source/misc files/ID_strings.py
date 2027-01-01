@@ -3986,6 +3986,7 @@ str_cc_train_stat11 = 3984
 str_cc_train_stat12 = 3985
 str_cc_train_stat13 = 3986
 str_cc_train_stat14 = 3987
-str_strings_end = 3988
+str_cc_cost_locked = 3988
+str_strings_end = 3989
 
 

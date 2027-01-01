@@ -54,12 +54,12 @@ plan=scale(":power",3,12)+scale(":agi",3,9)+scale(":strike",1,2)+scale(":skill",
 # Each record stores nine items, a custom gear flag, a name flag and the class.
 D,MODE,NAMED,ACTIVE=1980,1989,1990,1991
 TEMP="trp_cc_label_13"
-record=[(store_mul,":rec",":index",12),(val_add,":rec",2000),
-        (store_add,":holder","trp_cc_label_01",":index")]
+gear_record=[(store_mul,":rec",":index",12),(val_add,":rec",2000)]
+record=gear_record+[(store_add,":holder","trp_cc_label_01",":index")]
 def keys(i):
     return [(store_add,":key",":rec",i)]
 def kit(k): return (call_script,"script_cc_arm_kit_"+k)
-def preset(group):
+def preset(group,old=None):
     if group==ROLE:
         opts=[dict(enumerate(r[2][:3])) for r in roles]
         opts[3][8]="hunter"
@@ -67,8 +67,11 @@ def preset(group):
     else:
         opts=[dict(zip([5,7,4],r[1])) for r in armor]
         indices=[4,5,6,7]
-    return [get(":choice",group)]+cases(":choice",[
-        [put(D+i,"itm_"+row[i] if i in row else 0) for i in indices] for row in opts])
+    def write(i,item):
+        return (assign,old(i),item) if old else put(D+i,item)
+    source=[(assign,":choice",":role" if group==ROLE else ":armor")] if old else [get(":choice",group)]
+    return source+cases(":choice",[
+        [write(i,"itm_"+row[i] if i in row else 0) for i in indices] for row in opts])
 
 begin=[get(":index",INDEX)]+record+keys(10)+[get(":named",":key"),put(NAMED,":named"),
     (try_begin,),(eq,":named",1),(str_store_troop_name,s41,":holder"),(troop_set_name,TEMP,s41),(try_end,)]
@@ -211,16 +214,23 @@ preview+=[(assign,reg26,0),(assign,reg27,0),(try_begin,),(troop_slot_ge,P,":slot
     (troop_get_inventory_slot,":item",":unit",":i"),(gt,":item",0),(val_add,reg27,1),(try_end,),(try_end,)]
 preview+=[(str_store_string,s24,"str_cc_kit_auto"),(try_begin,),(troop_slot_eq,P,NAMED,1),
     (str_store_troop_name,s24,TEMP),(try_end,)]
+preview+=[(call_script,"script_cc_cost_quote")]
+# Recheck on each transaction, even if the tier button was hidden.
+count=(call_script,"script_cc_cost_roster")
+unlocked=[count,(eq,reg52,0)]
 edit=[("cc_kit_edit",gate,"Choose equipment",gate+[(call_script,"script_cc_arm_init"),
     (call_script,"script_cc_arm_service"),put(ACTIVE,0),put(FILTER_KIND,0),(start_presentation,"prsnt_cc_kit")]),
     ("cc_kit_rename",gate,"Name troop",gate+[(start_presentation,"prsnt_cc_rename")])]
-edit+=[("cc_private_tier",gate,"Change training tier",gate+[get(":v",TIER),(val_mod,":v",4),
+edit+=[("cc_private_tier",gate+unlocked,"Change training tier",gate+unlocked+[get(":v",TIER),(val_mod,":v",4),
     (val_add,":v",1),put(TIER,":v"),jump("edit")]),
     ("cc_train_open",gate,"Allocate training",gate+[(start_presentation,"prsnt_cc_train")]),
-    ("cc_private_save",gate,"Save design",gate+draft+fields+[kit("check"),(try_begin,),(eq,reg42,0),kit("commit"),
+    ("cc_cost_locked",gate+[count,(gt,reg52,0)],"Tier locked while in service",[(display_message,"str_cc_cost_locked")]),
+    ("cc_cost_open",gate,"Cost breakdown",gate+[(jump_to_menu,"mnu_cc_cost_detail")]),
+    ("cc_private_save",gate,"Save design",gate+draft+fields+[count,(try_begin,),
+    (gt,reg52,0),(neq,reg19,":tier"),(display_message,"str_cc_cost_locked"),(else_try,),kit("check"),(try_begin,),(eq,reg42,0),kit("commit"),
     put(":slot",":role"),put(":armor_slot",":armor"),put(":tier_slot",":tier"),call(":index"),jump("list"),
     (else_try,)]+cases(reg42,[[(display_message,"str_cc_kit_error%d"%i if i<6 else "str_cc_train_error")] for i in range(1,7)])+[
-    (try_end,)]),
+    (try_end,),(try_end,)]),
     ("cc_private_cancel",[],"Discard changes",[jump("list")])]
 menus=[("cc_private_list",0,"Private troop management   {reg30} / 3^Twelve shared designs. Recruitment is not enabled.","none",listing,options),
-       ("cc_private_edit",0,"Design {reg20}   Saved: {s20}^Current strength {reg26}   Items {reg27}^^Draft: {s24}   Level {reg30}^Strength {reg21}   Agility {reg22}^Remaining skill points {reg31}   Proficiency {reg32}^Saving replaces the shared design.","none",preview,edit)]
+       ("cc_private_edit",0,"Design {reg20}   Saved: {s20}^Current strength {reg26}   Items {reg27}^Draft: {s24}   Level {reg30}   Strength {reg21}   Agility {reg22}^Remaining skill points {reg31}   Proficiency {reg32}^Training {reg44} + gear {reg41} (value {reg40}) = {reg46} per recruit^Points {reg45}   Weekly field {reg47} / garrison {reg48}^Serving {reg52}   Refit {reg57}   Estimate only.","none",preview,edit)]
