@@ -7,7 +7,7 @@ from module_constants import towns_end
 from cc_private import (P,N,slot,unit,get,gate,cases,slot_town_lord,
                         walled_centers_begin,walled_centers_end)
 from cc_cost import saved_gear,old,rates
-from cc_gallery import save,read,event,place,close
+from cc_gallery import T,save,read,event,place,close
 from cc_kit import base,escape
 
 ORDER,ON,SPENT,USED,ACTUAL,WANTED=800,812,813,814,815,827
@@ -40,14 +40,23 @@ cleanup=[(try_for_range,":center",walled_centers_begin,walled_centers_end),
     ]+has_orders+[(neg|party_slot_eq,":center",slot_town_lord,P),
     call("clear",":center"),(try_end,)]
 # One pass per grade across ALL centers. reg10 bill, reg11 delivered, reg12 ordered.
-week=[(store_script_param,":cash",1),(assign,reg10,0),(assign,reg11,0),(assign,reg12,0),
-    (try_begin,),(eq,"$g_apply_budget_report_to_gold",1),(gt,"$g_next_pay_time",0),
+totals=[(store_script_param,":cash",1),(assign,reg10,0),(assign,reg11,0),(assign,reg12,0)]
+week=totals+[(try_begin,),(eq,"$g_apply_budget_report_to_gold",1),(gt,"$g_next_pay_time",0),
     (neg|troop_slot_ge,P,STAMP,"$g_next_pay_time"),(troop_set_slot,P,STAMP,"$g_next_pay_time"),
     (val_max,":cash",0),call("cleanup"),
     (try_for_range,":center",walled_centers_begin,walled_centers_end),
         ]+has_orders+[(try_for_range,":k",SPENT,WANTED+1),site(":k",0),(try_end,),
     (try_end,),
-    (try_for_range_backwards,":grade",1,5),
+    ]
+# Keep the preview separate from all persistent writes. T is the UI scratch array.
+scratch=[(store_add,":tmp",":center",2300)]
+reset=[(try_for_range,":center",walled_centers_begin,walled_centers_end)]+scratch+[
+    (troop_set_slot,T,":tmp",0),(try_end,)]
+preview=totals+[(val_max,":cash",0)]+reset
+def orders(real):
+    asked=[load(":asked",WANTED),(val_add,":asked",":want"),site(WANTED,":asked")] if real else []
+    used=[load(":used",USED)] if real else scratch+[(troop_get_slot,":used",T,":tmp")]
+    return [(try_for_range_backwards,":grade",1,5),
       (try_for_range,":center",walled_centers_begin,walled_centers_end),
         (party_slot_ge,":center",ON,1),(party_slot_eq,":center",slot_town_lord,P)]+limits+[
         (try_for_range,":index",0,N),
@@ -55,19 +64,21 @@ week=[(store_script_param,":cash",1),(assign,reg10,0),(assign,reg11,0),(assign,r
           (troop_slot_ge,P,":slot",1),(store_add,":which",":slot",2),get(":tier",":which"),
           (store_mul,":flag",":index",16),(val_add,":flag",2215),
           (try_begin,),(neg|troop_slot_eq,P,":flag",1),(assign,":tier",2),(try_end,),
-          (eq,":tier",":grade"),(val_add,reg12,":want"),load(":asked",WANTED),
-          (val_add,":asked",":want"),site(WANTED,":asked"),
-          (gt,":cash",0),load(":used",USED),(lt,":used",":cap"),call("info",":index"),
+          (eq,":tier",":grade"),(val_add,reg12,":want")]+asked+[
+          (gt,":cash",0)]+used+[(lt,":used",":cap"),call("info",":index"),
           (store_sub,":left",":cap",":used"),(val_div,":left",reg15),(val_min,":want",":left"),
-          (store_div,":afford",":cash",reg16),(val_min,":want",":afford"),(gt,":want",0),
-          (party_count_members_of_type,":before",":center",reg13),
+          (store_div,":afford",":cash",reg16),(val_min,":want",":afford"),(gt,":want",0)]
+deliver=[(party_count_members_of_type,":before",":center",reg13),
           (party_add_members,":center",reg13,":want"),
           (party_count_members_of_type,":added",":center",reg13),(val_sub,":added",":before"),
-          (gt,":added",0),(val_min,":added",":want"),(store_add,":key",ACTUAL,":index"),site(":key",":added"),
-          (val_add,reg11,":added"),(store_mul,":fee",reg16,":added"),(val_sub,":cash",":fee"),
-          (val_add,reg10,":fee"),load(":paid",SPENT),(val_add,":paid",":fee"),site(SPENT,":paid"),
-          (val_mul,":added",reg15),(val_add,":used",":added"),site(USED,":used"),
-        (try_end,),(try_end,),(try_end,),(try_end,)]
+          (gt,":added",0),(val_min,":added",":want"),(store_add,":key",ACTUAL,":index"),site(":key",":added")]
+account=[(val_add,reg11,":added"),(store_mul,":fee",reg16,":added"),(val_sub,":cash",":fee"),
+          (val_add,reg10,":fee"),(val_mul,":added",reg15),(val_add,":used",":added")]
+end_orders=[(try_end,),(try_end,),(try_end,)]
+week+=orders(True)+deliver+account+[load(":paid",SPENT),(val_add,":paid",":fee"),
+    site(SPENT,":paid"),site(USED,":used")]+end_orders+[(try_end,)]
+preview+=orders(False)+[(assign,":added",":want")]+account+[
+    (troop_set_slot,T,":tmp",":used")]+end_orders+reset
 
 # Only the private ranges call this. Their fixed horse guarantee is not a wage flag.
 mount=[(store_script_param,":u",1),(store_sub,":index",":u","trp_cc_private_01"),
@@ -77,7 +88,7 @@ mount=[(store_script_param,":u",1),(store_sub,":index",":u","trp_cc_private_01")
     (try_begin,),(troop_slot_eq,P,":k",1),(store_sub,":horse",":k",1),(troop_slot_ge,P,":horse",1),(assign,reg17,1),
     (else_try,),(troop_slot_eq,P,":k",0),(troop_slot_eq,P,":slot",4),(assign,reg17,1),(try_end,)]
 
-scripts=[("cc_hire_"+k,v) for k,v in [("info",info),("clear",clear),("cleanup",cleanup),("week",week),("mount",mount)]]
+scripts=[("cc_hire_"+k,v) for k,v in [("info",info),("clear",clear),("cleanup",cleanup),("week",week),("mount",mount),("preview",preview)]]
 strings=[("cc_hire_"+k,v) for k,v in [
     ("title","{s20}   Weekly private recruitment"),("head","Design"),("level","Level"),("points","Points each"),
     ("price","Cost each"),("order","Weekly order"),("last","Last delivery"),("name","{reg20}   {s21}"),
@@ -86,7 +97,8 @@ strings=[("cc_hire_"+k,v) for k,v in [
     ("history","Last week {reg28} / {reg29} for {reg30}. Higher levels first. Unfilled orders do not carry over."),
     ("save","Save plan"),("clear","Clear orders"),("cancel","Discard"),
     ("bill","Private recruits {reg11} / {reg12}"),("poor","Insufficient cash to refit all serving troops."),
-    ("paid","Paid {reg57} for equipment."),("ok","Weekly recruitment plan saved.")]]
+    ("paid","Paid {reg57} for equipment."),("ok","Weekly recruitment plan saved."),
+    ("estimate","Expected private recruitment cost")]]
 def label(k,x,y,size=870,h=None,color=0x372717):
     return [(create_button_overlay if h!=None else create_text_overlay,reg60,tag(k),tf_center_justify),
         (overlay_set_color,reg60,color)]+place(x,y,size)+([] if h==None else [save(h,reg60)])

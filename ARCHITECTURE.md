@@ -254,7 +254,7 @@ cc_fc_service 在宣誓、婚姻和每小时检查时调用 cc_arm_service。玩
 
 [source/cc_hire.py](source/cc_hire.py) 的 prsnt_cc_hire 使用 trp_temp_array_c 槽 5–7、10–33 存控件，100–111 存草案。城镇与城堡槽 800–811 保存数量，812 合计，813–814 上周支出和已用点，815–826 各项实招，827 上周计划合计。转封、失守及换地调用 cc_hire_clear，每小时及周结另检查归属。玩家槽 2400 保存已结算的 g_next_pay_time。
 
-budget_report 在旧债后传入现金加净变化。cc_hire_week 返回 reg10–12 费用、实招、计划，费用只从净变化减一次。cc_hire_info 复用 cc_cost.rates 和 saved_gear，reg13–16 为模板、等级、点数、单价。两处工资脚本对私兵用 cc_hire_mount 判正式坐骑，沿用原生驻军和统御处理。保存设计先重报换装价并校验，现金足够才扣款和提交。回归见 docs/check_politics.py 末段。
+budget_report 在旧债后传入现金加净变化。cc_hire_week 返回 reg10–12 费用、实招、计划，费用只从净变化减一次。手动查看改调 cc_hire_preview，两者共用 orders、account。预估以 trp_temp_array_c 的 2300 加据点编号为临时已用点数槽，前后清零，不执行入驻、清理计划或写结算标记。cc_hire_info 复用 cc_cost.rates 和 saved_gear，reg13–16 为模板、等级、点数、单价。两处工资脚本对私兵用 cc_hire_mount 判正式坐骑，沿用原生驻军和统御处理。保存设计先重报换装价并校验，现金足够才扣款和提交。回归见 docs/check_politics.py 末段。
 
 ### 5.5E 私兵费用试算
 

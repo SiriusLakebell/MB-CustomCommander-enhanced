@@ -4009,6 +4009,7 @@ str_cc_hire_bill = 4007
 str_cc_hire_poor = 4008
 str_cc_hire_paid = 4009
 str_cc_hire_ok = 4010
-str_strings_end = 4011
+str_cc_hire_estimate = 4011
+str_strings_end = 4012
 
 

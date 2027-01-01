@@ -1,5 +1,5 @@
 stringsfile version 1
-4012
+4013
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -4011,4 +4011,5 @@ str_cc_hire_bill Private_recruits_{reg11}_/_{reg12}
 str_cc_hire_poor Insufficient_cash_to_refit_all_serving_troops.
 str_cc_hire_paid Paid_{reg57}_for_equipment.
 str_cc_hire_ok Weekly_recruitment_plan_saved.
+str_cc_hire_estimate Expected_private_recruitment_cost
 str_strings_end Strings_end

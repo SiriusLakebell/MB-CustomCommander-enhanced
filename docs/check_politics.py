@@ -4202,7 +4202,7 @@ slots[0,9999]=400
 assert private('save') and slots[0,9999]==0 and slots[0,2002]==563
 assert private('save') and slots[0,9999]==0 and g[R+57]==0
 for lang in ('cns','cnt'):
-    for file,compiled,count in [('game_strings',Path('strings.txt').read_text('latin1'),22),('game_menus',menus,1)]:
+    for file,compiled,count in [('game_strings',Path('strings.txt').read_text('latin1'),23),('game_menus',menus,1)]:
         rows=[s.split('|',1) for s in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_hire_' in s]
         assert len(rows)==len(dict(rows))==count
         for key,label in rows:
@@ -4242,11 +4242,20 @@ def settle(cash):
     run('cc_hire_week',cash)
     return quote_regs(10,11,12)
 g[actual],g[pay]=0,336
+def forecast(cash):
+    before=({k:v for k,v in party.items() if v},quote_state())
+    run('cc_hire_preview',cash)
+    assert before==({k:v for k,v in party.items() if v},quote_state())
+    return quote_regs(10,11,12)
+assert forecast(9999)==(1712,8,11)
+assert forecast(1217)==(1217,3,11)
+assert forecast(98)==forecast(-1)==(0,0,11)
 assert settle(9999)==(0,0,0) and not cost_stacks
 g[actual]=1
 assert settle(1217)==(1217,3,11)
 assert cost_stacks=={50:[(1199,2,0)],21:[(1172,1,0)]}
 assert party[50,814]==12 and party[50,818]==2 and party[21,813]==99
+assert forecast(9999)==(1712,8,11)
 assert settle(9999)==(0,0,0) and party[50,818]==2
 g[pay]+=168
 assert settle(9999)==(1712,8,11)
@@ -4260,5 +4269,6 @@ run('cc_hire_cleanup')
 assert not any(party[50,k] for k in range(800,828)) and party[21,812]==6
 party[21,7]=300
 g[pay]+=168
+assert forecast(9999)==(0,0,0)
 assert settle(9999)==(0,0,0) and slots[0,1900]==1 and not party[21,812]
 print('Weekly private plans: UI, high grades first, mixed capacity, partial delivery, duplicate pay and lost holdings passed')
