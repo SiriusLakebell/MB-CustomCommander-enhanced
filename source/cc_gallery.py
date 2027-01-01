@@ -69,12 +69,15 @@ strings+=[("cc_train_need%d"%i,"Private kit: "+t) for i,t in [
     (10,"Power throw {reg38}"),(2,"Strength {reg38}")]]
 requirement=[(create_text_overlay,reg60,"str_cc_train_need0",tf_center_justify),
     (overlay_set_color,reg60,0xffedb9),save(NEED,reg60),(overlay_set_display,reg60,0)]+place(340,36,960)
-show_need=visible([TIP],0)+[read(":note",NEED),(item_get_slot,reg38,":item",94),
-    (item_get_slot,":kind",":item",93),(try_begin,),(eq,reg38,0),
-    (overlay_set_text,":note","str_cc_train_need0")]
+# Both the tooltip callback and the footer describe unmodified production gear.
+need=[(store_script_param,":item",1),(item_get_difficulty,reg38,":item"),
+      (item_get_type,":kind",":item"),(try_begin,),(eq,reg38,0),
+      (str_store_string,s58,"str_cc_train_need0")]
 for k in sorted(REQ):
-    show_need+=[(else_try,),(eq,":kind",k),(overlay_set_text,":note","str_cc_train_need%d"%k)]
-show_need+=[(else_try,),(overlay_set_text,":note","str_cc_train_need2"),(try_end,),(overlay_set_display,":note",1)]
+    need+=[(else_try,),(eq,":kind",k),(str_store_string,s58,"str_cc_train_need%d"%k)]
+need+=[(else_try,),(str_store_string,s58,"str_cc_train_need2"),(try_end,)]
+show_need=visible([TIP],0)+[read(":note",NEED),call("requirement",":item"),
+    (overlay_set_text,":note",s58),(overlay_set_display,":note",1)]
 hide_need=visible([NEED],0)+visible([TIP],1)
 load+=label("tip",340,37,840,TIP)+requirement+label("back",922,34,980,EXIT,True)
 load+=label("all",757,34,880,TOGGLE,True)+[(try_begin,),(eq,":group",0)]+visible([TOGGLE],0)+[

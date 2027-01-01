@@ -250,6 +250,10 @@ trp_cc_private_01 至 12（1147–1158）追加在试验兵后，无升级边。
 
 cc_fc_service 在宣誓、婚姻和每小时检查时调用 cc_arm_service。玩家 troop 槽 1950 存文化位掩码，1951 存自立所选位，1952–1959 为类别、起始偏移、总数、选中物品、背包格、前缀、报价和筛选。1960–1974 为五行物品、格号和前缀。背包从 10 起算，界面从 1 编号。cc_arm_research 重新检查领主、格号、物品、前缀、文化、报价和资金后才扣款或清空对应格。docs/check_politics.py 以发布版 troop 清单交叉检查分类，并模拟菜单及结算。引擎实际存档、前缀显示和扣款仍需实测。
 
+### 5.5D3 原生悬停要求
+
+module_scripts.game_get_item_extra_text 仅在 prsnt_cc_arm_gallery、prsnt_cc_kit 活动时为装备预留第 0 条附加信息，原有条目顺延一位。cc_gallery.need 编译为 cc_arm_requirement，按 item_get_type 和 item_get_difficulty 写入 s58、reg38，底栏复用相同文字。背包样品按量产基础要求。docs/check_politics.py 对照 item_kinds1.txt 验证两页的附加行及非活动状态，不模拟引擎排版。
+
 ### 5.5D2 训练与装备要求
 
 cc_private.unit 按正式档位选择原生等级模板，15 / 22 / 29 / 36 级首编号分别为 1172 / 1147 / 1184 / 1196，各连续 12 项。未存新配点的旧设计保持原 22 级模板，重新保存后启用分档。未来招募与换档须处理旧模板的现役兵。原预设只用于兼容和初始化。

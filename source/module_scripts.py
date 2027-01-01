@@ -14364,6 +14364,16 @@ scripts = [
       (else_try),
         ## CC
         (assign, ":cur_text_id", -1),
+        # Reserve the first extra line only in the two private equipment grids.
+        (try_begin),
+          (this_or_next|is_presentation_active, "prsnt_cc_arm_gallery"),
+          (is_presentation_active, "prsnt_cc_kit"),
+          (val_add, ":cur_text_id", 1),
+          (eq, ":extra_text_id", ":cur_text_id"),
+          (call_script, "script_cc_arm_requirement", ":item_no"),
+          (set_result_string, s58),
+          (set_trigger_result, 0xFFDF80),
+        (try_end),
         # bow_with_shield
         (try_begin),
           (eq, ":type", itp_type_shield),
@@ -58907,3 +58917,4 @@ scripts.extend(cc_gallery.scripts)
 
 import cc_kit
 scripts.extend(cc_private.kit_scripts + cc_kit.scripts)
+scripts.append(("cc_arm_requirement",cc_gallery.need))

@@ -155,7 +155,8 @@ def run(name,*args):
                     for loc[dest] in (list(sides) if op == 11 else reversed(range(y,z)) if op==7 else range(y,z)): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
-            if op in (30,31,32,33,70,132,154,1507,540,541,542,547,560,561,562):
+            if op in (30,31,32,33,70,132,154,1507,540,541,542,547,560,561,562,903):
+                if op == 903: ok = x%(1<<56)==active_grid
                 if op == 70: ok = shift and x == 42
                 if op == 132: ok = x in sides
                 if op == 154: ok = horse[x]
@@ -183,6 +184,10 @@ def run(name,*args):
                 if op==1543: boxes[x,y]=[z,0,0]
                 if op==1544: boxes[x,y][1]=z
                 if op==1534: boxes[x,y][2]=z
+            elif name=='cc_arm_requirement' and op in (1570,2702,2320):
+                if op==2320: need_text[x]=a[1]%(1<<56)
+                else: (g if dest>>56==1 else loc)[dest]=specs[y][op==2702]
+            elif name=='cc_arm_tooltip' and op==60: result_lines.append(need_text[x])
             elif name.startswith(('cc_private_','cc_arm_kit_','cc_arm_view_d_')) and op in (2322,1501,2318,2319,2320):
                 if op==2322: draft_strings[x]=draft_names[y]
                 if op==1501: draft_names[x]=draft_strings[y]
@@ -3837,6 +3842,15 @@ for lang in ('cns','cnt'):
             assert sorted(re.findall(r'{[^}]+}',value))==sorted(re.findall(r'{[^}]+}',line)),key
 print('Armoury: 443 entries, oaths, permanent royal choice, exact samples, charges, special loot and localization passed')
 
+# Native item records, independent of the catalogue slots used at save time.
+specs=[]
+for line in Path('item_kinds1.txt').read_text('latin1').splitlines():
+    fields=line.split()
+    if fields and fields[0].startswith('itm_'):
+        offset=4+2*int(fields[3])
+        specs.append((int(fields[offset])&255,int(fields[offset+9])))
+need_text={}
+active_grid=-1
 # 5.5C2. Run compiled gallery triggers, simulating overlay handles and hover events.
 town_section=menus.split('menu_town ',1)[1].splitlines()[1]
 assert menus.count('mno_cc_private_open ')==1 and 'mno_cc_private_open ' in town_section
@@ -4065,3 +4079,29 @@ for lang in ('cns','cnt'):
             line=source.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
             assert sorted(re.findall(r'{[^}]+}',value))==sorted(re.findall(r'{[^}]+}',line)),key
 print('Training: 48 native levels, budgets, caps, downgrades, class filters and requirements passed')
+
+# Execute the actual extra-line reservation block in game_get_item_extra_text.
+ops,blocks=parse(lines[lines.index('game_get_item_extra_text -1')+1])
+start=next(i for i,(op,a) in enumerate(ops) if op==903+(1<<30))-1
+fragment=ops[:3]+ops[start-1:blocks[start][-1]+1]
+scripts['cc_arm_tooltip']=parse(str(len(fragment))+' '+' '.join(
+    str(v) for op,a in fragment for v in [op,len(a)]+a))
+labels=[x.split()[0] for x in Path('strings.txt').read_text('latin1').splitlines() if x.startswith('str_')]
+screens=[x.split()[0] for x in ui if x.startswith('prsnt_')]
+assert [specs[i] for i in (393,698,666,225)]==[(13,9),(8,5),(10,1),(1,4)]
+for screen in ('prsnt_cc_arm_gallery','prsnt_cc_kit'):
+    active_grid=screens.index(screen)
+    for i in catalogue:
+        kind,required=specs[i]
+        assert (arm_items[i,93],arm_items[i,94])==(kind,required)
+        expected=0 if not required else kind if kind in (1,7,8,10) else 2
+        result_lines=[]
+        arm('tooltip',i,0,0)
+        arm('tooltip',i,1,0)
+        assert len(result_lines)==1 and labels[result_lines[0]]=='str_cc_train_need'+str(expected)
+        assert g[R+38]==required
+active_grid=-1
+result_lines=[]
+arm('tooltip',393,0,0)
+assert not result_lines
+print('Native tooltips: all catalogue requirements in both grids, ordinary screens unaffected')

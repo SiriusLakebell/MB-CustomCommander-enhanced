@@ -922,5 +922,6 @@ script_cc_arm_kit_budget = 920
 script_cc_arm_kit_commit = 921
 script_cc_arm_kit_check = 922
 script_cc_arm_kit_rows = 923
+script_cc_arm_requirement = 924
 
 
