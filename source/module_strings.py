@@ -4723,3 +4723,6 @@ strings[-1:-1] = [("cc_probe_a","Trial Footman"),("cc_probe_a_pl","Trial Footmen
 
 import cc_private
 strings[-1:-1] = cc_private.strings
+
+import cc_armory
+strings[-1:-1] = cc_armory.strings

@@ -3498,3 +3498,32 @@ str_cc_private_armor3|鎖 甲
 str_cc_private_tier1|普 通
 str_cc_private_tier2|老 練
 str_cc_private_tier3|精 銳
+str_cc_arm_open|已 解 鎖
+str_cc_arm_locked|需 要 樣 品
+str_cc_arm_known|已 研 究
+str_cc_arm_common|通 用 裝 備
+str_cc_arm_dark|暗 黑 裝 備
+str_cc_arm_special|特 殊 戰 利 品
+str_cc_arm_all|全 部
+str_cc_arm_only|未 解 鎖
+str_cc_arm_empty|暫 無 符 合 條 件 的 裝 備
+str_cc_arm_spent|研 究 完 成，已 消 耗 樣 品。
+str_cc_arm_kept|研 究 完 成，已 保 留 原 件。
+str_cc_arm_failed|未 作 更 改，請 檢 查 據 點 歸 屬、樣 品、餘 額 及 解 鎖 狀 態。
+str_cc_arm_terms|背 包 第 {reg21} 格。消 耗 此 樣 品 可 免 費 研 究，或 支 付 {reg20} 第 納 爾 保 留 原 件。現 有 {reg22} 第 納 爾。
+str_cc_arm_hint|請 將 樣 品 放 入 背 包，再 從 軍 械 庫 提 交。
+str_cc_arm_cat0|背 包 樣 品
+str_cc_arm_cat1|特 殊 戰 利 品
+str_cc_arm_cat2|近 戰 武 器
+str_cc_arm_cat3|遠 程 武 器 與 彈 藥
+str_cc_arm_cat4|盾 牌
+str_cc_arm_cat5|戰 馬
+str_cc_arm_cat6|頭 盔
+str_cc_arm_cat7|身 甲
+str_cc_arm_cat8|靴 子 與 手 套
+str_cc_arm_nat0|斯 瓦 迪 亞
+str_cc_arm_nat1|維 吉 亞
+str_cc_arm_nat2|庫 吉 特
+str_cc_arm_nat3|諾 德
+str_cc_arm_nat4|罗 多 克
+str_cc_arm_nat5|薩 蘭 德

@@ -23,6 +23,7 @@ vassal = [(is_between,K,commom_kingdoms_begin,commom_kingdoms_end),
 active = vassal + [at(PLEDGE,K)]
 first_scripts = [
  ("cc_fc_service", [
+    (call_script,"script_cc_arm_service"),
     (try_begin,),
       (this_or_next|neq,"$player_has_homage",1),(gt,"$supported_pretender",0),
       put(SERVICE,0),

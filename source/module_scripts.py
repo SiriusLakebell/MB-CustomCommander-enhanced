@@ -58898,3 +58898,6 @@ scripts.extend(raid_scripts)
 
 import cc_private
 scripts.extend(cc_private.scripts)
+
+import cc_armory
+scripts.extend(cc_armory.scripts())

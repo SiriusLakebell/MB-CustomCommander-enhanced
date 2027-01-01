@@ -910,5 +910,10 @@ script_cc_raid_begin = 908
 script_cc_raid_finish = 909
 script_cc_raid_ledger = 910
 script_cc_private_apply = 911
+script_cc_arm_init = 912
+script_cc_arm_service = 913
+script_cc_arm_status = 914
+script_cc_arm_page = 915
+script_cc_arm_research = 916
 
 

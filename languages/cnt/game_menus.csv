@@ -922,3 +922,46 @@ mno_cc_private_armor|切 換 護 甲
 mno_cc_private_tier|切 換 訓 練 檔 位
 mno_cc_private_save|保 存 設 計
 mno_cc_private_cancel|放 棄 修 改
+menu_cc_arm_home|軍 械 庫　已 解 鎖 {reg20} / {reg21}　已 研 究 {reg22}^永 久 解 鎖 的 文 化　{s50} {s51} {s52} {s53} {s54} {s55}^正 式 效 忠 可 解 鎖 文 化 裝 備，特 殊 戰 利 品 始 終 需 要 樣 品。^僅 從 背 包 提 交 樣 品，量 產 時 不 附 帶 前 綴。
+menu_cc_arm_categories|按 類 別 查 看 裝 備
+menu_cc_arm_royal|選 擇 一 種 軍 械 文 化。已 解 鎖 的 文 化 不 再 列 出。
+menu_cc_arm_confirm|確 定 永 久 選 擇 {s20} 嗎？僅 影 響 軍 械 庫，選 定 後 無 法 更 改。
+menu_cc_arm_list|{s20}　{s21}　共 {reg20} 件　第 {reg21} / {reg22} 頁^{s22}
+menu_cc_arm_detail|{s22} {s20}　{s21}^{s23} {s50} {s51} {s52} {s53} {s54} {s55}^^{s24}
+menu_cc_arm_result|{s60}
+mno_cc_arm_open|軍 械 庫
+mno_cc_arm_catalog|按 類 別 瀏 覽 裝 備
+mno_cc_arm_royal|選 擇 自 立 王 國 的 軍 械 文 化
+mno_cc_arm_exit|返 回 私 兵 名 冊
+mno_cc_arm_choose|確 認 選 擇
+mno_cc_arm_prev|上 一 頁
+mno_cc_arm_next|下 一 頁
+mno_cc_arm_filter|切 換 全 部 與 未 解 鎖
+mno_cc_arm_keep|支 付 費 用 並 保 留 原 件
+mno_cc_arm_consume|確 認 消 耗 這 件 樣 品，免 費 研 究
+mno_cc_arm_home_back|返 回
+mno_cc_arm_royal_back|返 回
+mno_cc_arm_choose_back|返 回
+mno_cc_arm_list_back|返 回
+mno_cc_arm_detail_back|返 回
+mno_cc_arm_result_back|返 回
+mno_cc_arm_cat0|提 交 背 包 中 的 樣 品
+mno_cc_arm_cat1|特 殊 戰 利 品
+mno_cc_arm_cat2|近 戰 武 器
+mno_cc_arm_cat3|遠 程 武 器 與 彈 藥
+mno_cc_arm_cat4|盾 牌
+mno_cc_arm_cat5|戰 馬
+mno_cc_arm_cat6|頭 盔
+mno_cc_arm_cat7|身 甲
+mno_cc_arm_cat8|靴 子 與 手 套
+mno_cc_arm_pick0|斯 瓦 迪 亞
+mno_cc_arm_pick1|維 吉 亞
+mno_cc_arm_pick2|庫 吉 特
+mno_cc_arm_pick3|諾 德
+mno_cc_arm_pick4|罗 多 克
+mno_cc_arm_pick5|薩 蘭 德
+mno_cc_arm_row0|{s40} {s30}　{s35}
+mno_cc_arm_row1|{s41} {s31}　{s36}
+mno_cc_arm_row2|{s42} {s32}　{s37}
+mno_cc_arm_row3|{s43} {s33}　{s38}
+mno_cc_arm_row4|{s44} {s34}　{s39}

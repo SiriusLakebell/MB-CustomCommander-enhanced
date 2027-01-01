@@ -132,6 +132,7 @@ def run(name,*args):
     ops,jump = scripts[name]
     loc = {}
     def value(x):
+        if name.startswith('cc_arm_') and x>>56==4: return x%(1<<56)
         if x>>56 == 17: return loc[x]
         if x>>56 in (1,2): return g[x]
         if x>>56 in (3,5,6,9,13): return x % (1<<56)
@@ -153,7 +154,7 @@ def run(name,*args):
                     for loc[dest] in (list(sides) if op == 11 else reversed(range(y,z)) if op==7 else range(y,z)): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
-            if op in (30,31,32,33,70,132,154,1507,540,541,542,560,561,562):
+            if op in (30,31,32,33,70,132,154,1507,540,541,542,547,560,561,562):
                 if op == 70: ok = shift and x == 42
                 if op == 132: ok = x in sides
                 if op == 154: ok = horse[x]
@@ -168,6 +169,7 @@ def run(name,*args):
                 if op == 540: ok = slots[x,y] == z
                 if op == 541: ok = party[x,y] == z
                 if op == 542: ok = fac[x,y] == z
+                if op == 547: ok = arm_items[x,y] == z
                 pending |= ok ^ bool(raw & 0x80000000)
                 if not raw & 0x40000000:
                     if not pending: return False
@@ -180,6 +182,17 @@ def run(name,*args):
                 if op==1543: boxes[x,y]=[z,0,0]
                 if op==1544: boxes[x,y][1]=z
                 if op==1534: boxes[x,y][2]=z
+            elif name.startswith('cc_arm_') and op in (507,527,1540,1541,1542,1543,2230,2100,2114,2115,2319,2325):
+                if op==507: arm_items[x,y]=z
+                elif op==1543:
+                    assert x==0 and y>=10 and z==-1
+                    arm_bag[y]=(-1,0)
+                elif op in (2319,2325): pass
+                else:
+                    v={527:lambda:arm_items[y,z],1540:lambda:len(arm_bag),
+                       1541:lambda:arm_bag[z][0],1542:lambda:arm_bag[z][1],
+                       2230:lambda:arm_prices[y],2100:lambda:x<<y,2114:lambda:x|y,2115:lambda:x&y}[op]()
+                    (g if dest>>56==1 else loc)[dest]=v
             elif name.startswith('cc_private_') and op in (2172,2176,2170,1540,1541):
                 u=z if op==2170 else y
                 assert 1147<=u<1159
@@ -311,7 +324,7 @@ def run(name,*args):
                 (g if dest>>56 in (1,2) else loc)[dest] = v
             i += 1
         return True
-    if name in ('probe_map','probe_hour') or name.startswith('cc_private_'):
+    if name in ('probe_map','probe_hour') or name.startswith(('cc_private_','cc_arm_')):
         return execute(0,len(ops))  # A false trigger guard skips the rebuild.
     if name == 'click':
         # Closing deliberately fails the final guard against reopening.
@@ -3692,3 +3705,118 @@ for role in range(1,5):
             assert private_stats[1147,2176,4]==60+40*tier
 assert private_kit[1158]==saved_kits[1158]
 print('Private roster: 12 designs, 36 combinations, draft cancellation, ownership and reload fallback passed')
+
+# 5.5C. Use compiled item metadata, menu actions and scripts, with physical bag slots.
+arm_items=defaultdict(int)
+arm_bag=[(-1,0)]*40
+arm_prices=defaultdict(lambda:700)
+for k in ('home','list','detail','confirm'):
+    scripts['cc_arm_show_'+k]=parse(menus.split('menu_cc_arm_'+k+' ',1)[1].splitlines()[0].split(' none ')[1])
+for k in ('open','cat0','cat1','filter','prev','next','row0','row1','keep','consume','pick1','choose'):
+    scripts['cc_arm_click_'+k]=menu_ops('mno_cc_arm_'+k)
+def arm(k,*args):return run('cc_arm_'+k,*args)
+def click_arm(k):return arm('click_'+k)
+def status_arm(i):
+    arm('status',i)
+    return g[R],g[R+1]
+def allegiance(f,pledge=1,pretender=0):
+    for key,v in [('players_kingdom',f),('player_has_homage',pledge),('supported_pretender',pretender)]:
+        g[global_id(key)]=v
+    run('cc_fc_service')
+g[town]=21
+party[21,7]=0
+slots[0,1950]=slots[0,1951]=0
+allegiance(0,0)
+arm('show_home')
+catalogue={i:v for (i,s),v in arm_items.items() if s==90 and v}
+assert len(catalogue)==g[R+21]==443 and g[R+20]==208
+rare=set()
+for chest in ('trp_zendar_chest','trp_zendar_chest_2'):
+    inv=troop_rows[3+7*troop_ids.index(chest)].split()
+    rare.update(int(i) for i in inv[::2] if int(i)>0)
+assert {i for i,v in catalogue.items() if v==64}==rare-{299,394,485}
+assert all(status_arm(i)==(0,0) for i in (299,394,485))
+# Cross-check the released troop rows, including fixed modifiers such as
+# the reinforced Khan Guard armour. The classifier uses module sources.
+def loadout(t):
+    return {int(item) for item in troop_rows[3+7*t].split()[::2] if int(item)>0}
+dark_gear=set().union(*(loadout(i) for i in range(172,178)))
+starter={215,273,291,293,298,369,371,382,441,449,451,563,608,613,654,711}
+culture_masks=defaultdict(int)
+for bit,(lo,hi) in enumerate([(50,63),(67,80),(84,91),(95,106),(110,121),(125,138)]):
+    for t in range(lo,hi):
+        for item in loadout(t): culture_masks[item]|=1<<bit
+for item in (set(culture_masks)|dark_gear|starter)-{299,394,485}:
+    mask=culture_masks[item]
+    expected=64 if item in rare else 129 if item in dark_gear else 128 if item in starter or bin(mask).count('1')>=3 else mask
+    assert catalogue.get(item)==expected,(item,mask,catalogue.get(item))
+assert catalogue[727]==4
+assert status_arm(393)==status_arm(626)==(2,64)
+assert status_arm(613)==(1,129) and status_arm(711)==(1,128)
+fac[23,10]=9
+allegiance(23,0)
+allegiance(23,1,50)
+assert slots[0,1950]==0
+allegiance(23)
+assert slots[0,1950]==1
+allegiance(0,0)
+assert slots[0,1950]==1 and status_arm(626)==(2,64)
+for i,v in catalogue.items():
+    if v<64: assert status_arm(i)[0]==(1 if v&1 else 2)
+fac[16,11]=0
+allegiance(16,0)
+assert click_arm('pick1') and arm('show_confirm') and click_arm('choose')
+assert not click_arm('choose') and slots[0,1950]==3 and slots[0,1951]==2
+assert click_arm('cat1')
+seen=[]
+for page_no in range(3):
+    arm('show_list')
+    assert g[R+20]==14 and g[R+21]==page_no+1 and g[R+22]==3
+    seen.extend(slots[0,1960+3*j] for j in range(5) if slots[0,1960+3*j])
+    assert click_arm('next')==(page_no<2)
+assert len(set(seen))==14 and click_arm('prev')
+assert click_arm('row0') and arm('show_detail')
+click_arm('consume')
+assert status_arm(seen[5])[0]==2
+arm_bag[8]=(626,29)
+arm_bag[10:15]=[(626,29),(626,0),(393,3),(299,0),(613,0)]
+assert click_arm('cat0') and arm('show_list') and g[R+20]==3
+assert click_arm('row1') and arm('show_detail') and g[R+21]==2
+slots[0,9999]=699
+click_arm('keep')
+assert slots[0,9999]==699 and status_arm(626)[0]==2
+arm_bag[11]=(626,29)
+click_arm('consume')
+assert arm_bag[11]==(626,29) and status_arm(626)[0]==2
+arm_bag[11]=(626,0)
+party[21,7]=261
+click_arm('consume')
+assert status_arm(626)[0]==2
+party[21,7]=0
+click_arm('consume')
+assert arm_bag[11]==(-1,0) and arm_bag[10]==arm_bag[8]==(626,29)
+assert status_arm(626)==(3,64) and slots[0,9999]==699
+assert arm('show_list') and g[R+20]==1 and click_arm('row0')
+slots[0,9999]=700
+arm_prices[393]=701
+click_arm('keep')
+assert slots[0,9999]==700 and status_arm(393)[0]==2
+arm_prices[393]=700
+click_arm('keep')
+click_arm('keep')
+assert slots[0,9999]==0 and arm_bag[12]==(393,3)
+g[town]=50
+party[50,7]=0
+arm('show_home')
+assert g[R+22]==2 and status_arm(393)==(3,64)
+assert click_arm('cat1') and click_arm('filter') and arm('show_list') and g[R+20]==12
+assert click_arm('cat0') and arm('show_list') and g[R+20]==0
+for lang in ('cns','cnt'):
+    for file,n in [('game_menus',43),('game_strings',29)]:
+        rows=[line.split('|',1) for line in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_arm_' in line]
+        assert len(rows)==len(dict(rows))==n
+        for key,value in rows:
+            source=menus if file=='game_menus' else Path('strings.txt').read_text('latin1')
+            line=source.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
+            assert sorted(re.findall(r'{[^}]+}',value))==sorted(re.findall(r'{[^}]+}',line)),key
+print('Armoury: 443 entries, oaths, permanent royal choice, exact samples, charges, special loot and localization passed')

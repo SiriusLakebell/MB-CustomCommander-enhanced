@@ -16862,3 +16862,7 @@ game_menus.append(probe_menu)
 import cc_private
 next(m for m in game_menus if m[0]=="center_manage")[5].insert(0,cc_private.opening)
 game_menus.extend(cc_private.menus)
+
+import cc_armory
+cc_private.options.insert(-1,cc_armory.opening)
+game_menus.extend(cc_armory.menus)

@@ -1,5 +1,5 @@
 stringsfile version 1
-3878
+3908
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3877,4 +3877,34 @@ str_cc_private_name1 Private_{reg40}_Sword_and_shield
 str_cc_private_name2 Private_{reg40}_Spear_and_shield
 str_cc_private_name3 Private_{reg40}_Crossbow
 str_cc_private_name4 Private_{reg40}_Lancer
+str_cc_arm_cat0 Samples
+str_cc_arm_cat1 Special_loot
+str_cc_arm_cat2 Melee
+str_cc_arm_cat3 Ranged_and_ammunition
+str_cc_arm_cat4 Shields
+str_cc_arm_cat5 Horses
+str_cc_arm_cat6 Head
+str_cc_arm_cat7 Body
+str_cc_arm_cat8 Boots_and_gloves
+str_cc_arm_nat0 Swadia
+str_cc_arm_nat1 Vaegir
+str_cc_arm_nat2 Khergit
+str_cc_arm_nat3 Nord
+str_cc_arm_nat4 Rhodok
+str_cc_arm_nat5 Sarranid
+str_cc_arm_open Available
+str_cc_arm_locked Sample_required
+str_cc_arm_known Researched
+str_cc_arm_common Common
+str_cc_arm_dark Dark_troops
+str_cc_arm_special Special_loot
+str_cc_arm_all All
+str_cc_arm_only Locked_only
+str_cc_arm_bag Bag
+str_cc_arm_empty No_matches
+str_cc_arm_spent Research_complete._Sample_consumed.
+str_cc_arm_kept Research_complete._Original_retained.
+str_cc_arm_failed No_change._Check_ownership,_sample,_funds_and_availability.
+str_cc_arm_terms Bag_slot_{reg21}._Consume_this_exact_sample_for_free,_or_pay_{reg20}_denars_to_retain_it._Cash_{reg22}.
+str_cc_arm_hint Bring_a_sample_in_your_backpack_and_open_Research_samples.
 str_strings_end Strings_end
