@@ -97,10 +97,9 @@ def modifier(dest,mod):
         (store_add,":prefix","str_imod_plain",mod),(str_store_string,dest,":prefix"),(try_end,)]
 
 # Bag view indexes physical backpack slots. Catalogue view indexes item kinds.
-page=[get(":group",GROUP),get(":start",START),get(":filter",FILTER),
+scan=[get(":group",GROUP),get(":filter",FILTER),
     (assign,":low",1),(assign,":high","itm_items_end"),(assign,":count",0),
     (try_begin,),(eq,":group",0),(assign,":low",10),(troop_get_inventory_capacity,":high",P),(try_end,),
-    (try_for_range,":i",ROWS,ROWS+15),put(":i",0),(try_end,),
     (try_for_range,":i",":low",":high"),
         (assign,":item",":i"),(assign,":pos",-1),(assign,":mod",0),
         (try_begin,),(eq,":group",0),(assign,":pos",":i"),(troop_get_inventory_slot,":item",P,":i"),(try_end,),
@@ -108,8 +107,10 @@ page=[get(":group",GROUP),get(":start",START),get(":filter",FILTER),
         (this_or_next|eq,":group",0),(item_slot_eq,":item",CATEGORY,":group"),
         call("status",":item"),(gt,reg0,0),
         (this_or_next|eq,":filter",0),(eq,reg0,2),
+        (try_begin,),(ge,":pos",10),(troop_get_inventory_slot_modifier,":mod",P,":pos"),(try_end,)]
+# Both lists consume the same filtered stream and close its range loop.
+page=[get(":start",START),(try_for_range,":i",ROWS,ROWS+15),put(":i",0),(try_end,)]+scan+[
         (store_sub,":row",":count",":start"),(val_add,":count",1),(is_between,":row",0,5),
-        (try_begin,),(ge,":pos",10),(troop_get_inventory_slot_modifier,":mod",P,":pos"),(try_end,),
         (val_mul,":row",3),(val_add,":row",ROWS),put(":row",":item"),
         (val_add,":row",1),put(":row",":pos"),(val_add,":row",1),put(":row",":mod"),
     (try_end,),put(TOTAL,":count")]
@@ -136,6 +137,9 @@ def menu(key,title,ops,choices):
     return ("cc_arm_"+key,0,title,"none",ops,choices)
 def browse(i):
     return button("cat%d"%i,labels[i],gate+[put(GROUP,i),put(START,0),put(FILTER,int(i==0)),jump("list")])
+def gallery(i,label):
+    return ("cc_gallery_%d"%i,gate,label,gate+[put(GROUP,i),put(START,0),put(FILTER,int(i==0)),
+            (start_presentation,"prsnt_cc_arm_gallery")])
 opening=button("open","Armoury",gate+[jump("home")])
 overview=[call("init"),call("service"),get(":mask",CULTURES)]+culture_names(":mask")+[
     (assign,reg20,0),(assign,reg21,0),(assign,reg22,0),
@@ -143,10 +147,11 @@ overview=[call("init"),call("service"),get(":mask",CULTURES)]+culture_names(":ma
         (val_add,reg21,1),(neq,reg0,2),(val_add,reg20,1),(eq,reg0,3),(val_add,reg22,1),
     (try_end,)]
 menus=[menu("home","Armoury   Available {reg20} / {reg21}   Researched {reg22}^Permanent cultures   {s50} {s51} {s52} {s53} {s54} {s55}^Sworn service unlocks cultural gear. Special loot always requires samples.^Use backpack samples only. Production uses plain equipment.",overview,
-    [browse(0),browse(1),button("catalog","Browse equipment",[jump("categories")]),
+    [gallery(2,"Equipment gallery"),gallery(0,"Research backpack samples"),gallery(1,"Special loot gallery"),
+     button("catalog","Text catalogue",[jump("categories")]),
      button("royal","Choose royal culture",[jump("royal")],royal),
-     button("exit","Back to roster",[(jump_to_menu,"mnu_cc_private_list")],[])]),
-    menu("categories","Equipment categories",[],[browse(i) for i in range(2,9)]+[back("home_back","home")])]
+     button("exit","Back to private troop management",[(jump_to_menu,"mnu_cc_private_list")],[])]),
+    menu("categories","Equipment categories",[],[browse(i) for i in range(9)]+[back("home_back","home")])]
 # Royal choice only affects this armoury. No edits to the world culture.
 choices=[]
 for i,nation in enumerate(nations):

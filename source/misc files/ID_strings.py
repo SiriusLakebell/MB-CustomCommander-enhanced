@@ -3905,6 +3905,23 @@ str_cc_arm_kept = 3903
 str_cc_arm_failed = 3904
 str_cc_arm_terms = 3905
 str_cc_arm_hint = 3906
-str_strings_end = 3907
+str_cc_gallery_title = 3907
+str_cc_gallery_tip = 3908
+str_cc_gallery_all = 3909
+str_cc_gallery_locked = 3910
+str_cc_gallery_back = 3911
+str_cc_gallery_name = 3912
+str_cc_gallery_state = 3913
+str_cc_gallery_origin = 3914
+str_cc_gallery_bag = 3915
+str_cc_gallery_cost = 3916
+str_cc_gallery_keep = 3917
+str_cc_gallery_use = 3918
+str_cc_gallery_pay = 3919
+str_cc_gallery_spend = 3920
+str_cc_gallery_yes = 3921
+str_cc_gallery_no = 3922
+str_cc_gallery_hint = 3923
+str_strings_end = 3924
 
 

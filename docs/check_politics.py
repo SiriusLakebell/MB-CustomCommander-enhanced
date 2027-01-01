@@ -182,6 +182,13 @@ def run(name,*args):
                 if op==1543: boxes[x,y]=[z,0,0]
                 if op==1544: boxes[x,y][1]=z
                 if op==1534: boxes[x,y][2]=z
+            elif name.startswith('cc_arm_view_') and op in (910,911,912,913,916,944,920,927,929,931,945,946,947,970,971,972,2072,902):
+                if op in (910,911,912,913,916,944):
+                    gallery_objects.append((op,y))
+                    (g if dest>>56==1 else loc)[dest]=len(gallery_objects)
+                elif op==2072: loc[dest]=args[1]
+                elif op==947: gallery_visible[x]=y
+                elif op in (970,971,972,902): gallery_events.append((op,x,y))
             elif name.startswith('cc_arm_') and op in (507,527,1540,1541,1542,1543,2230,2100,2114,2115,2319,2325):
                 if op==507: arm_items[x,y]=z
                 elif op==1543:
@@ -3820,3 +3827,79 @@ for lang in ('cns','cnt'):
             line=source.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
             assert sorted(re.findall(r'{[^}]+}',value))==sorted(re.findall(r'{[^}]+}',line)),key
 print('Armoury: 443 entries, oaths, permanent royal choice, exact samples, charges, special loot and localization passed')
+
+# 5.5C2. Run compiled gallery triggers, simulating overlay handles and hover events.
+town_section=menus.split('menu_town ',1)[1].splitlines()[1]
+assert menus.count('mno_cc_private_open ')==1 and 'mno_cc_private_open ' in town_section
+assert town_section.index('mno_cc_private_open ')>town_section.index('mno_walled_center_manage ')
+town_id=[line.split()[0] for line in menus.splitlines() if line.startswith('menu_')].index('menu_town')
+assert menu_ops('mno_cc_private_back')[0][0][1][0]%(1<<56)==town_id
+gallery_objects=[]
+gallery_visible={}
+gallery_events=[]
+view=next(i for i,line in enumerate(ui) if line.startswith('prsnt_cc_arm_gallery '))
+for n,k in enumerate(('load','hover','click'),1):
+    scripts['cc_arm_view_'+k]=parse(ui[view+n].split(maxsplit=1)[1])
+def widget(i):return slots[1029,i]
+def press(i,value=0):arm('view_click',widget(i),value)
+for i in range(3):
+    scripts['cc_arm_view_open']=menu_ops('mno_cc_gallery_'+str(i))
+    assert arm('view_open') and slots[0,1952]==i
+for category in range(1,9):
+    slots[0,1952]=category
+    for locked in (0,1):
+        slots[0,1959]=locked
+        arm('view_load')
+        targets=[i for i in sorted(catalogue) if arm_items[i,91]==category and (not locked or status_arm(i)[0]==2)]
+        assert widget(0)==len(targets)
+        for j,item in enumerate(targets):
+            assert gallery_objects[widget(44+5*j)-1]==(944,item)
+            assert gallery_objects[widget(43+5*j)-1][0]==913
+press(6)
+assert slots[0,1959]==0
+press(4,0)
+assert slots[0,1952]==0 and slots[0,1959]==1
+arm_items[626,92]=0
+arm_bag[11]=(626,0)
+slots[0,9999]=1400
+arm('view_load')
+assert widget(0)==2 and widget(41)==10 and widget(46)==11
+arm('view_hover',widget(43),0)
+assert gallery_events[-1]==(972,626,29)
+arm('view_hover',widget(48),0)
+arm('view_hover',widget(43),1)
+assert gallery_events[-1][:2]==(970,626)
+arm('view_hover',widget(48),1)
+assert gallery_events[-1][0]==971
+press(43)
+assert slots[0,1956]==10 and slots[0,1957]==29 and gallery_visible[widget(14)]
+press(14)
+assert widget(3)==0 and arm_bag[10]==(626,29)
+press(16)
+assert widget(3)==-1 and arm_bag[10]==(626,29)
+press(14)
+press(48)
+assert widget(3)==-1 and slots[0,1956]==11
+press(13)
+press(15)
+press(15)
+assert slots[0,9999]==700 and arm_bag[11]==(626,0) and status_arm(626)[0]==3
+arm('view_load')
+assert widget(0)==0
+arm_items[626,92]=0
+arm('view_load')
+press(48)
+press(14)
+press(15)
+assert arm_bag[10]==(626,29) and arm_bag[11]==(-1,0) and status_arm(626)[0]==3
+press(5)
+assert gallery_events[-1][:2]==(902,0)
+for lang in ('cns','cnt'):
+    for file,n in [('game_menus',3),('game_strings',17)]:
+        rows=[line.split('|',1) for line in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_gallery_' in line]
+        assert len(rows)==len(dict(rows))==n
+        for key,value in rows:
+            source=menus if file=='game_menus' else Path('strings.txt').read_text('latin1')
+            line=source.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
+            assert sorted(re.findall(r'{[^}]+}',value))==sorted(re.findall(r'{[^}]+}',line)),key
+print('Armoury gallery: town entry, all icons, hover modifiers, selection, cancellation and research passed')

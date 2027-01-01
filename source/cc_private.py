@@ -75,7 +75,7 @@ triggers=[(ti_on_switch_to_map,loop+end),(1,loop+[
     (store_add,":unit","trp_cc_private_01",":index"),
     (store_attribute_level,":power",":unit",ca_strength),(lt,":power",15)]+end)]
 
-opening=("cc_private_open",gate,"Private troop roster",gate+[put(PAGE,0),jump("list")])
+opening=("cc_private_open",gate,"Manage private troops",gate+[put(PAGE,0),jump("list")])
 listing=[get(":page",PAGE),(store_add,reg30,":page",1),(store_mul,":first",":page",4)]
 options=[]
 for row in range(4):
@@ -90,7 +90,7 @@ for row in range(4):
 for key,step,cond in [("prev",-1,(troop_slot_ge,P,PAGE,1)),("next",1,(neg|troop_slot_ge,P,PAGE,2))]:
     options.append(("cc_private_"+key,gate+[cond],key.title(),gate+[cond,get(":page",PAGE),
                     (val_add,":page",step),put(PAGE,":page"),jump("list")]))
-options.append(("cc_private_back",[],"Back",[(jump_to_menu,"mnu_center_manage")]))
+options.append(("cc_private_back",[],"Back",[(jump_to_menu,"mnu_town")]))
 draft=[get(":index",INDEX),(is_between,":index",0,N),get(":role",ROLE),get(":armor",ARMOR),get(":tier",TIER)]+valid
 preview=draft+slot+unit+plan+[(store_add,reg20,":index",1),
     (str_store_string,s20,"str_cc_private_empty"),(try_begin,),(troop_slot_ge,P,":slot",1),
@@ -108,5 +108,5 @@ for key,k,n in [("role",ROLE,4),("armor",ARMOR,3),("tier",TIER,3)]:
 edit+=[("cc_private_save",gate,"Save design",gate+draft+fields+[
     put(":slot",":role"),put(":armor_slot",":armor"),put(":tier_slot",":tier"),call(":index"),jump("list")]),
     ("cc_private_cancel",[],"Discard changes",[jump("list")])]
-menus=[("cc_private_list",0,"Private troops   {reg30} / 3^Twelve shared designs. Recruitment is not enabled.","none",listing,options),
+menus=[("cc_private_list",0,"Private troop management   {reg30} / 3^Twelve shared designs. Recruitment is not enabled.","none",listing,options),
        ("cc_private_edit",0,"Design {reg20}   Saved: {s20}^Current strength {reg26}   Items {reg27}^^Draft: {s21}   {s22}   {s23}^Strength {reg21}   Agility {reg22}   Strike {reg23}   Riding {reg24}^Sword / Polearm / Crossbow {reg25}^Saving replaces the shared design.","none",preview,edit)]

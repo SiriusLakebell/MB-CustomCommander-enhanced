@@ -1,5 +1,5 @@
 stringsfile version 1
-3908
+3925
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3907,4 +3907,21 @@ str_cc_arm_kept Research_complete._Original_retained.
 str_cc_arm_failed No_change._Check_ownership,_sample,_funds_and_availability.
 str_cc_arm_terms Bag_slot_{reg21}._Consume_this_exact_sample_for_free,_or_pay_{reg20}_denars_to_retain_it._Cash_{reg22}.
 str_cc_arm_hint Bring_a_sample_in_your_backpack_and_open_Research_samples.
+str_cc_gallery_title Armoury___{reg25}_items
+str_cc_gallery_tip Hover_for_attributes._Click_an_item_to_preview_it.
+str_cc_gallery_all Filter:_all
+str_cc_gallery_locked Filter:_locked
+str_cc_gallery_back Return
+str_cc_gallery_name {s22}_{s20}
+str_cc_gallery_state {s21}___#{reg26}
+str_cc_gallery_origin {s23}_{s50}{s51}{s52}{s53}{s54}{s55}
+str_cc_gallery_bag Bag_slot_{reg27}___Cash_{reg28}
+str_cc_gallery_cost Retention_fee_{reg29}
+str_cc_gallery_keep Pay_to_keep_sample
+str_cc_gallery_use Consume_sample_for_free
+str_cc_gallery_pay Pay_{reg29}_to_retain_it?
+str_cc_gallery_spend Destroy_sample_in_slot_{reg27}?
+str_cc_gallery_yes Confirm
+str_cc_gallery_no Cancel
+str_cc_gallery_hint Use_backpack_samples_for_research.
 str_strings_end Strings_end

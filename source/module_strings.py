@@ -4726,3 +4726,6 @@ strings[-1:-1] = cc_private.strings
 
 import cc_armory
 strings[-1:-1] = cc_armory.strings
+
+import cc_gallery
+strings[-1:-1] = cc_gallery.strings

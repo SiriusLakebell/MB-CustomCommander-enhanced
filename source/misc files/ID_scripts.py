@@ -915,5 +915,7 @@ script_cc_arm_service = 913
 script_cc_arm_status = 914
 script_cc_arm_page = 915
 script_cc_arm_research = 916
+script_cc_arm_gallery_rows = 917
+script_cc_arm_gallery_pick = 918
 
 

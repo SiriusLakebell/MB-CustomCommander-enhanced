@@ -3527,3 +3527,20 @@ str_cc_arm_nat2|库 吉 特
 str_cc_arm_nat3|诺 德
 str_cc_arm_nat4|罗 多 克
 str_cc_arm_nat5|萨 兰 德
+str_cc_gallery_title|军 械 库　{reg25} 件
+str_cc_gallery_tip|悬 停 查 看 属 性，点 击 物 品 预 览。
+str_cc_gallery_all|筛 选　全 部
+str_cc_gallery_locked|筛 选　未 解 锁
+str_cc_gallery_back|返 回
+str_cc_gallery_name|{s22} {s20}
+str_cc_gallery_state|{s21}　编 号 {reg26}
+str_cc_gallery_origin|{s23} {s50} {s51} {s52} {s53} {s54} {s55}
+str_cc_gallery_bag|背 包 第 {reg27} 格　余 额 {reg28}
+str_cc_gallery_cost|保 留 样 品 需 {reg29} 第 纳 尔
+str_cc_gallery_keep|付 费 保 留 样 品
+str_cc_gallery_use|消 耗 样 品 免 费 研 究
+str_cc_gallery_pay|支 付 {reg29} 第 纳 尔 保 留？
+str_cc_gallery_spend|消 耗 背 包 第 {reg27} 格 样 品？
+str_cc_gallery_yes|确 认
+str_cc_gallery_no|取 消
+str_cc_gallery_hint|请 切 换 至 背 包 样 品 研 究

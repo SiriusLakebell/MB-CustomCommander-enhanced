@@ -16860,7 +16860,8 @@ for menu in game_menus:
 game_menus.append(probe_menu)
 
 import cc_private
-next(m for m in game_menus if m[0]=="center_manage")[5].insert(0,cc_private.opening)
+town_options=next(m[5] for m in game_menus if m[0]=="town")
+town_options.insert(next(i for i,o in enumerate(town_options) if o[0]=="walled_center_manage")+1,cc_private.opening)
 game_menus.extend(cc_private.menus)
 
 import cc_armory

@@ -23181,3 +23181,6 @@ presentations.append(merit_report)
 
 from cc_guard_view import guard_view
 presentations.append(guard_view)
+
+from cc_gallery import gallery
+presentations.append(gallery)

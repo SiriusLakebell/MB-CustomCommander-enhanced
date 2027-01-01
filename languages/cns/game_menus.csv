@@ -907,8 +907,8 @@ mno_cc_probe_b|2　改 为 重 装 骑 兵
 mno_cc_probe_add|补 足 随 队 试 验 兵 至 5 人
 mno_cc_probe_remove|遣 散 随 队 试 验 兵
 mno_cc_probe_back|返 回 作 弊 菜 单
-mno_cc_private_open|私 兵 名 册
-menu_cc_private_list|私 兵 名 册　{reg30} / 3^自 有 城 堡 与 城 市 共 享 十 二 个 名 额。尚 未 开 放 招 募。
+mno_cc_private_open|私 兵 管 理
+menu_cc_private_list|私 兵 管 理　{reg30} / 3^自 有 城 堡 与 城 市 共 享 十 二 个 名 额。尚 未 开 放 招 募。
 menu_cc_private_edit|私 兵 设 计　{reg20}　已 保 存　{s20}^当 前 力 量 {reg26}　装 备 {reg27} 件^^草 案　{s21}　{s22}　{s23}^力 量 {reg21}　敏 捷 {reg22}　强 击 {reg23}　骑 术 {reg24}^单 手、长 杆 与 弩 熟 练 度 均 为 {reg25}^保 存 后 所 有 据 点 共 用 此 设 计。
 mno_cc_private_row0|{reg31}　{s31}
 mno_cc_private_row1|{reg32}　{s32}
@@ -916,7 +916,7 @@ mno_cc_private_row2|{reg33}　{s33}
 mno_cc_private_row3|{reg34}　{s34}
 mno_cc_private_prev|上 一 页
 mno_cc_private_next|下 一 页
-mno_cc_private_back|返 回 据 点 管 理
+mno_cc_private_back|返 回 据 点
 mno_cc_private_role|切 换 武 器 与 兵 种
 mno_cc_private_armor|切 换 护 甲
 mno_cc_private_tier|切 换 训 练 档 位
@@ -930,9 +930,9 @@ menu_cc_arm_list|{s20}　{s21}　共 {reg20} 件　第 {reg21} / {reg22} 页^{s2
 menu_cc_arm_detail|{s22} {s20}　{s21}^{s23} {s50} {s51} {s52} {s53} {s54} {s55}^^{s24}
 menu_cc_arm_result|{s60}
 mno_cc_arm_open|军 械 库
-mno_cc_arm_catalog|按 类 别 浏 览 装 备
+mno_cc_arm_catalog|文 字 列 表
 mno_cc_arm_royal|选 择 自 立 王 国 的 军 械 文 化
-mno_cc_arm_exit|返 回 私 兵 名 册
+mno_cc_arm_exit|返 回 私 兵 管 理
 mno_cc_arm_choose|确 认 选 择
 mno_cc_arm_prev|上 一 页
 mno_cc_arm_next|下 一 页
@@ -965,3 +965,6 @@ mno_cc_arm_row1|{s41} {s31}　{s36}
 mno_cc_arm_row2|{s42} {s32}　{s37}
 mno_cc_arm_row3|{s43} {s33}　{s38}
 mno_cc_arm_row4|{s44} {s34}　{s39}
+mno_cc_gallery_2|图 形 军 械 库
+mno_cc_gallery_0|背 包 样 品 研 究
+mno_cc_gallery_1|特 殊 战 利 品 图 鉴
