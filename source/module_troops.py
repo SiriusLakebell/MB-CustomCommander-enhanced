@@ -2934,3 +2934,13 @@ for private_id in range(1,13):
 for label_id in range(1,14):
     troops.append(["cc_label_%02d"%label_id,"Record","Records",tf_hero|tf_inactive,
         0,0,fac_neutral,[],def_attrib|level(1),0,0,man_face_young_1,man_face_middle_2])
+
+# Different levels require distinct engine troops. Keep all old IDs including level 22.
+private_templates=troops[-25:-13]
+for grade in (15,29,36):
+    for private_id in range(1,13):
+        template=list(private_templates[private_id-1])
+        assert template[0]=="cc_private_%02d"%private_id
+        template[0]="cc_grade%d_%02d"%(grade,private_id)
+        template[8]=str_10|agi_9|int_6|cha_6|level(grade)
+        troops.append(template)

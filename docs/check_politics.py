@@ -132,6 +132,7 @@ def run(name,*args):
     ops,jump = scripts[name]
     loc = {}
     def value(x):
+        if name=='cc_private_apply' and x>>56==19: return x%(1<<56)
         if name.startswith('cc_arm_') and x>>56==4: return x%(1<<56)
         if x>>56 == 17: return loc[x]
         if x>>56 in (1,2): return g[x]
@@ -208,13 +209,13 @@ def run(name,*args):
                     (g if dest>>56==1 else loc)[dest]=v
             elif name.startswith('cc_private_') and op in (2172,2176,2170,1540,1541):
                 u=z if op==2170 else y
-                assert 1147<=u<1159
+                assert 1147<=u<1159 or 1172<=u<1208
                 if op==1540: result=64
                 elif op==1541: result=private_kit[u][z]
                 else: result=private_stats[u,op,y if op==2170 else z]
                 (g if dest>>56==1 else loc)[dest]=result
             elif name=='cc_private_apply' and op in (1520,1521,1523,1517,1543,1530,1501,1502):
-                assert 1147<=x<1159
+                assert 1147<=x<1159 or 1172<=x<1208
                 if op==1543:
                     assert z==-1
                     private_kit[x][y]=-1
@@ -3640,7 +3641,7 @@ private_group={}
 for i in range(12):
     assert troop_ids[1147+i]=='trp_cc_private_%02d'%(i+1)
     assert upgrade_edges[1147+i]==(0,0)
-for key in ('open','next','prev','row0','row1','row2','row3','role','armor','tier','save','cancel'):
+for key in ('open','next','prev','row0','row1','row2','row3','tier','save','cancel'):
     scripts['cc_private_'+key]=menu_ops('mno_cc_private_'+key)
 for key in ('list','edit'):
     scripts['cc_private_'+key]=parse(menus.split('menu_cc_private_'+key+' ',1)[1].splitlines()[0].split(' none ')[1])
@@ -3649,7 +3650,7 @@ for row,event in zip(Path('simple_triggers.txt').read_text().splitlines()[-4:-2]
     assert float(interval)==(-75 if event=='map' else 1)
     scripts['cc_private_'+event]=parse(body)
 for lang in ('cns','cnt'):
-    for file,count in [('game_menus',15),('game_strings',15),('troops',24)]:
+    for file,count in [('game_menus',13),('game_strings',15),('troops',24)]:
         labels=[line.split('|',1) for line in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_private_' in line]
         assert len(labels)==len(dict(labels))==count
         for key,label in labels:
@@ -3664,37 +3665,36 @@ for site,lord,allowed in [(124,0,False),(21,300,False),(50,0,True),(21,0,True)]:
     g[town]=site
     party[site,7]=lord
     assert private('open')==allowed
+assert all('mno_'+k+' ' not in menus for k in ('cc_private_role','cc_private_armor','cc_kit_default'))
+arm_items=defaultdict(int)
+bases=[1172,1147,1184,1196]
 for i in range(12):
     if i and i%4==0: assert private('next')
     private('list')
     assert g[R+31+i%4]==i+1
     assert private('row'+str(i%4))
-    for k,n in [('role',i%4),('armor',i%3),('tier',i//4)]:
-        for _ in range(n): assert private(k)
+    for _ in range(i%4):assert private('tier')
     private('edit')
-    assert [g[R+j] for j in (21,22,23,24,25)]==[15+3*(i//4),12+3*(i//4),3+i//4,3+i//4 if i%4==3 else 0,100+40*(i//4)]
-    assert private('save')
-    assert [slots[0,1900+i*3+j] for j in range(3)]==[1+i%4,1+i%3,1+i//4]
-    u=1147+i
-    assert private_group[u]==[0,0,1,2][i%4]
-    assert sum(x>0 for x in private_kit[u])==[5,5,6,7][i%4]
-    assert (215 in private_kit[u])==(i%4==3)
-    assert [371,369,382][i%3] in private_kit[u]
-    assert private_stats[u,2172,0]==g[R+21]
-    assert all(private_stats[u,2176,j]==g[R+25] for j in (0,2,4))
+    assert [g[R+j] for j in (21,22,30)]==[15+3*(i%4),12+3*(i%4),15+7*(i%4)]
+    assert private('save') and g[R+42]==0
+    assert slots[0,1902+i*3]==1+i%4
+    u=bases[i%4]+i
+    assert private_group[u]==0 and 563 in private_kit[u]
+    assert private_stats[u,2172,0]==15+3*(i%4)
+    assert all(private_stats[u,2176,j]==100 for j in range(6))
 assert not private('next')
 g[town]=50
 assert private('open') and not private('prev')
 assert private('next') and private('next') and private('row3')
 private('edit')
-assert [g[R+26],g[R+27]]==[21,7]
-assert private('role') and private('cancel') and private('row3')
-assert slots[0,1942]==4
-assert private('role') and private('tier')
+assert [g[R+26],g[R+27]]==[24,5]
+assert private('tier') and private('cancel') and private('row3')
+assert slots[0,1944]==4
+assert private('tier')
 party[50,7]=300
-assert not private('save') and slots[0,1933]==4
+assert not private('save') and slots[0,1935]==4
 party[50,7]=0
-assert private('save') and 215 not in private_kit[1158] and private_stats[1158,2172,0]==15
+assert private('cancel')
 saved_kits={u:list(items) for u,items in private_kit.items()}
 saved_stats=dict(private_stats)
 party[50,7]=300
@@ -3705,7 +3705,8 @@ for event in ('map','hour'):
     private(event)
     assert private_kit==saved_kits
     assert all(private_stats[k]==v for k,v in saved_stats.items())
-# Exhaust every combination on the same template to expose stale gear.
+# Legacy presets are still restored until the first new save.
+slots[0,2215],slots[0,2009]=0,0
 for role in range(1,5):
     for armor in range(1,4):
         for tier in range(1,4):
@@ -3717,7 +3718,8 @@ for role in range(1,5):
             assert private_stats[1147,2172,0]==12+3*tier
             assert private_stats[1147,2172,1]==9+3*tier
             assert private_stats[1147,2176,4]==60+40*tier
-assert private_kit[1158]==saved_kits[1158]
+assert private_kit[1207]==saved_kits[1207]
+slots[0,2215],slots[0,2009],slots[0,1902]=1,1,1
 print('Private roster: 12 designs, 36 combinations, draft cancellation, ownership and reload fallback passed')
 
 # 5.5C. Use compiled item metadata, menu actions and scripts, with physical bag slots.
@@ -3970,9 +3972,9 @@ draft_strings[0]='Test troop'
 editor('type',widget(5))
 editor('type',widget(6))
 assert private('save') and g[R+42]==0
-assert draft_names[1159]==draft_names[1147]=='Test troop'
-assert private_group[1147]==2 and 215 in private_kit[1147]
-saved=list(private_kit[1147])
+assert draft_names[1159]==draft_names[1172]=='Test troop'
+assert private_group[1172]==2 and 215 in private_kit[1172]
+saved=list(private_kit[1172])
 assert private('row0')
 editor('input')
 editor('type',widget(7))
@@ -3981,15 +3983,15 @@ editor('load')
 choose(8,0)
 assert private('cancel') and private('row0')
 assert slots[0,1988]==215 and slots[0,1990]==1
-private_kit[1147]=[-1]*64
-draft_names[1147]=''
+private_kit[1172]=[-1]*64
+draft_names[1172]=''
 private('map')
-assert private_kit[1147]==saved and draft_names[1147]=='Test troop'
+assert private_kit[1172]==saved and draft_names[1172]=='Test troop'
 editor('load')
 choose(8,0)
-assert private('save') and private_group[1147]==1 and 215 not in private_kit[1147]
+assert private('save') and private_group[1172]==1 and 215 not in private_kit[1172]
 for lang in ('cns','cnt'):
-    for file,n in [('game_menus',3),('game_strings',25)]:
+    for file,n in [('game_menus',2),('game_strings',25)]:
         rows=[line.split('|',1) for line in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_kit_' in line]
         assert len(rows)==len(dict(rows))==n
         for key,value in rows:
@@ -3997,3 +3999,69 @@ for lang in ('cns','cnt'):
             line=source.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
             assert sorted(re.findall(r'{[^}]+}',value))==sorted(re.findall(r'{[^}]+}',line)),key
 print('Private kit: nine slots, pair checks, riding, names, cancellation and reconstruction passed')
+
+# 5.5D2. Verify native levels as well as the displayed budget.
+levels=[int(troop_rows[i+2].split()[-1]) for i,r in enumerate(troop_rows) if r.startswith(b'trp_')]
+for base,level in zip(bases,(15,22,29,36)):
+    assert levels[base:base+12]==[level]*12
+    assert upgrade_edges[base:base+12]==[(0,0)]*12
+assert private('open') and private('row0')
+slots[0,1991]=0
+editor('load')
+for kind in range(1,11):
+    editor('pick',widget(30+kind-1))
+    editor('load')
+    assert slots[0,2165]==kind-1
+    assert [widget(40+5*j) for j in range(widget(0))]==[i for i in sorted(catalogue)
+        if 2<=arm_items[i,93]<=10 and (kind==1 or arm_items[i,93]==kind) and status_arm(i)[0] in (1,3)]
+    for j in range(widget(0)):
+        if widget(40+5*j)==711:
+            editor('hover',widget(43+5*j),0)
+            assert g[R+38]==8 and gallery_visible[widget(19)] and not gallery_visible[widget(18)]
+            editor('hover',widget(43+5*j),1)
+            assert not gallery_visible[widget(19)] and gallery_visible[widget(18)]
+start=next(i for i,line in enumerate(ui) if line.startswith('prsnt_cc_train '))
+for j,event in enumerate(('stats','adjust'),1):
+    scripts['cc_arm_view_d_'+event]=parse(ui[start+j].split(maxsplit=1)[1])
+editor('stats')
+def change(handle,n=1):
+    for _ in range(n):editor('adjust',widget(handle))
+    editor('stats')
+change(6)
+assert [g[R+j] for j in range(30,36)]==[15,15,300,5,4,160]
+for i in range(15):
+    change(11+i*2)
+    assert slots[0,2150+i]==(1 if i<9 else 70)
+change(6)
+change(11,6)
+change(23,6)
+assert slots[0,2150]==5 and slots[0,2156]==4
+change(13,5)
+change(15,3)
+assert g[R+31]==0 and slots[0,2152]==1
+for h in (29,31,33,35):change(h,11)
+assert [slots[0,2159+i] for i in range(6)]==[160,160,160,60,60,60]
+for grade in (2,3,4):
+    assert private('tier')
+    editor('stats')
+    assert g[R+30]==8+7*grade and g[R+31]==7*(grade-1)
+change(11,3)
+change(29,18)
+assert private('save') and g[R+42]==0
+assert private_stats[1196,2170,36]==8 and private_stats[1196,2176,0]==340
+assert private('row0') and private('tier') and private('save')
+assert g[R+42]==6 and slots[0,1902]==4
+assert private('cancel') and private('row0')
+assert slots[0,2150]==8 and slots[0,2159]==340
+private_stats.clear()
+private('map')
+assert private_stats[1196,2170,36]==8 and private_stats[1196,2176,0]==340
+for lang in ('cns','cnt'):
+    for file,n in [('game_menus',1),('game_strings',38)]:
+        rows=[line.split('|',1) for line in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_train_' in line]
+        assert len(rows)==len(dict(rows))==n
+        for key,value in rows:
+            source=menus if file=='game_menus' else Path('strings.txt').read_text('latin1')
+            line=source.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
+            assert sorted(re.findall(r'{[^}]+}',value))==sorted(re.findall(r'{[^}]+}',line)),key
+print('Training: 48 native levels, budgets, caps, downgrades, class filters and requirements passed')

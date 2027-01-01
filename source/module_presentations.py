@@ -23186,4 +23186,4 @@ from cc_gallery import gallery
 presentations.append(gallery)
 
 import cc_kit
-presentations.extend([cc_kit.picker,cc_kit.rename])
+presentations.extend([cc_kit.picker,cc_kit.rename,cc_kit.train])

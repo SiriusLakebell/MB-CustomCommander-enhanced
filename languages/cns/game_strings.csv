@@ -3556,7 +3556,7 @@ str_cc_kit_rename|　输 入 兵 种 名 称　
 str_cc_kit_accept|　使 用 名 称　
 str_cc_kit_reset|　自 动 命 名　
 str_cc_kit_error1|　部 位 不 符 或 装 备 未 解 锁。　
-str_cc_kit_error2|　{s45}　需 {reg45}，当 前 {reg46}，请 提 高 训 练 档 位 或 更 换 装 备。　
+str_cc_kit_error2|　{s45}　需 {reg45}，当 前 {reg46}，请 调 整 配 点 或 更 换 装 备。　
 str_cc_kit_error3|　骑 乘 时 不 能 使 用 {s45}。　
 str_cc_kit_error4|　弓 需 配 箭，弩 需 配 弩 矢。　
 str_cc_kit_error5|　请 至 少 选 一 件 武 器。　
@@ -3570,3 +3570,41 @@ str_cc_kit_slot6|　手 套　{s20}　
 str_cc_kit_slot7|　靴 子　{s20}　
 str_cc_kit_slot8|　战 马　{s20}　
 str_cc_kit_skills|强 弓、强 掷、盾 防 {reg23}
+str_cc_train_title|　等 级 {reg30}　剩 余 技 能 点 {reg31}　剩 余 熟 练 度 点 {reg32}　
+str_cc_train_caps|　力 量 系 上 限 {reg33}　敏 捷 系 上 限 {reg34}　各 系 熟 练 度 60 至 {reg35}　
+str_cc_train_warning|　点 数 或 单 项 超 限，请 调 整。　
+str_cc_train_error|　请 检 查 剩 余 点 数 和 单 项 上 限。　
+str_cc_train_plus|　＋　
+str_cc_train_minus|　－　
+str_cc_train_clear|　重 置 配 点　
+str_cc_train_stat0|　铁 骨　{reg37}　
+str_cc_train_stat1|　强 击　{reg37}　
+str_cc_train_stat2|　强 弓　{reg37}　
+str_cc_train_stat3|　强 掷　{reg37}　
+str_cc_train_stat4|　左 手　{reg37}　
+str_cc_train_stat5|　跑 动　{reg37}　
+str_cc_train_stat6|　骑 术　{reg37}　
+str_cc_train_stat7|　骑 射　{reg37}　
+str_cc_train_stat8|　武 器 掌 握　{reg37}　
+str_cc_train_stat9|　单 手　{reg37}　
+str_cc_train_stat10|　双 手　{reg37}　
+str_cc_train_stat11|　长 杆　{reg37}　
+str_cc_train_stat12|　弓　{reg37}　
+str_cc_train_stat13|　弩　{reg37}　
+str_cc_train_stat14|　投 掷　{reg37}　
+str_cc_train_type0|　全部　
+str_cc_train_type1|　单手　
+str_cc_train_type2|　双手　
+str_cc_train_type3|　长杆　
+str_cc_train_type4|　箭　
+str_cc_train_type5|　矢　
+str_cc_train_type6|　盾　
+str_cc_train_type7|　弓　
+str_cc_train_type8|　弩　
+str_cc_train_type9|　投掷　
+str_cc_train_need0|　私 兵 装 备 要 求　无　
+str_cc_train_need1|　私 兵 装 备 要 求　骑 术 {reg38}　
+str_cc_train_need2|　私 兵 装 备 要 求　力 量 {reg38}　
+str_cc_train_need7|　私 兵 装 备 要 求　左 手 {reg38}　
+str_cc_train_need8|　私 兵 装 备 要 求　强 弓 {reg38}　
+str_cc_train_need10|　私 兵 装 备 要 求　强 掷 {reg38}　

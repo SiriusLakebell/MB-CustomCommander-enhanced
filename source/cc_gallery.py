@@ -62,7 +62,21 @@ for i in range(len(labels)):
            (create_button_overlay,reg60,"str_cc_arm_cat%d"%i,tf_center_justify),
            (overlay_set_color,reg60,":color"),save(20+i,reg60)]+place(721+112*(i%3),657-44*(i//3),780)
 load+=label("title",833,708,1010)
-load+=label("tip",340,37,840)+label("back",922,34,980,EXIT,True)
+TIP,NEED=18,19
+from cc_private import REQ
+strings+=[("cc_train_need%d"%i,"Private kit: "+t) for i,t in [
+    (0,"No requirement"),(1,"Riding {reg38}"),(7,"Shield {reg38}"),(8,"Power draw {reg38}"),
+    (10,"Power throw {reg38}"),(2,"Strength {reg38}")]]
+requirement=[(create_text_overlay,reg60,"str_cc_train_need0",tf_center_justify),
+    (overlay_set_color,reg60,0xffedb9),save(NEED,reg60),(overlay_set_display,reg60,0)]+place(340,36,960)
+show_need=visible([TIP],0)+[read(":note",NEED),(item_get_slot,reg38,":item",94),
+    (item_get_slot,":kind",":item",93),(try_begin,),(eq,reg38,0),
+    (overlay_set_text,":note","str_cc_train_need0")]
+for k in sorted(REQ):
+    show_need+=[(else_try,),(eq,":kind",k),(overlay_set_text,":note","str_cc_train_need%d"%k)]
+show_need+=[(else_try,),(overlay_set_text,":note","str_cc_train_need2"),(try_end,),(overlay_set_display,":note",1)]
+hide_need=visible([NEED],0)+visible([TIP],1)
+load+=label("tip",340,37,840,TIP)+requirement+label("back",922,34,980,EXIT,True)
 load+=label("all",757,34,880,TOGGLE,True)+[(try_begin,),(eq,":group",0)]+visible([TOGGLE],0)+[
     (else_try,),(troop_slot_eq,"trp_player",FILTER,1)]+update(TOGGLE,"locked")+[
     (else_try,),(troop_slot_eq,"trp_player",FILTER,2)]+update(TOGGLE,"available")+[(try_end,)]
@@ -88,14 +102,14 @@ find=[read(":n",COUNT),(try_for_range,":row",0,":n")]+addr(":row")+[
     (store_add,":key",":base",3),(troop_slot_eq,T,":key",":obj")]
 hover=[(store_trigger_param_1,":obj"),(store_trigger_param_2,":leave")]+find+[
     (try_begin,),(eq,":leave",0),read(":item",":base")]+field(":mod",2)+field(":icon",4)+[
-    (overlay_get_position,pos0,":icon"),(try_begin,),(gt,":mod",0),
+    ]+show_need+[(overlay_get_position,pos0,":icon"),(try_begin,),(gt,":mod",0),
     (show_item_details_with_modifier,":item",":mod",pos0,100),
     (else_try,),(show_item_details,":item",pos0,100),(try_end,),save(HOVER,":row"),
-    (else_try,),(troop_slot_eq,T,HOVER,":row"),(close_item_details,),save(HOVER,-1),(try_end,),(try_end,)]
+    (else_try,),(troop_slot_eq,T,HOVER,":row")]+hide_need+[(close_item_details,),save(HOVER,-1),(try_end,),(try_end,)]
 actions=visible([KEEP,USE,YES,NO,ASK],0)+[(try_begin,),(troop_slot_eq,"trp_player",GROUP,0),
     (store_troop_gold,reg28,"trp_player"),get(reg29,QUOTE)]+visible([USE],1)+[
     (ge,reg28,reg29)]+visible([KEEP],1)+[(try_end,)]
-preview=[(close_item_details,),save(HOVER,-1),call("gallery_pick",":row"),get(":item",SELECT),get(":mod",MOD),
+preview=hide_need+[(close_item_details,),save(HOVER,-1),call("gallery_pick",":row"),get(":item",SELECT),get(":mod",MOD),
     (try_begin,),read(":old",MODEL),(ge,":old",0),(overlay_set_display,":old",0),(try_end,)]+icon(833,450,1900)+[
     save(MODEL,reg60),(assign,reg26,":item"),(str_store_item_name,s20,":item"),
     call("status",":item")]+modifier(s22,":mod")+state(s21)+[

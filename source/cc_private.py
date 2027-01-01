@@ -16,9 +16,8 @@ gate=[(is_between,"$current_town",walled_centers_begin,walled_centers_end),
       (party_slot_eq,"$current_town",slot_town_lord,P)]
 slot=[(store_mul,":slot",":index",3),(val_add,":slot",BASE)]
 fields=slot+[(store_add,":armor_slot",":slot",1),(store_add,":tier_slot",":slot",2)]
-unit=[(store_add,":unit","trp_cc_private_01",":index")]
 read=[get(":role",":slot"),get(":armor",":armor_slot"),get(":tier",":tier_slot")]
-valid=[(is_between,":role",1,5),(is_between,":armor",1,4),(is_between,":tier",1,4)]
+valid=[(is_between,":role",1,5),(is_between,":armor",1,4),(is_between,":tier",1,5)]
 roles=[
  ("Sword and shield",grc_infantry,["sword_medieval_a","tab_shield_heater_cav_a"]),
  ("Spear and shield",grc_infantry,["spear","tab_shield_heater_cav_a"]),
@@ -81,14 +80,51 @@ for i in range(11): commit+=keys(i)+[get(":piece",D+i),put(":key",":piece")]
 commit+=keys(11)+[put(":key",reg43),(try_begin,),(troop_slot_eq,P,NAMED,1),
     (str_store_troop_name,s41,TEMP),(troop_set_name,":holder",s41),(try_end,)]
 
+# Training budgets are provisional. Skills precede the six weapon proficiencies.
+SKILLS=["ironflesh","power_strike","power_draw","power_throw","shield","athletics","riding","horse_archery","weapon_master"]
+REQ={1:6,7:4,8:2,10:3}
+POINTS,FILTER_KIND=2150,2165
+training=[(store_mul,":stats",":index",16),(val_add,":stats",2200),(store_add,":allocated",":stats",15)]
+def stat(i): return [(store_add,":field",":stats",i)]
+# Resolve the saved tier, independently of the open draft.
+unit=training+[(store_add,":unit","trp_cc_private_01",":index"),(try_begin,),
+    (troop_slot_eq,P,":allocated",1),(store_add,":which",":slot",2),get(":saved_tier",":which")]
+for t,lvl in [(1,15),(3,29),(4,36)]:
+    unit+=[(try_begin,),(eq,":saved_tier",t),(store_add,":unit","trp_cc_grade%d_01"%lvl,":index"),(try_end,)]
+unit+=[(try_end,)]
+budget=[get(":grade",TIER),(store_mul,reg30,":grade",7),(val_add,reg30,8),
+        (assign,reg31,reg30),(store_mul,reg32,reg30,20),(store_add,reg33,":grade",4),
+        (store_add,reg34,":grade",3),(store_mul,reg35,":grade",60),(val_add,reg35,100),
+        (assign,reg36,0)]
+def limits(i):
+    return (0,1,reg33 if i<4 else reg34,reg31) if i<9 else (60,10,reg35,reg32)
+for i in range(15):
+    floor,step,cap,left=limits(i)
+    budget+=[get(":points",POINTS+i),(try_begin,),(this_or_next|lt,":points",floor),
+             (gt,":points",cap),(assign,reg36,1),(try_end,),(val_sub,left,":points")]
+    if floor: budget.append((val_add,left,floor))
+budget+=[(try_begin,),(this_or_next|lt,reg31,0),(lt,reg32,0),(assign,reg36,1),(try_end,)]
+init_stats=training+[(try_begin,),(troop_slot_eq,P,":allocated",1)]
+for i in range(15): init_stats+=stat(i)+[get(":v",":field"),put(POINTS+i,":v")]
+init_stats+=[(else_try,),get(":grade",TIER),(store_add,":trained",":grade",2),
+             (store_mul,":prof",":grade",40),(val_add,":prof",60)]
+for i in range(15):
+    init_stats.append(put(POINTS+i,":prof" if i>=9 else ":trained" if i in (1,2,3,4,6) else 0))
+init_stats+=[(try_end,),put(MODE,1)]
+commit_stats=training+[put(":allocated",1)]
+for i in range(15): commit_stats+=stat(i)+[get(":v",POINTS+i),put(":field",":v")]
+
+begin+=init_stats
+commit+=commit_stats
 # Return reg42 error, reg43 class. Incomplete pairs are allowed during editing.
 def matches():
     return [(assign,":fits",0),(try_begin,),(lt,":part",4),(is_between,":kind",2,11),
         (assign,":fits",1)]+[op for i,k in enumerate([12,13,15,14,1],4)
         for op in [(else_try,),(eq,":part",i),(eq,":kind",k),(assign,":fits",1)]]+[(try_end,)]
-check=[(assign,reg42,0),(assign,reg43,0),(try_begin,),(troop_slot_eq,P,MODE,1),
+check=[kit("budget"),(assign,reg42,0),(assign,reg43,0),(try_begin,),(eq,reg36,1),
+       (assign,reg42,6),(else_try,),
        (call_script,"script_cc_arm_init"),get(":tier",TIER),(store_mul,":str",":tier",3),
-       (val_add,":str",12),(store_add,":level",":tier",2),get(":horse",D+8)]
+       (val_add,":str",12),get(":horse",D+8)]
 pairs=[":arrows",":bolts",":bow",":xbow"]
 check+=[(assign,v,0) for v in pairs+[":weapon"]]
 check+=[(try_for_range,":part",0,9),(store_add,":k",":part",D),get(":item",":k"),
@@ -96,8 +132,8 @@ check+=[(try_for_range,":part",0,9),(store_add,":k",":part",D),get(":item",":k")
     (try_begin,),(this_or_next|eq,reg0,0),(eq,reg0,2),(assign,reg42,1),
     (else_try,),(item_get_slot,":kind",":item",93)]+matches()+[
     (item_get_slot,":need",":item",94),(assign,":limit",":str"),
-    (try_begin,),(this_or_next|eq,":kind",1),(this_or_next|eq,":kind",7),
-    (this_or_next|eq,":kind",8),(eq,":kind",10),(assign,":limit",":level"),(try_end,),
+    ]+[op for kind,i in sorted(REQ.items()) for op in [
+    (try_begin,),(eq,":kind",kind),get(":limit",POINTS+i),(try_end,)]]+[
     (try_begin,),(eq,":fits",0),(assign,reg42,1),
     (else_try,),(gt,":need",":limit"),(assign,reg42,2),
     (str_store_item_name,s45,":item"),(assign,reg45,":need"),(assign,reg46,":limit"),
@@ -112,7 +148,7 @@ check+=[(try_begin,),(this_or_next|is_between,":kind",2,5),(is_between,":kind",8
     (else_try,),(gt,":horse",0),(assign,reg43,2),(else_try,),(this_or_next|eq,":bow",1),
     (eq,":xbow",1),(assign,reg43,1),(try_end,),(try_end,)]
 kit_scripts=[("cc_arm_kit_"+k,ops) for k,ops in [
-    ("begin",begin),("role",preset(ROLE)),("armor",preset(ARMOR)),("commit",commit),("check",check)]]
+    ("begin",begin),("budget",budget),("commit",commit),("check",check)]]
 
 apply=[(store_script_param,":index",1),(is_between,":index",0,N)]+fields+unit+read+valid+plan
 apply+=[(store_add,reg40,":index",1),(troop_get_inventory_capacity,":cap",":unit"),
@@ -130,18 +166,22 @@ apply+=keys(10)+[(try_begin,),(troop_slot_eq,P,":key",1),(str_store_troop_name,s
     (troop_set_name,":unit",s40),(troop_set_plural_name,":unit",s40)]
 for key,target in [(ca_strength,":power"),(ca_agility,":agi")]:
     apply+=adjust((store_attribute_level,":old",":unit",key),troop_raise_attribute,key,target)
-for key,target in [("skl_power_strike",":strike"),("skl_riding",":ride"),("skl_shield",":trained"),("skl_power_draw",":trained"),("skl_power_throw",":trained")]:
-    apply+=adjust((store_skill_level,":old",key,":unit"),troop_raise_skill,key,target)
-for key in range(6):
-    apply+=adjust((store_proficiency_level,":old",":unit",key),troop_raise_proficiency_linear,key,":skill")
+for i,key in enumerate(SKILLS+list(range(6))):
+    legacy={1:":strike",2:":trained",3:":trained",4:":trained",6:":ride"}.get(i,0 if i<9 else ":skill")
+    apply+=[(assign,":target",legacy),(try_begin,),(troop_slot_eq,P,":allocated",1)]+stat(i)+[
+        get(":target",":field"),(try_end,)]
+    if i<9:
+        skill="skl_"+key
+        apply+=adjust((store_skill_level,":old",skill,":unit"),troop_raise_skill,skill,":target")
+    else:
+        apply+=adjust((store_proficiency_level,":old",":unit",key),troop_raise_proficiency_linear,key,":target")
 scripts=[("cc_private_apply",[(try_begin,)]+apply+[(try_end,)])]
 
 # Unused templates have base strength 10. A normal reload can reset all 12.
 loop=[(try_for_range,":index",0,N),(store_mul,":slot",":index",3),(val_add,":slot",BASE),
       (troop_slot_ge,P,":slot",1)]
 end=[call(":index"),(try_end,)]
-triggers=[(ti_on_switch_to_map,loop+end),(1,loop+[
-    (store_add,":unit","trp_cc_private_01",":index"),
+triggers=[(ti_on_switch_to_map,loop+end),(1,loop+unit+[
     (store_attribute_level,":power",":unit",ca_strength),(lt,":power",15)]+end)]
 
 opening=("cc_private_open",gate,"Manage private troops",gate+[put(PAGE,0),jump("list")])
@@ -161,32 +201,26 @@ for key,step,cond in [("prev",-1,(troop_slot_ge,P,PAGE,1)),("next",1,(neg|troop_
                     (val_add,":page",step),put(PAGE,":page"),jump("list")]))
 options.append(("cc_private_back",[],"Back",[(jump_to_menu,"mnu_town")]))
 draft=[get(":index",INDEX),(is_between,":index",0,N),get(":role",ROLE),get(":armor",ARMOR),get(":tier",TIER)]+valid
-preview=draft+slot+unit+plan+[(store_add,reg20,":index",1),
+preview=draft+slot+unit+scale(":power",3,12)+scale(":agi",3,9)+[(store_add,reg20,":index",1),
     (str_store_string,s20,"str_cc_private_empty"),(try_begin,),(troop_slot_ge,P,":slot",1),
     (str_store_troop_name,s20,":unit"),(try_end,)]
-preview+=label(s21,"role",":role",4)+label(s22,"armor",":armor",3)+label(s23,"tier",":tier",3)
-for i,v in enumerate([":power",":agi",":strike",":ride",":skill"],21): preview.append((assign,reg(i),v))
+preview+=[kit("budget"),(assign,reg21,":power"),(assign,reg22,":agi")]
 preview+=[(assign,reg26,0),(assign,reg27,0),(try_begin,),(troop_slot_ge,P,":slot",1),
     (store_attribute_level,reg26,":unit",ca_strength),
     (troop_get_inventory_capacity,":cap",":unit"),(try_for_range,":i",0,":cap"),
     (troop_get_inventory_slot,":item",":unit",":i"),(gt,":item",0),(val_add,reg27,1),(try_end,),(try_end,)]
 preview+=[(str_store_string,s24,"str_cc_kit_auto"),(try_begin,),(troop_slot_eq,P,NAMED,1),
-    (str_store_troop_name,s24,TEMP),(try_end,),(try_begin,),(troop_slot_eq,P,MODE,1),
-    (str_store_string,s21,"str_cc_kit_custom"),(str_store_string,s22,"str_cc_kit_skills"),(assign,reg24,0),
-    (troop_slot_ge,P,D+8,1),(assign,reg24,reg23),(try_end,)]
+    (str_store_troop_name,s24,TEMP),(try_end,)]
 edit=[("cc_kit_edit",gate,"Choose equipment",gate+[(call_script,"script_cc_arm_init"),
-    (call_script,"script_cc_arm_service"),put(ACTIVE,0),(start_presentation,"prsnt_cc_kit")]),
+    (call_script,"script_cc_arm_service"),put(ACTIVE,0),put(FILTER_KIND,0),(start_presentation,"prsnt_cc_kit")]),
     ("cc_kit_rename",gate,"Name troop",gate+[(start_presentation,"prsnt_cc_rename")])]
-for key,k,n in [("role",ROLE,4),("armor",ARMOR,3),("tier",TIER,3)]:
-    edit.append(("cc_private_"+key,gate,"Change "+key,gate+[get(":v",k),(val_mod,":v",n),
-        (val_add,":v",1),put(k,":v")]+([] if k==TIER else [kit(key)])+[jump("edit")]))
-custom_gate=gate+[(troop_slot_eq,P,MODE,1)]
-edit+=[("cc_kit_default",custom_gate,"Restore preset gear",custom_gate+[
-    kit("role"),kit("armor"),put(MODE,0),jump("edit")]),
+edit+=[("cc_private_tier",gate,"Change training tier",gate+[get(":v",TIER),(val_mod,":v",4),
+    (val_add,":v",1),put(TIER,":v"),jump("edit")]),
+    ("cc_train_open",gate,"Allocate training",gate+[(start_presentation,"prsnt_cc_train")]),
     ("cc_private_save",gate,"Save design",gate+draft+fields+[kit("check"),(try_begin,),(eq,reg42,0),kit("commit"),
     put(":slot",":role"),put(":armor_slot",":armor"),put(":tier_slot",":tier"),call(":index"),jump("list"),
-    (else_try,)]+cases(reg42,[[(display_message,"str_cc_kit_error%d"%i)] for i in range(1,6)])+[
+    (else_try,)]+cases(reg42,[[(display_message,"str_cc_kit_error%d"%i if i<6 else "str_cc_train_error")] for i in range(1,7)])+[
     (try_end,)]),
     ("cc_private_cancel",[],"Discard changes",[jump("list")])]
 menus=[("cc_private_list",0,"Private troop management   {reg30} / 3^Twelve shared designs. Recruitment is not enabled.","none",listing,options),
-       ("cc_private_edit",0,"Design {reg20}   Saved: {s20}^Current strength {reg26}   Items {reg27}^^Draft: {s24}   {s21}   {s22}   {s23}^Strength {reg21}   Agility {reg22}   Strike {reg23}   Riding {reg24}^All weapon proficiencies {reg25}^Saving replaces the shared design.","none",preview,edit)]
+       ("cc_private_edit",0,"Design {reg20}   Saved: {s20}^Current strength {reg26}   Items {reg27}^^Draft: {s24}   Level {reg30}^Strength {reg21}   Agility {reg22}^Remaining skill points {reg31}   Proficiency {reg32}^Saving replaces the shared design.","none",preview,edit)]

@@ -1,5 +1,5 @@
 stringsfile version 1
-3951
+3989
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3925,6 +3925,12 @@ str_cc_gallery_spend Destroy_sample_in_slot_{reg27}?
 str_cc_gallery_yes Confirm
 str_cc_gallery_no Cancel
 str_cc_gallery_hint Use_backpack_samples_for_research.
+str_cc_train_need0 Private_kit:_No_requirement
+str_cc_train_need1 Private_kit:_Riding_{reg38}
+str_cc_train_need7 Private_kit:_Shield_{reg38}
+str_cc_train_need8 Private_kit:_Power_draw_{reg38}
+str_cc_train_need10 Private_kit:_Power_throw_{reg38}
+str_cc_train_need2 Private_kit:_Strength_{reg38}
 str_cc_kit_name Private_{reg40}
 str_cc_kit_auto Automatic
 str_cc_kit_custom Custom_kit
@@ -3950,4 +3956,36 @@ str_cc_kit_slot5 Body___{s20}
 str_cc_kit_slot6 Hands___{s20}
 str_cc_kit_slot7 Feet___{s20}
 str_cc_kit_slot8 Horse___{s20}
+str_cc_train_type0 All
+str_cc_train_type1 One_hand
+str_cc_train_type2 Two_hand
+str_cc_train_type3 Pole
+str_cc_train_type4 Arrows
+str_cc_train_type5 Bolts
+str_cc_train_type6 Shield
+str_cc_train_type7 Bow
+str_cc_train_type8 Crossbow
+str_cc_train_type9 Thrown
+str_cc_train_error Check_point_budgets_and_individual_caps.
+str_cc_train_plus _+_
+str_cc_train_minus _-_
+str_cc_train_title Level_{reg30}___Skill_points_{reg31}___Proficiency_points_{reg32}
+str_cc_train_caps Strength_skills_cap_{reg33}_/_Agility_skills_cap_{reg34}_/_Weapons_60_-_{reg35}
+str_cc_train_clear Reset_points
+str_cc_train_warning Over_budget_or_above_a_cap._Reduce_red_values_or_change_level.
+str_cc_train_stat0 Ironflesh___{reg37}
+str_cc_train_stat1 Power_strike___{reg37}
+str_cc_train_stat2 Power_draw___{reg37}
+str_cc_train_stat3 Power_throw___{reg37}
+str_cc_train_stat4 Shield___{reg37}
+str_cc_train_stat5 Athletics___{reg37}
+str_cc_train_stat6 Riding___{reg37}
+str_cc_train_stat7 Horse_archery___{reg37}
+str_cc_train_stat8 Weapon_master___{reg37}
+str_cc_train_stat9 One_handed___{reg37}
+str_cc_train_stat10 Two_handed___{reg37}
+str_cc_train_stat11 Polearms___{reg37}
+str_cc_train_stat12 Archery___{reg37}
+str_cc_train_stat13 Crossbow___{reg37}
+str_cc_train_stat14 Throwing___{reg37}
 str_strings_end Strings_end
