@@ -191,12 +191,12 @@ def run(name,*args):
                     elif op==1541: result=kit[z] if z<len(kit) else -1
                     else: result=stats[op,y if op==2170 else z]
                 (g if dest>>56==1 else loc)[dest]=result
-            elif name.startswith('probe_') and op in (1520,1521,1523,1517,1532,1530,1501,1502,2323):
+            elif name.startswith('probe_') and op in (1520,1521,1523,1517,1543,1530,1501,1502,2323):
                 if op==2323: assert y==probe_id
                 else:
                     assert x==probe_id
-                    if op==1532: kit.clear()
-                    elif op==1530: kit.append(y)
+                    if op==1543: assert z==-1 and 0<=y<64; kit[y]=-1
+                    elif op==1530: kit[kit.index(-1,10)]=y
                     elif op==1517: stats[1516,0]=y
                     elif op in (1520,1521,1523): stats[{1520:2172,1521:2170,1523:2176}[op],y]+=z
             elif op==1528: slots[x,9999]+=y
@@ -294,6 +294,8 @@ def run(name,*args):
                 (g if dest>>56 in (1,2) else loc)[dest] = v
             i += 1
         return True
+    if name in ('probe_map','probe_hour'):
+        return execute(0,len(ops))  # A false trigger guard skips the rebuild.
     if name == 'click':
         # Closing deliberately fails the final guard against reopening.
         assert execute(0,len(ops)) == (args[0] != g[var('close')])
@@ -3545,7 +3547,7 @@ for lang in ['cns','cnt']:
             assert sorted(re.findall(r'{[^}]+}',body))==sorted(re.findall(r'{[^}]+}',menus.split('menu_cc_probe ',1)[1].split(' none ')[0]))
 g[global_id('cheat_mode')]=1
 stats=defaultdict(int)
-kit=[]
+kit=[-1]*64
 size[0]=0
 for guard_room,total in [(2,2),(10,5)]:
     run('probe_add')
@@ -3555,9 +3557,34 @@ for key,expected in [('a',[1,15,15,3,1,100,0,22,5,1,4]),('b',[2,21,18,6,5,180,2,
         run('probe_'+key)
         run('probe_read')
         assert [g[R+i] for i in range(1,12)]==expected
-kit.pop()
+        assert g[R+12]==int(key=='b')
+        if key=='b':
+            kit[8],kit[16]=kit[16],-1  # worn horse
+for row,event in zip(Path('simple_triggers.txt').read_text().splitlines()[-2:],['map','hour']):
+    interval,body=row.split(None,1)
+    assert float(interval)==(-75 if event=='map' else 1)
+    scripts['probe_'+event]=parse(body)
+    stats.clear()
+    kit[:]=[-1]*64
+    assert slots[0,1657]==2
+    assert run('probe_'+event)
+    assert run('probe_'+event)==(event=='map')
+    run('probe_read')
+    assert [g[R+i] for i in range(1,13)]==expected+[1]
+kit[16]=-1
 run('probe_read')
-assert g[R+10]==0 and len(kit)==6
+assert g[R+10]==0 and g[R+11]==6 and g[R+12]==0
+run('probe_hour')
+assert kit[16]>0
+kit[8],kit[16]=kit[16],-1
+run('probe_a')
+run('probe_read')
+assert kit[8]==-1 and [g[R+i] for i in range(10,13)]==[1,4,0]
+slots[0,1657]=0
+kit[8]=777
+assert not run('probe_map')
+assert not run('probe_hour')
+assert kit[8]==777
 run('probe_remove')
 assert size[0]==0
 print('Private troop compiled orders, signed deltas, gear checks, capacity and localization passed')

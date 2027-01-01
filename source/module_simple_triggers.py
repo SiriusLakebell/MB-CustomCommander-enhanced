@@ -7158,3 +7158,6 @@ simple_triggers.append((1, [
 
 from cc_notes import notes_trigger
 simple_triggers.append(notes_trigger)
+
+from cc_probe import probe_triggers
+simple_triggers.extend(probe_triggers)

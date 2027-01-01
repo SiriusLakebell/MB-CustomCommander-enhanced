@@ -234,6 +234,6 @@ exchange_villages_between_lords 在 game_start 传 0，每日触发器传 1。�
 
 ### 5.5A 普通兵种验证
 
-module_troops.py 末尾追加 trp_cc_probe（1146，等级 22，非英雄），保留旧编号与发布版旧兵种数据。cc_probe.py 在 camp_cheat 下通过作弊和左 Shift 双条件开放。只对测试兵写单复数名、分组、属性、技能、单手熟练度和物品。按实时差值执行增减。槽 1 仅在该兵种记录最后配置编号。菜单读取库存物品集合与件数，不在加载时补写。验收见 PROGRESS.md 开头。
+module_troops.py 末尾追加 trp_cc_probe（1146，等级 22，非英雄），保留旧编号与发布版旧兵种数据。cc_probe.py 在 camp_cheat 下通过作弊和左 Shift 双条件开放。只对测试兵写单复数名、分组、属性、技能、单手熟练度和物品。按实时差值执行增减。A2 将配置编号改存玩家 troop 槽 1657（0 未设置，1 步，2 骑）。先从 0 开始逐格置 -1，再添加整套装备。module_simple_triggers.py 追加返回地图重建和每小时复核两个触发器，仅作弊开启且有有效编号时运行。按小时只在力量、装备集合或件数异常时重建，不能单独识别名称丢失。菜单只读取实际数值、装备集合、件数与战马数。验收见 PROGRESS.md 开头。
 
 固定旗标 tf_guarantee_horse 影响 game_get_troop_wage，tf_mounted 与分组也属不同概念。正式版需核对世界地图速度、军饷、regular_troops_end 范围外的战损统计和普通兵种读档。docs/check_politics.py 模拟带符号增减与读回，不模拟引擎对负值的限制或存档序列化。

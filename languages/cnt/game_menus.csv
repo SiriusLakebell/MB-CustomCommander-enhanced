@@ -900,8 +900,8 @@ mno_cc_guard_mode|切 換 三 階 兵 傾 向　{s11}
 mno_village_collect_taxes_qst|為 {s1}{reg5?繼 續 征 稅 :征 稅 }。                                                        　
 mno_village_reports|CHEAT! Show reports.                                                        　
 mno_cc_guard_school|切 換 學 校 付 費 訓 練　（{s13}）
-mno_cc_probe_open|私 兵 驗 證　5.5A
-menu_cc_probe|5.5A　上 次 設 定 {reg1}　{s1} / {s2}　等 級 {reg8}　在 隊 {reg9} 人^力 量 {reg2}　敏 捷 {reg3}　強 擊 {reg4}　騎 術 {reg5}　單 手 {reg6}^分 組 {reg7}　裝 備 {reg10}　共 {reg11} 件　裝 備 0 表 示 不 符^步 兵　15　15　3　1　100　分 組 0　裝 備 1^騎 兵　21　18　6　5　180　分 組 2　裝 備 2^僅 用 測 試 檔　讀 檔 後 先 核 對 再 操 作
+mno_cc_probe_open|私 兵 驗 證　5.5A2
+menu_cc_probe|5.5A2　上 次 設 定 {reg1}　{s1} / {s2}　等 級 {reg8}　在 隊 {reg9} 人^力 量 {reg2}　敏 捷 {reg3}　強 擊 {reg4}　騎 術 {reg5}　單 手 {reg6}^分 組 {reg7}　裝 備 {reg10}　共 {reg11} 件　戰 馬 {reg12}　裝 備 0 表 示 不 符^步 兵　15　15　3　1　100　分 組 0　裝 備 1^騎 兵　21　18　6　5　180　分 組 2　裝 備 2^僅 用 測 試 檔　讀 檔 後 先 核 對 再 操 作
 mno_cc_probe_a|1　改 為 輕 裝 步 兵
 mno_cc_probe_b|2　改 為 重 裝 騎 兵
 mno_cc_probe_add|補 足 隨 隊 試 驗 兵 至 5 人
