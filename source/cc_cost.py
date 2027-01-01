@@ -20,14 +20,15 @@ roster=[get(":index",INDEX)]+slot+unit+[
 
 # Match the old kit as a multiset. Changing slot order costs nothing.
 def old(i): return ":old%d"%i
-gear=[get(":index",INDEX)]+slot+gear_record+[
+saved_gear=slot+gear_record+[
     get(":role",":slot"),(store_add,":armor_slot",":slot",1),get(":armor",":armor_slot"),
     (store_add,":flag",":rec",9),(try_begin,),(eq,":role",0)]
-gear+=[(assign,old(i),0) for i in range(9)]
-gear+=[(else_try,),(troop_slot_eq,P,":flag",1)]
+saved_gear+=[(assign,old(i),0) for i in range(9)]
+saved_gear+=[(else_try,),(troop_slot_eq,P,":flag",1)]
 for i in range(9):
-    gear+=[(store_add,":field",":rec",i),get(old(i),":field")]
-gear+=[(else_try,)]+preset(ROLE,old)+preset(ARMOR,old)+[(try_end,),
+    saved_gear+=[(store_add,":field",":rec",i),get(old(i),":field")]
+saved_gear+=[(else_try,)]+preset(ROLE,old)+preset(ARMOR,old)+[(try_end,)]
+gear=[get(":index",INDEX)]+saved_gear+[
     (assign,reg40,0),(assign,reg55,0),(try_for_range,":pos",D,D+9),
         get(":item",":pos"),(gt,":item",0),(store_item_value,":price",":item"),
         (val_add,reg40,":price"),(try_begin,)]
@@ -38,8 +39,9 @@ gear+=[(else_try,),(val_add,reg55,":price"),(try_end,),(try_end,),
        (store_div,reg41,reg40,20),(store_div,reg56,reg55,20),(store_mul,reg57,reg56,reg52)]
 
 # reg44-49: training, points, hire, field wage, garrison wage, leadership.
+rates=[(60,1),(130,2),(260,3),(520,6)]
 prices=[get(":tier",TIER)]+cases(":tier",[
-    [(assign,reg44,cost),(assign,reg45,points)] for cost,points in [(60,1),(130,2),(260,3),(520,6)]])+[
+    [(assign,reg44,cost),(assign,reg45,points)] for cost,points in rates])+[
     (store_add,reg46,reg44,reg41),(store_mul,":level",":tier",7),(val_add,":level",11),
     (store_mul,reg47,":level",":level"),(val_div,reg47,25),(store_div,reg48,reg47,2),
     (try_begin,),(troop_slot_ge,P,D+8,1),(val_mul,reg47,5),(val_div,reg47,3),(try_end,),
@@ -60,6 +62,6 @@ menus=[("cc_cost_detail",0,
     "^^Points per recruit {reg45}   Local points {reg59}"
     "^Local weekly maximum {reg60} for {reg61}"
     "^{reg53} towns and {reg54} castles: {reg62} for {reg63}"
-    "^^Assumes full capacity for this design. No charge or recruitment.",
+    "^^Assumes full capacity for this design. Weekly orders are set separately.",
     "none",gate+[(call_script,"script_cc_arm_kit_budget"),(call_script,"script_cc_cost_quote")],
     [("cc_cost_back",[],"Back to design",[(jump_to_menu,"mnu_cc_private_edit")])])]

@@ -1,5 +1,5 @@
 stringsfile version 1
-3990
+4012
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3989,4 +3989,26 @@ str_cc_train_stat12 Archery___{reg37}
 str_cc_train_stat13 Crossbow___{reg37}
 str_cc_train_stat14 Throwing___{reg37}
 str_cc_cost_locked Cannot_change_tier_while_this_unit_is_in_service.
+str_cc_hire_title {s20}___Weekly_private_recruitment
+str_cc_hire_head Design
+str_cc_hire_level Level
+str_cc_hire_points Points_each
+str_cc_hire_price Cost_each
+str_cc_hire_order Weekly_order
+str_cc_hire_last Last_delivery
+str_cc_hire_name {reg20}___{s21}
+str_cc_hire_lv {reg14}
+str_cc_hire_pt {reg15}
+str_cc_hire_fee {reg16}
+str_cc_hire_num {reg21}
+str_cc_hire_got {reg22}
+str_cc_hire_total Requested_{reg23}___Points_{reg24}_/_{reg25}___Full_cost_{reg26}___Cash_{reg27}
+str_cc_hire_history Last_week_{reg28}_/_{reg29}_for_{reg30}._Higher_levels_first._Unfilled_orders_do_not_carry_over.
+str_cc_hire_save Save_plan
+str_cc_hire_clear Clear_orders
+str_cc_hire_cancel Discard
+str_cc_hire_bill Private_recruits_{reg11}_/_{reg12}
+str_cc_hire_poor Insufficient_cash_to_refit_all_serving_troops.
+str_cc_hire_paid Paid_{reg57}_for_equipment.
+str_cc_hire_ok Weekly_recruitment_plan_saved.
 str_strings_end Strings_end

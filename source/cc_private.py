@@ -226,11 +226,15 @@ edit+=[("cc_private_tier",gate+unlocked,"Change training tier",gate+unlocked+[ge
     ("cc_train_open",gate,"Allocate training",gate+[(start_presentation,"prsnt_cc_train")]),
     ("cc_cost_locked",gate+[count,(gt,reg52,0)],"Tier locked while in service",[(display_message,"str_cc_cost_locked")]),
     ("cc_cost_open",gate,"Cost breakdown",gate+[(jump_to_menu,"mnu_cc_cost_detail")]),
-    ("cc_private_save",gate,"Save design",gate+draft+fields+[count,(try_begin,),
-    (gt,reg52,0),(neq,reg19,":tier"),(display_message,"str_cc_cost_locked"),(else_try,),kit("check"),(try_begin,),(eq,reg42,0),kit("commit"),
+    ("cc_private_save",gate,"Save and pay {reg57}",gate+draft+fields+[(call_script,"script_cc_cost_quote"),(try_begin,),
+    (gt,reg52,0),(neq,reg19,":tier"),(display_message,"str_cc_cost_locked"),(else_try,),kit("check"),(try_begin,),(eq,reg42,0),
+    (store_troop_gold,":funds",P),(try_begin,),(ge,":funds",reg57),
+    (try_begin,),(gt,reg57,0),(troop_remove_gold,P,reg57),(display_message,"str_cc_hire_paid"),(try_end,),
+    kit("commit"),
     put(":slot",":role"),put(":armor_slot",":armor"),put(":tier_slot",":tier"),call(":index"),jump("list"),
+    (else_try,),(display_message,"str_cc_hire_poor"),(try_end,),
     (else_try,)]+cases(reg42,[[(display_message,"str_cc_kit_error%d"%i if i<6 else "str_cc_train_error")] for i in range(1,7)])+[
     (try_end,),(try_end,)]),
     ("cc_private_cancel",[],"Discard changes",[jump("list")])]
-menus=[("cc_private_list",0,"Private troop management   {reg30} / 3^Twelve shared designs. Recruitment is not enabled.","none",listing,options),
-       ("cc_private_edit",0,"Design {reg20}   Saved: {s20}^Current strength {reg26}   Items {reg27}^Draft: {s24}   Level {reg30}   Strength {reg21}   Agility {reg22}^Remaining skill points {reg31}   Proficiency {reg32}^Training {reg44} + gear {reg41} (value {reg40}) = {reg46} per recruit^Points {reg45}   Weekly field {reg47} / garrison {reg48}^Serving {reg52}   Refit {reg57}   Estimate only.","none",preview,edit)]
+menus=[("cc_private_list",0,"Private troop management   {reg30} / 3^Twelve shared designs. Weekly orders are local to this center.","none",listing,options),
+       ("cc_private_edit",0,"Design {reg20}   Saved: {s20}^Current strength {reg26}   Items {reg27}^Draft: {s24}   Level {reg30}   Strength {reg21}   Agility {reg22}^Remaining skill points {reg31}   Proficiency {reg32}^Training {reg44} + gear {reg41} (value {reg40}) = {reg46} per recruit^Points {reg45}   Weekly field {reg47} / garrison {reg48}^Serving {reg52}   Refit {reg57}   Paid on save.","none",preview,edit)]

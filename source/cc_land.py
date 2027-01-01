@@ -159,7 +159,7 @@ assets += [(try_end,),(store_troop_gold,":gx",":x"),(store_troop_gold,":gy",":y"
            (try_begin,),(eq,"$g_player_court",":a"),(assign,"$g_player_court",":b"),(try_end,)]
 title = [(store_current_day,":until"),(val_add,":until",30)]
 for center,owner in [(":a",":lord"),(":b",P)]:
-    title += [(party_set_slot,center,slot_town_lord,owner),(party_set_slot,center,LOCK,":until"),
+    title += [(call_script,"script_cc_hire_clear",center),(party_set_slot,center,slot_town_lord,owner),(party_set_slot,center,LOCK,":until"),
               (try_begin,),(lt,center,walled_centers_end),
                 (troop_get_slot,":flag",owner,slot_troop_banner_scene_prop),(gt,":flag",0),
                 (val_sub,":flag",banner_scene_props_begin),(val_add,":flag",banner_map_icons_begin),

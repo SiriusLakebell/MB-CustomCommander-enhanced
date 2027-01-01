@@ -6708,6 +6708,7 @@ simple_triggers = [
   (1,
    [
      (call_script, "script_cc_guard_tick"),
+     (call_script, "script_cc_hire_cleanup"),
      ## the player
      (call_script, "script_calculate_player_faction_wage"),
      (assign, ":cur_player_faction_wage", reg0),

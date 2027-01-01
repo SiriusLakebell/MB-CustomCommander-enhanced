@@ -250,6 +250,12 @@ trp_cc_private_01 至 12（1147–1158）追加在试验兵后，无升级边。
 
 cc_fc_service 在宣誓、婚姻和每小时检查时调用 cc_arm_service。玩家 troop 槽 1950 存文化位掩码，1951 存自立所选位，1952–1959 为类别、起始偏移、总数、选中物品、背包格、前缀、报价和筛选。1960–1974 为五行物品、格号和前缀。背包从 10 起算，界面从 1 编号。cc_arm_research 重新检查领主、格号、物品、前缀、文化、报价和资金后才扣款或清空对应格。docs/check_politics.py 以发布版 troop 清单交叉检查分类，并模拟菜单及结算。引擎实际存档、前缀显示和扣款仍需实测。
 
+### 5.5F 据点自动招募
+
+[source/cc_hire.py](source/cc_hire.py) 的 prsnt_cc_hire 使用 trp_temp_array_c 槽 5–7、10–33 存控件，100–111 存草案。城镇与城堡槽 800–811 保存数量，812 合计，813–814 上周支出和已用点，815–826 各项实招，827 上周计划合计。转封、失守及换地调用 cc_hire_clear，每小时及周结另检查归属。玩家槽 2400 保存已结算的 g_next_pay_time。
+
+budget_report 在旧债后传入现金加净变化。cc_hire_week 返回 reg10–12 费用、实招、计划，费用只从净变化减一次。cc_hire_info 复用 cc_cost.rates 和 saved_gear，reg13–16 为模板、等级、点数、单价。两处工资脚本对私兵用 cc_hire_mount 判正式坐骑，沿用原生驻军和统御处理。保存设计先重报换装价并校验，现金足够才扣款和提交。回归见 docs/check_politics.py 末段。
+
 ### 5.5E 私兵费用试算
 
 [source/cc_cost.py](source/cc_cost.py) 追加 cc_cost_roster、cc_cost_quote 和 mnu_cc_cost_detail。设计页和明细共用报价。cc_cost_roster 复用 cc_private.unit 解析正式模板，用 party_count_members_of_type 汇总主队及领主为玩家的城市、城堡。切档与保存时重新核对人数，不依赖先前报价。保存时仅允许现役兵种保持原等级。

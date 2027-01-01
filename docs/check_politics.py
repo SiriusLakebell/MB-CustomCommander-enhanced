@@ -133,7 +133,7 @@ def run(name,*args):
     loc = {}
     def value(x):
         if name=='cc_private_apply' and x>>56==19: return x%(1<<56)
-        if name.startswith(('cc_arm_','cc_cost_')) and x>>56==4: return x%(1<<56)
+        if name.startswith(('cc_arm_','cc_cost_','cc_hire_')) and x>>56==4: return x%(1<<56)
         if x>>56 == 17: return loc[x]
         if x>>56 in (1,2): return g[x]
         if x>>56 in (3,5,6,9,13): return x % (1<<56)
@@ -194,6 +194,7 @@ def run(name,*args):
                 if op==2318 and not draft_strings[x]: return False
                 if op==2319: draft_strings[x]=''
                 if op==2320: draft_strings[x]=draft_strings[y] if y<64 else 'preset'
+            elif name.startswith('cc_arm_view_hire') and op in (2322,2320,2330): pass
             elif name.startswith('cc_arm_view_') and op in (910,911,912,913,916,919,944,920,927,929,931,945,946,947,970,971,972,2072,902):
                 if op in (910,911,912,913,916,919,944):
                     gallery_objects.append((op,y))
@@ -212,7 +213,9 @@ def run(name,*args):
                        1541:lambda:arm_bag[z][0],1542:lambda:arm_bag[z][1],
                        2230:lambda:arm_prices[y],2100:lambda:x<<y,2114:lambda:x|y,2115:lambda:x&y}[op]()
                     (g if dest>>56==1 else loc)[dest]=v
-            elif name.startswith('cc_cost_') and op in (1630,2170,2230):
+            elif name=='cc_hire_week' and op==1610:
+                cost_stacks.setdefault(x,[]).append((y,min(z,hire_limit),0))
+            elif name.startswith(('cc_cost_','cc_hire_')) and op in (1630,2170,2230):
                 if op==1630: v=sum(n for t,n,w in cost_stacks.get(y,[]) if t==z)
                 elif op==2170:
                     assert y==(19<<56)+1 and z==0
@@ -4189,3 +4192,73 @@ gear(basic)
 quote()
 assert quote_regs(55,57)==(0,0)
 print('Private quotes: documented prices, wages, capacity, roster locks, equipment multiplicity and read-only checks passed')
+
+# Saving must recheck the current bill and commit only after payment.
+slots[0,1982]=563
+slots[0,9999]=399
+assert private('save') and quote_regs(42,57)==(0,400)
+assert slots[0,9999]==399 and slots[0,2009]==0
+slots[0,9999]=400
+assert private('save') and slots[0,9999]==0 and slots[0,2002]==563
+assert private('save') and slots[0,9999]==0 and g[R+57]==0
+for lang in ('cns','cnt'):
+    for file,compiled,count in [('game_strings',Path('strings.txt').read_text('latin1'),22),('game_menus',menus,1)]:
+        rows=[s.split('|',1) for s in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_hire_' in s]
+        assert len(rows)==len(dict(rows))==count
+        for key,label in rows:
+            line=compiled.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
+            assert sorted(re.findall(r'{[^}]+}',label))==sorted(re.findall(r'{[^}]+}',line)),key
+
+# 5.5F. Exercise compiled orders, real vs manual report, constrained cash and local capacity.
+party[21,7]=0
+cost_stacks={}
+for i,u in enumerate([1172,1148,1186,1199]):
+    slots[0,1900+i*3],slots[0,1901+i*3],slots[0,1902+i*3]=1,1,i+1
+    slots[0,2215+i*16]=1
+    for j,v in enumerate(basic+[1]):slots[0,2000+i*12+j]=v
+    run('cc_hire_info',i)
+    assert quote_regs(13,14,15,16)==(u,15+7*i,[1,2,3,6][i],[99,169,299,559][i])
+    for horse in (225,0):
+        slots[0,2008+i*12]=horse
+        run('cc_hire_mount',u)
+        assert g[R+17]==int(bool(horse))
+scripts['cc_arm_view_hire_open']=menu_ops('mno_cc_hire_open')
+start=next(i for i,line in enumerate(ui) if line.startswith('prsnt_cc_hire '))
+for j,event in enumerate(('load','click'),1):
+    scripts['cc_arm_view_hire_'+event]=parse(ui[start+j].split(maxsplit=1)[1])
+def plan(site,buttons):
+    g[town]=site
+    run('cc_arm_view_hire_open')
+    for button in buttons:
+        run('cc_arm_view_hire_load')
+        run('cc_arm_view_hire_click',widget(button))
+plan(21,[11]*6+[6])
+plan(21,[7,5])
+plan(50,[17]*3+[11]*3+[6])
+assert party[21,800]==6 and party[50,803]==2 and party[50,812]==5
+actual,pay=map(global_id,['g_apply_budget_report_to_gold','g_next_pay_time'])
+hire_limit=100
+def settle(cash):
+    run('cc_hire_week',cash)
+    return quote_regs(10,11,12)
+g[actual],g[pay]=0,336
+assert settle(9999)==(0,0,0) and not cost_stacks
+g[actual]=1
+assert settle(1217)==(1217,3,11)
+assert cost_stacks=={50:[(1199,2,0)],21:[(1172,1,0)]}
+assert party[50,814]==12 and party[50,818]==2 and party[21,813]==99
+assert settle(9999)==(0,0,0) and party[50,818]==2
+g[pay]+=168
+assert settle(9999)==(1712,8,11)
+g[pay]+=168
+hire_limit=1
+assert settle(9999)==(757,3,11) and party[50,814]==7
+g[pay]+=168
+assert settle(-1)==(0,0,11) and party[50,813]==0
+party[50,7]=300
+run('cc_hire_cleanup')
+assert not any(party[50,k] for k in range(800,828)) and party[21,812]==6
+party[21,7]=300
+g[pay]+=168
+assert settle(9999)==(0,0,0) and slots[0,1900]==1 and not party[21,812]
+print('Weekly private plans: UI, high grades first, mixed capacity, partial delivery, duplicate pay and lost holdings passed')

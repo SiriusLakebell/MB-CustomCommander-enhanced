@@ -11500,6 +11500,7 @@ presentations = [
         # (val_add, ":num_lines", 1), #include empty towns/castles
       # (try_end),
       (val_add, ":num_lines", 1), # player_faction_wage
+      (try_begin), (eq, "$g_apply_budget_report_to_gold", 1), (val_add, ":num_lines", 1), (try_end),
       ## CC
       (try_begin),
         (gt, "$g_player_debt_to_party_members", 0),
@@ -11930,6 +11931,31 @@ presentations = [
         (position_set_y, pos1, ":cur_y"),
         (overlay_set_position, reg1, pos1),
         (store_mul, reg0, "$g_player_debt_to_party_members", -1),
+        (create_text_overlay, reg1, "@{!}{reg0}", tf_right_align|tf_single_line),
+        (position_set_x, pos1, 900),
+        (position_set_y, pos1, 900),
+        (overlay_set_size, reg1, pos1),
+        (overlay_set_color, reg1, 0xFF0000),
+        (position_set_x, pos1, 500),
+        (position_set_y, pos1, ":cur_y"),
+        (overlay_set_position, reg1, pos1),
+        (val_sub, ":cur_y", 27),
+      (try_end),
+      (try_begin),
+        (eq, "$g_apply_budget_report_to_gold", 1),
+        (store_troop_gold, ":hire_available", "trp_player"),
+        (val_add, ":hire_available", ":net_change"),
+        (call_script, "script_cc_hire_week", ":hire_available"),
+        (val_sub, ":net_change", reg10),
+        (gt, reg12, 0),
+        (create_text_overlay, reg1, "str_cc_hire_bill", 0),
+        (position_set_x, pos1, 900),
+        (position_set_y, pos1, 900),
+        (overlay_set_size, reg1, pos1),
+        (position_set_x, pos1, 25),
+        (position_set_y, pos1, ":cur_y"),
+        (overlay_set_position, reg1, pos1),
+        (store_mul, reg0, reg10, -1),
         (create_text_overlay, reg1, "@{!}{reg0}", tf_right_align|tf_single_line),
         (position_set_x, pos1, 900),
         (position_set_y, pos1, 900),
@@ -23187,3 +23213,6 @@ presentations.append(gallery)
 
 import cc_kit
 presentations.extend([cc_kit.picker,cc_kit.rename,cc_kit.train])
+
+import cc_hire
+presentations.append(cc_hire.hire)

@@ -3609,3 +3609,25 @@ str_cc_train_need7|　私 兵 裝 備 要 求　左 手 {reg38}　
 str_cc_train_need8|　私 兵 裝 備 要 求　強 弓 {reg38}　
 str_cc_train_need10|　私 兵 裝 備 要 求　強 擲 {reg38}　
 str_cc_cost_locked|該 兵 種 尚 有 現 役 士 兵，暫 不 能 切 換 等 級。
+str_cc_hire_title|{s20}　私 兵 每 周 招 募
+str_cc_hire_head|兵 種
+str_cc_hire_level|等 級
+str_cc_hire_points|每 人 點 數
+str_cc_hire_price|單 價
+str_cc_hire_order|每 周 人 數
+str_cc_hire_last|上 周 實 招
+str_cc_hire_name|{reg20}　{s21}
+str_cc_hire_lv|{reg14}
+str_cc_hire_pt|{reg15}
+str_cc_hire_fee|{reg16}
+str_cc_hire_num|{reg21}
+str_cc_hire_got|{reg22}
+str_cc_hire_total|計 劃 {reg23} 人　訓 練 點 {reg24} / {reg25}　滿 額 {reg26}　現 金 {reg27}
+str_cc_hire_history|上 周 實 招 {reg28} / {reg29} 人　支 出 {reg30}　高 等 級 優 先，缺 額 不 累 計
+str_cc_hire_save|保 存 計 劃
+str_cc_hire_clear|清 空 計 劃
+str_cc_hire_cancel|放 棄 修 改
+str_cc_hire_bill|私 兵 招 募 {reg11} / {reg12} 人
+str_cc_hire_poor|現 金 不 足，未 保 存。請 核 對 換 裝 費 用。
+str_cc_hire_paid|換 裝 已 支 付 {reg57} 第 納 爾。
+str_cc_hire_ok|本 據 點 每 周 招 募 計 劃 已 保 存。

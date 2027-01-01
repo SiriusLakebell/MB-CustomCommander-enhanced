@@ -16870,3 +16870,6 @@ game_menus.extend(cc_armory.menus)
 
 import cc_cost
 game_menus.extend(cc_cost.menus)
+
+import cc_hire
+cc_private.options.insert(-1,cc_hire.opening)

@@ -908,8 +908,8 @@ mno_cc_probe_add|補 足 隨 隊 試 驗 兵 至 5 人
 mno_cc_probe_remove|遣 散 隨 隊 試 驗 兵
 mno_cc_probe_back|返 回 作 弊 菜 單
 mno_cc_private_open|私 兵 管 理
-menu_cc_private_list|私 兵 管 理　{reg30} / 3^自 有 城 堡 與 城 市 共 享 十 二 個 名 額。尚 未 開 放 招 募。
-menu_cc_private_edit|私 兵 設 計 {reg20}　已 存　{s20}^原 力 量 {reg26}　裝 備 {reg27} 件^草 案　{s24}　{reg30} 級　力 {reg21}　敏 {reg22}^剩 餘 技 能 點 {reg31}　熟 練 度 點 {reg32}^裝 備 價 {reg40}　訓 練 {reg44} ＋ 裝 備 {reg41} ＝ 招 募 {reg46}^每 人 {reg45} 點　周 薪　野 戰 {reg47}　駐 軍 {reg48}^現 役 {reg52} 人　換 裝 共 {reg57}　僅 試 算
+menu_cc_private_list|私 兵 管 理　{reg30} / 3^自 有 城 堡 與 城 市 共 享 十 二 個 名 額。每 周 招 募 只 適 用 於 本 據 點。
+menu_cc_private_edit|私 兵 設 計 {reg20}　已 存　{s20}^原 力 量 {reg26}　裝 備 {reg27} 件^草 案　{s24}　{reg30} 級　力 {reg21}　敏 {reg22}^剩 餘 技 能 點 {reg31}　熟 練 度 點 {reg32}^裝 備 價 {reg40}　訓 練 {reg44} ＋ 裝 備 {reg41} ＝ 招 募 {reg46}^每 人 {reg45} 點　周 薪　野 戰 {reg47}　駐 軍 {reg48}^現 役 {reg52} 人　換 裝 共 {reg57}　保 存 時 扣 費
 mno_cc_private_row0|{reg31}　{s31}
 mno_cc_private_row1|{reg32}　{s32}
 mno_cc_private_row2|{reg33}　{s33}
@@ -918,7 +918,7 @@ mno_cc_private_prev|上 一 頁
 mno_cc_private_next|下 一 頁
 mno_cc_private_back|返 回 據 點
 mno_cc_private_tier|切 換 訓 練 檔 位
-mno_cc_private_save|保 存 設 計
+mno_cc_private_save|保 存 設 計 並 支 付 {reg57}
 mno_cc_private_cancel|放 棄 修 改
 menu_cc_arm_home|軍 械 庫　已 解 鎖 {reg20} / {reg21}　已 研 究 {reg22}^永 久 解 鎖 的 文 化　{s50} {s51} {s52} {s53} {s54} {s55}^正 式 效 忠 可 解 鎖 文 化 裝 備，特 殊 戰 利 品 始 終 需 要 樣 品。^僅 從 背 包 提 交 樣 品，量 產 時 不 附 帶 前 綴。
 menu_cc_arm_categories|按 類 別 查 看 裝 備
@@ -970,5 +970,6 @@ mno_cc_kit_rename|兵 種 命 名
 mno_cc_train_open|分 配 技 能 與 熟 練 度
 mno_cc_cost_open|費 用 明 細
 mno_cc_cost_locked|現 役 中，等 級 已 鎖 定
-menu_cc_cost_detail|私 兵 費 用 試 算　{reg30} 級　每 人 裝 備 價 {reg40}^招 募　訓 練 {reg44} ＋ 裝 備 {reg41} ＝ {reg46} 第 納 爾^周 薪　統 御 {reg49}　野 戰 {reg47}　駐 軍 {reg48}^^現 役　隨 軍 {reg50}　駐 軍 {reg51}　預 計 周 薪 共 {reg58}^新 增 裝 備 價 {reg55}　換 裝 {reg56} × {reg52} 人 ＝ {reg57}^^每 人 {reg45} 訓 練 點　本 據 點 每 周 {reg59} 點^本 地 滿 額　{reg60} 人　共 {reg61} 第 納 爾^自 有 {reg53} 城 {reg54} 堡 滿 額　{reg62} 人　共 {reg63} 第 納 爾^^按 全 部 點 數 用 於 本 兵 種 估 算。僅 供 參 考，不 扣 款、不 招 兵。
+menu_cc_cost_detail|私 兵 費 用 試 算　{reg30} 級　每 人 裝 備 價 {reg40}^招 募　訓 練 {reg44} ＋ 裝 備 {reg41} ＝ {reg46} 第 納 爾^周 薪　統 御 {reg49}　野 戰 {reg47}　駐 軍 {reg48}^^現 役　隨 軍 {reg50}　駐 軍 {reg51}　預 計 周 薪 共 {reg58}^新 增 裝 備 價 {reg55}　換 裝 {reg56} × {reg52} 人 ＝ {reg57}^^每 人 {reg45} 訓 練 點　本 據 點 每 周 {reg59} 點^本 地 滿 額　{reg60} 人　共 {reg61} 第 納 爾^自 有 {reg53} 城 {reg54} 堡 滿 額　{reg62} 人　共 {reg63} 第 納 爾^^按 全 部 點 數 用 於 本 兵 種 估 算。招 募 計 劃 另 設。
 mno_cc_cost_back|返 回 設 計
+mno_cc_hire_open|每 周 招 募

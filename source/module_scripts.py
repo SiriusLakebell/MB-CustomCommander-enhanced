@@ -4458,7 +4458,20 @@ scripts = [
         (is_between, "$g_last_rest_center", walled_centers_begin, walled_centers_end),
       (else_try), # player is not resting in center
         (try_begin), #mounted troops cost 65% more than the normal cost
-          (troop_is_guarantee_horse, ":troop_id"), 
+          (assign, ":hire_mounted", 0),
+          (try_begin),
+            (this_or_next|is_between, ":troop_id", "trp_cc_private_01", "trp_cc_label_01"),
+            (ge, ":troop_id", "trp_cc_grade15_01"),
+            (le, ":troop_id", "trp_cc_grade36_12"),
+            (assign, ":saved_reg17", reg17),
+            (call_script, "script_cc_hire_mount", ":troop_id"),
+            (assign, ":hire_mounted", reg17),
+            (assign, reg17, ":saved_reg17"),
+          (else_try),
+            (troop_is_guarantee_horse, ":troop_id"),
+            (assign, ":hire_mounted", 1),
+          (try_end),
+          (eq, ":hire_mounted", 1),
           (val_mul, ":wage", 5),
           (val_div, ":wage", 3),
         (try_end),
@@ -14973,7 +14986,20 @@ scripts = [
       (else_try), # troop is not in walled center
         (eq, ":troop_is_in_walled_center", 0),
         (try_begin), #mounted troops cost 65% more than the normal cost
-          (troop_is_guarantee_horse, ":troop_id"),
+          (assign, ":hire_mounted", 0),
+          (try_begin),
+            (this_or_next|is_between, ":troop_id", "trp_cc_private_01", "trp_cc_label_01"),
+            (ge, ":troop_id", "trp_cc_grade15_01"),
+            (le, ":troop_id", "trp_cc_grade36_12"),
+            (assign, ":saved_reg17", reg17),
+            (call_script, "script_cc_hire_mount", ":troop_id"),
+            (assign, ":hire_mounted", reg17),
+            (assign, reg17, ":saved_reg17"),
+          (else_try),
+            (troop_is_guarantee_horse, ":troop_id"),
+            (assign, ":hire_mounted", 1),
+          (try_end),
+          (eq, ":hire_mounted", 1),
           (val_mul, ":wage", 5),
           (val_div, ":wage", 3),
         (try_end),
@@ -21809,6 +21835,7 @@ scripts = [
         
         (party_set_slot, ":center_no", slot_center_ex_faction, ":old_faction"),
         (party_get_slot, ":old_town_lord", ":center_no", slot_town_lord),
+        (call_script, "script_cc_hire_clear", ":center_no"),
         (party_set_slot, ":center_no", slot_town_lord, stl_unassigned),
         (party_set_banner_icon, ":center_no", 0),#Removing banner
         (call_script, "script_update_faction_notes", ":old_faction"),
@@ -22226,6 +22253,10 @@ scripts = [
         (neg|party_slot_eq,":center_no",slot_town_lord,":lord_troop_id"),
         (party_set_slot,":center_no",721,0),(party_set_slot,":center_no",722,0),(party_set_slot,":center_no",723,0),
       (try_end,),
+      (try_begin),
+        (neg|party_slot_eq, ":center_no", slot_town_lord, ":lord_troop_id"),
+        (call_script, "script_cc_hire_clear", ":center_no"),
+      (try_end),
       (party_set_slot, ":center_no", slot_town_lord, ":lord_troop_id"),
 
       (try_begin),
@@ -58921,3 +58952,6 @@ scripts.append(("cc_arm_requirement",cc_gallery.need))
 
 import cc_cost
 scripts.extend(cc_cost.scripts)
+
+import cc_hire
+scripts.extend(cc_hire.scripts)

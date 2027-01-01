@@ -925,5 +925,10 @@ script_cc_arm_kit_rows = 923
 script_cc_arm_requirement = 924
 script_cc_cost_roster = 925
 script_cc_cost_quote = 926
+script_cc_hire_info = 927
+script_cc_hire_clear = 928
+script_cc_hire_cleanup = 929
+script_cc_hire_week = 930
+script_cc_hire_mount = 931
 
 

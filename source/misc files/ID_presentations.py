@@ -79,3 +79,4 @@ prsnt_cc_arm_gallery = 77
 prsnt_cc_kit = 78
 prsnt_cc_rename = 79
 prsnt_cc_train = 80
+prsnt_cc_hire = 81
