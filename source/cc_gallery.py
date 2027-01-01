@@ -71,7 +71,7 @@ for k,h,y in [("name",NAME,331),("state",STATE,298),("origin",ORIGIN,266),("bag"
               ("cost",COST,191),("keep",KEEP,143),("use",USE,97),("spend",ASK,145),("yes",YES,97),("no",NO,97)]:
     load+=label(k,767 if h==YES else 899 if h==NO else 833,y,820 if h in (NAME,ORIGIN,BAG,ASK) else 880,h,h in (KEEP,USE,YES,NO))
 load+=visible(range(NAME,ASK+1),0)
-load+=[(str_clear,s0),(create_text_overlay,":box",s0,tf_scrollable_style_2)]+pos(20,85)+[
+grid=[(str_clear,s0),(create_text_overlay,":box",s0,tf_scrollable_style_2)]+pos(20,85)+[
     (overlay_set_position,":box",pos1)]+pos(645,642)+[(overlay_set_area_size,":box",pos1),
     (set_container_overlay,":box"),(store_add,":lines",reg25,7),(val_div,":lines",8),
     (val_max,":lines",8),(val_sub,":lines",1),(store_mul,":y",":lines",80),(assign,":x",0),
@@ -80,6 +80,8 @@ load+=[(str_clear,s0),(create_text_overlay,":box",s0,tf_scrollable_style_2)]+pos
     (val_add,":x",80),(try_begin,),(ge,":x",640),(assign,":x",0),(val_sub,":y",80),
     (try_end,),(try_end,),(set_container_overlay,-1),(try_begin,),(eq,reg25,0),
     (create_text_overlay,reg60,"str_cc_arm_empty",tf_center_justify)]+place(338,402,950)+[(try_end,)]
+
+load+=grid
 
 # Match buttons rather than item IDs: two copies can have different modifiers.
 find=[read(":n",COUNT),(try_for_range,":row",0,":n")]+addr(":row")+[

@@ -23184,3 +23184,6 @@ presentations.append(guard_view)
 
 from cc_gallery import gallery
 presentations.append(gallery)
+
+import cc_kit
+presentations.extend([cc_kit.picker,cc_kit.rename])

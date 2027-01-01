@@ -909,7 +909,7 @@ mno_cc_probe_remove|遣 散 随 队 试 验 兵
 mno_cc_probe_back|返 回 作 弊 菜 单
 mno_cc_private_open|私 兵 管 理
 menu_cc_private_list|私 兵 管 理　{reg30} / 3^自 有 城 堡 与 城 市 共 享 十 二 个 名 额。尚 未 开 放 招 募。
-menu_cc_private_edit|私 兵 设 计　{reg20}　已 保 存　{s20}^当 前 力 量 {reg26}　装 备 {reg27} 件^^草 案　{s21}　{s22}　{s23}^力 量 {reg21}　敏 捷 {reg22}　强 击 {reg23}　骑 术 {reg24}^单 手、长 杆 与 弩 熟 练 度 均 为 {reg25}^保 存 后 所 有 据 点 共 用 此 设 计。
+menu_cc_private_edit|私 兵 设 计　{reg20}　已 保 存　{s20}^当 前 力 量 {reg26}　装 备 {reg27} 件^^草 案　{s24}　{s21}　{s22}　{s23}^力 量 {reg21}　敏 捷 {reg22}　强 击 {reg23}　骑 术 {reg24}^六 系 熟 练 度 {reg25}^保 存 后 所 有 据 点 共 用 此 设 计。
 mno_cc_private_row0|{reg31}　{s31}
 mno_cc_private_row1|{reg32}　{s32}
 mno_cc_private_row2|{reg33}　{s33}
@@ -967,3 +967,6 @@ mno_cc_arm_row4|{s44} {s34}　{s39}
 mno_cc_gallery_2|军 械 图 鉴
 mno_cc_gallery_0|背 包 样 品 研 究
 mno_cc_gallery_1|特 殊 战 利 品 图 鉴
+mno_cc_kit_edit|逐 件 选 装
+mno_cc_kit_rename|兵 种 命 名
+mno_cc_kit_default|恢 复 当 前 预 设 装 备

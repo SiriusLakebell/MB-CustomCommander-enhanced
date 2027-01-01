@@ -58904,3 +58904,6 @@ scripts.extend(cc_armory.scripts())
 
 import cc_gallery
 scripts.extend(cc_gallery.scripts)
+
+import cc_kit
+scripts.extend(cc_private.kit_scripts + cc_kit.scripts)

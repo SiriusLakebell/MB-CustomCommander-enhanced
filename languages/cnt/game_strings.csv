@@ -3545,3 +3545,28 @@ str_cc_gallery_yes|　確 認　
 str_cc_gallery_no|　取 消　
 str_cc_gallery_hint|請 切 換 至 背 包 樣 品 研 究
 str_cc_gallery_available|　已 解 鎖 / 已 研 究　
+str_cc_kit_name|　私 兵 {reg40}　
+str_cc_kit_auto|　自 動 命 名　
+str_cc_kit_custom|　自 定 裝 備　
+str_cc_kit_blank|　—　
+str_cc_kit_title|　選 擇 部 位，再 點 裝 備　
+str_cc_kit_clear|　卸 下 此 件　
+str_cc_kit_tip|　紅 字 為 當 前 部 位，返 回 設 計 頁 後 保 存。　
+str_cc_kit_rename|　輸 入 兵 種 名 稱　
+str_cc_kit_accept|　使 用 名 稱　
+str_cc_kit_reset|　自 動 命 名　
+str_cc_kit_error1|　部 位 不 符 或 裝 備 未 解 鎖。　
+str_cc_kit_error2|　{s45}　需 {reg45}，當 前 {reg46}，請 提 高 訓 練 檔 位 或 更 換 裝 備。　
+str_cc_kit_error3|　騎 乘 時 不 能 使 用 {s45}。　
+str_cc_kit_error4|　弓 需 配 箭，弩 需 配 弩 矢。　
+str_cc_kit_error5|　請 至 少 選 一 件 武 器。　
+str_cc_kit_slot0|　武 一　{s20}　
+str_cc_kit_slot1|　武 二　{s20}　
+str_cc_kit_slot2|　武 三　{s20}　
+str_cc_kit_slot3|　武 四　{s20}　
+str_cc_kit_slot4|　頭 盔　{s20}　
+str_cc_kit_slot5|　身 甲　{s20}　
+str_cc_kit_slot6|　手 套　{s20}　
+str_cc_kit_slot7|　靴 子　{s20}　
+str_cc_kit_slot8|　戰 馬　{s20}　
+str_cc_kit_skills|強 弓、強 擲、盾 防 {reg23}

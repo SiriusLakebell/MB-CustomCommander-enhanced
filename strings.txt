@@ -1,5 +1,5 @@
 stringsfile version 1
-3926
+3951
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3925,4 +3925,29 @@ str_cc_gallery_spend Destroy_sample_in_slot_{reg27}?
 str_cc_gallery_yes Confirm
 str_cc_gallery_no Cancel
 str_cc_gallery_hint Use_backpack_samples_for_research.
+str_cc_kit_name Private_{reg40}
+str_cc_kit_auto Automatic
+str_cc_kit_custom Custom_kit
+str_cc_kit_skills Draw_/_Throw_/_Shield_{reg23}
+str_cc_kit_blank -
+str_cc_kit_title Select_slot_and_item
+str_cc_kit_clear Clear_slot
+str_cc_kit_tip Red_slot_is_active._Save_in_the_design_menu.
+str_cc_kit_rename Enter_troop_name
+str_cc_kit_accept Use_name
+str_cc_kit_reset Automatic_name
+str_cc_kit_error1 Invalid_slot_or_locked_item.
+str_cc_kit_error2 {s45}_needs_{reg45},_current_{reg46}._Change_gear_or_training.
+str_cc_kit_error3 Cannot_use_{s45}_on_horseback.
+str_cc_kit_error4 Pair_bows_with_arrows_and_crossbows_with_bolts.
+str_cc_kit_error5 Choose_a_weapon.
+str_cc_kit_slot0 I___{s20}
+str_cc_kit_slot1 II___{s20}
+str_cc_kit_slot2 III___{s20}
+str_cc_kit_slot3 IV___{s20}
+str_cc_kit_slot4 Head___{s20}
+str_cc_kit_slot5 Body___{s20}
+str_cc_kit_slot6 Hands___{s20}
+str_cc_kit_slot7 Feet___{s20}
+str_cc_kit_slot8 Horse___{s20}
 str_strings_end Strings_end

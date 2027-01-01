@@ -66,9 +66,15 @@ status=[(store_script_param,":item",1),(assign,reg0,0),(assign,reg1,0),
         (gt,":mask",0),(assign,reg0,1),
     (try_end,),(try_end,)]
 def scripts():
-    init=[(try_begin,),(neg|item_slot_eq,"itm_plate_armor",SOURCE,SPECIAL)]
+    from module_items import items
+    from header_items import get_difficulty, itp_cant_use_on_horseback
+    specs=dict(("itm_"+row[0],row) for row in items)
+    init=[(try_begin,),(neg|item_slot_eq,"itm_plate_armor",93,13)]
     for key,src,cat in catalog():
-        init.extend([(item_set_slot,key,SOURCE,src),(item_set_slot,key,CATEGORY,cat)])
+        row=specs[key]
+        init.extend([(item_set_slot,key,SOURCE,src),(item_set_slot,key,CATEGORY,cat),
+                     (item_set_slot,key,93,row[3]&255),(item_set_slot,key,94,get_difficulty(row[6])),
+                     (item_set_slot,key,95,int(bool(row[3]&itp_cant_use_on_horseback)))])
     init.append((try_end,))
     return [("cc_arm_init",init),("cc_arm_service",service),("cc_arm_status",status),
             ("cc_arm_page",page),("cc_arm_research",research)]

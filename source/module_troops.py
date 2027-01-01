@@ -2926,6 +2926,11 @@ troops.append(["cc_probe","Trial Soldier","Trial Soldiers",
 for private_id in range(1,13):
     private_label="Private %02d" % private_id
     troops.append(["cc_private_%02d" % private_id,private_label,private_label,
-        tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_ranged|tf_guarantee_horse,
+        tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_ranged|tf_guarantee_horse|tf_guarantee_gloves,
         0,0,fac_player_faction,[],str_10|agi_9|int_6|cha_6|level(22),wpex(60,60,60,60,60,60),0,
         man_face_young_1,man_face_middle_2])
+
+# Inactive heroes hold editable strings across template resets. Last is the draft.
+for label_id in range(1,14):
+    troops.append(["cc_label_%02d"%label_id,"Record","Records",tf_hero|tf_inactive,
+        0,0,fac_neutral,[],def_attrib|level(1),0,0,man_face_young_1,man_face_middle_2])

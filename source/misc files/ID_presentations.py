@@ -76,3 +76,5 @@ prsnt_cc_politics = 74
 prsnt_cc_merit = 75
 prsnt_cc_guard_view = 76
 prsnt_cc_arm_gallery = 77
+prsnt_cc_kit = 78
+prsnt_cc_rename = 79

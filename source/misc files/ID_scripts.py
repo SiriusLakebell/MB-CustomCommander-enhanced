@@ -917,5 +917,11 @@ script_cc_arm_page = 915
 script_cc_arm_research = 916
 script_cc_arm_gallery_rows = 917
 script_cc_arm_gallery_pick = 918
+script_cc_arm_kit_begin = 919
+script_cc_arm_kit_role = 920
+script_cc_arm_kit_armor = 921
+script_cc_arm_kit_commit = 922
+script_cc_arm_kit_check = 923
+script_cc_arm_kit_rows = 924
 
 

@@ -4729,3 +4729,6 @@ strings[-1:-1] = cc_armory.strings
 
 import cc_gallery
 strings[-1:-1] = cc_gallery.strings
+
+import cc_kit
+strings[-1:-1] = cc_kit.strings

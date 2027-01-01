@@ -182,8 +182,14 @@ def run(name,*args):
                 if op==1543: boxes[x,y]=[z,0,0]
                 if op==1544: boxes[x,y][1]=z
                 if op==1534: boxes[x,y][2]=z
-            elif name.startswith('cc_arm_view_') and op in (910,911,912,913,916,944,920,927,929,931,945,946,947,970,971,972,2072,902):
-                if op in (910,911,912,913,916,944):
+            elif name.startswith(('cc_private_','cc_arm_kit_','cc_arm_view_d_')) and op in (2322,1501,2318,2319,2320):
+                if op==2322: draft_strings[x]=draft_names[y]
+                if op==1501: draft_names[x]=draft_strings[y]
+                if op==2318 and not draft_strings[x]: return False
+                if op==2319: draft_strings[x]=''
+                if op==2320: draft_strings[x]=draft_strings[y] if y<64 else 'preset'
+            elif name.startswith('cc_arm_view_') and op in (910,911,912,913,916,919,944,920,927,929,931,945,946,947,970,971,972,2072,902):
+                if op in (910,911,912,913,916,919,944):
                     gallery_objects.append((op,y))
                     (g if dest>>56==1 else loc)[dest]=len(gallery_objects)
                 elif op==2072: loc[dest]=args[1]
@@ -3627,6 +3633,7 @@ assert size[0]==0
 print('Private troop compiled orders, signed deltas, gear checks, capacity and localization passed')
 
 # 5.5B. Execute the compiled roster, shared saves and template restoration.
+draft_names,draft_strings=defaultdict(str),defaultdict(str)
 private_stats=defaultdict(int)
 private_kit=defaultdict(lambda:[-1]*64)
 private_group={}
@@ -3907,3 +3914,86 @@ for lang in ('cns','cnt'):
             line=source.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
             assert sorted(re.findall(r'{[^}]+}',value))==sorted(re.findall(r'{[^}]+}',line)),key
 print('Armoury gallery: town entry, all icons, hover modifiers, selection, cancellation and research passed')
+
+# 5.5D. Execute slot buttons and naming, then rebuild a freshly cleared template.
+assert troop_ids[1159:1172]==['trp_cc_label_%02d'%i for i in range(1,14)]
+for screen,events in [('kit',['load','hover','pick']),('rename',['input','type'])]:
+    start=next(i for i,line in enumerate(ui) if line.startswith('prsnt_cc_'+screen+' '))
+    for j,event in enumerate(events,1):
+        scripts['cc_arm_view_d_'+event]=parse(ui[start+j].split(maxsplit=1)[1])
+def editor(k,*args):arm('view_d_'+k,*args)
+def choose(slot,item):
+    editor('pick',widget(20+slot))
+    assert slots[0,1991]==slot
+    editor('load')
+    if not item:editor('pick',widget(6))
+    else:
+        row=next(40+5*j for j in range(widget(0)) if widget(40+5*j)==item)
+        editor('pick',widget(row+3))
+    assert slots[0,1980+slot]==item
+g[town]=21
+party[21,7]=0
+assert private('open') and private('row0')
+editor('load')
+for part in range(9):
+    editor('pick',widget(20+part))
+    editor('load')
+    kinds=range(2,11) if part<4 else [[12],[13],[15],[14],[1]][part-4]
+    assert [widget(40+5*j) for j in range(widget(0))]==[i for i in sorted(catalogue)
+        if arm_items[i,93] in kinds and status_arm(i)[0] in (1,3)]
+choose(0,711)
+choose(1,0)
+before=[slots[0,j] for j in range(2000,2012)]
+def rejected(code):
+    private('save')
+    assert g[R+42]==code,(g[R+42],code)
+    assert [slots[0,j] for j in range(2000,2012)]==before
+rejected(4)
+choose(0,0)
+rejected(5)
+slots[0,1980]=215
+rejected(1)
+choose(0,711)
+choose(1,273)
+choose(8,215)
+arm_items[711,95]=1
+rejected(3)
+arm_items[711,95]=0
+slots[0,1944]=1
+arm_items[215,94]=4
+rejected(2)
+arm_items[215,94]=3
+editor('input')
+editor('type',widget(6))
+assert slots[0,1990]==0
+draft_strings[0]='Test troop'
+editor('type',widget(5))
+editor('type',widget(6))
+assert private('save') and g[R+42]==0
+assert draft_names[1159]==draft_names[1147]=='Test troop'
+assert private_group[1147]==2 and 215 in private_kit[1147]
+saved=list(private_kit[1147])
+assert private('row0')
+editor('input')
+editor('type',widget(7))
+assert slots[0,1990]==0
+editor('load')
+choose(8,0)
+assert private('cancel') and private('row0')
+assert slots[0,1988]==215 and slots[0,1990]==1
+private_kit[1147]=[-1]*64
+draft_names[1147]=''
+private('map')
+assert private_kit[1147]==saved and draft_names[1147]=='Test troop'
+editor('load')
+choose(8,0)
+assert private('save') and private_group[1147]==1 and 215 not in private_kit[1147]
+for lang in ('cns','cnt'):
+    for file,n in [('game_menus',3),('game_strings',25)]:
+        rows=[line.split('|',1) for line in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_kit_' in line]
+        assert len(rows)==len(dict(rows))==n
+        for key,value in rows:
+            source=menus if file=='game_menus' else Path('strings.txt').read_text('latin1')
+            line=source.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
+            assert sorted(re.findall(r'{[^}]+}',value))==sorted(re.findall(r'{[^}]+}',line)),key
+print('Private kit: nine slots, pair checks, riding, names, cancellation and reconstruction passed')
