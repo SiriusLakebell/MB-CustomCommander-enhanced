@@ -3479,3 +3479,7 @@ str_cc_vg_percent|{reg40}%
 str_cc_vg_dash|-
 str_cc_vg_raidnote|按 现 属 阵 营 统 计 领 主 洗 劫 　 有 防 为 开 抢 时 有 驻 军 　 得 手 率 只 计 已 结 束 的 洗 劫
 str_cc_vg_raidhelp|劝 退 只 计 因 驻 军 放 弃 的 洗 劫 命 令 　 横 线 表 示 暂 无 已 结 束 的 样 本
+str_cc_probe_a|试 验 步 兵
+str_cc_probe_a_pl|试 验 步 兵 队
+str_cc_probe_b|试 验 骑 兵
+str_cc_probe_b_pl|试 验 骑 兵 队

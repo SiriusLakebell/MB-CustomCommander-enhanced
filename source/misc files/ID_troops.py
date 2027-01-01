@@ -1144,3 +1144,4 @@ trp_looter_leader = 1142
 trp_bandit_leaders_end = 1143
 trp_relative_of_merchant = 1144
 trp_relative_of_merchants_end = 1145
+trp_cc_probe = 1146

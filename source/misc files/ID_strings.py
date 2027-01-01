@@ -3856,6 +3856,10 @@ str_cc_vg_percent = 3854
 str_cc_vg_dash = 3855
 str_cc_vg_raidnote = 3856
 str_cc_vg_raidhelp = 3857
-str_strings_end = 3858
+str_cc_probe_a = 3858
+str_cc_probe_a_pl = 3859
+str_cc_probe_b = 3860
+str_cc_probe_b_pl = 3861
+str_strings_end = 3862
 
 

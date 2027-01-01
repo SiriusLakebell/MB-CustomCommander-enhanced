@@ -4717,3 +4717,6 @@ strings[-1:-1] = hint_strings
 
 from cc_villages import village_strings
 strings[-1:-1] = village_strings
+
+strings[-1:-1] = [("cc_probe_a","Trial Footman"),("cc_probe_a_pl","Trial Footmen"),
+                  ("cc_probe_b","Trial Rider"),("cc_probe_b_pl","Trial Riders")]

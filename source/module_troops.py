@@ -2914,3 +2914,10 @@ upgrade(troops,"nord_novice_horseman","nord_scout")
 upgrade(troops,"rhodok_novice_horseman","rhodok_scout")
 ## CC
 
+
+# 5.5A, appended after existing IDs. No upgrade links or natural recruitment.
+troops.append(["cc_probe","Trial Soldier","Trial Soldiers",
+ tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_shield|tf_guarantee_horse,0,0,fac_player_faction,
+ [itm_sword_medieval_a,itm_tab_shield_heater_cav_a,itm_leather_jerkin,itm_ankle_boots],
+ str_15|agi_15|int_6|cha_6|level(22),wpex(100,80,130,60,60,60),knows_riding_1|knows_power_strike_3,
+ man_face_young_1,man_face_middle_2])

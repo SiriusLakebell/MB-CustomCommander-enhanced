@@ -1,5 +1,5 @@
 stringsfile version 1
-3859
+3863
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3858,4 +3858,8 @@ str_cc_vg_percent {reg40}%
 str_cc_vg_dash -
 str_cc_vg_raidnote NPC_raids_by_current_village_realm._Guarded_at_start._Rates_exclude_active_raids.
 str_cc_vg_raidhelp Deterred_counts_abandoned_orders_due_to_guards._A_dash_means_no_resolved_raids.
+str_cc_probe_a Trial_Footman
+str_cc_probe_a_pl Trial_Footmen
+str_cc_probe_b Trial_Rider
+str_cc_probe_b_pl Trial_Riders
 str_strings_end Strings_end

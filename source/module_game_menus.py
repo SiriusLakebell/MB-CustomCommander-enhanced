@@ -16852,3 +16852,9 @@ install_orders(game_menus)
 
 from cc_guard import install_guard
 install_guard(game_menus)
+
+from cc_probe import probe_open, probe_menu
+for menu in game_menus:
+    if menu[0]=="camp_cheat":
+        menu[5].insert(1,probe_open)
+game_menus.append(probe_menu)

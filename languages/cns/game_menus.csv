@@ -900,3 +900,10 @@ mno_cc_guard_mode|切 换 三 阶 兵 倾 向　{s11}
 mno_village_collect_taxes_qst|为 {s1}{reg5?继 续 征 税 :征 税 }。                                                        　
 mno_village_reports|CHEAT! Show reports.                                                        　
 mno_cc_guard_school|切 换 学 校 付 费 训 练　（{s13}）
+mno_cc_probe_open|私 兵 验 证　5.5A
+menu_cc_probe|5.5A　上 次 设 定 {reg1}　{s1} / {s2}　等 级 {reg8}　在 队 {reg9} 人^力 量 {reg2}　敏 捷 {reg3}　强 击 {reg4}　骑 术 {reg5}　单 手 {reg6}^分 组 {reg7}　装 备 {reg10}　共 {reg11} 件　装 备 0 表 示 不 符^步 兵　15　15　3　1　100　分 组 0　装 备 1^骑 兵　21　18　6　5　180　分 组 2　装 备 2^仅 用 测 试 档　读 档 后 先 核 对 再 操 作
+mno_cc_probe_a|1　改 为 轻 装 步 兵
+mno_cc_probe_b|2　改 为 重 装 骑 兵
+mno_cc_probe_add|补 足 随 队 试 验 兵 至 5 人
+mno_cc_probe_remove|遣 散 随 队 试 验 兵
+mno_cc_probe_back|返 回 作 弊 菜 单

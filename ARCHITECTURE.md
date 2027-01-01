@@ -231,3 +231,9 @@ exchange_villages_between_lords 在 game_start 传 0，每日触发器传 1。�
 ### NPC 洗劫统计
 
 村庄槽 743–749 依次为劝退、开抢、得手、中断、有防开抢、有防得手和本次状态（0 空闲、1 无防、2 有防）。cc_raids.py 的 rate 用 reg1 标识驻军否决，只有 process_hero_ai 执行 abort 时计劝退。登记进攻方后、cc_def_start 前调用 cc_raid_begin。village_set_state 和转阵营直接中止路径调用 cc_raid_finish，消费本次状态防止重复结算。cc_villages.py 第 14 页调用 cc_raid_ledger，reg41–49 返回村数、劝退、开抢、有防、得手、中断、进行中和两组得手率，空样本返回 -1。
+
+### 5.5A 普通兵种验证
+
+module_troops.py 末尾追加 trp_cc_probe（1146，等级 22，非英雄），保留旧编号与发布版旧兵种数据。cc_probe.py 在 camp_cheat 下通过作弊和左 Shift 双条件开放。只对测试兵写单复数名、分组、属性、技能、单手熟练度和物品。按实时差值执行增减。槽 1 仅在该兵种记录最后配置编号。菜单读取库存物品集合与件数，不在加载时补写。验收见 PROGRESS.md 开头。
+
+固定旗标 tf_guarantee_horse 影响 game_get_troop_wage，tf_mounted 与分组也属不同概念。正式版需核对世界地图速度、军饷、regular_troops_end 范围外的战损统计和普通兵种读档。docs/check_politics.py 模拟带符号增减与读回，不模拟引擎对负值的限制或存档序列化。

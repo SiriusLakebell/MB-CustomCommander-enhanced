@@ -180,6 +180,25 @@ def run(name,*args):
                 if op==1543: boxes[x,y]=[z,0,0]
                 if op==1544: boxes[x,y][1]=z
                 if op==1534: boxes[x,y][2]=z
+            elif name.startswith('probe_') and op in (2172,2176,2170,1516,1540,1541,1631,2114):
+                if op==2114: result=x|y
+                elif op==1631:
+                    assert y==0 and z==probe_id
+                    result=size[0]
+                else:
+                    assert (z if op==2170 else y)==probe_id
+                    if op==1540: result=64
+                    elif op==1541: result=kit[z] if z<len(kit) else -1
+                    else: result=stats[op,y if op==2170 else z]
+                (g if dest>>56==1 else loc)[dest]=result
+            elif name.startswith('probe_') and op in (1520,1521,1523,1517,1532,1530,1501,1502,2323):
+                if op==2323: assert y==probe_id
+                else:
+                    assert x==probe_id
+                    if op==1532: kit.clear()
+                    elif op==1530: kit.append(y)
+                    elif op==1517: stats[1516,0]=y
+                    elif op in (1520,1521,1523): stats[{1520:2172,1521:2170,1523:2176}[op],y]+=z
             elif op==1528: slots[x,9999]+=y
             elif op==1676: party[x,9997]=y
             elif op in (1677,1678,1679): pass
@@ -2426,7 +2445,7 @@ assert options_in('reports')[4]=='mno_cc_order_open'
 assert 'mno_cc_land_open' in options_in('camp')
 assert 'mno_action_view_all_items' in options_in('cc_ui_atlas')
 assert 'mno_view_character_report' in options_in('cc_ui_party')
-for key in ('cc_lab_open','cc_skip_test','cc_test_camp','cc_fc_test','cc_visit_open','status_check','cheat_faction_orders'):
+for key in ('cc_probe_open','cc_lab_open','cc_skip_test','cc_test_camp','cc_fc_test','cc_visit_open','status_check','cheat_faction_orders'):
     ops,_=parse(menus.split('mno_'+key+'  ',1)[1].split('  ')[0])
     assert ops[:2]==[(30,[global_id('cheat_mode'),1]),(70,[42])],key
 for prefix in ('menu_cc_guard_','mno_cc_guard_','menu_cc_order_','mno_cc_order_','menu_cc_notes_','mno_cc_notes_','menu_cc_ui_','mno_cc_ui_','menu_cc_land_','mno_cc_land_'):
@@ -3509,3 +3528,36 @@ for cheat,shift in [(0,False),(1,True)]:
     assert ledger(23)==[0,3,1,2,1,0,100,50]
 scripts['cc_sync_politics']=sync_backup
 print('NPC raid statistics, ownership, guarded outcomes and report navigation passed')
+
+# 5.5A. Model signed changes. Persistence and actual agents require Warband.
+probe_id=1146
+assert troop_rows[2+7*probe_id].startswith(b'trp_cc_probe ')
+assert not int(troop_rows[2+7*probe_id].split()[4]) & 16
+scripts['probe_read']=parse(menus.split('menu_cc_probe ',1)[1].splitlines()[0].split(' none ')[1])
+for key in ['a','b','add','remove']:
+    scripts['probe_'+key]=menu_ops('mno_cc_probe_'+key)
+for lang in ['cns','cnt']:
+    for csv,n in [('game_menus',7),('game_strings',4),('troops',2)]:
+        rows=[line for line in Path('languages',lang,csv+'.csv').read_text('utf8').splitlines() if '_cc_probe' in line]
+        assert len(rows)==len(set(line.split('|')[0] for line in rows))==n
+        if csv=='game_menus':
+            body=next(line for line in rows if line.startswith('menu_cc_probe|'))
+            assert sorted(re.findall(r'{[^}]+}',body))==sorted(re.findall(r'{[^}]+}',menus.split('menu_cc_probe ',1)[1].split(' none ')[0]))
+g[global_id('cheat_mode')]=1
+stats=defaultdict(int)
+kit=[]
+size[0]=0
+for guard_room,total in [(2,2),(10,5)]:
+    run('probe_add')
+    assert size[0]==total
+for key,expected in [('a',[1,15,15,3,1,100,0,22,5,1,4]),('b',[2,21,18,6,5,180,2,22,5,2,7])]*2:
+    for repeat in range(2):
+        run('probe_'+key)
+        run('probe_read')
+        assert [g[R+i] for i in range(1,12)]==expected
+kit.pop()
+run('probe_read')
+assert g[R+10]==0 and len(kit)==6
+run('probe_remove')
+assert size[0]==0
+print('Private troop compiled orders, signed deltas, gear checks, capacity and localization passed')
