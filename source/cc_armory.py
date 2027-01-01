@@ -106,7 +106,8 @@ scan=[get(":group",GROUP),get(":filter",FILTER),
         (is_between,":item",1,"itm_items_end"),
         (this_or_next|eq,":group",0),(item_slot_eq,":item",CATEGORY,":group"),
         call("status",":item"),(gt,reg0,0),
-        (this_or_next|eq,":filter",0),(eq,reg0,2),
+        (this_or_next|neq,":filter",1),(eq,reg0,2),
+        (this_or_next|neq,":filter",2),(neq,reg0,2),
         (try_begin,),(ge,":pos",10),(troop_get_inventory_slot_modifier,":mod",P,":pos"),(try_end,)]
 # Both lists consume the same filtered stream and close its range loop.
 page=[get(":start",START),(try_for_range,":i",ROWS,ROWS+15),put(":i",0),(try_end,)]+scan+[
@@ -147,8 +148,7 @@ overview=[call("init"),call("service"),get(":mask",CULTURES)]+culture_names(":ma
         (val_add,reg21,1),(neq,reg0,2),(val_add,reg20,1),(eq,reg0,3),(val_add,reg22,1),
     (try_end,)]
 menus=[menu("home","Armoury   Available {reg20} / {reg21}   Researched {reg22}^Permanent cultures   {s50} {s51} {s52} {s53} {s54} {s55}^Sworn service unlocks cultural gear. Special loot always requires samples.^Use backpack samples only. Production uses plain equipment.",overview,
-    [gallery(2,"Equipment gallery"),gallery(0,"Research backpack samples"),gallery(1,"Special loot gallery"),
-     button("catalog","Text catalogue",[jump("categories")]),
+    [gallery(2,"Armoury guide"),gallery(0,"Research backpack samples"),gallery(1,"Special loot gallery"),
      button("royal","Choose royal culture",[jump("royal")],royal),
      button("exit","Back to private troop management",[(jump_to_menu,"mnu_cc_private_list")],[])]),
     menu("categories","Equipment categories",[],[browse(i) for i in range(9)]+[back("home_back","home")])]

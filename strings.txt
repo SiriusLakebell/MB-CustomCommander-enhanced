@@ -1,5 +1,5 @@
 stringsfile version 1
-3925
+3926
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3909,6 +3909,7 @@ str_cc_arm_terms Bag_slot_{reg21}._Consume_this_exact_sample_for_free,_or_pay_{r
 str_cc_arm_hint Bring_a_sample_in_your_backpack_and_open_Research_samples.
 str_cc_gallery_title Armoury___{reg25}_items
 str_cc_gallery_tip Hover_for_attributes._Click_an_item_to_preview_it.
+str_cc_gallery_available Unlocked_/_researched
 str_cc_gallery_all Filter:_all
 str_cc_gallery_locked Filter:_locked
 str_cc_gallery_back Return

@@ -250,8 +250,8 @@ trp_cc_private_01 至 12（1147–1158）追加在试验兵后，无升级边。
 
 cc_fc_service 在宣誓、婚姻和每小时检查时调用 cc_arm_service。玩家 troop 槽 1950 存文化位掩码，1951 存自立所选位，1952–1959 为类别、起始偏移、总数、选中物品、背包格、前缀、报价和筛选。1960–1974 为五行物品、格号和前缀。背包从 10 起算，界面从 1 编号。cc_arm_research 重新检查领主、格号、物品、前缀、文化、报价和资金后才扣款或清空对应格。docs/check_politics.py 以发布版 troop 清单交叉检查分类，并模拟菜单及结算。引擎实际存档、前缀显示和扣款仍需实测。
 
-### 5.5C2 图形军械库
+### 5.5C3 军械图鉴
 
-[source/cc_gallery.py](source/cc_gallery.py) 追加 prsnt_cc_arm_gallery，沿用 all_items 的八列容器、图格尺寸、物品模型和原生悬停提示。图形及文字列表共用 cc_armory.scan。cc_arm_gallery_rows 在 trp_temp_array_c 的 40 起每行暂存物品、实际背包格、前缀、按钮和图标句柄。槽 0–17 用于数量、悬停行、选中行、待确认方案和控件句柄。按行匹配事件，移出旧行不关闭新行的提示。
+[source/cc_gallery.py](source/cc_gallery.py) 追加 prsnt_cc_arm_gallery，沿用 all_items 的八列容器、图格尺寸、物品模型和原生悬停提示。九个固定分类按钮使用槽 20–28，与大图分区。cc_armory.scan 的筛选值 2 接受状态 1、3。旧文字菜单保留编号，无入口。cc_arm_gallery_rows 在 trp_temp_array_c 的 40 起每行暂存物品、实际背包格、前缀、按钮和图标句柄。槽 0–17 用于数量、悬停行、选中行、待确认方案和控件句柄。按行匹配事件，移出旧行不关闭新行的提示。
 
 cc_arm_gallery_pick 只写选择和报价。切换物品或重开界面清除确认状态。确认后调用原 cc_arm_research 重新校验和扣除，不复制物品图鉴的作弊操作。docs/check_politics.py 末尾模拟编译后的加载、悬停和点击事件，不能验证渲染。

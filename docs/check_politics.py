@@ -3819,7 +3819,7 @@ assert g[R+22]==2 and status_arm(393)==(3,64)
 assert click_arm('cat1') and click_arm('filter') and arm('show_list') and g[R+20]==12
 assert click_arm('cat0') and arm('show_list') and g[R+20]==0
 for lang in ('cns','cnt'):
-    for file,n in [('game_menus',43),('game_strings',29)]:
+    for file,n in [('game_menus',42),('game_strings',29)]:
         rows=[line.split('|',1) for line in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_arm_' in line]
         assert len(rows)==len(dict(rows))==n
         for key,value in rows:
@@ -3847,17 +3847,21 @@ for i in range(3):
     assert arm('view_open') and slots[0,1952]==i
 for category in range(1,9):
     slots[0,1952]=category
-    for locked in (0,1):
+    for locked in (0,1,2):
         slots[0,1959]=locked
         arm('view_load')
-        targets=[i for i in sorted(catalogue) if arm_items[i,91]==category and (not locked or status_arm(i)[0]==2)]
+        targets=[i for i in sorted(catalogue) if arm_items[i,91]==category and (not locked or (status_arm(i)[0]==2)==(locked==1))]
         assert widget(0)==len(targets)
         for j,item in enumerate(targets):
             assert gallery_objects[widget(44+5*j)-1]==(944,item)
             assert gallery_objects[widget(43+5*j)-1][0]==913
 press(6)
 assert slots[0,1959]==0
-press(4,0)
+press(6)
+assert slots[0,1959]==1
+press(6)
+assert slots[0,1959]==2
+press(20)
 assert slots[0,1952]==0 and slots[0,1959]==1
 arm_items[626,92]=0
 arm_bag[11]=(626,0)
@@ -3895,7 +3899,7 @@ assert arm_bag[10]==(626,29) and arm_bag[11]==(-1,0) and status_arm(626)[0]==3
 press(5)
 assert gallery_events[-1][:2]==(902,0)
 for lang in ('cns','cnt'):
-    for file,n in [('game_menus',3),('game_strings',17)]:
+    for file,n in [('game_menus',3),('game_strings',18)]:
         rows=[line.split('|',1) for line in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_gallery_' in line]
         assert len(rows)==len(dict(rows))==n
         for key,value in rows:

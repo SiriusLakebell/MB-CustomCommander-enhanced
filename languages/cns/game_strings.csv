@@ -3512,35 +3512,36 @@ str_cc_arm_kept|研 究 完 成，已 保 留 原 件。
 str_cc_arm_failed|未 作 更 改，请 检 查 据 点 归 属、样 品、余 额 及 解 锁 状 态。
 str_cc_arm_terms|背 包 第 {reg21} 格。消 耗 此 样 品 可 免 费 研 究，或 支 付 {reg20} 第 纳 尔 保 留 原 件。现 有 {reg22} 第 纳 尔。
 str_cc_arm_hint|请 将 样 品 放 入 背 包，再 从 军 械 库 提 交。
-str_cc_arm_cat0|背 包 样 品
-str_cc_arm_cat1|特 殊 战 利 品
-str_cc_arm_cat2|近 战 武 器
-str_cc_arm_cat3|远 程 武 器 与 弹 药
-str_cc_arm_cat4|盾 牌
-str_cc_arm_cat5|战 马
-str_cc_arm_cat6|头 盔
-str_cc_arm_cat7|身 甲
-str_cc_arm_cat8|靴 子 与 手 套
+str_cc_arm_cat0|　背 包 样 品　
+str_cc_arm_cat1|　特 殊 战 利 品　
+str_cc_arm_cat2|　近 战 武 器　
+str_cc_arm_cat3|　远 程 与 弹 药　
+str_cc_arm_cat4|　盾 牌　
+str_cc_arm_cat5|　战 马　
+str_cc_arm_cat6|　头 盔　
+str_cc_arm_cat7|　身 甲　
+str_cc_arm_cat8|　靴 子 与 手 套　
 str_cc_arm_nat0|斯 瓦 迪 亚
 str_cc_arm_nat1|维 吉 亚
 str_cc_arm_nat2|库 吉 特
 str_cc_arm_nat3|诺 德
 str_cc_arm_nat4|罗 多 克
 str_cc_arm_nat5|萨 兰 德
-str_cc_gallery_title|军 械 库　{reg25} 件
+str_cc_gallery_title|军 械 图 鉴　{reg25} 件
 str_cc_gallery_tip|悬 停 查 看 属 性，点 击 物 品 预 览。
-str_cc_gallery_all|筛 选　全 部
-str_cc_gallery_locked|筛 选　未 解 锁
-str_cc_gallery_back|返 回
+str_cc_gallery_all|　筛 选　全 部　
+str_cc_gallery_locked|　筛 选　未 解 锁　
+str_cc_gallery_back|　返 回　
 str_cc_gallery_name|{s22} {s20}
 str_cc_gallery_state|{s21}　编 号 {reg26}
 str_cc_gallery_origin|{s23} {s50} {s51} {s52} {s53} {s54} {s55}
 str_cc_gallery_bag|背 包 第 {reg27} 格　余 额 {reg28}
 str_cc_gallery_cost|保 留 样 品 需 {reg29} 第 纳 尔
-str_cc_gallery_keep|付 费 保 留 样 品
-str_cc_gallery_use|消 耗 样 品 免 费 研 究
+str_cc_gallery_keep|　付 费 保 留 样 品　
+str_cc_gallery_use|　消 耗 样 品 免 费 研 究　
 str_cc_gallery_pay|支 付 {reg29} 第 纳 尔 保 留？
 str_cc_gallery_spend|消 耗 背 包 第 {reg27} 格 样 品？
-str_cc_gallery_yes|确 认
-str_cc_gallery_no|取 消
+str_cc_gallery_yes|　确 认　
+str_cc_gallery_no|　取 消　
 str_cc_gallery_hint|请 切 换 至 背 包 样 品 研 究
+str_cc_gallery_available|　已 解 锁 / 已 研 究　

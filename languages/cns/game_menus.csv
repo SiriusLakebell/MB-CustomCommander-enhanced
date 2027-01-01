@@ -930,7 +930,6 @@ menu_cc_arm_list|{s20}　{s21}　共 {reg20} 件　第 {reg21} / {reg22} 页^{s2
 menu_cc_arm_detail|{s22} {s20}　{s21}^{s23} {s50} {s51} {s52} {s53} {s54} {s55}^^{s24}
 menu_cc_arm_result|{s60}
 mno_cc_arm_open|军 械 库
-mno_cc_arm_catalog|文 字 列 表
 mno_cc_arm_royal|选 择 自 立 王 国 的 军 械 文 化
 mno_cc_arm_exit|返 回 私 兵 管 理
 mno_cc_arm_choose|确 认 选 择
@@ -965,6 +964,6 @@ mno_cc_arm_row1|{s41} {s31}　{s36}
 mno_cc_arm_row2|{s42} {s32}　{s37}
 mno_cc_arm_row3|{s43} {s33}　{s38}
 mno_cc_arm_row4|{s44} {s34}　{s39}
-mno_cc_gallery_2|图 形 军 械 库
+mno_cc_gallery_2|军 械 图 鉴
 mno_cc_gallery_0|背 包 样 品 研 究
 mno_cc_gallery_1|特 殊 战 利 品 图 鉴
