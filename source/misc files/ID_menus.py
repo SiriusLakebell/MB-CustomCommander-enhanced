@@ -277,3 +277,5 @@ menu_cc_order_quote = 275
 menu_cc_guard_home = 276
 menu_cc_guard_settings = 277
 menu_cc_probe = 278
+menu_cc_private_list = 279
+menu_cc_private_edit = 280

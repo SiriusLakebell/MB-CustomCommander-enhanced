@@ -3483,3 +3483,18 @@ str_cc_probe_a|试 验 步 兵
 str_cc_probe_a_pl|试 验 步 兵 队
 str_cc_probe_b|试 验 骑 兵
 str_cc_probe_b_pl|试 验 骑 兵 队
+str_cc_private_empty|未 编 制
+str_cc_private_role1|剑 盾 步 兵
+str_cc_private_name1|私 兵 {reg40} 剑 盾 步 兵
+str_cc_private_role2|枪 盾 步 兵
+str_cc_private_name2|私 兵 {reg40} 枪 盾 步 兵
+str_cc_private_role3|弩 手
+str_cc_private_name3|私 兵 {reg40} 弩 手
+str_cc_private_role4|枪 骑 兵
+str_cc_private_name4|私 兵 {reg40} 枪 骑 兵
+str_cc_private_armor1|皮 甲
+str_cc_private_armor2|棉 甲
+str_cc_private_armor3|锁 甲
+str_cc_private_tier1|普 通
+str_cc_private_tier2|老 练
+str_cc_private_tier3|精 锐

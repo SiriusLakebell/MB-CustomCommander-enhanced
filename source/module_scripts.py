@@ -58895,3 +58895,6 @@ scripts.extend(swap_scripts)
 
 from cc_raids import raid_scripts
 scripts.extend(raid_scripts)
+
+import cc_private
+scripts.extend(cc_private.scripts)

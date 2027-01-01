@@ -16858,3 +16858,7 @@ for menu in game_menus:
     if menu[0]=="camp_cheat":
         menu[5].insert(1,probe_open)
 game_menus.append(probe_menu)
+
+import cc_private
+next(m for m in game_menus if m[0]=="center_manage")[5].insert(0,cc_private.opening)
+game_menus.extend(cc_private.menus)

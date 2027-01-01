@@ -237,3 +237,9 @@ exchange_villages_between_lords 在 game_start 传 0，每日触发器传 1。�
 module_troops.py 末尾追加 trp_cc_probe（1146，等级 22，非英雄），保留旧编号与发布版旧兵种数据。cc_probe.py 在 camp_cheat 下通过作弊和左 Shift 双条件开放。只对测试兵写单复数名、分组、属性、技能、单手熟练度和物品。按实时差值执行增减。A2 将配置编号改存玩家 troop 槽 1657（0 未设置，1 步，2 骑）。先从 0 开始逐格置 -1，再添加整套装备。module_simple_triggers.py 追加返回地图重建和每小时复核两个触发器，仅作弊开启且有有效编号时运行。按小时只在力量、装备集合或件数异常时重建，不能单独识别名称丢失。菜单只读取实际数值、装备集合、件数与战马数。验收见 PROGRESS.md 开头。
 
 固定旗标 tf_guarantee_horse 影响 game_get_troop_wage，tf_mounted 与分组也属不同概念。正式版需核对世界地图速度、军饷、regular_troops_end 范围外的战损统计和普通兵种读档。docs/check_politics.py 模拟带符号增减与读回，不模拟引擎对负值的限制或存档序列化。
+
+### 5.5B 共享名册
+
+[source/cc_private.py](source/cc_private.py) 向 center_manage 添加入口，读取 $current_town 并在保存前复核城堡或城市归玩家。玩家 troop 槽 1900–1935 每三槽保存一项（兵种、护甲、训练，兵种 0 表示空），1940–1944 为页码、索引和三个草案值。页面与索引从 0 开始，选项从 1 开始。取消不改正式槽。
+
+trp_cc_private_01 至 12（1147–1158）追加在试验兵后，无升级边。cc_private_apply 从正式槽重建设计，使用 reg40、s40 生成名称。返回地图重建所有已编制项，每小时仅补救力量低于 15 的模板重置，无法单独识别局部装备丢失。失地不清空记录。模板暂用 22 级和固定装备保证标记，接入招募前须处理步骑军饷及装备成本。测试见 docs/check_politics.py 的 5.5B 段。

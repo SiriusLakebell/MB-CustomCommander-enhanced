@@ -907,3 +907,18 @@ mno_cc_probe_b|2　改 為 重 裝 騎 兵
 mno_cc_probe_add|補 足 隨 隊 試 驗 兵 至 5 人
 mno_cc_probe_remove|遣 散 隨 隊 試 驗 兵
 mno_cc_probe_back|返 回 作 弊 菜 單
+mno_cc_private_open|私 兵 名 冊
+menu_cc_private_list|私 兵 名 冊　{reg30} / 3^自 有 城 堡 與 城 市 共 享 十 二 個 名 額。尚 未 開 放 招 募。
+menu_cc_private_edit|私 兵 設 計　{reg20}　已 保 存　{s20}^當 前 力 量 {reg26}　裝 備 {reg27} 件^^草 案　{s21}　{s22}　{s23}^力 量 {reg21}　敏 捷 {reg22}　強 擊 {reg23}　騎 術 {reg24}^單 手、長 杆 與 弩 熟 練 度 均 為 {reg25}^保 存 後 所 有 據 點 共 用 此 設 計。
+mno_cc_private_row0|{reg31}　{s31}
+mno_cc_private_row1|{reg32}　{s32}
+mno_cc_private_row2|{reg33}　{s33}
+mno_cc_private_row3|{reg34}　{s34}
+mno_cc_private_prev|上 一 頁
+mno_cc_private_next|下 一 頁
+mno_cc_private_back|返 回 據 點 管 理
+mno_cc_private_role|切 換 武 器 與 兵 種
+mno_cc_private_armor|切 換 護 甲
+mno_cc_private_tier|切 換 訓 練 檔 位
+mno_cc_private_save|保 存 設 計
+mno_cc_private_cancel|放 棄 修 改

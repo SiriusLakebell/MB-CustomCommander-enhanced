@@ -1,5 +1,5 @@
 stringsfile version 1
-3863
+3878
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3862,4 +3862,19 @@ str_cc_probe_a Trial_Footman
 str_cc_probe_a_pl Trial_Footmen
 str_cc_probe_b Trial_Rider
 str_cc_probe_b_pl Trial_Riders
+str_cc_private_empty Empty
+str_cc_private_role1 Sword_and_shield
+str_cc_private_role2 Spear_and_shield
+str_cc_private_role3 Crossbow
+str_cc_private_role4 Lancer
+str_cc_private_armor1 Leather
+str_cc_private_armor2 Padded
+str_cc_private_armor3 Mail
+str_cc_private_tier1 Regular
+str_cc_private_tier2 Veteran
+str_cc_private_tier3 Elite
+str_cc_private_name1 Private_{reg40}_Sword_and_shield
+str_cc_private_name2 Private_{reg40}_Spear_and_shield
+str_cc_private_name3 Private_{reg40}_Crossbow
+str_cc_private_name4 Private_{reg40}_Lancer
 str_strings_end Strings_end

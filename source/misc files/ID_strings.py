@@ -3860,6 +3860,21 @@ str_cc_probe_a = 3858
 str_cc_probe_a_pl = 3859
 str_cc_probe_b = 3860
 str_cc_probe_b_pl = 3861
-str_strings_end = 3862
+str_cc_private_empty = 3862
+str_cc_private_role1 = 3863
+str_cc_private_role2 = 3864
+str_cc_private_role3 = 3865
+str_cc_private_role4 = 3866
+str_cc_private_armor1 = 3867
+str_cc_private_armor2 = 3868
+str_cc_private_armor3 = 3869
+str_cc_private_tier1 = 3870
+str_cc_private_tier2 = 3871
+str_cc_private_tier3 = 3872
+str_cc_private_name1 = 3873
+str_cc_private_name2 = 3874
+str_cc_private_name3 = 3875
+str_cc_private_name4 = 3876
+str_strings_end = 3877
 
 

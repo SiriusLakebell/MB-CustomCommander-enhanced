@@ -180,6 +180,23 @@ def run(name,*args):
                 if op==1543: boxes[x,y]=[z,0,0]
                 if op==1544: boxes[x,y][1]=z
                 if op==1534: boxes[x,y][2]=z
+            elif name.startswith('cc_private_') and op in (2172,2176,2170,1540,1541):
+                u=z if op==2170 else y
+                assert 1147<=u<1159
+                if op==1540: result=64
+                elif op==1541: result=private_kit[u][z]
+                else: result=private_stats[u,op,y if op==2170 else z]
+                (g if dest>>56==1 else loc)[dest]=result
+            elif name=='cc_private_apply' and op in (1520,1521,1523,1517,1543,1530,1501,1502):
+                assert 1147<=x<1159
+                if op==1543:
+                    assert z==-1
+                    private_kit[x][y]=-1
+                elif op==1530:
+                    assert z==0
+                    private_kit[x][private_kit[x].index(-1,10)]=y % (1<<56)
+                elif op==1517: private_group[x]=y
+                elif op in (1520,1521,1523): private_stats[x,{1520:2172,1521:2170,1523:2176}[op],y]+=z
             elif name.startswith('probe_') and op in (2172,2176,2170,1516,1540,1541,1631,2114):
                 if op==2114: result=x|y
                 elif op==1631:
@@ -294,7 +311,7 @@ def run(name,*args):
                 (g if dest>>56 in (1,2) else loc)[dest] = v
             i += 1
         return True
-    if name in ('probe_map','probe_hour'):
+    if name in ('probe_map','probe_hour') or name.startswith('cc_private_'):
         return execute(0,len(ops))  # A false trigger guard skips the rebuild.
     if name == 'click':
         # Closing deliberately fails the final guard against reopening.
@@ -3588,3 +3605,90 @@ assert kit[8]==777
 run('probe_remove')
 assert size[0]==0
 print('Private troop compiled orders, signed deltas, gear checks, capacity and localization passed')
+
+# 5.5B. Execute the compiled roster, shared saves and template restoration.
+private_stats=defaultdict(int)
+private_kit=defaultdict(lambda:[-1]*64)
+private_group={}
+for i in range(12):
+    assert troop_ids[1147+i]=='trp_cc_private_%02d'%(i+1)
+    assert upgrade_edges[1147+i]==(0,0)
+for key in ('open','next','prev','row0','row1','row2','row3','role','armor','tier','save','cancel'):
+    scripts['cc_private_'+key]=menu_ops('mno_cc_private_'+key)
+for key in ('list','edit'):
+    scripts['cc_private_'+key]=parse(menus.split('menu_cc_private_'+key+' ',1)[1].splitlines()[0].split(' none ')[1])
+for row,event in zip(Path('simple_triggers.txt').read_text().splitlines()[-4:-2],['map','hour']):
+    interval,body=row.split(None,1)
+    assert float(interval)==(-75 if event=='map' else 1)
+    scripts['cc_private_'+event]=parse(body)
+for lang in ('cns','cnt'):
+    for file,count in [('game_menus',15),('game_strings',15),('troops',24)]:
+        labels=[line.split('|',1) for line in Path('languages',lang,file+'.csv').read_text('utf8').splitlines() if '_cc_private_' in line]
+        assert len(labels)==len(dict(labels))==count
+        for key,label in labels:
+            if file=='troops': continue
+            compiled=menus if file=='game_menus' else Path('strings.txt').read_text('latin1')
+            line=compiled.split(key+' ',1)[1].splitlines()[0].split(' mno_')[0]
+            assert sorted(re.findall(r'{[^}]+}',label))==sorted(re.findall(r'{[^}]+}',line)),key
+def private(key):
+    return run('cc_private_'+key)
+town=global_id('current_town')
+for site,lord,allowed in [(124,0,False),(21,300,False),(50,0,True),(21,0,True)]:
+    g[town]=site
+    party[site,7]=lord
+    assert private('open')==allowed
+for i in range(12):
+    if i and i%4==0: assert private('next')
+    private('list')
+    assert g[R+31+i%4]==i+1
+    assert private('row'+str(i%4))
+    for k,n in [('role',i%4),('armor',i%3),('tier',i//4)]:
+        for _ in range(n): assert private(k)
+    private('edit')
+    assert [g[R+j] for j in (21,22,23,24,25)]==[15+3*(i//4),12+3*(i//4),3+i//4,3+i//4 if i%4==3 else 0,100+40*(i//4)]
+    assert private('save')
+    assert [slots[0,1900+i*3+j] for j in range(3)]==[1+i%4,1+i%3,1+i//4]
+    u=1147+i
+    assert private_group[u]==[0,0,1,2][i%4]
+    assert sum(x>0 for x in private_kit[u])==[5,5,6,7][i%4]
+    assert (215 in private_kit[u])==(i%4==3)
+    assert [371,369,382][i%3] in private_kit[u]
+    assert private_stats[u,2172,0]==g[R+21]
+    assert all(private_stats[u,2176,j]==g[R+25] for j in (0,2,4))
+assert not private('next')
+g[town]=50
+assert private('open') and not private('prev')
+assert private('next') and private('next') and private('row3')
+private('edit')
+assert [g[R+26],g[R+27]]==[21,7]
+assert private('role') and private('cancel') and private('row3')
+assert slots[0,1942]==4
+assert private('role') and private('tier')
+party[50,7]=300
+assert not private('save') and slots[0,1933]==4
+party[50,7]=0
+assert private('save') and 215 not in private_kit[1158] and private_stats[1158,2172,0]==15
+saved_kits={u:list(items) for u,items in private_kit.items()}
+saved_stats=dict(private_stats)
+party[50,7]=300
+for event in ('map','hour'):
+    private_stats.clear()
+    private_kit.clear()
+    private(event)
+    private(event)
+    assert private_kit==saved_kits
+    assert all(private_stats[k]==v for k,v in saved_stats.items())
+# Exhaust every combination on the same template to expose stale gear.
+for role in range(1,5):
+    for armor in range(1,4):
+        for tier in range(1,4):
+            slots[0,1900],slots[0,1901],slots[0,1902]=role,armor,tier
+            run('cc_private_apply',0)
+            weapons=([563,654],[608,654],[711,273,563],[613,563,654,215])[role-1]
+            clothes=([371,291,441],[369,293,449],[382,298,451])[armor-1]
+            assert sorted(x for x in private_kit[1147] if x>0)==sorted(weapons+clothes)
+            assert private_stats[1147,2172,0]==12+3*tier
+            assert private_stats[1147,2172,1]==9+3*tier
+            assert private_stats[1147,2176,4]==60+40*tier
+assert private_kit[1158]==saved_kits[1158]
+print('Private roster: 12 designs, 36 combinations, draft cancellation, ownership and reload fallback passed')

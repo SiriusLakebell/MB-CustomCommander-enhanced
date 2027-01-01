@@ -2921,3 +2921,11 @@ troops.append(["cc_probe","Trial Soldier","Trial Soldiers",
  [itm_sword_medieval_a,itm_tab_shield_heater_cav_a,itm_leather_jerkin,itm_ankle_boots],
  str_15|agi_15|int_6|cha_6|level(22),wpex(100,80,130,60,60,60),knows_riding_1|knows_power_strike_3,
  man_face_young_1,man_face_middle_2])
+
+# Player designs are ordinary, unlinked templates. Only configured slots are applied.
+for private_id in range(1,13):
+    private_label="Private %02d" % private_id
+    troops.append(["cc_private_%02d" % private_id,private_label,private_label,
+        tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_ranged|tf_guarantee_horse,
+        0,0,fac_player_faction,[],str_10|agi_9|int_6|cha_6|level(22),wpex(60,60,60,60,60,60),0,
+        man_face_young_1,man_face_middle_2])
