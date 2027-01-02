@@ -366,6 +366,43 @@ def run(name,*args):
     else:
         assert execute(0,len(ops))
 
+# Force both highlighted slots and ordinary rolls across every profile rule.
+# Negative targets are ceilings. Isolla and Valdym deliberately have no rules.
+hard_traits={(257,3):65,(258,4):75,(259,4):60,(260,3):65}
+soft_traits={(255,4):45,(256,3):50,(257,4):45,(257,5):45,
+             (383,0):60,(383,3):-60,(384,0):45,(385,0):55,(385,3):-65,
+             (386,1):45,(386,5):50}
+class ProfileRolls:
+    def randrange(self,lo,hi):
+        return {(0,6):first_trait,(1,6):1,(0,2):high_roll,(5,21):20,
+                (20,81):ordinary,(0,3):bias_roll}.get((lo,hi),(lo+hi)//2)
+
+saved_rng=rng
+rng=ProfileRolls()
+for first_trait in range(6):
+    for high_roll,ordinary in [(0,20),(0,50),(1,80),(1,50)]:
+        for bias_roll in range(3):
+            slots.clear()
+            g.clear()
+            run('cc_init_politics')
+            for ruler in [*range(255,261),*range(381,387)]:
+                for trait in range(6):
+                    marked=trait==first_trait or (high_roll and trait==(first_trait+1)%6)
+                    old=20+75*high_roll if marked else ordinary
+                    key=ruler,trait
+                    target=hard_traits.get(key,soft_traits.get(key,0) if bias_roll<2 else 0)
+                    actual=slots[ruler,1200+trait]
+                    if (target>0 and old<target) or (target<0 and old>-target):
+                        if marked: assert actual==100-old
+                        elif target>0: assert target<=actual<80
+                        else: assert 20<actual<=-target
+                    else: assert actual==old,(key,actual,old)
+            before=slots.copy()
+            run('cc_init_politics')
+            assert slots==before
+rng=saved_rng
+print('Ruler profiles: 72 forced starts, hard limits, soft odds, untouched rolls and re-entry passed')
+
 for _ in range(100):
     slots.clear()
     g.clear()

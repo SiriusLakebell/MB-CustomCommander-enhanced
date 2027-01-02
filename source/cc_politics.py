@@ -18,6 +18,43 @@ EVENTS = 8
 REVIEW, HOSTILE, WRONG, PRIOR, LANDLESS, LIEGE, REPAIR = range(1300,1307)
 TRIAL = 1320  # player slot plus realm ID
 
+# Index, direction, target, mandatory. Keep one or two prominent traits
+# selected by the original roll, including the shared endpoints 20 and 80.
+RULER_PROFILES = (
+    ("trp_kingdom_1_lord", ((4, ge, 45, False),)),
+    ("trp_kingdom_2_lord", ((3, ge, 50, False),)),
+    ("trp_kingdom_3_lord", ((3, ge, 65, True), (4, ge, 45, False), (5, ge, 45, False))),
+    ("trp_kingdom_4_lord", ((4, ge, 75, True),)),
+    ("trp_kingdom_5_lord", ((4, ge, 60, True),)),
+    ("trp_kingdom_6_lord", ((3, ge, 65, True),)),
+    ("trp_kingdom_3_pretender", ((0, ge, 60, False), (3, le, 60, False))),
+    ("trp_kingdom_4_pretender", ((0, ge, 45, False),)),
+    ("trp_kingdom_5_pretender", ((0, ge, 55, False), (3, le, 65, False))),
+    # Arwa's generosity may move to a future welfare trait.
+    ("trp_kingdom_6_pretender", ((1, ge, 45, False), (5, ge, 50, False))),
+)
+
+def ruler_profile_ops():
+    ops = [(try_begin,)]
+    for ruler, rules in RULER_PROFILES:
+        if len(ops) > 1:
+            ops.append((else_try,))
+        ops.append((eq, ":r", ruler))
+        for index, direction, target, mandatory in rules:
+            lower = direction == ge
+            lo, hi = (target, 80) if lower else (21, target + 1)
+            ops += [(try_begin,), (eq, ":i", index),
+                    (lt if lower else gt, ":v", target)]
+            if not mandatory:
+                ops += [(store_random_in_range, ":bias", 0, 3), (lt, ":bias", 2)]
+            ops += [(try_begin,),
+                      (this_or_next|eq, ":i", ":first"), (eq, ":i", ":second"),
+                      (store_sub, ":v", 100, ":v"),
+                    (else_try,),
+                      (store_random_in_range, ":v", lo, hi),
+                    (try_end,), (try_end,)]
+    return ops + [(try_end,)]
+
 politics_scripts = [
  ("cc_init_politics", [
     (try_begin,),
@@ -51,6 +88,7 @@ politics_scripts = [
             (try_end,),
             (val_div, ":v", 3),
           (try_end,),
+        ] + ruler_profile_ops() + [
           (store_add, ":slot", TRAITS, ":i"),
           (troop_set_slot, ":r", ":slot", ":v"),
         (try_end,),
