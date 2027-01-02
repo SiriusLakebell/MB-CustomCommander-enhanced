@@ -285,3 +285,7 @@ cc_private.unit 按正式档位选择原生等级模板，15 / 22 / 29 / 36 级�
 [source/cc_gallery.py](source/cc_gallery.py) 追加 prsnt_cc_arm_gallery，沿用 all_items 的八列容器、图格尺寸、物品模型和原生悬停提示。九个固定分类按钮使用槽 20–28，与大图分区。cc_armory.scan 的筛选值 2 接受状态 1、3。旧文字菜单保留编号，无入口。cc_arm_gallery_rows 在 trp_temp_array_c 的 40 起每行暂存物品、实际背包格、前缀、按钮和图标句柄。槽 0–17 用于数量、悬停行、选中行、待确认方案和控件句柄。按行匹配事件，移出旧行不关闭新行的提示。
 
 cc_arm_gallery_pick 只写选择和报价。切换物品或重开界面清除确认状态。确认后调用原 cc_arm_research 重新校验和扣除，不复制物品图鉴的作弊操作。docs/check_politics.py 末尾模拟编译后的加载、悬停和点击事件，不能验证渲染。
+
+## 战后缴获过滤
+
+source/module_scripts.py 的 party_calculate_loot 先将含 give_special_loot 奖励的 trp_temp_troop 逐格复制到首个库存。最后一次 troop_loot_troop 之后、清空原件和按价值排序之前，扫描 temp_array_a 至 j 的背包格。首库存与原件同格同物的条目保留，其余按两份 zendar_chest_backup 初始备份过滤，不依赖动态奖池、获奖标记或军械图鉴。docs/check_politics.py 的 loot_filter 执行编译片段，模拟引擎已生成缴获后的库存。
