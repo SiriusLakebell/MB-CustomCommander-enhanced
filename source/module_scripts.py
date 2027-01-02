@@ -58993,3 +58993,5 @@ scripts.extend(cc_retinue_week.scripts)
 scripts.append(("cc_ret_align",cc_retinue_start.align))
 import cc_retinue_claim
 scripts.extend(cc_retinue_claim.scripts)
+import cc_retinue_transfer
+scripts.extend(cc_retinue_transfer.scripts)

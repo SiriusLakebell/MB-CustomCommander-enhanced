@@ -316,3 +316,8 @@ cc_retinue_start.defaults 编译时扫描 farmer 至 town_walker_1 前的单人�
 [cc_retinue_claim.py](source/cc_retinue_claim.py) 复用人物槽 2419 PLAN、2420 ISSUED。cc_found 按实际加入人数调用 cc_ret_reserve。create_kingdom_hero_party 先执行 cc_ret_join，再走排除宣称者的 cc_ret_issue 和原生招兵循环。玩家路径在 module_dialogs 的 lord_give_conclude_2 加入主队后直接调用 cc_ret_join。按部队人数增量扣 game_get_join_cost，记入 1621。已发放者依原资格参加周结，转阵营与政权交接不改标志。
 
 cc_ret_muster 包装 cc_muster_plan，读取阵营 422 推举人、425 支持数。政治报告建议行、动员缺口与 cc_campaign_launch 共用试算。reg29 是 reg32 中的私兵数，reg33、35、36 分别含总价、两周预付和攻守比。常规组数为（总人数减私兵）除以 20。cc_ret_fill 负责混编，临时部队及领队人数核验后才走 cc_muster_pay 和首批确认。一次性实验菜单仍沿用原常规组试算。docs/check_politics.py 覆盖六名宣称者和强制指定候选人的远征失败重试。
+### 5.6F 贵族私兵移交
+
+- `source/cc_retinue_transfer.py` 在编译时为战后自动收俘、自动解救、扎营两种接收选项和 AI 劝降生成分支。限贵族私兵连续模板范围（以 trp_cc_hedge、trp_cc_gate_blade 为界）。先按来源实减添加，再按目标实增退回差额。reg0 返回实到数。解救来源为临时队伍的健康兵栈，不用于搬运野战伤兵。劝降允许同队跨名册，主队再查空位，士气与逃跑记录用实到数。
+- 战后分配前无条件清空 p_temp_party_2，避免初始战力为零时沿用旧友军份额。手动交换仍走引擎界面。
+- `cc_ret_player` 读取同队两个变体，reg50–53 依次为主队、其中伤兵、主队俘虏、直属城堡与城市士兵。村庄和驻地俘虏不在此列。白蔷薇骑士页仅在作弊且有六个俘虏空位时提供测试样本。

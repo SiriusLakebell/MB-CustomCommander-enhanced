@@ -952,5 +952,9 @@ script_cc_ret_reserve = 950
 script_cc_ret_fill = 951
 script_cc_ret_join = 952
 script_cc_ret_muster = 953
+script_cc_ret_rescue = 954
+script_cc_ret_capture = 955
+script_cc_ret_convert = 956
+script_cc_ret_player = 957
 
 

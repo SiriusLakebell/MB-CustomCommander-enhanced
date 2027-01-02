@@ -6,6 +6,7 @@ from header_music import *
 from header_terrain_types import *
 
 from module_constants import *
+from cc_retinue_transfer import route as ret_transfer
 
 ####################################################################################################################
 #  (menu-id, menu-flags, menu_text, mesh-name, [<operations>], [<options>]),
@@ -3485,8 +3486,10 @@ game_menus = [
     ],
     [
       ("camp_recruit_prisoners_accept",[(gt, "$g_prisoner_recruit_troop_id", 0)],"Take them.",
-       [(remove_troops_from_prisoners, "$g_prisoner_recruit_troop_id", "$g_prisoner_recruit_size"),
-        (party_add_members, "p_main_party", "$g_prisoner_recruit_troop_id", "$g_prisoner_recruit_size"),
+       ret_transfer("convert","p_main_party","p_main_party","$g_prisoner_recruit_troop_id", "$g_prisoner_recruit_size",[
+         (remove_troops_from_prisoners, "$g_prisoner_recruit_troop_id", "$g_prisoner_recruit_size"),
+         (party_add_members, "p_main_party", "$g_prisoner_recruit_troop_id", "$g_prisoner_recruit_size"),
+       ]) + [
         (store_mul, ":morale_change", -3, "$g_prisoner_recruit_size"),
         (call_script, "script_change_player_party_morale", ":morale_change"),
         (jump_to_menu, "mnu_camp"),
@@ -3562,9 +3565,10 @@ game_menus = [
     ],
     [
       ("camp_recruit_prisoners_accept",[],"Take them.",
-       [
-        (party_remove_prisoners, "p_main_party", "$g_prisoner_recruit_troop_id", "$g_prisoner_recruit_size"),
-        (party_add_members, "p_main_party", "$g_prisoner_recruit_troop_id", "$g_prisoner_recruit_size"),
+       ret_transfer("convert","p_main_party","p_main_party","$g_prisoner_recruit_troop_id", "$g_prisoner_recruit_size",[
+         (party_remove_prisoners, "p_main_party", "$g_prisoner_recruit_troop_id", "$g_prisoner_recruit_size"),
+         (party_add_members, "p_main_party", "$g_prisoner_recruit_troop_id", "$g_prisoner_recruit_size"),
+        ]) + [
         (store_mul, ":morale_change", -3, "$g_prisoner_recruit_size"),
         (call_script, "script_change_player_party_morale", ":morale_change"),
         # p_dhorak_keep to store real recruited prisoners
@@ -5041,6 +5045,7 @@ game_menus = [
         (else_try),                 
           (eq, "$capture_screen_shown", 0),
           (assign, "$capture_screen_shown", 1),
+          (party_clear, "p_temp_party_2"), # no stale allied share if initial strength is zero
           (party_clear, "p_temp_party"),
           (assign, "$g_move_heroes", 0),
           
@@ -5089,7 +5094,6 @@ game_menus = [
             (store_mul, ":ally_share", ":ally_party_initial_strength", 1000),
             (val_div, ":ally_share", ":total_initial_strength"),
             (assign, "$pin_number", ":ally_share"), #we send this as a parameter to the script.
-            (party_clear, "p_temp_party_2"),
             (call_script, "script_move_members_with_ratio", "p_temp_party", "p_temp_party_2"),
         
             #TODO: This doesn't handle prisoners if our allies joined battle after us.
@@ -5124,8 +5128,10 @@ game_menus = [
               (this_or_next|neg|troop_is_hero, ":stack_troop"),
               (eq, "$g_move_heroes", 1),
               (party_prisoner_stack_get_size, ":stack_size","p_temp_party",":stack_no"),
-              (party_remove_prisoners, "p_temp_party", ":stack_troop", ":stack_size"),
-              (party_add_prisoners, "p_main_party", ":stack_troop", ":stack_size"),
+              ] + ret_transfer("capture","p_temp_party","p_main_party",":stack_troop",":stack_size",[
+                (party_remove_prisoners, "p_temp_party", ":stack_troop", ":stack_size"),
+                (party_add_prisoners, "p_main_party", ":stack_troop", ":stack_size"),
+              ]) + [
             (try_end),
           (try_end),
           (try_begin),
@@ -5136,8 +5142,10 @@ game_menus = [
               (this_or_next|neg|troop_is_hero, ":stack_troop"),
               (eq, "$g_move_heroes", 1),
               (party_stack_get_size, ":stack_size","p_temp_party",":stack_no"),
-              (party_remove_members, "p_temp_party", ":stack_troop", ":stack_size"),
-              (party_add_members, "p_main_party", ":stack_troop", ":stack_size"),
+              ] + ret_transfer("rescue","p_temp_party","p_main_party",":stack_troop",":stack_size",[
+                (party_remove_members, "p_temp_party", ":stack_troop", ":stack_size"),
+                (party_add_members, "p_main_party", ":stack_troop", ":stack_size"),
+              ]) + [
             (try_end),
           (try_end),
           # (call_script, "script_party_prisoners_add_party_prisoners", "p_temp_party", "p_main_party"),
@@ -16895,6 +16903,13 @@ for nation,realm in enumerate(("Swadia","Vaegirs","Khergits","Nords","Rhodoks","
         entries=[("cc_inspect_"+unit,[],"Inspect "+unit,[(assign,"$g_prsnt_param_1","trp_cc_"+unit),
                  (assign,"$g_presentation_next_presentation",-1),(start_presentation,"prsnt_troop_note")])
                  for unit in units]
+        if key=="rose":
+            entries.append(("cc_ret_test_captives",[(ge,"$cheat_mode",1),
+                (party_get_free_prisoners_capacity,":free","p_main_party"),(ge,":free",6)],
+                "CHEAT: Add six White Rose prisoners (3 men, 3 women).",[
+                (party_add_prisoners,"p_main_party","trp_cc_rose_m",3),
+                (party_add_prisoners,"p_main_party","trp_cc_rose_f",3),
+                (jump_to_menu,"mnu_cc_ret_rose")]))
         entries.append(("cc_ret_back_"+key,[],"Back",[(jump_to_menu,"mnu_cc_ret_"+page)]))
         preview=[(call_script,"script_cc_ret_status",owner_id(nation,owners[0]))]
         preview.extend(retinue_report(owner_id(nation,owners[0])))
@@ -16906,6 +16921,7 @@ for nation,realm in enumerate(("Swadia","Vaegirs","Khergits","Nords","Rhodoks","
                             (assign,reg47,reg44),(assign,reg48,reg45),(assign,reg49,reg46),
                             (call_script,"script_cc_ret_status",owner_id(nation,owners[1]))])
             preview.extend(retinue_report(owner_id(nation,owners[1])))
+        preview.append((call_script,"script_cc_ret_player",owner_id(nation,owners[0])))
         game_menus.append(("cc_ret_"+key,0,title,"none",preview,entries))
     choices.append(("cc_ret_index_back%d"%nation,[],"Back",[(jump_to_menu,"mnu_cc_ret_index")]))
 retinue_index.append(("cc_ret_close",[],"Back",[(jump_to_menu,"mnu_cc_ui_atlas")]))

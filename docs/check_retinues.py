@@ -81,6 +81,8 @@ for lang in ("cns","cnt"):
     for nation,key,owners,*rest in companies:
         story = labels["menu_cc_ret_"+key]
         assert story.count("{s50}")==int(len(owners)==2)
+        assert all(story.count("{reg%d}"%i)==1 for i in range(50,54))
+        assert "mno_cc_ret_test_captives" in labels
         assert all(story.count("{reg%d}"%i)==int(i<42 or len(owners)==2) for i in range(40,44))
         assert all(story.count("{reg%d}"%i)==int(i<47 or len(owners)==2) for i in range(44,50))
         assert "mno_cc_ret_realm%d"%nation in labels

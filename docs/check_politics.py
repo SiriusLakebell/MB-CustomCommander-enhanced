@@ -128,7 +128,7 @@ def run(name,*args):
     if name == 'lord_get_home_center':
         g[1<<56]=capital
         return
-    use_stacks = name in ("cc_ret_scan","calculate_weekly_party_wage") or name.startswith("cc_raid_") or name in ("cc_def_release","cc_guard_row","guard_list","cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
+    use_stacks = name in ("cc_ret_scan","cc_ret_player","calculate_weekly_party_wage") or name.startswith("cc_raid_") or name in ("cc_def_release","cc_guard_row","guard_list","cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
     ops,jump = scripts[name]
     loc = {}
     def value(x):
@@ -155,7 +155,8 @@ def run(name,*args):
                     for loc[dest] in (list(sides) if op == 11 else reversed(range(y,z)) if op==7 else range(y,z)): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
-            if op in (30,31,32,33,70,131,132,154,1507,540,541,542,547,560,561,562,903):
+            if op in (30,31,32,33,37,70,131,132,154,1507,540,541,542,547,560,561,562,903):
+                if op == 37: ok = True  # map_free, field wage fixture
                 if op == 903: ok = x%(1<<56)==active_grid
                 if op == 70: ok = shift and x == 42
                 if op == 131: ok = shelter.get(x,-1) in range(21,124)
@@ -219,6 +220,21 @@ def run(name,*args):
                        1541:lambda:arm_bag[z][0],1542:lambda:arm_bag[z][1],
                        2230:lambda:arm_prices[y],2100:lambda:x<<y,2114:lambda:x|y,2115:lambda:x&y}[op]()
                     (g if dest>>56==1 else loc)[dest]=v
+            elif name.startswith('cc_ret_') and op==1632:
+                (g if dest>>56==1 else loc)[dest]=sum(n for t,n in prisoners.get(y,[]) if t==z)
+            elif name in ('cc_ret_rescue','cc_ret_capture','cc_ret_convert') and op in (1610,1611,1613,1614,1615,1616):
+                captive=op in (1611,1614,1616)
+                group=(prisoners if captive else stacks).setdefault(x,[])
+                row=next((s for s in group if s[0]==y),None)
+                amount=min(z,transfer_limits.get(op,z))
+                if op in (1615,1616):
+                    assert row and row[1]>=amount
+                    row[1]-=amount
+                    if not row[1]: group.remove(row)
+                elif amount:
+                    if row: row[1]+=amount
+                    else: group.append([y,amount] if captive else [y,amount,0])
+                g[1<<56]=amount
             elif name in ('cc_ret_deliver','cc_ret_fill') and op in (1610,1615):
                 entry=next((s for s in stacks[x] if s[0]==y),None)
                 if (op,x) in ret_fail:
@@ -4737,3 +4753,76 @@ for t in range(381,387):
     run('cc_ret_muster',bank,1495,1000000)
     assert not regval(29)
 print('Six claimants: oath, paid civil/land muster, capacity, succession, strength, invoice, advance wages and no repeat passed')
+# 5.6F. Distinct rosters even for one troop in the same party. Simulate short writes.
+transfer_limits={}
+def total_units(u):
+    return (sum(row[1] for rows in stacks.values() for row in rows if row[0]==u)
+            +sum(n for rows in prisoners.values() for t,n in rows if t==u))
+for u in range(1208,1235):
+    for op,src,dst,remove,add in [('rescue',601,0,1615,1610),('capture',601,0,1616,1611),
+                                  ('convert',0,0,1616,1610),('convert',600,600,1616,1610)]:
+        for limit_remove,limit_add in [(0,5),(2,5),(5,0),(5,1),(5,5)]:
+            transfer_limits={remove:limit_remove,add:limit_add}
+            stacks.clear(); prisoners.clear()
+            stacks[src]=[[u,5,0]]
+            prisoners[src]=[[u,5]]
+            guard_room=3
+            run('cc_ret_'+op,src,dst,u,8)
+            moved=min(limit_remove,limit_add,3 if op=='convert' and not dst else 5)
+            assert regval(0)==moved and total_units(u)==10,(u,op,moved,regval(0))
+            dest=(prisoners if op=='capture' else stacks).get(dst,[])
+            assert sum(r[1] for r in dest)==moved+(5 if src==dst else 0)
+            if moved==5:
+                run('cc_ret_'+op,src,dst,u,8)
+                assert regval(0)==0 and total_units(u)==10
+transfer_limits={}
+ret_setup(260)
+a,b=slots[260,2410],slots[260,2411]
+stacks[0]=[[0,1,0],[a,6,2],[b,3,1],[1207,5,2]]
+prisoners[0]=[[a,4],[b,1]]
+for p in range(21,124): party[p,7]=261
+party[21,7]=party[50,7]=0
+stacks[21]=[[a,4,2]]
+stacks[50]=[[b,5,0]]
+stacks[22]=[[b,33,0]]
+run('cc_ret_player',260)
+assert [regval(i) for i in range(50,54)]==[9,3,5,9]
+run('cc_ret_status',260)
+assert regval(41)==0
+# Return rescued soldiers to their own leader. Overstrength must survive a pay cycle.
+stacks[600].append([a,30,12])
+size[600]+=30
+prisoners[600]=[[b,20]]
+run('cc_ret_status',260)
+assert regval(41)==30
+run('cc_ret_convert',600,600,b,20)
+size[600]+=20
+run('cc_ret_status',260)
+assert regval(41)==50 and regval(40)<50
+ret_roll(260,3)
+assert not slots[260,2428] and stacks[600][-2:]==[[a,30,12],[b,20,0]]
+# Existing village exchange: deploy healthy members only, recall within free capacity.
+g[global_id('current_town')]=g[global_id('g_encountered_party')]=124
+party[124,7]=0
+guard_room=2
+run('cc_guard_move',124,0,1,6)
+assert regval(0)==4 and party[124,600]==4 and stacks[0][1]==[a,2,2]
+run('cc_guard_move',124,1,0,5)
+assert regval(0)==2 and party[124,600]==2 and stacks[0][1]==[a,4,2]
+print('Retinue custody: 27 templates, short transfers, prisoners, wounds, returned excess, garrisons and village exchange passed')
+# Ordinary player wages, leadership 5, no private training surcharge.
+scripts['game_get_troop_wage']=parse(lines[lines.index('game_get_troop_wage -1')+1])
+for u in range(1208,1235):
+    run('game_get_troop_wage',u,0)
+    wage=(levels[u]+3)**2//25
+    if horse[u]: wage=wage*5//3
+    assert regval(0)==wage*75//100, (u,regval(0),wage)
+# A claimant can bridge a funding gap by replacing whole regular packs.
+slots[381,2420]=slots[381,2419]=0
+fac[23,422]=381
+fac[23,425]=15
+run('cc_muster_plan',23,1495,35615)
+assert regval(33)==35616 and regval(34)==1
+run('cc_ret_muster',23,1495,35615)
+assert tuple(regval(i) for i in (29,32,33,34,36))==(18,258,35136,0,130)
+print('Ordinary retinue wages and claimant funding threshold passed')

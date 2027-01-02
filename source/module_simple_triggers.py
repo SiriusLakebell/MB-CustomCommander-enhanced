@@ -8,6 +8,7 @@ from header_troops import *
 from header_music import *
 
 from module_constants import *
+from cc_retinue_transfer import route as ret_transfer
 
 ####################################################################################################################
 # Simple triggers are the alternative to old style triggers. They do not preserve state, and thus simpler to maintain.
@@ -5352,8 +5353,10 @@ simple_triggers = [
           # (party_get_num_companion_stacks, ":num_companion_stacks", ":party_no"),
           # (lt, ":num_companion_stacks", 32),
           (party_prisoner_stack_get_size, ":prisoner_size", ":party_no", ":cur_prisoner_stack"),
-          (party_remove_prisoners,":party_no",":cur_prisoner_id", ":prisoner_size"),
-          (party_add_members, ":party_no", ":cur_prisoner_id", ":prisoner_size"),
+          ] + ret_transfer("convert",":party_no",":party_no",":cur_prisoner_id",":prisoner_size",[
+            (party_remove_prisoners,":party_no",":cur_prisoner_id", ":prisoner_size"),
+            (party_add_members, ":party_no", ":cur_prisoner_id", ":prisoner_size"),
+          ]) + [
         (try_end),
         
         # members to prisoners
