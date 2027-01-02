@@ -97,13 +97,22 @@ print("Both story counters, gender flags and mounted equipment checks passed")
 # These are default command groups, independent of the mounted wage flag.
 script_lines = read("scripts.txt").splitlines()
 commands = list(map(int,script_lines[script_lines.index("cc_ret_classes -1")+1].split()))
-assert commands[0]==27
-for offset in range(1,len(commands),4):
+assert commands[1:4]==[1837,2,4]
+expected={}
+for j,i in enumerate(starts):
+    name,flags=rows[i].split()[0],int(rows[i].split()[4])
+    if flags&16 or (name not in seen and j>=180): continue
+    if flags&0x01000000:
+        gear=[items[int(v)] for v in rows[i+1].split()[::2] if v!="-1"]
+        if any((int(it[4+2*int(it[3])])&255) in (8,9,10) for it in gear): expected[name]=4
+        elif name in seen: expected[name]=2
+    elif name in seen: expected[name]=int(name in ("trp_cc_whale","trp_cc_sheath","trp_cc_oak"))
+assert expected["trp_khergit_veteran_horse_archer"]==expected["trp_khergit_horse_archer"]==4
+assert commands[0]==1+len(expected)
+for offset in range(5,len(commands),4):
     op,n,unit,group=commands[offset:offset+4]
     assert (op,n)==(1517,2)
     row=rows[starts[unit%(1<<56)]].split()
-    assert row[0] in seen
-    seen.remove(row[0])
-    assert group==(2 if int(row[4])&0x01000000 else int(row[0] in ("trp_cc_whale","trp_cc_sheath","trp_cc_oak")))
-assert not seen
-print("Command defaults passed for all 27 templates")
+    assert expected.pop(row[0])==group
+assert not expected
+print("Command defaults passed for retinues and mounted ranged troops")

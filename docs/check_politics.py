@@ -4100,7 +4100,7 @@ editor('type',widget(5))
 editor('type',widget(6))
 assert private('save') and g[R+42]==0
 assert draft_names[1159]==draft_names[1172]=='Test troop'
-assert private_group[1172]==2 and 215 in private_kit[1172]
+assert private_group[1172]==4 and 215 in private_kit[1172]
 saved=list(private_kit[1172])
 assert private('row0')
 editor('input')

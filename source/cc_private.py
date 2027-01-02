@@ -128,7 +128,7 @@ check=[kit("budget"),(assign,reg42,0),(assign,reg43,0),(try_begin,),(eq,reg36,1)
        (assign,reg42,6),(else_try,),
        (call_script,"script_cc_arm_init"),get(":tier",TIER),(store_mul,":str",":tier",3),
        (val_add,":str",12),get(":horse",D+8)]
-pairs=[":arrows",":bolts",":bow",":xbow"]
+pairs=[":arrows",":bolts",":bow",":xbow",":throw"]
 check+=[(assign,v,0) for v in pairs+[":weapon"]]
 check+=[(try_for_range,":part",0,9),(store_add,":k",":part",D),get(":item",":k"),
     (neq,":item",0),(eq,reg42,0),(call_script,"script_cc_arm_status",":item"),
@@ -142,13 +142,16 @@ check+=[(try_for_range,":part",0,9),(store_add,":k",":part",D),get(":item",":k")
     (str_store_item_name,s45,":item"),(assign,reg45,":need"),(assign,reg46,":limit"),
     (else_try,),(gt,":horse",0),(item_slot_eq,":item",95,1),(assign,reg42,3),
     (str_store_item_name,s45,":item"),(try_end,)]
-for kind,var in zip([5,6,8,9],pairs):
+for kind,var in zip([5,6,8,9,10],pairs):
     check+=[(try_begin,),(eq,":kind",kind),(assign,var,1),(try_end,)]
 check+=[(try_begin,),(this_or_next|is_between,":kind",2,5),(is_between,":kind",8,11),
     (assign,":weapon",1),(try_end,),(try_end,),(try_end,),
     (eq,reg42,0),(try_begin,),(this_or_next|neq,":bow",":arrows"),(neq,":xbow",":bolts"),
     (assign,reg42,4),(else_try,),(eq,":weapon",0),(assign,reg42,5),
-    (else_try,),(gt,":horse",0),(assign,reg43,2),(else_try,),(this_or_next|eq,":bow",1),
+    (else_try,),(gt,":horse",0),(assign,reg43,2),
+        (try_begin,),(this_or_next|eq,":bow",1),(this_or_next|eq,":xbow",1),(eq,":throw",1),
+            (assign,reg43,4),(try_end,),
+    (else_try,),(this_or_next|eq,":bow",1),
     (eq,":xbow",1),(assign,reg43,1),(try_end,),(try_end,)]
 kit_scripts=[("cc_arm_kit_"+k,ops) for k,ops in [
     ("begin",begin),("budget",budget),("commit",commit),("check",check)]]
@@ -158,7 +161,7 @@ apply+=[(store_add,reg40,":index",1),(troop_get_inventory_capacity,":cap",":unit
         (try_for_range,":i",0,":cap"),(troop_set_inventory_slot,":unit",":i",-1),(try_end,)]
 apply+=record+keys(9)+[get(":custom",":key"),(assign,":trained",0),(try_begin,),(eq,":custom",1)]
 apply+=keys(11)+[get(":group",":key"),(troop_set_class,":unit",":group"),
-    (assign,":ride",0),(store_add,":trained",":tier",2),(try_begin,),(eq,":group",2),
+    (assign,":ride",0),(store_add,":trained",":tier",2),(try_begin,),(this_or_next|eq,":group",2),(eq,":group",4),
     (assign,":ride",":trained"),(try_end,),(str_store_string,s40,"str_cc_kit_name"),
     (try_for_range,":i",0,9),(store_add,":key",":rec",":i"),get(":piece",":key"),
     (gt,":piece",0),(troop_add_item,":unit",":piece",0),(try_end,),(else_try,)]

@@ -135,9 +135,24 @@ scripts=[("cc_ret_"+k,ops) for k,ops in [("percent",percent),("land",land),("cap
           ("init",init),("issue",issue),("status",status)]]
 # Game start only. Never reset player orders on inspection, hiring or load.
 from header_mission_templates import grc_infantry,grc_archers,grc_cavalry
-mounted = ("lion","mask","cup","survey","crescent","valley","darklamp","lamp")
-shooters = ("oak","whale","sheath")
-scripts.append(("cc_ret_classes",[
-    (troop_set_class,"trp_cc_"+u,grc_cavalry if key in mounted else grc_archers if key in shooters else grc_infantry)
-    for nation,key,owners,low,high,title,units,num,den in companies for u in units
-]))
+from header_troops import tf_guarantee_horse,tf_hero
+def defaults():
+    from module_troops import troops
+    from module_items import items
+    private=set("cc_"+u for row in companies for u in row[6])
+    ids=[row[0] for row in troops]
+    ordinary=set(ids[ids.index("farmer"):ids.index("town_walker_1")])
+    yield (class_set_name,4,"str_cc_mounted_archers")
+    for row in troops:
+        key,flags=row[0],row[3]
+        if flags & tf_hero or (key not in private and key not in ordinary): continue
+        if flags & tf_guarantee_horse:
+            gear=[e[0] if isinstance(e,(tuple,list)) else e for e in row[7]]
+            if any((items[i][3]&255) in (8,9,10) for i in gear): group=4
+            elif key in private: group=grc_cavalry
+            else: continue
+        elif key in private:
+            group=grc_archers if key in ("cc_oak","cc_whale","cc_sheath") else grc_infantry
+        else: continue
+        yield (troop_set_class,"trp_"+key,group)
+scripts.append(("cc_ret_classes",list(defaults())))
