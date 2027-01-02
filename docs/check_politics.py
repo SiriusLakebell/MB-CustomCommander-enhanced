@@ -176,6 +176,11 @@ def run(name,*args):
                 if not raw & 0x40000000:
                     if not pending: return False
                     pending = False
+            elif name=='loot_filter' and op in (1540,1541,1543,2165):
+                if op==1543: bags[x][y]=z
+                elif op==1540: loc[dest]=len(bags[y])
+                elif op==1541: loc[dest]=bags[y][z]
+                else: loc[dest]=bags[z].count(y)
             elif name=='cc_land_assets' and op in (1617,1613,1614,1618,1543,1544,1534):
                 if op==1617: stacks[x].clear(); prisoners[x].clear()
                 if op==1613: stacks[x].append([y,z,0])
@@ -3773,6 +3778,35 @@ for chest in ('trp_zendar_chest','trp_zendar_chest_2'):
     rare.update(int(i) for i in inv[::2] if int(i)>0)
 assert {i for i,v in catalogue.items() if v==64}==rare-{299,394,485}
 assert all(status_arm(i)==(0,0) for i in (299,394,485))
+# Run the actual filter between the final casualty roll and the first page sort.
+loot,blocks=parse(lines[lines.index('party_calculate_loot -1')+1])
+last_roll=max(i for i,(op,_) in enumerate(loot) if op==1539)
+start=next(i for i in range(last_roll+1,len(loot)) if loot[i][0]==6)
+stop=blocks[start][-1]+1
+assert loot[stop][0]==1532
+scripts['loot_filter']=(loot[start:stop],{k-start:[j-start for j in v]
+    for k,v in blocks.items() if start<=k<stop})
+first=troop_ids.index('trp_temp_array_a')
+end_pool=troop_ids.index('trp_stack_selection_amounts')
+bags={t:[-1]*106 for t in range(first,end_pool)}
+for chest in ('trp_zendar_chest','trp_zendar_chest_2'):
+    inv=troop_rows[3+7*troop_ids.index(chest)].split()
+    bags[troop_ids.index(chest.replace('chest','chest_backup'))]=[int(i) for i in inv[::2]]
+original=troop_ids.index('trp_temp_troop')
+bags[original]=[-1]*106
+bags[original][10:12]=[next(i for i in bags[troop_ids.index(k)] if i>0)
+    for k in ('trp_zendar_chest_backup','trp_zendar_chest_backup_2')]
+bags[first]=bags[original].copy()
+regular=next(i for i,v in catalogue.items() if v==128)
+for t in range(first,end_pool):
+    pos=12 if t==first else 10
+    bags[t][pos:pos+len(rare)]=sorted(rare)
+    bags[t][-1]=regular
+run('loot_filter')
+assert bags[first][10:12]==bags[original][10:12]
+for t in range(first,end_pool):
+    assert bags[t][-1]==regular and set(bags[t][12 if t==first else 10:-1])=={-1}
+print('Special loot: both original awards retained, casualty copies removed across all pages.')
 # Cross-check the released troop rows, including fixed modifiers such as
 # the reinforced Khan Guard armour. The classifier uses module sources.
 def loadout(t):

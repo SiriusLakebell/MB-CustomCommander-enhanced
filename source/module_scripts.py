@@ -16274,6 +16274,27 @@ scripts = [
         (try_end),
       (try_end),
       
+      # Exclude special chest items from casualty rolls before ranking any page.
+      # copy_inventory seeded pool A slot-for-slot; temp still holds those awards.
+      (try_for_range, ":cur_troop", pool_troops_begin, pool_troops_end),
+        (troop_get_inventory_capacity, ":inv_cap", ":cur_troop"),
+        (try_for_range, ":i_slot", 10, ":inv_cap"),
+          (troop_get_inventory_slot, ":item", ":cur_troop", ":i_slot"),
+          (gt, ":item", 0),
+          (try_begin,),
+            (eq, ":cur_troop", pool_troops_begin),
+            (troop_get_inventory_slot, ":original", "trp_temp_troop", ":i_slot"),
+            (eq, ":original", ":item"),
+          (else_try,),
+            (store_item_kind_count, ":weapons", ":item", "trp_zendar_chest_backup"),
+            (store_item_kind_count, ":gear", ":item", "trp_zendar_chest_backup_2"),
+            (val_add, ":weapons", ":gear"),
+            (gt, ":weapons", 0),
+            (troop_set_inventory_slot, ":cur_troop", ":i_slot", -1),
+          (try_end,),
+        (try_end,),
+      (try_end,),
+
       (troop_clear_inventory, "trp_temp_troop"),
       (try_for_range, ":unused", 0, 96), # for 96 times
         # find the best item
