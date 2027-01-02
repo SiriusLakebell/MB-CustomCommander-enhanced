@@ -16873,3 +16873,22 @@ game_menus.extend(cc_cost.menus)
 
 import cc_hire
 cc_private.options.insert(-1,cc_hire.opening)
+# 5.6A. One story per company, one native inspection link per variant.
+def retinue_link(key,label):
+    return ("cc_ret_"+key,[],label,[(jump_to_menu,"mnu_cc_ret_"+key)])
+
+atlas=next(m[5] for m in game_menus if m[0]=="cc_ui_atlas")
+atlas.insert(-1,retinue_link("index","Noble retinues"))
+retinue_index=[]
+game_menus.append(("cc_ret_index",0,"Noble retinues","none",[],retinue_index))
+for company,title,story,variants in [
+    ("hedge","Iron Hedge","Graveth's pikemen still call their king Captain.",[("hedge","Inspect pikemen")]),
+    ("lamp","Lamplighters","The lights of Shariz guided Arwa to freedom.",[("lamp_m","Inspect men"),("lamp_f","Inspect women")]),
+    ("greywall","Greywall Guards","The heirs of Haringoth learn the shield wall beside these guards.",[("greywall","Inspect guards")])]:
+    retinue_index.append(retinue_link(company,title))
+    entries=[("cc_inspect_"+unit,[],caption,[(assign,"$g_prsnt_param_1","trp_cc_"+unit),
+             (assign,"$g_presentation_next_presentation",-1),(start_presentation,"prsnt_troop_note")])
+             for unit,caption in variants]
+    entries.append(("cc_ret_back_"+company,[],"Back",[(jump_to_menu,"mnu_cc_ret_index")]))
+    game_menus.append(("cc_ret_"+company,0,title+"^^"+story,"none",[],entries))
+retinue_index.append(("cc_ret_close",[],"Back",[(jump_to_menu,"mnu_cc_ui_atlas")]))

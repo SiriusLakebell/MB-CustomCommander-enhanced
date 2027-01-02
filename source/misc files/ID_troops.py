@@ -1206,3 +1206,7 @@ trp_cc_grade36_09 = 1204
 trp_cc_grade36_10 = 1205
 trp_cc_grade36_11 = 1206
 trp_cc_grade36_12 = 1207
+trp_cc_hedge = 1208
+trp_cc_lamp_m = 1209
+trp_cc_lamp_f = 1210
+trp_cc_greywall = 1211

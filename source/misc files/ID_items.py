@@ -753,4 +753,5 @@ itm_practice_arrows_2 = 751
 itm_plate_boots = 752
 itm_heraldic_mail_with_surcoat_for_tableau = 753
 itm_mail_boots_for_tableau = 754
-itm_items_end = 755
+itm_cc_guard_pike = 755
+itm_items_end = 756

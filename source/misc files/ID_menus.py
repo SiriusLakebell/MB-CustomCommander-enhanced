@@ -287,3 +287,7 @@ menu_cc_arm_list = 285
 menu_cc_arm_detail = 286
 menu_cc_arm_result = 287
 menu_cc_cost_detail = 288
+menu_cc_ret_index = 289
+menu_cc_ret_hedge = 290
+menu_cc_ret_lamp = 291
+menu_cc_ret_greywall = 292

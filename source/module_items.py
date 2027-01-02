@@ -1602,5 +1602,11 @@ items = [
 ["mail_boots_for_tableau", "Mail Boots", [("mail_boots_a",0)], itp_type_foot_armor | itp_attach_armature  ,0,
  1, weight(3)|abundance(100)|head_armor(0)|body_armor(0)|leg_armor(1) ,imodbits_armor ],
 
+# Iron Hedge. No one-handed attacks and no shop stock.
+["cc_guard_pike", "Two-handed Long Awlpike", [("awl_pike_a",0)],
+ itp_type_polearm|itp_offset_lance|itp_primary|itp_two_handed|itp_wooden_parry,
+ itc_parry_polearm|itcf_thrust_polearm|itcf_overswing_spear|itcf_carry_spear,
+ 385, weight(2.25)|spd_rtng(89)|weapon_length(185)|swing_damage(32,pierce)|thrust_damage(32,pierce),imodbits_polearm],
+
 ["items_end", "Items End", [("shield_round_a",0)], 0, 0, 0, 0, 0],
 ]

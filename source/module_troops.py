@@ -2944,3 +2944,30 @@ for grade in (15,29,36):
         template[0]="cc_grade%d_%02d"%(grade,private_id)
         template[8]=str_10|agi_9|int_6|cha_6|level(grade)
         troops.append(template)
+# 5.6A. Unlinked retinues. Keep the catalogue range contiguous.
+troops.append(["cc_hedge","Iron Hedge","Iron Hedge",
+    tf_guarantee_all_armors_and_shield|tf_guarantee_polearm,0,0,fac_kingdom_5,
+    [itm_cc_guard_pike,itm_military_hammer,itm_military_pick,itm_tab_shield_pavise_d,
+     itm_full_helm,itm_bascinet_2,itm_heraldic_mail_with_tabard,itm_brigandine_red,itm_gauntlets,itm_mail_chausses],
+    attr(27,24,6,6)|level(40),wpex(280,100,350,60,60,60),
+    knows_ironflesh_9|knows_power_strike_8|knows_shield_8|knows_athletics_5,man_face_middle_1,man_face_older_2])
+
+for key,label,sex,face1,face2 in [
+        ("lamp_m","Male",0,swadian_face_young_1,swadian_face_middle_2),
+        ("lamp_f","Female",tf_female,refugee_face1,refugee_face2)]:
+    troops.append(["cc_"+key,"Lamplighter ("+label+")","Lamplighters ("+label+")",
+        sex|tf_mounted|tf_guarantee_all,0,0,fac_kingdom_6,
+        [itm_sarranid_cavalry_sword,itm_tab_shield_small_round_c,itm_jarid,itm_jarid,
+         itm_sarranid_mail_coif,itm_sarranid_helmet1,itm_sarranid_mail_shirt,itm_sarranid_elite_armor,
+         itm_mail_mittens,itm_sarranid_boots_c,itm_arabian_horse_b,(itm_arabian_horse_a,imod_spirited)],
+        attr(27,27,6,6)|level(36),wpex(270,100,100,60,60,350),
+        knows_ironflesh_6|knows_power_strike_6|knows_power_throw_9|knows_riding_9|knows_horse_archery_8|
+        knows_shield_7|knows_athletics_5,face1,face2])
+
+troops.append(["cc_greywall","Greywall Guard","Greywall Guards",
+    tf_guarantee_all_armors_and_shield|tf_guarantee_ranged,0,0,fac_kingdom_1,
+    [itm_sword_viking_3,itm_one_handed_war_axe_b,itm_throwing_axes,itm_tab_shield_round_d,
+     itm_flat_topped_helmet,itm_nordic_huscarl_helmet,itm_coat_of_plates,itm_mail_hauberk,itm_scale_gauntlets,itm_mail_chausses],
+    attr(21,18,6,6)|level(32),wpex(270,100,100,60,60,190),
+    knows_ironflesh_7|knows_power_strike_7|knows_power_throw_4|knows_shield_6|knows_athletics_5,
+    man_face_young_1,man_face_middle_2])

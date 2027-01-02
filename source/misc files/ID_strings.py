@@ -4010,6 +4010,7 @@ str_cc_hire_poor = 4008
 str_cc_hire_paid = 4009
 str_cc_hire_ok = 4010
 str_cc_hire_estimate = 4011
-str_strings_end = 4012
+str_cc_lamp_pair = 4012
+str_strings_end = 4013
 
 
