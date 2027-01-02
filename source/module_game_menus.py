@@ -16080,7 +16080,7 @@ game_menus = [
     ],
     [
       ## CC
-      ("cc_skip_test", [], "Test start (skip story without bonuses).", [
+      ("cc_skip_test", [], "Skip the story only (no bonuses).", [
          (assign, "$g_starting_town", "$current_town"),
          (call_script, "script_player_arrived"),
          (assign, "$g_skip_starting_quest", 1),
@@ -16881,14 +16881,19 @@ atlas=next(m[5] for m in game_menus if m[0]=="cc_ui_atlas")
 atlas.insert(-1,retinue_link("index","Noble retinues"))
 retinue_index=[]
 game_menus.append(("cc_ret_index",0,"Noble retinues","none",[],retinue_index))
-for company,title,story,variants in [
-    ("hedge","Iron Hedge","Graveth's pikemen still call their king Captain.",[("hedge","Inspect pikemen")]),
-    ("lamp","Lamplighters","The lights of Shariz guided Arwa to freedom.",[("lamp_m","Inspect men"),("lamp_f","Inspect women")]),
-    ("greywall","Greywall Guards","The heirs of Haringoth learn the shield wall beside these guards.",[("greywall","Inspect guards")])]:
-    retinue_index.append(retinue_link(company,title))
-    entries=[("cc_inspect_"+unit,[],caption,[(assign,"$g_prsnt_param_1","trp_cc_"+unit),
-             (assign,"$g_presentation_next_presentation",-1),(start_presentation,"prsnt_troop_note")])
-             for unit,caption in variants]
-    entries.append(("cc_ret_back_"+company,[],"Back",[(jump_to_menu,"mnu_cc_ret_index")]))
-    game_menus.append(("cc_ret_"+company,0,title+"^^"+story,"none",[],entries))
+from cc_retinues import companies
+for nation,realm in enumerate(("Swadia","Vaegirs","Khergits","Nords","Rhodoks","Sarranids"),1):
+    page="realm%d"%nation
+    retinue_index.append(retinue_link(page,realm))
+    choices=[]
+    game_menus.append(("cc_ret_"+page,0,realm,"none",[],choices))
+    for country,key,owners,low,high,title,units,num,den in companies:
+        if country!=nation: continue
+        choices.append(retinue_link(key,title))
+        entries=[("cc_inspect_"+unit,[],"Inspect "+unit,[(assign,"$g_prsnt_param_1","trp_cc_"+unit),
+                 (assign,"$g_presentation_next_presentation",-1),(start_presentation,"prsnt_troop_note")])
+                 for unit in units]
+        entries.append(("cc_ret_back_"+key,[],"Back",[(jump_to_menu,"mnu_cc_ret_"+page)]))
+        game_menus.append(("cc_ret_"+key,0,title,"none",[],entries))
+    choices.append(("cc_ret_index_back%d"%nation,[],"Back",[(jump_to_menu,"mnu_cc_ret_index")]))
 retinue_index.append(("cc_ret_close",[],"Back",[(jump_to_menu,"mnu_cc_ui_atlas")]))

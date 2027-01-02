@@ -51,4 +51,28 @@ for key, level, wp, skills, gear in [
                              ("item_kinds", "itm_cc_guard_pike"), ("game_strings", "str_cc_lamp_pair")):
             assert read(f"languages/{lang}/{file}.csv").count("\n" + prefix + "|") == 1
 assert lamps[0][0] ^ lamps[1][0] == 1 and lamps[0][1] == lamps[1][1]
-print("Retinues: 4 templates, 3 stories, skills, equipment, mixed grant and both locales passed")
+import runpy
+companies = runpy.run_path(str(root / "source/cc_retinues.py"))["companies"]
+assert len(companies) == 22
+seen = set()
+for nation,key,owners,low,high,title,units,num,den in companies:
+    assert len(units) in (1,2)
+    first = (20*num+den//2)//den
+    for index, unit in enumerate(units):
+        name = "trp_cc_"+unit
+        assert name not in seen
+        seen.add(name)
+        i = next(i for i in starts if rows[i].startswith(name+" "))
+        troop = (5 << 56) + starts.index(i)
+        assert rows[i].split()[-2:] == ["0","0"]
+        assert int(rows[i+2].split()[-1]) in (30,32,36,40)
+        assert str(troop) in menus.split("mno_cc_inspect_"+unit+" ",1)[1].split(" . ",1)[0]
+        if len(units)==2:
+            count = first if not index else 20-first
+            assert f"1610 3 {9 << 56} {troop} {count} " in events
+        for lang in ("cns","cnt"):
+            for file,keys in (("troops",[name,name+"_pl"]),("game_menus",["menu_cc_ret_"+key,"mno_cc_ret_"+key,"mno_cc_inspect_"+unit])):
+                text = read(f"languages/{lang}/{file}.csv")
+                assert all(text.count("\n"+k+"|")==1 for k in keys)
+assert len(seen)==27
+print("Retinues: 27 templates, 22 stories, five mixed grants and both locales passed")

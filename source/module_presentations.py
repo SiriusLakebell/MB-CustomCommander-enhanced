@@ -28,6 +28,7 @@ from header_terrain_types import *
 
 mod_version = 1445
 
+from cc_retinues import mixed_cheats
 presentations = [
   ## CC
   ("game_start",prsntf_read_only,0,[
@@ -13794,7 +13795,7 @@ presentations = [
           (eq, ":object", "$g_presentation_obj_admin_panel_3"),
           (try_begin),
             (ge, ":selected_troop", "trp_cc_hedge"),
-            (le, ":selected_troop", "trp_cc_greywall"),
+            (le, ":selected_troop", "trp_cc_gate_blade"),
             (val_sub, ":selected_troop", ":offset"),
             (val_max, ":selected_troop", "trp_cc_hedge"),
           (else_try),
@@ -13807,9 +13808,9 @@ presentations = [
           (eq, ":object", "$g_presentation_obj_admin_panel_4"),
           (try_begin),
             (ge, ":selected_troop", "trp_cc_hedge"),
-            (le, ":selected_troop", "trp_cc_greywall"),
+            (le, ":selected_troop", "trp_cc_gate_blade"),
             (val_add, ":selected_troop", ":offset"),
-            (val_min, ":selected_troop", "trp_cc_greywall"),
+            (val_min, ":selected_troop", "trp_cc_gate_blade"),
           (else_try),
             (val_add, ":selected_troop", ":offset"),
             (val_min, ":selected_troop", "trp_relative_of_merchants_end"),
@@ -13824,12 +13825,7 @@ presentations = [
           (eq, ":object", "$g_presentation_obj_admin_panel_7"),
           (ge, "$cheat_mode", 1),
           (try_begin),
-            (this_or_next|eq, ":selected_troop", "trp_cc_lamp_m"),
-            (eq, ":selected_troop", "trp_cc_lamp_f"),
-            (party_add_members, "p_main_party", "trp_cc_lamp_m", 10),
-            (party_add_members, "p_main_party", "trp_cc_lamp_f", 10),
-            (str_store_string, s1, "str_cc_lamp_pair"),
-          (else_try),
+          ] + mixed_cheats() + [
             (party_add_members, "p_main_party", ":selected_troop", 20),
             (str_store_troop_name_plural, s1, ":selected_troop"),
           (try_end),

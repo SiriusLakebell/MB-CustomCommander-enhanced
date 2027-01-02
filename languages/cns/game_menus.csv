@@ -610,7 +610,7 @@ mno_battlefield_small|小 。
 mno_battlefield_normal|普 通 。 
 mno_battlefield_large|大 。 
 mno_battlefield_extra_large|特 大 。 
-mno_cc_skip_test|测 试 存 档 跳 过 （ 无 额 外 奖 励 ）
+mno_cc_skip_test|仅 跳 过 剧 情（无 额 外 奖 励）
 mno_cc_lab_open|政 治 机 制 测 试
 menu_cc_lab|仅 供 测 试 存 档 。 第 {reg40} 天 ， 契 约 状 态 {reg41} ， 特 权 {reg42} 。^君 主 和 宣 称 者 信 誉 分 别 为 {reg43} 和 {reg44} ， 君 臣 关 系 {reg45} 。^有 争 议 的 领 地 ： {s3}
 mno_cc_raise|君 臣 关 系 提 高 30
@@ -978,14 +978,112 @@ menu_cc_ret_index|贵 族 私 兵 图 鉴^^选 择 一 支 私 兵 ， 查 看 �
 mno_cc_ret_close|返 回 地 图 与 图 鉴
 mno_cc_ret_hedge|铁 篱 笆　葛 瑞 福 斯
 menu_cc_ret_hedge|铁 篱 笆　长 枪 步 兵^葛 瑞 福 斯^^杰 尔 喀 拉 选 王 那 天 ， 议 事 的 人 在 山 上 ， 葛 瑞 福 斯 的 老 兵 在 山 下 。 第 一 拨 斯 瓦 迪 亚 骑 士 退 下 去 时 ， 有 人 回 头 问 ， 山 上 选 出 国 王 了 没 有 。 队 长 叫 他 把 篱 笆 上 的 缺 口 补 好 。 那 天 晚 上 ， 他 们 用 折 断 的 枪 杆 生 火 ， 围 着 火 堆 ， 仍 旧 叫 国 王 一 声 队 长 。
-mno_cc_ret_back_hedge|返 回 贵 族 私 兵 图 鉴
+mno_cc_ret_back_hedge|返 回 本 国 私 兵
 mno_cc_inspect_hedge|查 看 装 备 与 战 技
 mno_cc_ret_lamp|掌 灯 人　珍 珠 之 光 阿 尔 瓦
 menu_cc_ret_lamp|掌 灯 人　投 矛 骑 兵^珍 珠 之 光 阿 尔 瓦^^王 宫 后 门 附 近 的 一 条 小 巷 里 ， 有 人 点 亮 了 一 盏 油 灯 。 第 一 盏 灯 熄 灭 之 前 ， 街 道 另 一 头 又 亮 起 了 第 二 盏 。 然 后 是 第 三 盏 、 第 四 盏 。 阿 尔 瓦 沿 着 这 些 灯 火 走 出 了 沙 瑞 兹 。^后 来 ， 她 派 人 寻 找 那 些 帮 助 过 自 己 的 人 ， 却 发 现 其 中 有 许 多 人 早 已 不 再 是 王 宫 里 的 仆 役 。 他 们 手 中 仍 然 保 留 着 阿 尔 瓦 亲 自 签 署 的 自 由 文 书 。^阿 尔 瓦 曾 经 问 过 ， 那 些 巡 逻 的 骑 兵 为 什 么 没 有 发 现 灯 火 。 没 有 人 回 答 她 。
-mno_cc_ret_back_lamp|返 回 贵 族 私 兵 图 鉴
+mno_cc_ret_back_lamp|返 回 本 国 私 兵
 mno_cc_inspect_lamp_m|查 看 装 备 与 战 技 （ 男 ）
 mno_cc_inspect_lamp_f|查 看 装 备 与 战 技 （ 女 ）
 mno_cc_ret_greywall|灰 墙 卫 士　哈 伦 哥 斯 与 罗 格 斯 父 子
 menu_cc_ret_greywall|灰 墙 卫 士　盾 墙 步 兵^哈 伦 哥 斯 与 罗 格 斯 父 子^^哈 伦 哥 斯 家 族 的 祖 先 曾 雇 北 方 战 士 守 堡 。 他 们 在 墙 下 安 家 ， 与 当 地 人 通 婚 ， 后 代 沿 用 了 祖 辈 的 剑 术 和 盾 墙 战 法 。 家 族 的 继 承 人 至 今 要 在 灰 墙 卫 士 中 受 训 。 罗 格 斯 佩 着 的 那 柄 诺 德 战 剑 ， 便 是 他 出 师 的 信 物 。
-mno_cc_ret_back_greywall|返 回 贵 族 私 兵 图 鉴
+mno_cc_ret_back_greywall|返 回 本 国 私 兵
 mno_cc_inspect_greywall|查 看 装 备 与 战 技
+mno_cc_ret_realm1|斯 瓦 迪 亚
+menu_cc_ret_realm1|斯 瓦 迪 亚　贵 族 私 兵
+mno_cc_ret_index_back1|返 回 贵 族 私 兵 图 鉴
+mno_cc_ret_realm2|维 吉 亚
+menu_cc_ret_realm2|维 吉 亚　贵 族 私 兵
+mno_cc_ret_index_back2|返 回 贵 族 私 兵 图 鉴
+mno_cc_ret_realm3|库 吉 特
+menu_cc_ret_realm3|库 吉 特　贵 族 私 兵
+mno_cc_ret_index_back3|返 回 贵 族 私 兵 图 鉴
+mno_cc_ret_realm4|诺 德
+menu_cc_ret_realm4|诺 德　贵 族 私 兵
+mno_cc_ret_index_back4|返 回 贵 族 私 兵 图 鉴
+mno_cc_ret_realm5|罗 多 克
+menu_cc_ret_realm5|罗 多 克　贵 族 私 兵
+mno_cc_ret_index_back5|返 回 贵 族 私 兵 图 鉴
+mno_cc_ret_realm6|萨 兰 德
+menu_cc_ret_realm6|萨 兰 德　贵 族 私 兵
+mno_cc_ret_index_back6|返 回 贵 族 私 兵 图 鉴
+mno_cc_ret_lion|赤 狮 骑 士　哈 劳 斯
+menu_cc_ret_lion|赤 狮 骑 士　哈 劳 斯^重 骑 冲 锋^^帕 拉 汶 的 老 贵 族 常 把 次 子 送 进 国 王 的 宫 廷 。 长 子 日 后 会 继 承 庄 园 ， 次 子 若 能 在 枪 术 场 上 赢 得 一 双 银 马 刺 ， 出 征 时 便 有 资 格 在 赤 狮 旗 下 占 一 个 位 置 。 有 些 人 终 其 一 生 ， 离 国 王 最 近 的 时 候 就 是 两 军 相 接 前 的 最 后 几 十 步 。
+mno_cc_ret_back_lion|返 回 本 国 私 兵
+mno_cc_inspect_lion|查 看 装 备 与 战 技
+mno_cc_ret_rose|白 蔷 薇 骑 士　艾 索 娜
+menu_cc_ret_rose|白 蔷 薇 骑 士　艾 索 娜^男 女 混 编 ， 重 装 步 战 、 破 甲 攻 城^^据 说 伊 斯 特 瑞 奇 国 王 曾 在 苏 诺 的 宫 廷 花 园 里 ， 要 求 身 边 的 骑 士 宣 誓 保 护 女 儿 。 国 王 去 世 后 ， 许 多 人 忘 记 了 自 己 的 誓 言 。 另 一 些 人 离 开 宫 廷 时 ， 各 自 从 花 园 里 摘 走 了 一 朵 白 蔷 薇 。
+mno_cc_ret_back_rose|返 回 本 国 私 兵
+mno_cc_inspect_rose_m|查 看 装 备 与 战 技 （ 男 ）
+mno_cc_inspect_rose_f|查 看 装 备 与 战 技 （ 女 ）
+mno_cc_ret_oak|橡 树 长 弓 手　格 雷 恩 沃 德
+menu_cc_ret_oak|橡 树 长 弓 手　格 雷 恩 沃 德^自 由 民 猎 手 ， 持 续 远 射^^格 雷 恩 沃 德 允 许 领 内 的 自 由 民 进 林 打 猎 。 作 为 交 换 ， 每 户 在 战 时 要 送 来 一 名 合 格 的 弓 手 。 秋 季 射 箭 赛 的 优 胜 者 有 机 会 进 入 伯 爵 的 扈 从 队 ， 领 取 军 饷 ， 家 人 还 能 免 去 一 部 分 赋 税 。
+mno_cc_ret_back_oak|返 回 本 国 私 兵
+mno_cc_inspect_oak|查 看 装 备 与 战 技
+mno_cc_ret_mask|铁 面 人　亚 罗 格 尔 克
+menu_cc_ret_mask|铁 面 人　亚 罗 格 尔 克^无 骑 枪 重 骑 兵 ， 冲 锋 后 的 近 战^^贝 尔 勒 克 摄 政 期 间 ， 雷 瓦 丁 的 宫 廷 卫 士 开 始 佩 戴 遮 住 整 张 脸 的 铁 面 战 盔 。 有 人 说 ， 这 是 为 了 防 止 刺 客 认 出 负 责 守 卫 国 王 寝 宫 的 士 兵 。 也 有 人 说 ， 这 是 为 了 让 士 兵 在 执 行 某 些 命 令 时 ， 不 必 担 心 日 后 被 人 认 出 来 。^亚 罗 格 尔 克 继 位 后 ， 有 人 建 议 废 除 这 一 传 统 。 国 王 拒 绝 了 。^雷 瓦 丁 的 军 械 库 里 至 今 还 保 存 着 七 副 无 人 认 领 的 铁 面 具 。
+mno_cc_ret_back_mask|返 回 本 国 私 兵
+mno_cc_inspect_mask|查 看 装 备 与 战 技
+mno_cc_ret_nameless|无 名 者　私 生 子 维 迪 姆 王 子
+menu_cc_ret_nameless|无 名 者　私 生 子 维 迪 姆 王 子^盾 镐 重 步 兵 ， 贴 身 破 甲^^王 后 被 处 死 的 那 个 夜 晚 ， 雷 瓦 丁 有 七 名 宫 廷 卫 士 没 有 参 加 第 二 天 的 点 名 。 摄 政 王 宣 布 他 们 已 经 畏 罪 潜 逃 ， 没 收 了 他 们 的 财 产 ， 并 将 他 们 的 名 字 从 王 室 的 名 册 上 抹 去 。^许 多 年 后 ， 维 迪 姆 王 子 从 海 外 归 来 。 他 身 边 的 卫 士 仍 旧 使 用 旧 王 时 代 的 军 用 镐 ， 却 没 有 一 个 人 愿 意 戴 上 铁 面 具 。 据 说 那 七 个 人 中 ， 已 经 有 三 个 死 在 了 异 乡 。
+mno_cc_ret_back_nameless|返 回 本 国 私 兵
+mno_cc_inspect_nameless|查 看 装 备 与 战 技
+mno_cc_ret_harbour|白 港 守 誓 者　马 利 加 、 加 斯 提 亚 父 子
+menu_cc_ret_harbour|白 港 守 誓 者　马 利 加 、 加 斯 提 亚 父 子^月 刃 斧 守 城 步 兵^^相 传 日 瓦 港 商 人 出 钱 供 养 这 群 港 卫 ， 钟 响 三 声 前 必 须 拿 起 武 器 。 上 一 次 有 人 迟 到 ， 是 因 为 他 已 死 了 两 天 ， 儿 子 还 没 从 渔 场 回 来 。
+mno_cc_ret_back_harbour|返 回 本 国 私 兵
+mno_cc_inspect_harbour|查 看 装 备 与 战 技
+mno_cc_ret_cup|金 杯 客　塞 加 可 汗
+menu_cc_ret_cup|金 杯 客　塞 加 可 汗^双 手 刀 与 刀 盾 混 编 ， 侧 击 追 杀^^杰 拉 克 可 汗 在 世 时 ， 长 子 塞 加 经 常 邀 请 各 部 族 首 领 的 儿 子 参 加 狩 猎 和 宴 会 。 老 可 汗 有 一 次 问 他 ， 为 什 么 每 年 都 要 花 费 如 此 多 的 黄 金 ， 供 养 一 群 只 知 道 喝 酒 、 赛 马 和 追 逐 野 兽 的 年 轻 人 。^塞 加 回 答 ， 总 有 一 天 ， 父 亲 会 知 道 这 些 黄 金 花 在 了 什 么 地 方 。^老 可 汗 去 世 的 当 天 夜 里 ， 参 加 过 宴 会 的 年 轻 人 骑 马 进 入 了 图 尔 加 。 那 天 夜 里 ， 塞 加 命 人 给 远 在 边 境 的 弟 弟 留 了 一 只 金 杯 。
+mno_cc_ret_back_cup|返 回 本 国 私 兵
+mno_cc_inspect_cup_blade|查 看 装 备 与 战 技 （ 双 手 刀 ）
+mno_cc_inspect_cup_shield|查 看 装 备 与 战 技 （ 刀 盾 ）
+mno_cc_ret_survey|量 地 人　达 斯 塔 姆 可 汗
+menu_cc_ret_survey|量 地 人　达 斯 塔 姆 可 汗^有 盾 重 装 骑 射 ， 箭 尽 后 近 战^^草 原 上 的 牧 场 没 有 围 墙 。 春 天 尚 能 辨 认 的 河 道 ， 到 了 秋 天 也 许 已 经 干 涸 。^杰 拉 克 可 汗 派 遣 一 批 骑 手 巡 视 边 境 。 他 们 随 身 携 带 弓 箭 、 弯 刀 和 一 根 打 满 绳 结 的 长 绳 ， 负 责 丈 量 牧 场 ， 寻 找 失 窃 的 牲 畜 ， 赶 在 两 个 部 族 拔 刀 相 向 之 前 解 决 争 端 。 老 可 汗 去 世 时 ， 他 们 正 在 边 境 陪 同 达 斯 塔 姆 巡 视 。 等 他 们 赶 回 图 尔 加 ， 才 发 现 自 己 已 经 没 有 资 格 丈 量 这 片 土 地 了 。^达 斯 塔 姆 拒 绝 了 兄 长 送 来 的 金 杯 。 他 命 人 把 杯 子 熔 成 两 块 重 量 相 等 的 金 锭 ， 将 其 中 一 块 送 回 了 图 尔 加 。
+mno_cc_ret_back_survey|返 回 本 国 私 兵
+mno_cc_inspect_survey|查 看 装 备 与 战 技
+mno_cc_ret_crescent|弦 月 猎 手　那 颜 拖 巨 、 那 颜 忽 古 父 子
+menu_cc_ret_crescent|弦 月 猎 手　那 颜 拖 巨 、 那 颜 忽 古 父 子^轻 装 持 续 骑 射^^艾 车 莫 尔 的 猎 人 有 一 种 古 老 的 狩 猎 方 式 。 数 十 名 骑 手 在 猎 物 周 围 展 开 一 道 弯 曲 的 队 列 ， 形 如 初 生 的 月 亮 。 月 亮 逐 渐 变 圆 ， 猎 物 能 够 逃 跑 的 方 向 也 越 来 越 少 。^拖 巨 年 轻 时 曾 经 用 这 种 方 法 围 猎 野 马 。 他 的 儿 子 忽 古 则 发 现 ， 这 种 办 法 对 敌 人 的 骑 兵 同 样 有 效 。^弦 月 猎 手 常 说 ， 只 有 失 去 了 马 的 人 才 会 选 择 徒 步 作 战 。
+mno_cc_ret_back_crescent|返 回 本 国 私 兵
+mno_cc_inspect_crescent|查 看 装 备 与 战 技
+mno_cc_ret_foot|下 马 者　阿 苏 冈 、 提 力 达 父 子
+menu_cc_ret_foot|下 马 者　阿 苏 冈 、 提 力 达 父 子^徒 步 攻 守 城^^阿 苏 冈 让 战 士 徒 步 训 练 ， 邻 近 部 族 都 拿 此 事 取 笑 。 他 命 人 把 攻 城 梯 架 在 墙 上 ， 邀 请 笑 得 最 大 声 的 人 骑 马 爬 上 去 。^下 马 者 则 回 答 ， 只 有 从 未 拥 有 过 城 堡 的 人 ， 才 会 觉 得 一 匹 马 能 够 解 决 所 有 问 题 。
+mno_cc_ret_back_foot|返 回 本 国 私 兵
+mno_cc_inspect_foot|查 看 装 备 与 战 技
+mno_cc_ret_blood|血 誓 者　拉 格 纳
+menu_cc_ret_blood|血 誓 者　拉 格 纳^无 盾 重 甲 ， 双 手 巨 斧 破 阵^^拉 格 纳 年 轻 时 曾 与 一 群 战 士 同 乘 一 条 长 船 出 海 。 他 们 在 异 乡 的 海 岸 上 分 过 黄 金 ， 在 暴 风 雨 中 共 用 过 一 根 缆 绳 ， 也 曾 为 了 最 后 一 桶 淡 水 拔 刀 相 向 。^如 今 有 人 有 了 庄 园 ， 有 人 娶 了 贵 族 的 女 儿 ， 还 有 人 仍 旧 住 在 萨 哥 斯 港 口 的 酒 馆 里 。 只 要 国 王 送 来 一 枚 刻 着 斧 头 的 银 币 ， 他 们 就 会 重 新 聚 集 起 来 。
+mno_cc_ret_back_blood|返 回 本 国 私 兵
+mno_cc_inspect_blood|查 看 装 备 与 战 技
+mno_cc_ret_ink|墨 指 卫 队　远 游 者 勒 斯 汶
+menu_cc_ret_ink|墨 指 卫 队　远 游 者 勒 斯 汶^剑 盾 重 步 兵 ， 持 久 防 御^^拉 格 纳 曾 嘲 笑 勒 斯 汶 的 手 指 上 只 有 墨 水 ， 没 有 常 年 握 剑 留 下 的 老 茧 。 这 个 笑 话 很 快 传 遍 了 诺 德 人 的 宴 会 。^勒 斯 汶 听 说 以 后 ， 命 人 在 自 己 的 盾 牌 上 画 了 一 只 沾 满 黑 墨 的 手 掌 。 第 二 天 ， 他 的 追 随 者 们 也 这 样 做 了 。
+mno_cc_ret_back_ink|返 回 本 国 私 兵
+mno_cc_inspect_ink|查 看 装 备 与 战 技
+mno_cc_ret_oar|断 桨 者　奥 拉 夫 、 雷 耶 克 父 子
+menu_cc_ret_oar|断 桨 者　奥 拉 夫 、 雷 耶 克 父 子^盾 护 接 敌 ， 近 距 离 集 中 投 斧^^奥 拉 夫 年 轻 时 曾 率 领 三 条 长 船 袭 击 斯 瓦 迪 亚 的 海 岸 。 登 陆 之 后 ， 他 命 令 手 下 把 船 桨 全 部 砍 断 。 战 士 们 问 他 ， 如 果 打 输 了 该 怎 么 办 。 奥 拉 夫 回 答 ， 他 们 可 以 去 抢 一 批 新 的 。
+mno_cc_ret_back_oar|返 回 本 国 私 兵
+mno_cc_inspect_oar|查 看 装 备 与 战 技
+mno_cc_ret_whale|猎 鲸 人　海 达
+menu_cc_ret_whale|猎 鲸 人　海 达^弓 斧 盾 兼 备^^海 达 是 诺 德 开 局 唯 一 同 时 携 长 弓 和 锥 头 箭 的 领 主 。 相 传 有 人 问 他 为 何 让 弓 手 带 斧 和 盾 ， 他 说 自 己 从 没 见 过 哪 条 鲸 鱼 挨 了 一 箭 就 乖 乖 等 死 。
+mno_cc_ret_back_whale|返 回 本 国 私 兵
+mno_cc_inspect_whale|查 看 装 备 与 战 技
+mno_cc_ret_sheath|空 鞘 卫 队　维 鲁 加 的 凯 斯 托
+menu_cc_ret_sheath|空 鞘 卫 队　维 鲁 加 的 凯 斯 托^重 弩 齐 射 ， 剑 盾 守 城^^按 旧 法 ， 参 加 选 举 的 人 要 解 下 武 器 。 维 鲁 加 的 卫 士 把 剑 交 给 守 门 人 ， 腰 间 只 剩 下 空 鞘 。 等 他 们 看 见 葛 瑞 福 斯 全 副 武 装 地 走 过 时 ， 有 人 伸 手 去 拔 剑 。 后 来 ， 凯 斯 托 把 那 只 空 鞘 挂 在 了 自 己 的 旗 杆 上 。
+mno_cc_ret_back_sheath|返 回 本 国 私 兵
+mno_cc_inspect_sheath|查 看 装 备 与 战 技
+mno_cc_ret_scale|铁 秤 兄 弟 会　雷 兰 德 、 尼 尔 恰 父 子
+menu_cc_ret_scale|铁 秤 兄 弟 会　雷 兰 德 、 尼 尔 恰 父 子^钝 器 盾 步 兵 ， 擅 长 俘 虏^^雷 兰 德 堡 的 过 路 税 按 秤 收 ， 赎 金 按 人 头 收 。 老 伯 爵 的 账 房 先 生 曾 把 两 本 账 摊 给 新 来 的 卫 士 看 ， 问 他 一 个 死 去 的 骑 士 值 多 少 钱 。 第 二 天 ， 卫 士 拿 自 己 的 剑 换 了 一 把 锤 子 。
+mno_cc_ret_back_scale|返 回 本 国 私 兵
+mno_cc_inspect_scale|查 看 装 备 与 战 技
+mno_cc_ret_valley|绿 谷 骑 士　塔 尔 巴 、 瑞 齐 森 父 子
+menu_cc_ret_valley|绿 谷 骑 士　塔 尔 巴 、 瑞 齐 森 父 子^小 规 模 重 骑 兵^^父 子 身 上 的 斯 瓦 迪 亚 式 装 备 引 来 过 讥 讽 。 有 人 问 他 们 为 何 学 敌 人 骑 马 ， 他 们 回 答 ， 「 因 为 我 们 知 道 怎 样 打 败 他 们 。 」
+mno_cc_ret_back_valley|返 回 本 国 私 兵
+mno_cc_inspect_valley|查 看 装 备 与 战 技
+mno_cc_ret_darklamp|熄 灯 人　哈 基 姆 苏 丹
+menu_cc_ret_darklamp|熄 灯 人　哈 基 姆 苏 丹^重 装 锤 骑 与 剑 盾 骑 兵 混 编^^拜 巴 克 阵 亡 的 消 息 传 到 沙 瑞 兹 时 ， 哈 基 姆 下 令 关 闭 城 门 ， 禁 止 任 何 人 在 日 落 之 后 走 上 街 头 ， 并 要 求 城 中 所 有 人 熄 灭 灯 火 。^那 天 夜 里 ， 只 有 一 队 披 着 黑 色 面 纱 的 骑 兵 仍 在 街 道 上 巡 逻 。 每 当 有 人 试 图 点 亮 一 盏 灯 ， 骑 兵 就 会 在 门 外 停 下 。^第 二 天 清 晨 ， 商 人 照 常 开 铺 ， 面 包 房 照 常 生 火 ， 市 场 上 甚 至 没 有 发 生 一 次 抢 劫 。 城 里 已 经 换 了 一 位 苏 丹 。^当 年 率 领 骑 兵 巡 逻 的 军 官 坚 称 ， 那 天 夜 里 ， 他 从 来 没 有 看 见 过 一 盏 亮 着 的 灯 。
+mno_cc_ret_back_darklamp|返 回 本 国 私 兵
+mno_cc_inspect_snuff_hammer|查 看 装 备 与 战 技 （ 锤 骑 ）
+mno_cc_inspect_snuff_shield|查 看 装 备 与 战 技 （ 剑 盾 ）
+mno_cc_ret_gate|铜 门 卫 队　阿 提 斯 、 穆 哈 伊 父 子
+menu_cc_ret_gate|铜 门 卫 队　阿 提 斯 、 穆 哈 伊 父 子^盾 剑 与 双 手 步 兵 混 编^^巴 瑞 耶 有 一 扇 包 覆 着 厚 重 铜 板 的 城 门 。 据 说 阿 提 斯 的 祖 父 曾 在 这 里 抵 挡 过 十 倍 于 己 的 敌 军 。 战 斗 结 束 后 ， 城 门 上 留 下 了 数 百 道 刀 痕 。 阿 提 斯 家 族 拒 绝 了 历 代 城 主 修 缮 这 扇 门 的 请 求 。^每 当 有 新 的 卫 士 入 伍 ， 老 兵 们 就 带 他 到 门 前 ， 要 求 他 在 铜 板 上 留 下 自 己 的 一 道 痕 迹 。 唯 一 的 要 求 ， 是 不 许 砍 在 前 人 留 下 的 刀 痕 上 。
+mno_cc_ret_back_gate|返 回 本 国 私 兵
+mno_cc_inspect_gate_shield|查 看 装 备 与 战 技 （ 剑 盾 ）
+mno_cc_inspect_gate_blade|查 看 装 备 与 战 技 （ 双 手 ）

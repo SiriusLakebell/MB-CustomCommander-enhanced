@@ -1,5 +1,5 @@
 stringsfile version 1
-4014
+4018
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -4013,4 +4013,8 @@ str_cc_hire_paid Paid_{reg57}_for_equipment.
 str_cc_hire_ok Weekly_recruitment_plan_saved.
 str_cc_hire_estimate Expected_private_recruitment_cost
 str_cc_lamp_pair Lamplighters_(10_men,_10_women)
+str_cc_rose_pair White_Roses
+str_cc_cup_pair Golden_Cups
+str_cc_darklamp_pair Lamp_Snuffers
+str_cc_gate_pair Bronze_Gate
 str_strings_end Strings_end

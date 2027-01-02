@@ -2971,3 +2971,68 @@ troops.append(["cc_greywall","Greywall Guard","Greywall Guards",
     attr(21,18,6,6)|level(32),wpex(270,100,100,60,60,190),
     knows_ironflesh_7|knows_power_strike_7|knows_power_throw_4|knows_shield_6|knows_athletics_5,
     man_face_young_1,man_face_middle_2])
+# 5.6A. Armour guarantees are independent of weapons and mounts.
+from cc_retinues import companies
+from ID_items import __dict__ as ret_items
+from ID_factions import __dict__ as ret_factions
+
+def retinue(key, grade, stats, prof, skills, inventory, flags=0):
+    nation, title = next((row[0],row[5]) for row in companies if key in row[6])
+    female = key.endswith("_f")
+    tag = key.split("_")[1] if "_" in key else ""
+    if tag:
+        title += " ("+tag+")"
+    gear = [(ret_items["itm_"+i[1:]],imod_spirited) if i.startswith("+") else ret_items["itm_"+i]
+            for i in inventory.split()]
+    types = [knows_ironflesh_1,knows_power_strike_1,knows_power_throw_1,knows_power_draw_1,
+             knows_shield_1,knows_athletics_1,knows_riding_1,knows_horse_archery_1]
+    assert len(skills)==len(types)
+    faces = (refugee_face1,refugee_face2) if female else (man_face_young_1,man_face_middle_2)
+    troops.append(["cc_"+key,title,title,body_flags|flags|int(female),0,0,ret_factions["fac_kingdom_%d"%nation],
+                   gear,attr(stats[0],stats[1],6,6)|level(grade),wpex(*prof),
+                   sum(k*v for k,v in zip(types,skills)),faces[0],faces[1]])
+
+body_flags=tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_gloves
+shield,ranged,mount,pole=tf_guarantee_shield,tf_guarantee_ranged,tf_mounted|tf_guarantee_horse,tf_guarantee_polearm
+retinue("lion",40,(24,24),(300,280,320,60,60,60),(8,8,0,0,6,3,8,0),
+        "heavy_lance bastard_sword_b tab_shield_heater_cav_b great_helmet winged_great_helmet plate_armor gauntlets plate_boots iron_greaves heavy_charger heavy_warhorse_plate",mount|shield|pole)
+for sex in ("m","f"):
+    retinue("rose_"+sex,36,(24,21),(300,280,100,60,60,60),(8,8,0,0,7,6,0,0),
+            "morningstar sword_medieval_c steel_shield tab_shield_heater_cav_b bascinet_2 coat_of_plates plate_armor gauntlets iron_greaves",shield)
+retinue("oak",30,(21,18),(180,90,90,300,60,60),(4,4,0,7,0,6,0,0),
+        "long_bow bodkin_arrows bodkin_arrows sword_medieval_c kettle_hat nasal_helmet haubergeon brigandine_red leather_gloves leather_boots",ranged)
+retinue("mask",36,(27,24),(330,300,100,60,60,60),(9,8,0,0,7,5,8,0),
+        "bastard_sword_b military_pick tab_shield_kite_cav_b vaegir_mask vaegir_elite_armor lamellar_armor gauntlets lamellar_gauntlets plate_boots iron_greaves heavy_warhorse_vaegir",mount|shield)
+retinue("nameless",36,(24,24),(330,100,100,60,60,220),(8,8,5,0,8,7,0,0),
+        "military_pick tab_shield_kite_d throwing_spears vaegir_noble_helmet vaegir_lamellar_helmet lamellar_armor mail_hauberk lamellar_gauntlets mail_chausses",shield|ranged)
+retinue("harbour",32,(24,15),(100,290,100,60,60,60),(8,7,0,0,0,5,0,0),
+        "bardiche great_bardiche shortened_military_scythe vaegir_lamellar_helmet vaegir_noble_helmet banded_armor lamellar_armor lamellar_gauntlets iron_greaves")
+cup_kit=" khergit_guard_helmet guard_helmet khergit_guard_armor khergit_elite_armor lamellar_gauntlets khergit_guard_boots splinted_greaves +warhorse_steppe"
+retinue("cup_blade",36,(27,27),(150,350,100,60,60,60),(7,9,0,0,0,5,9,0),"khergit_sword_two_handed_b"+cup_kit,mount)
+retinue("cup_shield",36,(27,27),(320,150,100,60,60,60),(7,9,0,0,7,5,9,0),"sword_khergit_3 tab_shield_small_round_c"+cup_kit,mount|shield)
+retinue("survey",36,(21,24),(290,100,100,300,60,60),(7,7,0,7,6,5,8,8),
+        "strong_khergit_bow khergit_arrows sword_khergit_4 tab_shield_small_round_c khergit_cavalry_helmet segmented_helmet lamellar_armor khergit_elite_armor leather_gloves lamellar_gauntlets splinted_greaves warhorse_steppe",mount|ranged|shield)
+retinue("crescent",36,(24,30),(190,100,100,350,60,60),(4,4,0,8,0,4,10,10),
+        "strong_khergit_bow khergit_arrows flat_headed_arrows sword_khergit_2 khergit_cavalry_helmet leather_cap lamellar_vest_khergit tribal_warrior_outfit hide_boots +courser",mount|ranged)
+retinue("foot",32,(24,21),(280,100,100,60,60,220),(8,7,5,0,7,6,0,0),
+        "sword_khergit_4 fighting_pick tab_shield_small_round_c tab_shield_round_d javelin khergit_guard_helmet khergit_elite_armor lamellar_armor lamellar_gauntlets splinted_greaves",shield|ranged)
+retinue("blood",40,(30,21),(100,360,100,60,60,280),(10,10,7,0,0,7,0,0),
+        "great_axe heavy_throwing_axes heavy_throwing_axes nordic_huscarl_helmet nordic_warlord_helmet banded_armor mail_and_plate scale_gauntlets mail_chausses",ranged)
+retinue("ink",36,(24,27),(320,100,100,60,60,220),(8,7,5,0,9,6,0,0),
+        "sword_viking_3 sword_medieval_c tab_shield_round_e tab_shield_heater_cav_b throwing_spears full_helm nordic_huscarl_helmet coat_of_plates heraldic_mail_with_tabard gauntlets iron_greaves",shield|ranged)
+retinue("oar",32,(27,21),(240,100,100,60,60,320),(6,6,9,0,7,7,0,0),
+        "one_handed_battle_axe_b tab_shield_round_e heavy_throwing_axes heavy_throwing_axes nordic_huscarl_helmet banded_armor haubergeon mail_mittens mail_chausses",shield|ranged)
+retinue("whale",32,(18,18),(250,100,100,270,60,60),(6,6,0,6,5,6,0,0),
+        "long_bow bodkin_arrows one_handed_battle_axe_b tab_shield_round_d nordic_veteran_archer_helmet mail_shirt banded_armor leather_gloves leather_boots",shield|ranged)
+retinue("sheath",36,(18,18),(240,100,100,60,330,60),(6,6,0,0,6,4,0,0),
+        "sniper_crossbow steel_bolts sword_medieval_c tab_shield_pavise_d tab_shield_pavise_e kettle_hat bascinet_3 coat_of_plates surcoat_over_mail mail_mittens mail_chausses",shield|ranged)
+retinue("scale",32,(21,21),(280,100,100,60,60,60),(7,7,0,0,7,5,0,0),
+        "military_hammer mace_4 mace_2 tab_shield_pavise_d flat_topped_helmet full_helm brigandine_red mail_and_plate mail_mittens splinted_greaves",shield)
+retinue("valley",32,(21,21),(270,240,100,60,60,60),(7,7,0,0,6,4,7,0),
+        "bastard_sword_a military_pick tab_shield_heater_d great_helmet heraldic_mail_with_tunic mail_mittens mail_chausses warhorse",mount|shield)
+snuff_kit=" sarranid_veiled_helmet mamluke_mail lamellar_gauntlets sarranid_boots_d heavy_warhorse_sarranid"
+for suffix,weapon,flags in [("hammer","sarranid_two_handed_mace_1",mount),("shield","sarranid_cavalry_sword tab_shield_small_round_c",mount|shield)]:
+    retinue("snuff_"+suffix,36,(27,24),(280,340,100,60,60,60),(9,9,0,0,6,5,8,0),weapon+snuff_kit,flags)
+gate_kit=" sarranid_warrior_cap sarranid_helmet1 arabian_armor_b sarranid_elite_armor lamellar_gauntlets sarranid_boots_c"
+for suffix,weapon,flags in [("shield","arabian_sword_d tab_shield_kite_d",shield),("blade","shortened_military_scythe sword_two_handed_a",0)]:
+    retinue("gate_"+suffix,32,(24,21),(280,300,100,60,60,60),(8,7,0,0,7,6,0,0),weapon+gate_kit,flags)

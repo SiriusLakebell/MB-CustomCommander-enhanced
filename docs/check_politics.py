@@ -2547,8 +2547,15 @@ assert options_in('reports')[:4]==['mno_cc_politics','mno_cc_merit','mno_cc_roya
 assert options_in('reports')[4]=='mno_cc_order_open'
 assert 'mno_cc_land_open' in options_in('camp')
 assert 'mno_action_view_all_items' in options_in('cc_ui_atlas')
+assert 'mno_cc_skip_test  0  ' in menus
+assert menu_ops('mno_cc_skip_test')[0] == [
+    (2133,[global_id('g_starting_town'),global_id('current_town')]),
+    (1,[(13<<56)+names.index('player_arrived')]),
+    (2133,[global_id('g_skip_starting_quest'),1]),
+    (1623,[9<<56,global_id('g_starting_town'),2]),(2040,[])]
+assert [op for op,args in parse(lines[lines.index('player_arrived -1')+1])[0]] == [2133,502,502]
 assert 'mno_view_character_report' in options_in('cc_ui_party')
-for key in ('cc_probe_open','cc_lab_open','cc_skip_test','cc_test_camp','cc_fc_test','cc_visit_open','status_check','cheat_faction_orders'):
+for key in ('cc_probe_open','cc_lab_open','cc_test_camp','cc_fc_test','cc_visit_open','status_check','cheat_faction_orders'):
     ops,_=parse(menus.split('mno_'+key+'  ',1)[1].split('  ')[0])
     assert ops[:2]==[(30,[global_id('cheat_mode'),1]),(70,[42])],key
 for prefix in ('menu_cc_guard_','mno_cc_guard_','menu_cc_order_','mno_cc_order_','menu_cc_notes_','mno_cc_notes_','menu_cc_ui_','mno_cc_ui_','menu_cc_land_','mno_cc_land_'):

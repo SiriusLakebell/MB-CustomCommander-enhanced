@@ -4738,3 +4738,6 @@ strings[-1:-1] = [("cc_cost_locked","Cannot change tier while this unit is in se
 import cc_hire
 strings[-1:-1] = cc_hire.strings
 strings[-1:-1] = [("cc_lamp_pair","Lamplighters (10 men, 10 women)")]
+from cc_retinues import companies
+strings[-1:-1] = [("cc_"+key+"_pair",title) for nation,key,owners,low,high,title,units,num,den in companies
+                  if len(units)==2 and key!="lamp"]

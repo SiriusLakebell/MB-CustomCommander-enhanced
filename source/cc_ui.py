@@ -37,7 +37,7 @@ def install(menus):
     order.append(guide("camp_help",1))
     camp[:] = order + camp
     # Retain diagnostics for disposable saves only. Press Shift when entering the parent screen.
-    hidden = set(["cc_lab_open","cc_test_camp","cc_skip_test","cc_fc_test","cc_visit_open",
+    hidden = set(["cc_lab_open","cc_test_camp","cc_fc_test","cc_visit_open",
                   "status_check","cheat_faction_orders"])
     for menu in menus:
         for i,item in enumerate(menu[5]):

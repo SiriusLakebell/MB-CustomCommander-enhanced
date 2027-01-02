@@ -295,4 +295,4 @@ cc_arm_gallery_pick 只写选择和报价。切换物品或重开界面清除确
 source/module_scripts.py 的 party_calculate_loot 先将含 give_special_loot 奖励的 trp_temp_troop 逐格复制到首个库存。最后一次 troop_loot_troop 之后、清空原件和按价值排序之前，扫描 temp_array_a 至 j 的背包格。首库存与原件同格同物的条目保留，其余按两份 zendar_chest_backup 初始备份过滤，不依赖动态奖池、获奖标记或军械图鉴。docs/check_politics.py 的 loot_filter 执行编译片段，模拟引擎已生成缴获后的库存。
 ### 贵族私兵图鉴（5.6A）
 
-module_troops 末尾从 trp_cc_hedge 到 trp_cc_greywall 连续四个普通模板。module_items 在 items_end 前加非商店双手枪，原物品 ID 不变，结束标记后移。module_game_menus 在 cc_ui_atlas 返回前插入 cc_ret_index，故事页按变体传入 $g_prsnt_param_1，清除后续演示再打开 prsnt_troop_note。该页限定私兵翻页区间，掌灯人作弊领取分成两组。扩展时同步更新末端和混编分配，避免越界进入玩家模板。Python 3 运行 [私兵检查](docs/check_retinues.py) 核对发布表、详情链接和双语键，不验证引擎实际选装。
+module_troops 末尾 trp_cc_hedge 至 trp_cc_gate_blade 共 27 个模板。cc_retinues.companies 定义 22 支的国家、人物、编制、变体与混编比例，供图鉴、混编试领和组军共用。module_items 在 items_end 前加非商店双手枪。cc_ui_atlas → cc_ret_index → 国家 → 故事 → prsnt_troop_note，限定私兵翻页范围。Python 3 运行 [私兵检查](docs/check_retinues.py) 核对发布表、详情链接和双语键，不验证引擎选装。

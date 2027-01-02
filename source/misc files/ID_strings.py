@@ -4011,6 +4011,10 @@ str_cc_hire_paid = 4009
 str_cc_hire_ok = 4010
 str_cc_hire_estimate = 4011
 str_cc_lamp_pair = 4012
-str_strings_end = 4013
+str_cc_rose_pair = 4013
+str_cc_cup_pair = 4014
+str_cc_darklamp_pair = 4015
+str_cc_gate_pair = 4016
+str_strings_end = 4017
 
 
