@@ -306,3 +306,8 @@ create_kingdom_hero_party 在原生首次招兵循环之前调用 cc_ret_issue�
 game_start 在 cc_ret_init 前单次调用 cc_ret_classes。cc_ret_status 用 party_count_companions_of_type 统计非俘虏成员。原生 168 小时结算更新 g_next_pay_time，calculate_hero_weekly_net_income_and_add_to_wealth 写回净财富后、cc_week_close 前调用 [cc_ret_week](source/cc_retinue_week.py)。用 1621 合并实付招募费，原周账写 1624，工资仍由原小时累计。
 
 领主人物槽 2421–2430 依次为周结标记、整支抽量日期（首位成员）、个人基础补量、四分之一人余数、本周与上周未用整额、地点系数 0–4、实招、实付、转驻。图鉴 reg44–46 为最近周结百分比、人数、费用，父亲另存 reg47–49。cc_ret_rate 检查本人、领队、附着据点和直属领地。cc_ret_quota 在父亲处防止重复抽量。cc_ret_room 兼查家族总数。cc_ret_scan 找健康低级兵并统计工资，cc_ret_garrisons 核算驻军和可接收据点。cc_ret_buy 按原生价格和预计工资逐人核算，cc_ret_deliver 检查增删结果，失败撤回暂加成员并停止本周尝试。check_politics.py 模拟队伍操作、统御 5 和理想规模 100，执行编译后的价格、工资与补员指令。
+### 骑射与家族转阵营（5.6D）
+
+cc_retinue_start.defaults 编译时扫描 farmer 至 town_walker_1 前的单人装备池及贵族私兵模板，开局指定第 5 组（内部 4）。cc_private 的选装校验单独按实际装备写组别，骑射和骑兵均走骑乘处理。
+
+领主槽 2431 为个人冻结上限，0 表示共享。change_troop_faction 在解除元帅前调用 cc_ret_align，cc_record_transfer 覆盖其他有记录的路径。重复调用不重新冻结。未记录的直接变更由政治同步或 cc_ret_week 在结算前按实际阵营补查，此时只能按发现时的编制冻结。cc_ret_cap 保持三个返回值的含义，cc_ret_room 冻结时跳过对方兵数。图鉴只读，父子页 s50 显示状态。原生超员裁军两轮扫描均跳过槽 2410、2411 对应模板。

@@ -1,5 +1,5 @@
 stringsfile version 1
-4019
+4021
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -4018,4 +4018,6 @@ str_cc_cup_pair Golden_Cups
 str_cc_darklamp_pair Lamp_Snuffers
 str_cc_gate_pair Bronze_Gate
 str_cc_mounted_archers Horse_Archers
+str_cc_ret_shared Shared
+str_cc_ret_split Frozen
 str_strings_end Strings_end

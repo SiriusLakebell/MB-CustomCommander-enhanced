@@ -4607,3 +4607,52 @@ for t in eligible:
     roll=slots[a,2423]+(slots[b,2423] if b else 0)
     assert base<=roll<=base+2
 print('Weekly retinues: rates, fractional carry, expiry, family rolls, partial cost, reserve, replacement and rollback passed')
+# 5.6D. Transfer before the faction write. A second transfer must not resnapshot.
+g[global_id('cc_initialized')]=1
+for a in eligible:
+    if slots[a,2416]!=3 or slots[a,2417]!=a: continue
+    b=slots[a,2418]
+    realm[a]=realm[b]=23
+    ret_setup(a)
+    slots[b,1210]=23
+    run('cc_ret_cap',a)
+    left,total=regval(0),regval(1)
+    run('cc_record_transfer',b,24,2)
+    realm[b]=24
+    assert (slots[a,2431],slots[b,2431])==(left,total-left)
+    party[21,7]=261
+    slots[b,7]=1000
+    run('cc_ret_align',a,2)
+    realm[a]=2
+    run('cc_ret_align',b,2)
+    realm[b]=2
+    run('cc_ret_cap',b)
+    assert (regval(0),regval(1),regval(2))==(total-left,total,left)
+    run('cc_ret_align',a,17)
+    realm[a]=17
+    run('cc_ret_align',b,17)
+    realm[b]=17
+    run('cc_ret_cap',a)
+    assert slots[a,2431]==slots[b,2431]==0 and regval(1)==slots[a,2414]<total
+    assert slots[a,2420]==1 and stacks[600]==[[a,1,0],[50,70,0]]
+a,b=263,275
+realm[a]=realm[b]=23
+unit=ret_setup(a)
+slots[b,10]=601
+leaders[601]=b
+size[601]=41
+stacks[601]=[[b,1,0],[unit,40,20]]
+run('cc_ret_room',a)
+assert regval(0)<=0
+realm[b]=24  # Direct switch, picked up by weekly reconciliation
+ret_roll(a,3)
+assert slots[a,2431]>0 and slots[a,2428]==3 and slots[a,2429]>0
+assert stacks[601]==[[b,1,0],[unit,40,20]] and slots[b,11]==0
+before=(size[600],slots[a,11],slots[a,2422],slots[a,2423])
+run('cc_ret_align',b,23)
+realm[b]=23
+run('cc_ret_week',a)
+assert before==(size[600],slots[a,11],slots[a,2422],slots[a,2423])
+run('cc_ret_room',a)
+assert regval(0)<=0 and not slots[a,2431] and not slots[b,2431]
+print('Eight families: split caps, exile, rebel reunion, isolated costs, retained overstrength and weekly guard passed')

@@ -16882,7 +16882,7 @@ atlas.insert(-1,retinue_link("index","Noble retinues"))
 retinue_index=[]
 game_menus.append(("cc_ret_index",0,"Noble retinues","none",[],retinue_index))
 from cc_retinues import companies
-from cc_retinue_start import owner_id
+from cc_retinue_start import owner_id,FROZEN
 from cc_retinue_week import report as retinue_report
 for nation,realm in enumerate(("Swadia","Vaegirs","Khergits","Nords","Rhodoks","Sarranids"),1):
     page="realm%d"%nation
@@ -16899,7 +16899,10 @@ for nation,realm in enumerate(("Swadia","Vaegirs","Khergits","Nords","Rhodoks","
         preview=[(call_script,"script_cc_ret_status",owner_id(nation,owners[0]))]
         preview.extend(retinue_report(owner_id(nation,owners[0])))
         if len(owners)==2:
-            preview.extend([(assign,reg42,reg40),(assign,reg43,reg41),
+            preview.extend([(str_store_string,s50,"str_cc_ret_shared"),
+                            (try_begin,),(troop_slot_ge,owner_id(nation,owners[0]),FROZEN,1),
+                            (str_store_string,s50,"str_cc_ret_split"),(try_end,),
+                            (assign,reg42,reg40),(assign,reg43,reg41),
                             (assign,reg47,reg44),(assign,reg48,reg45),(assign,reg49,reg46),
                             (call_script,"script_cc_ret_status",owner_id(nation,owners[1]))])
             preview.extend(retinue_report(owner_id(nation,owners[1])))

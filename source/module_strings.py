@@ -4742,3 +4742,4 @@ from cc_retinues import companies
 strings[-1:-1] = [("cc_"+key+"_pair",title) for nation,key,owners,low,high,title,units,num,den in companies
                   if len(units)==2 and key!="lamp"]
 strings[-1:-1] = [("cc_mounted_archers","Horse Archers")]
+strings[-1:-1] = [("cc_ret_shared","Shared"),("cc_ret_split","Frozen")]

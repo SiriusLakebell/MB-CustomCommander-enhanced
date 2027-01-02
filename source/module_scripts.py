@@ -21896,6 +21896,7 @@ scripts = [
       #Political ramifications
       (store_faction_of_troop, ":orig_faction", ":troop_no"),
       
+      (call_script,"script_cc_ret_align",":troop_no",":faction_no"),
       #remove if he is marshal
       (try_begin),
         (faction_slot_eq, ":orig_faction", slot_faction_marshall, ":troop_no"),
@@ -23179,6 +23180,8 @@ scripts = [
           (try_for_range_backwards, ":i_stack", 0, ":num_stacks"),
             (party_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
             (neg|troop_is_hero, ":stack_troop"),
+            (neg|troop_slot_eq, ":troop_no", 2410, ":stack_troop"),
+            (neg|troop_slot_eq, ":troop_no", 2411, ":stack_troop"),
             (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
             (store_character_level, ":stack_level", ":stack_troop"),
             (store_troop_faction, ":stack_faction", ":stack_troop"),
@@ -23198,6 +23201,8 @@ scripts = [
           (try_for_range_backwards, ":i_stack", 0, ":num_stacks"),
             (party_stack_get_troop_id, ":stack_troop", ":party_no", ":i_stack"),
             (neg|troop_is_hero, ":stack_troop"),
+            (neg|troop_slot_eq, ":troop_no", 2410, ":stack_troop"),
+            (neg|troop_slot_eq, ":troop_no", 2411, ":stack_troop"),
             (party_stack_get_size, ":stack_size", ":party_no", ":i_stack"),
             (store_character_level, ":stack_level", ":stack_troop"),
             (store_troop_faction, ":stack_faction", ":stack_troop"),
@@ -58984,3 +58989,4 @@ import cc_retinue_start
 scripts.extend(cc_retinue_start.scripts)
 import cc_retinue_week
 scripts.extend(cc_retinue_week.scripts)
+scripts.append(("cc_ret_align",cc_retinue_start.align))

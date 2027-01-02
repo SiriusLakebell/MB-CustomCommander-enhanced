@@ -4016,6 +4016,8 @@ str_cc_cup_pair = 4014
 str_cc_darklamp_pair = 4015
 str_cc_gate_pair = 4016
 str_cc_mounted_archers = 4017
-str_strings_end = 4018
+str_cc_ret_shared = 4018
+str_cc_ret_split = 4019
+str_strings_end = 4020
 
 

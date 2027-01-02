@@ -1,7 +1,7 @@
 """5.6B. Unique commissions on original nobles, not on kingdoms or parties."""
 from header_common import *
 from header_operations import *
-from module_constants import (slot_town_lord, towns_begin, towns_end, castles_end, centers_end,
+from module_constants import (kingdoms_begin,kingdoms_end,slot_town_lord, towns_begin, towns_end, castles_end, centers_end,
     slot_troop_renown,slot_troop_leaded_party,slot_faction_leader,slot_faction_marshall,
     slot_troop_spawned_before)
 from cc_retinues import companies
@@ -47,10 +47,35 @@ percent=[
     (else_try,),(assign,reg0,0),(try_end,),
 ]
 
+# A nonzero snapshot belongs to the person. Never move troops or reset the weekly draw.
+FROZEN=2431
+align=[
+    (store_script_param,":t",1),(store_script_param,":dest",2),
+    (try_begin,),(troop_slot_eq,":t",KIND,FAMILY),
+        (troop_get_slot,":a",":t",FATHER),(troop_get_slot,":b",":t",SON),
+        (assign,":other",":a"),(try_begin,),(eq,":t",":a"),(assign,":other",":b"),(try_end,),
+        (store_troop_faction,":side",":other"),
+        (try_begin,),(eq,":side",":dest"),(is_between,":dest",kingdoms_begin,kingdoms_end),
+            (troop_set_slot,":a",FROZEN,0),(troop_set_slot,":b",FROZEN,0),
+        (else_try,),(troop_slot_eq,":a",FROZEN,0),
+            # Political transfer callers may still need these registers.
+            (assign,":v0",reg0),(assign,":v1",reg1),(assign,":v2",reg2),(assign,":v3",reg3),(assign,":v4",reg4),
+            call("cap",":a"),(store_sub,":right",reg1,reg2),
+            (troop_set_slot,":a",FROZEN,reg2),(troop_set_slot,":b",FROZEN,":right"),
+            (assign,reg0,":v0"),(assign,reg1,":v1"),(assign,reg2,":v2"),(assign,reg3,":v3"),(assign,reg4,":v4"),
+        (try_end,),
+    (try_end,),
+]
+
 # reg0 individual cap, reg1 company cap, reg2 father's share.
 cap=[
     (store_script_param,":t",1),(assign,reg0,0),(assign,reg1,0),(assign,reg2,0),
     (try_begin,),
+        (troop_slot_ge,":t",FROZEN,1),
+        (troop_get_slot,":a",":t",FATHER),(troop_get_slot,":b",":t",SON),
+        (troop_get_slot,reg0,":t",FROZEN),(troop_get_slot,reg2,":a",FROZEN),
+        (troop_get_slot,reg1,":b",FROZEN),(val_add,reg1,reg2),
+    (else_try,),
         (troop_get_slot,":kind",":t",KIND),(gt,":kind",0),
         (troop_get_slot,":a",":t",FATHER),(troop_get_slot,":b",":t",SON),
         call("land",":a"),(assign,":pct",reg0),(assign,":wa",reg1),

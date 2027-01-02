@@ -116,6 +116,7 @@ politics_scripts = [
       (eq, "$cc_initialized", 1),
       (is_between, ":lord", lords_begin, lords_end),
       (neg|troop_slot_eq, ":lord", REALM, ":dest"),
+      (call_script,"script_cc_ret_align",":lord",":dest"),
       (troop_get_slot, ":old", ":lord", REALM),
       (faction_get_slot, ":king", ":old", slot_faction_leader),
       (try_begin,),

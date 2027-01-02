@@ -4,7 +4,7 @@ from header_operations import *
 from module_constants import (slot_troop_wealth,slot_troop_occupation,slto_kingdom_hero,
     slot_troop_prisoner_of_party,slot_party_type,spt_kingdom_hero_party,
     slot_center_is_besieged_by,slot_town_wealth)
-from cc_retinue_start import (call,FIRST,SECOND,NUM,DEN,KIND,FATHER,SON,ISSUED,
+from cc_retinue_start import (call,FIRST,SECOND,NUM,DEN,KIND,FROZEN,FATHER,SON,ISSUED,
     slot_troop_leaded_party,slot_town_lord,towns_begin,castles_end,centers_end)
 
 STAMP,ROLL_DATE,ROLL,FRACTION,NEW,OLD,RATE,HIRED,SPENT,SHIFTED = range(2421,2431)
@@ -143,7 +143,7 @@ buy=[
 room=[
     (store_script_param,":t",1),call("cap",":t"),(assign,":total",reg1),(assign,":limit",reg0),
     call("status",":t"),(assign,":active",reg41),(val_sub,":limit",":active"),
-    (try_begin,),(troop_get_slot,":other",":t",SON),(gt,":other",0),
+    (try_begin,),(troop_get_slot,":other",":t",SON),(gt,":other",0),(troop_slot_eq,":t",FROZEN,0),
         (try_begin,),(eq,":other",":t"),(troop_get_slot,":other",":t",FATHER),(try_end,),
         call("status",":other"),(val_sub,":total",reg41),(val_sub,":total",":active"),(val_min,":limit",":total"),
     (try_end,),(assign,reg0,":limit"),(assign,reg1,":active"),
@@ -156,6 +156,7 @@ week=[
     (try_begin,),(troop_slot_ge,":t",KIND,1),
         (assign,":date","$g_next_pay_time"),(gt,":date",0),(neg|troop_slot_ge,":t",STAMP,":date"),
         (troop_set_slot,":t",STAMP,":date"),
+        (store_troop_faction,":side",":t"),call("align",":t",":side"),
         (troop_get_slot,":old",":t",OLD),(troop_get_slot,":prev",":t",NEW),
         (assign,":fresh",0),(assign,":bought",0),(assign,":spent",0),(assign,":moved",0),
         call("rate",":t"),(assign,":rate",reg0),(troop_set_slot,":t",RATE,":rate"),

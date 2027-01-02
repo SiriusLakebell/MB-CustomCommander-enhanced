@@ -947,5 +947,6 @@ script_cc_ret_deliver = 945
 script_cc_ret_buy = 946
 script_cc_ret_room = 947
 script_cc_ret_week = 948
+script_cc_ret_align = 949
 
 
