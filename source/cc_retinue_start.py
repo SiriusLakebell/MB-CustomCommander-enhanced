@@ -133,3 +133,11 @@ status=[
 ]
 scripts=[("cc_ret_"+k,ops) for k,ops in [("percent",percent),("land",land),("cap",cap),("plan",plan),
           ("init",init),("issue",issue),("status",status)]]
+# Game start only. Never reset player orders on inspection, hiring or load.
+from header_mission_templates import grc_infantry,grc_archers,grc_cavalry
+mounted = ("lion","mask","cup","survey","crescent","valley","darklamp","lamp")
+shooters = ("oak","whale","sheath")
+scripts.append(("cc_ret_classes",[
+    (troop_set_class,"trp_cc_"+u,grc_cavalry if key in mounted else grc_archers if key in shooters else grc_infantry)
+    for nation,key,owners,low,high,title,units,num,den in companies for u in units
+]))

@@ -938,5 +938,6 @@ script_cc_ret_plan = 936
 script_cc_ret_init = 937
 script_cc_ret_issue = 938
 script_cc_ret_status = 939
+script_cc_ret_classes = 940
 
 

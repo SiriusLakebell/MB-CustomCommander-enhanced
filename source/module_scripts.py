@@ -986,6 +986,7 @@ scripts = [
         (troop_set_slot, ":troop_id", 1620, ":initial_wealth"), # before initial recruitment
       (try_end),
 
+      (call_script,"script_cc_ret_classes"),
       (call_script,"script_cc_ret_init"),
       (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),#add town garrisons
         ## CC

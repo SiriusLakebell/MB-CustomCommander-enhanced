@@ -93,3 +93,16 @@ for i in starts:
         assert not any(f&0x10000000 for f in item_flags)
     assert bool(flags&1)==rows[i].split()[0].endswith("_f")
 print("Both story counters, gender flags and mounted equipment checks passed")
+# These are default command groups, independent of the mounted wage flag.
+script_lines = read("scripts.txt").splitlines()
+commands = list(map(int,script_lines[script_lines.index("cc_ret_classes -1")+1].split()))
+assert commands[0]==27
+for offset in range(1,len(commands),4):
+    op,n,unit,group=commands[offset:offset+4]
+    assert (op,n)==(1517,2)
+    row=rows[starts[unit%(1<<56)]].split()
+    assert row[0] in seen
+    seen.remove(row[0])
+    assert group==(2 if int(row[4])&0x01000000 else int(row[0] in ("trp_cc_whale","trp_cc_sheath","trp_cc_oak")))
+assert not seen
+print("Command defaults passed for all 27 templates")
