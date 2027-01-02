@@ -311,3 +311,8 @@ game_start 在 cc_ret_init 前单次调用 cc_ret_classes。cc_ret_status 用 pa
 cc_retinue_start.defaults 编译时扫描 farmer 至 town_walker_1 前的单人装备池及贵族私兵模板，开局指定第 5 组（内部 4）。cc_private 的选装校验单独按实际装备写组别，骑射和骑兵均走骑乘处理。
 
 领主槽 2431 为个人冻结上限，0 表示共享。change_troop_faction 在解除元帅前调用 cc_ret_align，cc_record_transfer 覆盖其他有记录的路径。重复调用不重新冻结。未记录的直接变更由政治同步或 cc_ret_week 在结算前按实际阵营补查，此时只能按发现时的编制冻结。cc_ret_cap 保持三个返回值的含义，cc_ret_room 冻结时跳过对方兵数。图鉴只读，父子页 s50 显示状态。原生超员裁军两轮扫描均跳过槽 2410、2411 对应模板。
+### 宣称者起兵（5.6E）
+
+[cc_retinue_claim.py](source/cc_retinue_claim.py) 复用人物槽 2419 PLAN、2420 ISSUED。cc_found 按实际加入人数调用 cc_ret_reserve。create_kingdom_hero_party 先执行 cc_ret_join，再走排除宣称者的 cc_ret_issue 和原生招兵循环。玩家路径在 module_dialogs 的 lord_give_conclude_2 加入主队后直接调用 cc_ret_join。按部队人数增量扣 game_get_join_cost，记入 1621。已发放者依原资格参加周结，转阵营与政权交接不改标志。
+
+cc_ret_muster 包装 cc_muster_plan，读取阵营 422 推举人、425 支持数。政治报告建议行、动员缺口与 cc_campaign_launch 共用试算。reg29 是 reg32 中的私兵数，reg33、35、36 分别含总价、两周预付和攻守比。常规组数为（总人数减私兵）除以 20。cc_ret_fill 负责混编，临时部队及领队人数核验后才走 cc_muster_pay 和首批确认。一次性实验菜单仍沿用原常规组试算。docs/check_politics.py 覆盖六名宣称者和强制指定候选人的远征失败重试。

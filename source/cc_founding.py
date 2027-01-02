@@ -113,6 +113,7 @@ founding_scripts = [
       (faction_set_slot, ":realm", FIRST_LORD, ":lord"),
     (try_end,),
     (faction_set_slot, ":realm", SIGNED, ":count"),
+    (call_script,"script_cc_ret_reserve",":king",":reason",":count"),
     (faction_get_slot, ":events", ":realm", FORMED),
     (val_add, ":events", 1),
     (faction_set_slot, ":realm", FORMED, ":events"),

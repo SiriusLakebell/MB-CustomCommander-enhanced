@@ -219,7 +219,7 @@ def run(name,*args):
                        1541:lambda:arm_bag[z][0],1542:lambda:arm_bag[z][1],
                        2230:lambda:arm_prices[y],2100:lambda:x<<y,2114:lambda:x|y,2115:lambda:x&y}[op]()
                     (g if dest>>56==1 else loc)[dest]=v
-            elif name=='cc_ret_deliver' and op in (1610,1615):
+            elif name in ('cc_ret_deliver','cc_ret_fill') and op in (1610,1615):
                 entry=next((s for s in stacks[x] if s[0]==y),None)
                 if (op,x) in ret_fail:
                     ret_fail.remove((op,x))
@@ -2098,6 +2098,25 @@ def natural_fixture(weak=False):
         assert fac[23,483]==amount and slots[0,9999]==3000
     natural_day(3)
     assert fac[23,481]==0 and slots[0,9999]==3000
+
+# 5.6E: exercise the real launch and payment with an elected claimant.
+natural_fixture()
+ret_fail=set()
+run('cc_ret_init')
+fac[23,422]=fac[23,495]=381
+day=4
+clock_hours=96
+stacks[600]=[]
+ret_fail.add((1610,600))
+run('cc_campaign_launch',23)
+assert not slots[381,2420] and 600 not in sides and slots[0,9999]==3000
+stacks[600]=[]
+run('cc_campaign_launch',23)
+assert slots[381,2420] and fac[23,480]==2 and fac[23,456]==381
+assert 10<=sum(n for t,n,w in stacks[600] if t in (slots[381,2410],slots[381,2411]))<=20
+assert sum(fac[23,k] for k in (467,468,469))==fac[23,470]
+assert party[600,472]==fac[23,471]*168>0
+print('Claimant expedition: partial roster cancellation, paid launch and single prepaid wage credit passed')
 
 natural_fixture()
 natural_day(4)
@@ -4656,3 +4675,65 @@ assert before==(size[600],slots[a,11],slots[a,2422],slots[a,2423])
 run('cc_ret_room',a)
 assert regval(0)<=0 and not slots[a,2431] and not slots[b,2431]
 print('Eight families: split caps, exile, rebel reunion, isolated costs, retained overstrength and weekly guard passed')
+# 5.6E. Party capacity is checked after the player has received the claimant.
+assert 'cc_ret_reserve' in calls_in('cc_found')
+assert spawn_calls.index('cc_ret_join')<spawn_calls.index('cc_ret_issue')
+assert str((13<<56)+names.index('cc_ret_join')).encode() in Path('conversation.txt').read_bytes()
+def oath_setup(t):
+    ret_setup(t,0)
+    slots[t,2420]=0
+    sides[0]=16
+    stacks[0]=[[0,1,0],[t,1,0]]
+    size[0]=2
+    slots[0,7]=900
+    slots[t,1621]=0
+    run('game_get_join_cost',slots[t,2410])
+    return regval(0)
+for t in range(381,387):
+    for guard_room,afford,num in [(100,100,15),(4,12,4),(20,3,3),(0,50,0),(40,0,0)]:
+        fee=oath_setup(t)
+        slots[t,11]=afford*fee
+        run('cc_ret_join',t,0)
+        assert size[0]==2+num and slots[t,2420]==1,(t,size[0],num)
+        assert slots[t,11]==(afford-num)*fee and slots[t,1621]==num*fee
+        if slots[t,2411] and num>=2:
+            assert [v[1] for v in stacks[0][2:]]==[(num+1)//2,num//2]
+        run('cc_ret_join',t,0)
+        run('cc_ret_reserve',t,4,15)
+        run('cc_ret_join',t,600)
+        assert size[0]==2+num and size[600]==1 and not slots[t,2419]
+    for reason,support,want in [(4,5,12),(4,20,25),(5,5,10),(5,13,16)]:
+        fee=oath_setup(t)
+        run('cc_ret_reserve',t,reason,support)
+        run('cc_ret_reserve',t,4,20)
+        assert slots[t,2419]==want
+        run('cc_ret_issue',t,600)
+        assert size[600]==1 and not slots[t,2420]
+        run('cc_ret_cap',t)
+        want=min(want,regval(0))
+        run('cc_ret_join',t,600)
+        run('cc_ret_join',t,600)
+        assert size[600]==1+want and slots[t,11]==1000000-fee*want
+        assert slots[t,2420] and not slots[t,2419]
+        run('cc_ret_rate',t)
+        assert regval(0)==4
+    bank=23+t-381
+    oath_setup(t)
+    fac[bank,422],fac[bank,425]=t,13
+    for money in (0,15000,1000000):
+        run('cc_ret_muster',bank,1495,money)
+        seats,mix,men,invoice,missing,pay,ratio=[regval(i) for i in (29,31,32,33,34,35,36)]
+        assert not slots[t,2420] and slots[t,11]==1000000
+        assert 0<=seats<=16 and (men-seats)%20==0 and ratio>=130
+        if not money: assert seats==0 and missing>0
+        if money==1000000: assert seats==16 and not missing
+        packs=(men-seats)//20
+        run('cc_muster_pack',bank,mix//10)
+        price,power,wage=[regval(i)*packs for i in range(3)]
+        run('cc_budget_unit',slots[t,2410],seats)
+        assert invoice==price+regval(0) and pay==2*(wage+regval(2))
+        assert ratio==(power+regval(1))*100//1495
+    slots[t,2420]=1
+    run('cc_ret_muster',bank,1495,1000000)
+    assert not regval(29)
+print('Six claimants: oath, paid civil/land muster, capacity, succession, strength, invoice, advance wages and no repeat passed')

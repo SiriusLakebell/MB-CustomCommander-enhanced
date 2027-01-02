@@ -948,5 +948,9 @@ script_cc_ret_buy = 946
 script_cc_ret_room = 947
 script_cc_ret_week = 948
 script_cc_ret_align = 949
+script_cc_ret_reserve = 950
+script_cc_ret_fill = 951
+script_cc_ret_join = 952
+script_cc_ret_muster = 953
 
 

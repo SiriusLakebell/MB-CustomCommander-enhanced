@@ -454,7 +454,7 @@ load_report += cell("election",500,477,695) + [
         (store_troop_gold,":cash","trp_player"),(assign,":offer",reg21),
         (try_begin,), (lt,":cash",":offer"),(assign,":offer",0),(try_end,),
         (call_script,"script_cc_budget",":bank",":offer",1),(assign,":target",reg45),
-        (call_script,"script_cc_muster_plan",":bank",reg48,reg44),(assign,reg28,reg34),
+        (call_script,"script_cc_ret_muster",":bank",reg48,reg44),(assign,reg28,reg34),
       (else_try,), (faction_get_slot,":target",":bank",485),(try_end,),
       (str_store_string,s4,"str_cc_none"),
       (try_begin,), (gt,":target",0),(str_store_party_name,s4,":target"),(try_end,),
@@ -530,8 +530,8 @@ load_report += [
  ] + cell("text",500,222,650) + [
       (faction_get_slot,":realm",":bank",410),
       (try_begin,), (gt,reg45,0),
-        (call_script,"script_cc_muster_plan",":realm",reg48,reg44),
- ] + cell("muster_plan",500,199,680) + [(try_end,)] + cell("budget_note",500,176,600) + cell("budget_gift",125,142,720,"$cc_choose") + cell("resources",480,142,765,"$cc_toggle") + cell("budget_switch",665,142,720,"$cc_next") + [
+        (call_script,"script_cc_ret_muster",":realm",reg48,reg44),
+ ] + cell("muster_plan",500,199,610) + [(try_end,)] + cell("budget_note",500,176,600) + cell("budget_gift",125,142,720,"$cc_choose") + cell("resources",480,142,765,"$cc_toggle") + cell("budget_switch",665,142,720,"$cc_next") + [
     (else_try,),
  ] + cell("budget_open",125,142,735,"$cc_choose") + [(try_end,)] + cell("budget_back",285,142,765,"$cc_prev") + [
     (try_begin,), (gt,":index",8),

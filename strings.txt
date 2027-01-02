@@ -1,5 +1,5 @@
 stringsfile version 1
-4021
+4022
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3700,7 +3700,7 @@ str_cc_net Change
 str_cc_promise Pledge
 str_cc_settled Day
 str_cc_ledger_help Cash_and_pledges_are_live._Last_settlement_includes_other_transfers._Day_zero_means_pending.
-str_cc_muster_plan Gate_{reg30}%_/_Mercenaries_{reg31}%_/_{reg32}_men_/_Cost_{reg33}_/_Short_{reg34}_/_Strength_{reg36}%
+str_cc_muster_plan Gate_{reg30}%_/_Regular_packs_{reg31}%_mercenaries_/_{reg32}_men_incl._{reg29}_retainers_/_Cost_{reg33}_/_Short_{reg34}_/_Strength_{reg36}%
 str_cc_h_notice {s1}_is_raising_an_expedition._Pledge_via_Restoration_within_three_days.
 str_cc_h_march {s1}:_{s3}_marches_on_{s2}_with_{reg20}_including_commander._Paid_{reg21}.
 str_cc_h_failed {s1}_expedition_{reg20}_failed._Council_cooldown_{reg21}_days._After_three_defeats_only_landed_restoration_remains.
@@ -4020,4 +4020,5 @@ str_cc_gate_pair Bronze_Gate
 str_cc_mounted_archers Horse_Archers
 str_cc_ret_shared Shared
 str_cc_ret_split Frozen
+str_cc_ret_oath Your_claimant_brings_{reg20}_retainers_at_personal_expense._You_pay_their_wages.
 str_strings_end Strings_end

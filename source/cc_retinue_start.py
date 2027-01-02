@@ -131,7 +131,7 @@ plan=[
 ]
 issue=[
     (store_script_param,":t",1),(store_script_param,":p",2),
-    (try_begin,),(troop_get_slot,":n",":t",PLAN),(gt,":n",0),(troop_slot_eq,":t",ISSUED,0),
+    (try_begin,),(neg|troop_slot_eq,":t",KIND,CLAIMANT),(troop_get_slot,":n",":t",PLAN),(gt,":n",0),(troop_slot_eq,":t",ISSUED,0),
         (troop_slot_eq,":t",slot_troop_spawned_before,0),(troop_slot_eq,":t",slot_troop_leaded_party,":p"),
         (party_is_active,":p"),(party_stack_get_troop_id,":leader",":p",0),(eq,":leader",":t"),
         (troop_set_slot,":t",ISSUED,1),

@@ -1,5 +1,6 @@
 """4.5H. Real campaigns are keyed by the fallen realm, never by the test globals."""
 from cc_handover import *
+from cc_retinue_start import KIND,CLAIMANT,ISSUED,PLAN as RET_PLAN
 from header_parties import ai_bhvr_escort_party, ai_bhvr_patrol_location, pf_always_visible
 
 # 480 state: 0 idle, 1 mobilizing, 2 marching, 3 held, 4 cooldown, 5 spent, 6 restored.
@@ -86,15 +87,17 @@ campaign_scripts = [
     (assign,":target",reg45),(assign,":enemy",reg46),(assign,":pool",reg41),
     (assign,":aid",reg43),(assign,":patron",reg49),
     (store_add,":money",":pool",":gift"),(val_add,":money",":aid"),
-    (call_script,"script_cc_muster_plan",":bank",reg48,":money"),
+    (call_script,"script_cc_ret_muster",":bank",reg48,":money"),
     (eq,reg34,0),(gt,reg32,0),(gt,reg33,0),
     (assign,":men",reg32),(assign,":invoice",reg33),(assign,":pay",reg35),
-    (store_div,":mix",reg31,10),(store_div,":groups",":men",20),
+    (assign,":guard",reg29),(store_div,":mix",reg31,10),
+    (store_sub,":groups",":men",":guard"),(val_div,":groups",20),
     (set_spawn_radius,12),(spawn_around_party,":target","pt_kingdom_hero_party"),
     (assign,":army",reg0),(set_spawn_radius,0),(gt,":army",0),(party_is_active,":army"),
     (try_begin,), (neg|party_slot_eq,":army",470,0),(remove_party,":army"),(try_end,),
     (party_is_active,":army"),
     (call_script,"script_cc_muster_fill",":bank",":mix",":army",":groups"),
+    (try_begin,),(gt,":guard",0),(call_script,"script_cc_ret_fill",":king",":army",":guard"),(try_end,),
     (party_get_num_companions,":n",":army"),
     (try_begin,), (neq,":n",":men"),(remove_party,":army"),(try_end,),(eq,":n",":men"),
     (party_add_leader,":army",":king"),
@@ -129,6 +132,9 @@ campaign_scripts = [
     (faction_set_slot,":reb",slot_faction_leader,":king"),(faction_set_slot,":reb",slot_faction_marshall,":king"),
     (faction_set_slot,":reb",slot_faction_state,sfs_active),
     (call_script,"script_cc_muster_pay",":army",":king",":invoice",":pay",":pool",":patron",":aid",":bank"),
+    (try_begin,),(troop_slot_eq,":king",KIND,CLAIMANT),
+        (troop_set_slot,":king",ISSUED,1),(troop_set_slot,":king",RET_PLAN,0),
+    (try_end,),
     (faction_set_slot,":bank",GIFT,0),
     (faction_get_slot,":n",":bank",TRIES),(val_add,":n",1),(faction_set_slot,":bank",TRIES,":n"),
     (call_script,"script_diplomacy_start_war_between_kingdoms",":reb",":enemy",1),

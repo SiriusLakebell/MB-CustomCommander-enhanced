@@ -3321,7 +3321,7 @@ str_cc_net|净 变
 str_cc_promise|可 捐
 str_cc_settled|结 算 日
 str_cc_ledger_help|现 款 和 可 捐 实 时 读 取 。 其 余 为 上 期 ， 净 变 含 其 他 收 支 ， 结 算 日 0 表 示 尚 未 周 结 。
-str_cc_muster_plan|建 议 {reg30} % 档 ， 雇 佣 兵 {reg31} % ， {reg32} 人 ， 费 用 {reg33} ， 缺 {reg34} ， 战 力 比 {reg36} %
+str_cc_muster_plan|建 议 {reg30}% 档 ， 常 规 队 雇 佣 兵 {reg31}% ， 共 {reg32} 人 含 私 兵 {reg29} ， 费 用 {reg33} ， 缺 {reg34} ， 战 力 比 {reg36}%
 str_cc_h_notice|{s1} 筹 备 复 国 远 征 ， 三 天 内 可 在 政 治 报 告 的 复 国 页 承 诺 出 资 。
 str_cc_h_march|{s1} 的 {s3} 率 军 进 攻 {s2} ， 含 主 帅 {reg20} 人 ， 实 付 {reg21} 。
 str_cc_h_failed|{s1} 第 {reg20} 次 远 征 失 败 ， 会 议 冷 却 {reg21} 天 。 三 败 后 仅 可 携 地 复 国 。
@@ -3640,3 +3640,4 @@ str_cc_gate_pair|铜 门 卫 队
 str_cc_mounted_archers|骑 射
 str_cc_ret_shared|同 阵 营 共 享
 str_cc_ret_split|分 国 冻 结
+str_cc_ret_oath|宣 称 者 自 费 带 来 {reg20} 名 私 兵 ， 入 队 后 由 你 支 付 军 饷 。

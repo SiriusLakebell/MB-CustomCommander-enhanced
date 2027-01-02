@@ -4652,7 +4652,7 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("cc_promise", "Pledge"),
   ("cc_settled", "Day"),
   ("cc_ledger_help", "Cash and pledges are live. Last settlement includes other transfers. Day zero means pending."),
-  ("cc_muster_plan", "Gate {reg30}% / Mercenaries {reg31}% / {reg32} men / Cost {reg33} / Short {reg34} / Strength {reg36}%"),
+  ("cc_muster_plan", "Gate {reg30}% / Regular packs {reg31}% mercenaries / {reg32} men incl. {reg29} retainers / Cost {reg33} / Short {reg34} / Strength {reg36}%"),
   ("cc_h_notice", "{s1} is raising an expedition. Pledge via Restoration within three days."),
   ("cc_h_march", "{s1}: {s3} marches on {s2} with {reg20} including commander. Paid {reg21}."),
   ("cc_h_failed", "{s1} expedition {reg20} failed. Council cooldown {reg21} days. After three defeats only landed restoration remains."),
@@ -4743,3 +4743,4 @@ strings[-1:-1] = [("cc_"+key+"_pair",title) for nation,key,owners,low,high,title
                   if len(units)==2 and key!="lamp"]
 strings[-1:-1] = [("cc_mounted_archers","Horse Archers")]
 strings[-1:-1] = [("cc_ret_shared","Shared"),("cc_ret_split","Frozen")]
+strings[-1:-1] = [("cc_ret_oath","Your claimant brings {reg20} retainers at personal expense. You pay their wages.")]

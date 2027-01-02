@@ -23420,6 +23420,7 @@ scripts = [
         #(str_store_troop_name, s0, ":troop_no"),
         #(display_message, "{!}str_debug__hiring_men_to_party_for_s0"),
 
+        (call_script,"script_cc_ret_join",":troop_no","$pout_party"),
         (call_script,"script_cc_ret_issue",":troop_no","$pout_party"),
         (try_for_range, ":unused", 0, ":num_tries"),
           (call_script, "script_hire_men_to_kingdom_hero_party", ":troop_no"),
@@ -58990,3 +58991,5 @@ scripts.extend(cc_retinue_start.scripts)
 import cc_retinue_week
 scripts.extend(cc_retinue_week.scripts)
 scripts.append(("cc_ret_align",cc_retinue_start.align))
+import cc_retinue_claim
+scripts.extend(cc_retinue_claim.scripts)

@@ -4018,6 +4018,7 @@ str_cc_gate_pair = 4016
 str_cc_mounted_archers = 4017
 str_cc_ret_shared = 4018
 str_cc_ret_split = 4019
-str_strings_end = 4020
+str_cc_ret_oath = 4020
+str_strings_end = 4021
 
 

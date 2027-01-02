@@ -6521,7 +6521,8 @@ dialogs = [
             (troop_set_auto_equip, "$supported_pretender",0),
             (str_store_troop_name_link, s6, "$supported_pretender"),
             (display_message, "@{s6} has joined your party."),
-            
+            (call_script,"script_cc_ret_join","$supported_pretender","p_main_party"),
+
 #            (faction_get_slot, ":location", "$g_talk_troop_faction", slot_faction_inactive_leader_location),
 #            (faction_set_slot, "$g_talk_troop_faction", slot_faction_inactive_leader_location, 0),
 
