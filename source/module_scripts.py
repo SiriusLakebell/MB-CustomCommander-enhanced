@@ -986,6 +986,7 @@ scripts = [
         (troop_set_slot, ":troop_id", 1620, ":initial_wealth"), # before initial recruitment
       (try_end),
 
+      (call_script,"script_cc_ret_init"),
       (try_for_range, ":center_no", walled_centers_begin, walled_centers_end),#add town garrisons
         ## CC
         #Add initial center wealth
@@ -23412,6 +23413,7 @@ scripts = [
         #(str_store_troop_name, s0, ":troop_no"),
         #(display_message, "{!}str_debug__hiring_men_to_party_for_s0"),
 
+        (call_script,"script_cc_ret_issue",":troop_no","$pout_party"),
         (try_for_range, ":unused", 0, ":num_tries"),
           (call_script, "script_hire_men_to_kingdom_hero_party", ":troop_no"),
         (try_end),
@@ -58976,3 +58978,5 @@ scripts.extend(cc_cost.scripts)
 
 import cc_hire
 scripts.extend(cc_hire.scripts)
+import cc_retinue_start
+scripts.extend(cc_retinue_start.scripts)

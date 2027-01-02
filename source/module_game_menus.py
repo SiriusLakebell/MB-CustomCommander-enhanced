@@ -16882,6 +16882,7 @@ atlas.insert(-1,retinue_link("index","Noble retinues"))
 retinue_index=[]
 game_menus.append(("cc_ret_index",0,"Noble retinues","none",[],retinue_index))
 from cc_retinues import companies
+from cc_retinue_start import owner_id
 for nation,realm in enumerate(("Swadia","Vaegirs","Khergits","Nords","Rhodoks","Sarranids"),1):
     page="realm%d"%nation
     retinue_index.append(retinue_link(page,realm))
@@ -16894,6 +16895,10 @@ for nation,realm in enumerate(("Swadia","Vaegirs","Khergits","Nords","Rhodoks","
                  (assign,"$g_presentation_next_presentation",-1),(start_presentation,"prsnt_troop_note")])
                  for unit in units]
         entries.append(("cc_ret_back_"+key,[],"Back",[(jump_to_menu,"mnu_cc_ret_"+page)]))
-        game_menus.append(("cc_ret_"+key,0,title,"none",[],entries))
+        preview=[(call_script,"script_cc_ret_status",owner_id(nation,owners[0]))]
+        if len(owners)==2:
+            preview.extend([(assign,reg42,reg40),(assign,reg43,reg41),
+                            (call_script,"script_cc_ret_status",owner_id(nation,owners[1]))])
+        game_menus.append(("cc_ret_"+key,0,title,"none",preview,entries))
     choices.append(("cc_ret_index_back%d"%nation,[],"Back",[(jump_to_menu,"mnu_cc_ret_index")]))
 retinue_index.append(("cc_ret_close",[],"Back",[(jump_to_menu,"mnu_cc_ui_atlas")]))

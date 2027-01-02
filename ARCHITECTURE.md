@@ -296,3 +296,8 @@ source/module_scripts.py 的 party_calculate_loot 先将含 give_special_loot �
 ### 贵族私兵图鉴（5.6A）
 
 module_troops 末尾 trp_cc_hedge 至 trp_cc_gate_blade 共 27 个模板。cc_retinues.companies 定义 22 支的国家、人物、编制、变体与混编比例，供图鉴、混编试领和组军共用。module_items 在 items_end 前加非商店双手枪。cc_ui_atlas → cc_ret_index → 国家 → 故事 → prsnt_troop_note，限定私兵翻页范围。Python 3 运行 [私兵检查](docs/check_retinues.py) 核对发布表、详情链接和双语键，不验证引擎选装。
+### 贵族私兵首次组军（5.6B）
+
+[source/cc_retinue_start.py](source/cc_retinue_start.py) 在 game_start 分封后、城堡城镇建军前调用 cc_ret_init。人物槽 2410–2420 依次为两种模板、第一组比例分子与分母、最低与最高编制、身份类别、本人或父亲、儿子、首发计划与已发标记。计划按支抽一次百分数，乘总编制四舍五入，父子按份额拆分。普通领主无开局部队时等首次组军。宣称者无计划。
+
+create_kingdom_hero_party 在原生首次招兵循环之前调用 cc_ret_issue。核对领队和部队，消耗一次资格，再按理想人数剩余空间裁剪。原生 spawned_before 被重置也不重发。cc_ret_cap 输出 reg0 个人、reg1 总编制、reg2 首位份额。图鉴 cc_ret_status 输出 reg40 上限、reg41 现役，父子页先把父亲数据保存到 reg42、43 再取儿子。无周期触发器。docs/check_politics.py 用模拟的理想规模 100 检查编译指令，真实组军和战场表现仍需新档确认。

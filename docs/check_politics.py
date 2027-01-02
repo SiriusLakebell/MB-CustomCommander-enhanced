@@ -220,7 +220,7 @@ def run(name,*args):
                     (g if dest>>56==1 else loc)[dest]=v
             elif name=='cc_hire_week' and op==1610:
                 cost_stacks.setdefault(x,[]).append((y,min(z,hire_limit),0))
-            elif name.startswith(('cc_cost_','cc_hire_')) and op in (1630,2170,2230):
+            elif name.startswith(('cc_cost_','cc_hire_','cc_ret_')) and op in (1630,2170,2230):
                 if op==1630: v=sum(n for t,n,w in cost_stacks.get(y,[]) if t==z)
                 elif op==2170:
                     assert y==(19<<56)+1 and z==0
@@ -310,6 +310,7 @@ def run(name,*args):
             elif op in (2075,2060): pass
             elif op in (1610,1612):
                 size[x]+=z if op==1610 else 1
+                if name=='cc_ret_issue': cost_stacks.setdefault(x,[]).append((y,z,0))
                 if name in ('cc_field_launch','cc_muster_fill') and op==1610: field_roster.append((y,z))
                 if name=='cc_muster_fill' and fail_fill: size[x]-=1
             elif op == 1615:
@@ -4350,3 +4351,91 @@ g[pay]+=168
 assert forecast(9999)==(0,0,0)
 assert settle(9999)==(0,0,0) and slots[0,1900]==1 and not party[21,812]
 print('Weekly private plans: UI, high grades first, mixed capacity, partial delivery, duplicate pay and lost holdings passed')
+# 5.6B. Interpret compiled scripts with a 100-man ideal size, never the engine.
+slots.clear()
+party.clear()
+cost_stacks={}
+use_stacks=False
+realm.update({255+i:23+i for i in range(6)})
+realm.update({381+i:3 for i in range(6)})
+realm.update({t:23+(t-261)//20 for t in range(261,381)})
+for i in range(6):
+    fac[23+i,11]=255+i
+    party[21+i,7]=255+i
+    party[50+i,7]=255+i
+    slots[255+i,7]=1200
+run('cc_ret_init')
+eligible=[t for t in range(255,387) if slots[t,2416]]
+assert len(eligible)==30
+assert {slots[t,2410] for t in eligible} | {slots[t,2411] for t in eligible if slots[t,2411]} == set(range(1208,1235))
+initial={t:slots[t,2419] for t in eligible}
+run('cc_ret_init')
+assert initial=={t:slots[t,2419] for t in eligible}
+assert all(initial[t]==0 for t in range(381,387))
+for i,owner in enumerate([0,124,50,21,21,21]):
+    party.clear()
+    if owner: party[owner,7]=255
+    if i==4: party[50,7]=255
+    if i==5: party[22,7]=255
+    run('cc_ret_cap',255)
+    assert regval(0)==[30,32,36,40,45,50][i]
+party.clear()
+run('cc_ret_cap',261)
+assert regval(0)==0
+slots[267,7]=1000
+run('cc_ret_cap',267)
+assert regval(0)==22
+party[21,7]=party[22,7]=267
+run('cc_ret_cap',267)
+assert regval(0)==30
+for a in eligible:
+    if slots[a,2416]!=3 or slots[a,2417]!=a: continue
+    b=slots[a,2418]
+    party.clear()
+    party[21,7]=a
+    slots[a,7]=1200
+    run('cc_ret_cap',a)
+    first,total=regval(0),regval(1)
+    run('cc_ret_cap',b)
+    assert first+regval(0)==total and min(first,regval(0))*10>=total*3
+    assert slots[a,2410]==slots[b,2410]
+    assert 0.5*slots[a,2414]-0.5 <= initial[a]+initial[b] <= 0.75*slots[a,2414]+0.5
+for t in eligible:
+    p=900+t
+    slots[t,10]=p
+    leaders[p]=t
+    sides[p]=realm[t]
+    size[p]=1
+    money=slots[t,11]
+    run('cc_ret_issue',t,p)
+    assert size[p]==initial[t]+1 and slots[t,11]==money
+    run('cc_ret_status',t)
+    assert regval(41)==initial[t]
+    if t>=381: continue
+    assert slots[t,2420]==1
+    if slots[t,2411]:
+        assert len(cost_stacks[p])==2
+        assert abs(cost_stacks[p][0][1]-initial[t]*slots[t,2412]/slots[t,2413])<=0.5
+    size[p]=1
+    cost_stacks[p]=[]
+    realm[t]=23
+    run('cc_ret_issue',t,p)
+    assert size[p]==1
+slots[255,2420]=0
+size[1155]=98
+run('cc_ret_issue',255,1155)
+assert size[1155]==100
+cost_stacks[1155][0]=(slots[255,2410],2,2)
+run('cc_ret_status',255)
+assert regval(41)==2
+leaders[1155]=261
+run('cc_ret_status',255)
+assert regval(41)==0
+def calls_in(script):
+    return [names[a[0]%(1<<56)] for op,a in parse(lines[lines.index(script+' -1')+1])[0] if op==1 and a[0]>>56==13]
+start_calls=calls_in('game_start')
+spawn_calls=calls_in('create_kingdom_hero_party')
+assert start_calls.index('cc_ret_init')<start_calls.index('create_kingdom_hero_party')
+assert spawn_calls.count('cc_ret_issue')==1 and spawn_calls.index('cc_ret_issue')<spawn_calls.index('hire_men_to_kingdom_hero_party')
+assert 'cc_ret_issue' not in calls_in('hire_men_to_kingdom_hero_party')
+print('Noble companies: 30 owners, caps, family allocation, mixed rosters, wound counts, capacity and no duplicate grants passed')

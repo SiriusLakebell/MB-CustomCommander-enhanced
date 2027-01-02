@@ -931,5 +931,12 @@ script_cc_hire_cleanup = 929
 script_cc_hire_week = 930
 script_cc_hire_mount = 931
 script_cc_hire_preview = 932
+script_cc_ret_percent = 933
+script_cc_ret_land = 934
+script_cc_ret_cap = 935
+script_cc_ret_plan = 936
+script_cc_ret_init = 937
+script_cc_ret_issue = 938
+script_cc_ret_status = 939
 
 

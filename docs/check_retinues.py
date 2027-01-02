@@ -76,3 +76,20 @@ for nation,key,owners,low,high,title,units,num,den in companies:
                 assert all(text.count("\n"+k+"|")==1 for k in keys)
 assert len(seen)==27
 print("Retinues: 27 templates, 22 stories, five mixed grants and both locales passed")
+for lang in ("cns","cnt"):
+    labels = dict(line.split("|",1) for line in read(f"languages/{lang}/game_menus.csv").splitlines() if "|" in line)
+    for nation,key,owners,*rest in companies:
+        story = labels["menu_cc_ret_"+key]
+        assert all(story.count("{reg%d}"%i)==int(i<42 or len(owners)==2) for i in range(40,44))
+        assert "mno_cc_ret_realm%d"%nation in labels
+for i in starts:
+    if rows[i].split()[0] not in seen:
+        continue
+    flags = int(rows[i].split()[4])
+    gear = [items[int(v)] for v in rows[i+1].split()[::2] if v!="-1"]
+    item_flags = [int(it[4+2*int(it[3])]) for it in gear]
+    if flags & 1024:
+        assert any(f&255==1 for f in item_flags)
+        assert not any(f&0x10000000 for f in item_flags)
+    assert bool(flags&1)==rows[i].split()[0].endswith("_f")
+print("Both story counters, gender flags and mounted equipment checks passed")
