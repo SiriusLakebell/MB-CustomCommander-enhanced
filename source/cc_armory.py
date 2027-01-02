@@ -35,7 +35,7 @@ def catalog():
     for i,row in enumerate(items):
         key,flags=row[0],row[3]
         typ=flags&255
-        if key in ("black_helmet","black_armor","black_greaves") or typ not in groups: continue
+        if typ not in groups: continue
         mask=masks.get(i,0)
         if i in rare: src=SPECIAL
         elif i in dark: src=DARK

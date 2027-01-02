@@ -569,8 +569,6 @@ itm_mail_boots|链 甲 靴 1
 itm_mail_boots_pl|链 甲 靴 1 
 itm_iron_greaves|铁 护 腿 
 itm_iron_greaves_pl|铁 护 腿 
-itm_black_greaves|黑 护 腿 
-itm_black_greaves_pl|黑 护 腿 
 itm_khergit_leather_boots|库 吉 特 皮 靴 
 itm_khergit_leather_boots_pl|库 吉 特 皮 靴 
 itm_sarranid_boots_a|萨 兰 德 鞋 
@@ -759,8 +757,6 @@ itm_coat_of_plates_red|板 甲 衣 2
 itm_coat_of_plates_red_pl|板 甲 衣 2 
 itm_plate_armor|全 身 板 甲 
 itm_plate_armor_pl|全 身 板 甲 
-itm_black_armor|黑 甲 
-itm_black_armor_pl|黑 甲 
 itm_arena_armor_black|黑 色 竞 技 甲 
 itm_arena_armor_black_pl|黑 色 竞 技 甲 
 itm_mail_shirt_black|黑 色 链 甲 衫 
@@ -941,8 +937,6 @@ itm_bascinet_3|带 护 鼻 尖 顶 盔
 itm_bascinet_3_pl|带 护 鼻 尖 顶 盔 
 itm_guard_helmet|护 盔 
 itm_guard_helmet_pl|护 盔 
-itm_black_helmet|黑 盔 
-itm_black_helmet_pl|黑 盔 
 itm_full_helm|覆 面 盔 
 itm_full_helm_pl|覆 面 盔 
 itm_great_helmet|巨 盔 

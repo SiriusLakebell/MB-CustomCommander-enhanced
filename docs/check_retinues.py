@@ -119,3 +119,25 @@ for offset in range(5,len(commands),4):
     assert expected.pop(row[0])==group
 assert not expected
 print("Command defaults passed for retinues and mounted ranged troops")
+
+# 5.6G. The three removed unique pieces must not leave mismatched indices.
+assert not {'black_armor','black_helmet','black_greaves'} & ids.keys()
+for i in starts:
+    inv={int(v) for v in rows[i+1].split()[::2] if v!='-1'}
+    assert all(0<=v<len(items) for v in inv),rows[i]
+    if rows[i].split()[0] in ('trp_dark_sniper','trp_dark_knight'):
+        assert {ids[k] for k in ('coat_of_plates','iron_greaves','great_helmet')}<=inv
+    if rows[i].startswith('trp_zendar_chest_2 '):
+        assert inv=={ids[k] for k in ('plate_armor','warhorse_plate','heavy_warhorse_plate','tab_shield_pavise_e','steel_shield')}
+for lang in ('cns','cnt'):
+    def labels_for(file):
+        return dict(s.split('|',1) for s in read('languages/'+lang+'/'+file+'.csv').splitlines() if '|' in s)
+    stories=labels_for('game_menus')
+    labels=labels_for('game_strings')
+    assert len([k for k in labels if k.startswith('str_cc_rt_')])==48
+    for _,key,owners,*_rest in companies:
+        entry=stories['menu_cc_ret_'+key]
+        assert labels['str_cc_rt_'+key]==entry.split('^')[0].split('　')[0]
+        assert all(entry.count('{reg%d}'%j)==1 for j in range(54,54+4*len(owners)))
+        assert entry.count('{s51}')==1 and entry.count('{s52}')==len(owners)-1
+print('Report labels, story counters, troop inventory bounds and rare equipment pool passed')

@@ -3641,3 +3641,51 @@ str_cc_mounted_archers|骑 射
 str_cc_ret_shared|同 阵 营 共 享
 str_cc_ret_split|分 国 冻 结
 str_cc_ret_oath|宣 称 者 自 费 带 来 {reg20} 名 私 兵 ， 入 队 后 由 你 支 付 军 饷 。
+str_cc_rt_title|贵 族 私 兵
+str_cc_rt_unit|私 兵
+str_cc_rt_owner|领 主
+str_cc_rt_size|随 军/编 制
+str_cc_rt_pct|满 编 率
+str_cc_rt_rate|补 员 率
+str_cc_rt_state|状 态
+str_cc_rt_last|上 周 补 员
+str_cc_rt_number|累 计 补 员
+str_cc_rt_paid|累 计 费 用
+str_cc_rt_wait|未 配 发
+str_cc_rt_held|被 俘
+str_cc_rt_away|未 领 军
+str_cc_rt_full|满 编
+str_cc_rt_open|有 缺 额
+str_cc_rt_count|{reg41}/{reg40}
+str_cc_rt_fill|{reg54}%
+str_cc_rt_speed|{reg55}%
+str_cc_rt_info|{s51}
+str_cc_rt_n|{reg45}
+str_cc_rt_total|{reg56}
+str_cc_rt_cost|{reg57}
+str_cc_rt_page0|1/3　斯 瓦 迪 亚 与 维 吉 亚
+str_cc_rt_page1|2/3　库 吉 特 与 诺 德
+str_cc_rt_page2|3/3　罗 多 克 与 萨 兰 德
+str_cc_rt_note|补 员 率 按 当 前 所 在 地 计 算　累 计 仅 含 每 周 补 员 人 数 与 招 募 费，不 含 首 批 配 发 和 军 饷
+str_cc_rt_lion|赤 狮 骑 士
+str_cc_rt_rose|白 蔷 薇 骑 士
+str_cc_rt_greywall|灰 墙 卫 士
+str_cc_rt_oak|橡 树 长 弓 手
+str_cc_rt_mask|铁 面 人
+str_cc_rt_nameless|无 名 者
+str_cc_rt_harbour|白 港 守 誓 者
+str_cc_rt_cup|金 杯 客
+str_cc_rt_survey|量 地 人
+str_cc_rt_crescent|弦 月 猎 手
+str_cc_rt_foot|下 马 者
+str_cc_rt_blood|血 誓 者
+str_cc_rt_ink|墨 指 卫 队
+str_cc_rt_oar|断 桨 者
+str_cc_rt_whale|猎 鲸 人
+str_cc_rt_hedge|铁 篱 笆
+str_cc_rt_sheath|空 鞘 卫 队
+str_cc_rt_scale|铁 秤 兄 弟 会
+str_cc_rt_valley|绿 谷 骑 士
+str_cc_rt_darklamp|熄 灯 人
+str_cc_rt_lamp|掌 灯 人
+str_cc_rt_gate|铜 门 卫 队

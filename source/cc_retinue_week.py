@@ -9,6 +9,8 @@ from cc_retinue_start import (call,FIRST,SECOND,NUM,DEN,KIND,FROZEN,FATHER,SON,I
 
 STAMP,ROLL_DATE,ROLL,FRACTION,NEW,OLD,RATE,HIRED,SPENT,SHIFTED = range(2421,2431)
 
+TOTAL_HIRED,TOTAL_SPENT=2432,2433
+
 # Pause unless actually leading the army. Landlessness overrides the location.
 rate=[
     (store_script_param,":t",1),(assign,reg0,0),
@@ -197,6 +199,8 @@ week=[
             (try_end,),
         (try_end,),
         (troop_set_slot,":t",OLD,":prev"),(troop_set_slot,":t",NEW,":fresh"),
+        (troop_get_slot,":sum_n",":t",TOTAL_HIRED),(val_add,":sum_n",":bought"),(troop_set_slot,":t",TOTAL_HIRED,":sum_n"),
+        (troop_get_slot,":sum_fee",":t",TOTAL_SPENT),(val_add,":sum_fee",":spent"),(troop_set_slot,":t",TOTAL_SPENT,":sum_fee"),
         (troop_set_slot,":t",HIRED,":bought"),(troop_set_slot,":t",SPENT,":spent"),(troop_set_slot,":t",SHIFTED,":moved"),
     (try_end,),
 ]
@@ -207,3 +211,17 @@ scripts=[("cc_ret_"+k,ops) for k,ops in [
 def report(t):
     return [(troop_get_slot,reg44,t,RATE),(val_mul,reg44,25),
             (troop_get_slot,reg45,t,HIRED),(troop_get_slot,reg46,t,SPENT)]
+
+# Read-only live snapshot. Do not align family caps or roll weekly quotas here.
+def snapshot(t,base=54,state=s51):
+    pct,rate_now,total,fee=[reg(i) for i in range(base,base+4)]
+    return [
+        (assign,pct,0),(try_begin,),(gt,reg40,0),(store_mul,pct,reg41,100),(val_div,pct,reg40),(try_end,),
+        call("rate",t),(store_mul,rate_now,reg0,25),
+        (troop_get_slot,total,t,TOTAL_HIRED),(troop_get_slot,fee,t,TOTAL_SPENT),
+        (try_begin,),(troop_slot_eq,t,ISSUED,0),(str_store_string,state,"str_cc_rt_wait"),
+        (else_try,),(troop_slot_ge,t,slot_troop_prisoner_of_party,0),(str_store_string,state,"str_cc_rt_held"),
+        (else_try,),(eq,rate_now,0),(str_store_string,state,"str_cc_rt_away"),
+        (else_try,),(ge,reg41,reg40),(str_store_string,state,"str_cc_rt_full"),
+        (else_try,),(str_store_string,state,"str_cc_rt_open"),
+        (try_end,)]

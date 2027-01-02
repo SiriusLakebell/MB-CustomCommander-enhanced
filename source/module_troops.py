@@ -1140,11 +1140,11 @@ troops = [
    attr(15,16,6,6)|level(23),wp(150),knows_riding_4|knows_shield_3|knows_ironflesh_2|knows_athletics_1|knows_power_strike_2,swadian_face_middle_1, swadian_face_young_1],
   ["dark_sniper","Dark Sniper","Dark Snipers", tf_allways_fall_dead|tf_mounted|tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_helmet,0,0,fac_dark_knights,
    [itm_sniper_crossbow,itm_sniper_crossbow, itm_heavy_bolts, itm_heavy_bolts, itm_sword_of_war,itm_morningstar,itm_great_axe,itm_steel_shield,
-itm_black_armor,itm_black_greaves,itm_black_helmet,itm_gauntlets,itm_gauntlets],
+itm_coat_of_plates,itm_iron_greaves,itm_great_helmet,itm_gauntlets,itm_gauntlets],
    attr(17,17,8,8)|level(30),wp(212),knows_riding_4|knows_shield_4|knows_power_strike_4|knows_ironflesh_5|knows_athletics_2, swadian_face_older_2, swadian_face_old_2],
   ["dark_knight","Dark Knight","Dark Knights", tf_allways_fall_dead|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_polearm,0,0,fac_dark_knights,
    [itm_heavy_lance,itm_heavy_lance,itm_great_sword,itm_sword_of_war,itm_morningstar,itm_great_axe,itm_steel_shield,
-itm_black_armor,itm_black_greaves,itm_black_helmet,itm_warhorse,itm_warhorse,itm_gauntlets,itm_gauntlets],
+itm_coat_of_plates,itm_iron_greaves,itm_great_helmet,itm_warhorse,itm_warhorse,itm_gauntlets,itm_gauntlets],
    attr(17,20,8,8)|level(33),wp(225),knows_riding_6|knows_shield_5|knows_ironflesh_6|knows_athletics_4|knows_power_strike_6,swadian_face_middle_2, swadian_face_older_2],
    
   ["dark_follower","Dark Follower","Dark Followers",tf_mounted|tf_guarantee_horse|tf_guarantee_all_armors_and_shield|tf_guarantee_polearm,0,0,fac_dark_followers,
@@ -2377,7 +2377,7 @@ itm_black_armor,itm_black_greaves,itm_black_helmet,itm_warhorse,itm_warhorse,itm
   ["zendar_chest_backup","{!}Zendar Chest","{!}Zendar Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral, [], def_attrib|level(18),wp(60),knows_common|knows_inventory_management_10|knows_looting_10, 0],
   
   ["zendar_chest_2","{!}Zendar Chest","{!}Zendar Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,
-   [itm_black_helmet,itm_black_armor,itm_black_greaves,itm_plate_armor,itm_warhorse_plate,itm_heavy_warhorse_plate,itm_tab_shield_pavise_e,itm_steel_shield],
+   [itm_plate_armor,itm_warhorse_plate,itm_heavy_warhorse_plate,itm_tab_shield_pavise_e,itm_steel_shield],
   def_attrib|level(18),wp(60),knows_common|knows_inventory_management_10|knows_looting_10, 0],
   ["zendar_chest_backup_2","{!}Zendar Chest","{!}Zendar Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral, [], def_attrib|level(18),wp(60),knows_common|knows_inventory_management_10|knows_looting_10, 0],
   

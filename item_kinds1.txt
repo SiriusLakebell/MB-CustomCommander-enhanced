@@ -1,6 +1,6 @@
 itemsfile version 3
-757
- itm_no_item INVALID_ITEM INVALID_ITEM 1  invalid_item 0  12582914 9223388529554358287 757 0 1.500000 100 0 0 0 0 0 103 0 90 0 522 528
+754
+ itm_no_item INVALID_ITEM INVALID_ITEM 1  invalid_item 0  12582914 9223388529554358287 754 0 1.500000 100 0 0 0 0 0 103 0 90 0 522 528
  0
 0
 
@@ -1324,10 +1324,6 @@ itemsfile version 3
  0
 0
 
- itm_black_greaves Black_Greaves Black_Greaves 1  black_greaves 0  7950 0 2361 704643236 3.500000 100 0 0 35 0 0 0 0 0 0 0 0
- 0
-0
-
  itm_khergit_leather_boots Khergit_Leather_Boots Khergit_Leather_Boots 1  khergit_leather_boots 0  536940302 0 120 123731968 1.000000 100 0 0 18 0 0 0 0 0 0 0 0
  0
 0
@@ -1704,10 +1700,6 @@ itemsfile version 3
  0
 0
 
- itm_black_armor Black_Armor Black_Armor 1  black_armor 0  16781325 0 9496 704643238 28.000000 100 0 57 18 10 0 0 0 0 0 0 0
- 0
-0
-
  itm_arena_armor_black Arena_Armor_Black Arena_Armor_Black 1  arena_armorBlack 0  16777229 0 650 704643236 16.000000 100 0 29 13 0 0 0 0 0 0 0 0
  0
 0
@@ -2069,10 +2061,6 @@ itemsfile version 3
 0
 
  itm_guard_helmet Guard_Helmet Guard_Helmet 1  reinf_helmet_new_fixed 0  65548 0 555 704643238 2.500000 100 47 0 0 9 0 0 0 0 0 0 0
- 0
-0
-
- itm_black_helmet Black_Helmet Black_Helmet 1  black_helm 0  4108 0 638 704643238 2.750000 100 56 0 0 9 0 0 0 0 0 0 0
  0
 0
 

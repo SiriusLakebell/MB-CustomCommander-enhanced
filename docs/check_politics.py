@@ -492,7 +492,13 @@ def click(key):
 
 overlays = []
 show(0)
-assert len(overlays) == 9+8+12*8+1
+assert len(overlays) == 10+8+12*8+1
+click('rt_open')
+for page,number,direction in [(0,9,'next'),(1,11,'next'),(2,10,'next'),(0,9,'prev'),(2,10,'next')]:
+    show(15)
+    assert g[var('offset')]==page and len(overlays)==10+9+number*9+4,(page,len(overlays))
+    click(direction)
+print('Retinue report: all 30 owners, forward and backward wrapping passed')
 click('situation')
 show(4)
 click('lords')
@@ -3755,10 +3761,13 @@ print('Private troop compiled orders, signed deltas, gear checks, capacity and l
 draft_names,draft_strings=defaultdict(str),defaultdict(str)
 cost_stacks={}
 cost_leadership=7
+gear_ids={}
 cost_prices=[]
 for row in Path('item_kinds1.txt').read_text('latin1').splitlines():
     a=row.split()
-    if a and a[0].startswith('itm_'):cost_prices.append(int(a[6+2*int(a[3])]))
+    if a and a[0].startswith('itm_'):
+        gear_ids[a[0][4:]]=len(cost_prices)
+        cost_prices.append(int(a[6+2*int(a[3])]))
 private_stats=defaultdict(int)
 private_kit=defaultdict(lambda:[-1]*64)
 private_group={}
@@ -3803,7 +3812,7 @@ for i in range(12):
     assert private('save') and g[R+42]==0
     assert slots[0,1902+i*3]==1+i%4
     u=bases[i%4]+i
-    assert private_group[u]==0 and 563 in private_kit[u]
+    assert private_group[u]==0 and gear_ids['sword_medieval_a'] in private_kit[u]
     assert private_stats[u,2172,0]==15+3*(i%4)
     assert all(private_stats[u,2176,j]==100 for j in range(6))
 assert not private('next')
@@ -3836,8 +3845,8 @@ for role in range(1,5):
         for tier in range(1,4):
             slots[0,1900],slots[0,1901],slots[0,1902]=role,armor,tier
             run('cc_private_apply',0)
-            weapons=([563,654],[608,654],[711,273,563],[613,563,654,215])[role-1]
-            clothes=([371,291,441],[369,293,449],[382,298,451])[armor-1]
+            weapons=([gear_ids['sword_medieval_a'],gear_ids['tab_shield_heater_cav_a']],[gear_ids['spear'],gear_ids['tab_shield_heater_cav_a']],[gear_ids['crossbow'],273,gear_ids['sword_medieval_a']],[gear_ids['lance'],gear_ids['sword_medieval_a'],gear_ids['tab_shield_heater_cav_a'],215])[role-1]
+            clothes=([gear_ids['leather_jerkin'],291,gear_ids['leather_cap']],[gear_ids['padded_cloth'],293,gear_ids['footman_helmet']],[gear_ids['mail_shirt'],298,gear_ids['norman_helmet']])[armor-1]
             assert sorted(x for x in private_kit[1147] if x>0)==sorted(weapons+clothes)
             assert private_stats[1147,2172,0]==12+3*tier
             assert private_stats[1147,2172,1]==9+3*tier
@@ -3869,13 +3878,13 @@ slots[0,1950]=slots[0,1951]=0
 allegiance(0,0)
 arm('show_home')
 catalogue={i:v for (i,s),v in arm_items.items() if s==90 and v}
-assert len(catalogue)==g[R+21]==443 and g[R+20]==208
+assert len(catalogue)==g[R+21]==443 and g[R+20]==210
 rare=set()
 for chest in ('trp_zendar_chest','trp_zendar_chest_2'):
     inv=troop_rows[3+7*troop_ids.index(chest)].split()
     rare.update(int(i) for i in inv[::2] if int(i)>0)
-assert {i for i,v in catalogue.items() if v==64}==rare-{299,394,485}
-assert all(status_arm(i)==(0,0) for i in (299,394,485))
+assert {i for i,v in catalogue.items() if v==64}==rare
+assert not {"black_greaves","black_armor","black_helmet"} & set(gear_ids)
 # Run the actual filter between the final casualty roll and the first page sort.
 loot,blocks=parse(lines[lines.index('party_calculate_loot -1')+1])
 last_roll=max(i for i,(op,_) in enumerate(loot) if op==1539)
@@ -3910,18 +3919,18 @@ print('Special loot: both original awards retained, casualty copies removed acro
 def loadout(t):
     return {int(item) for item in troop_rows[3+7*t].split()[::2] if int(item)>0}
 dark_gear=set().union(*(loadout(i) for i in range(172,178)))
-starter={215,273,291,293,298,369,371,382,441,449,451,563,608,613,654,711}
+starter={215,273,291,293,298,gear_ids['padded_cloth'],gear_ids['leather_jerkin'],gear_ids['mail_shirt'],gear_ids['leather_cap'],gear_ids['footman_helmet'],gear_ids['norman_helmet'],gear_ids['sword_medieval_a'],gear_ids['spear'],gear_ids['lance'],gear_ids['tab_shield_heater_cav_a'],gear_ids['crossbow']}
 culture_masks=defaultdict(int)
 for bit,(lo,hi) in enumerate([(50,63),(67,80),(84,91),(95,106),(110,121),(125,138)]):
     for t in range(lo,hi):
         for item in loadout(t): culture_masks[item]|=1<<bit
-for item in (set(culture_masks)|dark_gear|starter)-{299,394,485}:
+for item in (set(culture_masks)|dark_gear|starter):
     mask=culture_masks[item]
     expected=64 if item in rare else 129 if item in dark_gear else 128 if item in starter or bin(mask).count('1')>=3 else mask
     assert catalogue.get(item)==expected,(item,mask,catalogue.get(item))
-assert catalogue[727]==4
-assert status_arm(393)==status_arm(626)==(2,64)
-assert status_arm(613)==(1,129) and status_arm(711)==(1,128)
+assert catalogue[gear_ids['khergit_guard_armor']]==4
+assert status_arm(gear_ids['plate_armor'])==status_arm(gear_ids['steel_shield'])==(2,64)
+assert status_arm(gear_ids['lance'])==(1,129) and status_arm(gear_ids['crossbow'])==(1,128)
 fac[23,10]=9
 allegiance(23,0)
 allegiance(23,1,50)
@@ -3929,7 +3938,7 @@ assert slots[0,1950]==0
 allegiance(23)
 assert slots[0,1950]==1
 allegiance(0,0)
-assert slots[0,1950]==1 and status_arm(626)==(2,64)
+assert slots[0,1950]==1 and status_arm(gear_ids['steel_shield'])==(2,64)
 for i,v in catalogue.items():
     if v<64: assert status_arm(i)[0]==(1 if v&1 else 2)
 fac[16,11]=0
@@ -3947,37 +3956,37 @@ assert len(set(seen))==14 and click_arm('prev')
 assert click_arm('row0') and arm('show_detail')
 click_arm('consume')
 assert status_arm(seen[5])[0]==2
-arm_bag[8]=(626,29)
-arm_bag[10:15]=[(626,29),(626,0),(393,3),(299,0),(613,0)]
+arm_bag[8]=(gear_ids['steel_shield'],29)
+arm_bag[10:15]=[(gear_ids['steel_shield'],29),(gear_ids['steel_shield'],0),(gear_ids['plate_armor'],3),(1,0),(gear_ids['lance'],0)]
 assert click_arm('cat0') and arm('show_list') and g[R+20]==3
 assert click_arm('row1') and arm('show_detail') and g[R+21]==2
 slots[0,9999]=699
 click_arm('keep')
-assert slots[0,9999]==699 and status_arm(626)[0]==2
-arm_bag[11]=(626,29)
+assert slots[0,9999]==699 and status_arm(gear_ids['steel_shield'])[0]==2
+arm_bag[11]=(gear_ids['steel_shield'],29)
 click_arm('consume')
-assert arm_bag[11]==(626,29) and status_arm(626)[0]==2
-arm_bag[11]=(626,0)
+assert arm_bag[11]==(gear_ids['steel_shield'],29) and status_arm(gear_ids['steel_shield'])[0]==2
+arm_bag[11]=(gear_ids['steel_shield'],0)
 party[21,7]=261
 click_arm('consume')
-assert status_arm(626)[0]==2
+assert status_arm(gear_ids['steel_shield'])[0]==2
 party[21,7]=0
 click_arm('consume')
-assert arm_bag[11]==(-1,0) and arm_bag[10]==arm_bag[8]==(626,29)
-assert status_arm(626)==(3,64) and slots[0,9999]==699
+assert arm_bag[11]==(-1,0) and arm_bag[10]==arm_bag[8]==(gear_ids['steel_shield'],29)
+assert status_arm(gear_ids['steel_shield'])==(3,64) and slots[0,9999]==699
 assert arm('show_list') and g[R+20]==1 and click_arm('row0')
 slots[0,9999]=700
-arm_prices[393]=701
+arm_prices[gear_ids['plate_armor']]=701
 click_arm('keep')
-assert slots[0,9999]==700 and status_arm(393)[0]==2
-arm_prices[393]=700
+assert slots[0,9999]==700 and status_arm(gear_ids['plate_armor'])[0]==2
+arm_prices[gear_ids['plate_armor']]=700
 click_arm('keep')
 click_arm('keep')
-assert slots[0,9999]==0 and arm_bag[12]==(393,3)
+assert slots[0,9999]==0 and arm_bag[12]==(gear_ids['plate_armor'],3)
 g[town]=50
 party[50,7]=0
 arm('show_home')
-assert g[R+22]==2 and status_arm(393)==(3,64)
+assert g[R+22]==2 and status_arm(gear_ids['plate_armor'])==(3,64)
 assert click_arm('cat1') and click_arm('filter') and arm('show_list') and g[R+20]==12
 assert click_arm('cat0') and arm('show_list') and g[R+20]==0
 for lang in ('cns','cnt'):
@@ -4034,39 +4043,39 @@ press(6)
 assert slots[0,1959]==2
 press(20)
 assert slots[0,1952]==0 and slots[0,1959]==1
-arm_items[626,92]=0
-arm_bag[11]=(626,0)
+arm_items[gear_ids['steel_shield'],92]=0
+arm_bag[11]=(gear_ids['steel_shield'],0)
 slots[0,9999]=1400
 arm('view_load')
 assert widget(0)==2 and widget(41)==10 and widget(46)==11
 arm('view_hover',widget(43),0)
-assert gallery_events[-1]==(972,626,29)
+assert gallery_events[-1]==(972,gear_ids['steel_shield'],29)
 arm('view_hover',widget(48),0)
 arm('view_hover',widget(43),1)
-assert gallery_events[-1][:2]==(970,626)
+assert gallery_events[-1][:2]==(970,gear_ids['steel_shield'])
 arm('view_hover',widget(48),1)
 assert gallery_events[-1][0]==971
 press(43)
 assert slots[0,1956]==10 and slots[0,1957]==29 and gallery_visible[widget(14)]
 press(14)
-assert widget(3)==0 and arm_bag[10]==(626,29)
+assert widget(3)==0 and arm_bag[10]==(gear_ids['steel_shield'],29)
 press(16)
-assert widget(3)==-1 and arm_bag[10]==(626,29)
+assert widget(3)==-1 and arm_bag[10]==(gear_ids['steel_shield'],29)
 press(14)
 press(48)
 assert widget(3)==-1 and slots[0,1956]==11
 press(13)
 press(15)
 press(15)
-assert slots[0,9999]==700 and arm_bag[11]==(626,0) and status_arm(626)[0]==3
+assert slots[0,9999]==700 and arm_bag[11]==(gear_ids['steel_shield'],0) and status_arm(gear_ids['steel_shield'])[0]==3
 arm('view_load')
 assert widget(0)==0
-arm_items[626,92]=0
+arm_items[gear_ids['steel_shield'],92]=0
 arm('view_load')
 press(48)
 press(14)
 press(15)
-assert arm_bag[10]==(626,29) and arm_bag[11]==(-1,0) and status_arm(626)[0]==3
+assert arm_bag[10]==(gear_ids['steel_shield'],29) and arm_bag[11]==(-1,0) and status_arm(gear_ids['steel_shield'])[0]==3
 press(5)
 assert gallery_events[-1][:2]==(902,0)
 for lang in ('cns','cnt'):
@@ -4105,7 +4114,7 @@ for part in range(9):
     kinds=range(2,11) if part<4 else [[12],[13],[15],[14],[1]][part-4]
     assert [widget(40+5*j) for j in range(widget(0))]==[i for i in sorted(catalogue)
         if arm_items[i,93] in kinds and status_arm(i)[0] in (1,3)]
-choose(0,711)
+choose(0,gear_ids['crossbow'])
 choose(1,0)
 before=[slots[0,j] for j in range(2000,2012)]
 def rejected(code):
@@ -4117,12 +4126,12 @@ choose(0,0)
 rejected(5)
 slots[0,1980]=215
 rejected(1)
-choose(0,711)
+choose(0,gear_ids['crossbow'])
 choose(1,273)
 choose(8,215)
-arm_items[711,95]=1
+arm_items[gear_ids['crossbow'],95]=1
 rejected(3)
-arm_items[711,95]=0
+arm_items[gear_ids['crossbow'],95]=0
 slots[0,1944]=1
 arm_items[215,94]=4
 rejected(2)
@@ -4177,7 +4186,7 @@ for kind in range(1,11):
     assert [widget(40+5*j) for j in range(widget(0))]==[i for i in sorted(catalogue)
         if 2<=arm_items[i,93]<=10 and (kind==1 or arm_items[i,93]==kind) and status_arm(i)[0] in (1,3)]
     for j in range(widget(0)):
-        if widget(40+5*j)==711:
+        if widget(40+5*j)==gear_ids['crossbow']:
             editor('hover',widget(43+5*j),0)
             assert g[R+38]==8 and gallery_visible[widget(19)] and not gallery_visible[widget(18)]
             editor('hover',widget(43+5*j),1)
@@ -4236,7 +4245,7 @@ scripts['cc_arm_tooltip']=parse(str(len(fragment))+' '+' '.join(
     str(v) for op,a in fragment for v in [op,len(a)]+a))
 labels=[x.split()[0] for x in Path('strings.txt').read_text('latin1').splitlines() if x.startswith('str_')]
 screens=[x.split()[0] for x in ui if x.startswith('prsnt_')]
-assert [specs[i] for i in (393,698,666,225)]==[(13,9),(8,5),(10,1),(1,4)]
+assert [specs[i] for i in (gear_ids['plate_armor'],gear_ids['war_bow'],gear_ids['javelin'],225)]==[(13,9),(8,5),(10,1),(1,4)]
 for screen in ('prsnt_cc_arm_gallery','prsnt_cc_kit'):
     active_grid=screens.index(screen)
     for i in catalogue:
@@ -4250,7 +4259,7 @@ for screen in ('prsnt_cc_arm_gallery','prsnt_cc_kit'):
         assert g[R+38]==required
 active_grid=-1
 result_lines=[]
-arm('tooltip',393,0,0)
+arm('tooltip',gear_ids['plate_armor'],0,0)
 assert not result_lines
 print('Native tooltips: all catalogue requirements in both grids, ordinary screens unaffected')
 
@@ -4279,9 +4288,9 @@ def quote():
     run('cc_cost_detail')
     assert snapshot==quote_regs(*range(44,64)) and before==quote_state()
 for site in range(21,124):party[site,7]=0 if site in (21,50) else 300
-basic=[563,654,0,0,441,371,0,291,0]
-archer=[711,273,563,654,451,382,0,298,0]
-knight=[613,563,654,0,451,393,0,298,225]
+basic=[gear_ids['sword_medieval_a'],gear_ids['tab_shield_heater_cav_a'],0,0,gear_ids['leather_cap'],gear_ids['leather_jerkin'],0,291,0]
+archer=[gear_ids['crossbow'],273,gear_ids['sword_medieval_a'],gear_ids['tab_shield_heater_cav_a'],gear_ids['norman_helmet'],gear_ids['mail_shirt'],0,298,0]
+knight=[gear_ids['lance'],gear_ids['sword_medieval_a'],gear_ids['tab_shield_heater_cav_a'],0,gear_ids['norman_helmet'],gear_ids['plate_armor'],0,298,225]
 for step,(fee,points,home,foot,horsepay) in enumerate([(60,1,6,7,13),(130,2,12,16,26),(260,3,20,26,42),(520,6,30,39,65)]):
     slots[0,1944]=step+1
     for kit_items,value,field in [(basic,796,foot),(archer,3595,foot),(knight,10943,horsepay)]:
@@ -4306,10 +4315,10 @@ slots[0,1944]=1
 private('save')
 assert slots[0,1902]==4
 slots[0,1944]=4
-gear([654,563]+basic[2:])
+gear([gear_ids['tab_shield_heater_cav_a'],gear_ids['sword_medieval_a']]+basic[2:])
 quote()
 assert quote_regs(55,57)==(0,0)
-slots[0,1982]=563
+slots[0,1982]=gear_ids['sword_medieval_a']
 quote()
 assert quote_regs(55,56,57)==(163,8,800)
 gear(knight)
@@ -4326,12 +4335,12 @@ assert quote_regs(55,57)==(0,0)
 print('Private quotes: documented prices, wages, capacity, roster locks, equipment multiplicity and read-only checks passed')
 
 # Saving must recheck the current bill and commit only after payment.
-slots[0,1982]=563
+slots[0,1982]=gear_ids['sword_medieval_a']
 slots[0,9999]=399
 assert private('save') and quote_regs(42,57)==(0,400)
 assert slots[0,9999]==399 and slots[0,2009]==0
 slots[0,9999]=400
-assert private('save') and slots[0,9999]==0 and slots[0,2002]==563
+assert private('save') and slots[0,9999]==0 and slots[0,2002]==gear_ids['sword_medieval_a']
 assert private('save') and slots[0,9999]==0 and g[R+57]==0
 for lang in ('cns','cnt'):
     for file,compiled,count in [('game_strings',Path('strings.txt').read_text('latin1'),23),('game_menus',menus,1)]:
@@ -4550,6 +4559,8 @@ ret_roll(255,2)
 assert slots[255,2424]==0 and size[600]==72 and slots[255,2428]==1
 price=((45**2+40)//5)*3//2
 assert slots[255,2429]==slots[255,1621]==price and slots[255,11]==1000000-price
+run('cc_ret_week',255)
+assert (slots[255,2432],slots[255,2433])==(1,price)
 run('cc_week_close',255,0,0)
 assert slots[255,1624]==price and slots[255,1621]==0
 ret_setup()

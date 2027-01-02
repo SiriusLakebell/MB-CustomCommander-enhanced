@@ -235,8 +235,32 @@ for key,x,views in [("rulers",143,[0]),("lords",306,[1,3]),("stats",448,[2]),
         load_report += [(this_or_next|eq,"$cc_tab",view)]
     load_report += [(eq,"$cc_tab",views[-1]),(overlay_set_color,obj,0x882710),(try_end,)]
 from cc_villages import report_load, report_click
-load_report += cell("vg_open",140,619,790,"$cc_vg_open") + [
-    (try_begin,),(is_between,"$cc_tab",10,15),
+from cc_retinues import companies
+from cc_retinue_start import owner_id
+from cc_retinue_week import report as ret_week, snapshot as ret_snapshot
+
+def retinue_table():
+    xs=[102,240,367,453,530,612,695,781,888]
+    out=heads("rt_unit rt_owner rt_size rt_pct rt_rate rt_state rt_last rt_number rt_paid",xs)
+    for page in range(3):
+        out += [(try_begin,),(eq,"$cc_offset",page)]
+        y=501
+        for nation,key,owners,lo,hi,title,units,num,den in companies:
+            if (nation-1)//2!=page: continue
+            for no in owners:
+                t=owner_id(nation,no)
+                out += [(call_script,"script_cc_ret_status",t)] + ret_week(t) + ret_snapshot(t)
+                out += [(str_store_troop_name,s1,t)]
+                for label,x,size in zip(["rt_"+key,"text","rt_count","rt_fill","rt_speed","rt_info","rt_n","rt_total","rt_cost"],xs,[655,590,680,680,680,630,690,690,680]):
+                    out += cell(label,x,y,size)
+                y-=34
+        out += cell("rt_page%d"%page,500,111,750)+[(try_end,)]
+    return out+cell("rt_note",500,68,625)+cell("prev",220,111,770,"$cc_prev")+cell("next",780,111,770,"$cc_next")
+
+load_report += cell("vg_open",140,619,790,"$cc_vg_open")+cell("rt_title",285,619,790,"$cc_rt_open") + [
+    (try_begin,),(eq,"$cc_tab",15),(overlay_set_color,"$cc_rt_open",0x882710),
+] + retinue_table() + [
+    (else_try,),(is_between,"$cc_tab",10,15),
 ] + report_load(cell) + [
     (else_try,),
       (eq, "$cc_tab", 0),
@@ -588,6 +612,11 @@ click_report += [
   (else_try,),
     (eq, ":obj", "$cc_close"), (presentation_set_duration, 0),
     (assign, ":obj", -1),
+  (else_try,),(eq,":obj","$cc_rt_open"),(assign,"$cc_tab",15),(assign,"$cc_offset",0),
+  (else_try,),(eq,"$cc_tab",15),
+    (try_begin,),(eq,":obj","$cc_prev"),(val_add,"$cc_offset",2),
+    (else_try,),(eq,":obj","$cc_next"),(val_add,"$cc_offset",1),(try_end,),
+    (val_mod,"$cc_offset",3),
   (else_try,),(eq,":obj","$cc_vg_open"),(assign,"$cc_tab",10),(assign,"$cc_offset",0),
     (assign,"$cc_vg_debug",0),(try_begin,),(ge,"$cheat_mode",1),(key_is_down,key_left_shift),
     (assign,"$cc_vg_debug",1),(try_end,),
