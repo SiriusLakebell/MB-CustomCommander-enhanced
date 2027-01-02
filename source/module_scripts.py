@@ -22881,6 +22881,7 @@ scripts = [
       (troop_set_slot, ":troop_no", slot_troop_wealth, ":cur_wealth"),
       (val_add, ":weekly_income", ":rents"),
       (val_add, ":weekly_income", ":cc_aid"),
+      (call_script, "script_cc_ret_week", ":troop_no"),
       (call_script, "script_cc_week_close", ":troop_no", ":weekly_income", ":cur_weekly_wage"),
   ]),
   
@@ -58981,3 +58982,5 @@ import cc_hire
 scripts.extend(cc_hire.scripts)
 import cc_retinue_start
 scripts.extend(cc_retinue_start.scripts)
+import cc_retinue_week
+scripts.extend(cc_retinue_week.scripts)

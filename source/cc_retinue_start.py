@@ -127,7 +127,7 @@ status=[
     (try_begin,),(gt,":p",0),(party_is_active,":p"),(party_get_num_companions,":size",":p"),(gt,":size",0),
         (party_stack_get_troop_id,":leader",":p",0),(eq,":leader",":t"),
         (try_for_range,":slot",FIRST,SECOND+1),(troop_get_slot,":unit",":t",":slot"),(gt,":unit",0),
-            (party_count_members_of_type,":n",":p",":unit"),(val_add,reg41,":n"),
+            (party_count_companions_of_type,":n",":p",":unit"),(val_add,reg41,":n"),
         (try_end,),
     (try_end,),
 ]

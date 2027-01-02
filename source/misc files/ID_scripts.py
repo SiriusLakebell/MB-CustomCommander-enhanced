@@ -939,5 +939,13 @@ script_cc_ret_init = 937
 script_cc_ret_issue = 938
 script_cc_ret_status = 939
 script_cc_ret_classes = 940
+script_cc_ret_rate = 941
+script_cc_ret_quota = 942
+script_cc_ret_scan = 943
+script_cc_ret_garrisons = 944
+script_cc_ret_deliver = 945
+script_cc_ret_buy = 946
+script_cc_ret_room = 947
+script_cc_ret_week = 948
 
 

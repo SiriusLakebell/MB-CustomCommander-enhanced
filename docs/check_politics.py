@@ -128,7 +128,7 @@ def run(name,*args):
     if name == 'lord_get_home_center':
         g[1<<56]=capital
         return
-    use_stacks = name.startswith("cc_raid_") or name in ("cc_def_release","cc_guard_row","guard_list","cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
+    use_stacks = name in ("cc_ret_scan","calculate_weekly_party_wage") or name.startswith("cc_raid_") or name in ("cc_def_release","cc_guard_row","guard_list","cc_land_assets","party_calculate_regular_strength","party_remove_members_with_ratio")
     ops,jump = scripts[name]
     loc = {}
     def value(x):
@@ -155,12 +155,13 @@ def run(name,*args):
                     for loc[dest] in (list(sides) if op == 11 else reversed(range(y,z)) if op==7 else range(y,z)): execute(i+1,block[-1])
                 i = block[-1]+1
                 continue
-            if op in (30,31,32,33,70,132,154,1507,540,541,542,547,560,561,562,903):
+            if op in (30,31,32,33,70,131,132,154,1507,540,541,542,547,560,561,562,903):
                 if op == 903: ok = x%(1<<56)==active_grid
                 if op == 70: ok = shift and x == 42
+                if op == 131: ok = shelter.get(x,-1) in range(21,124)
                 if op == 132: ok = x in sides
                 if op == 154: ok = horse[x]
-                if op == 1507: ok = x >= 255 or (x==0 and name=="cc_guard_row")
+                if op == 1507: ok = (255 <= x < 1208) or (x==0 and name=="cc_guard_row")
                 if op == 32: ok = x > y
                 if op == 30: ok = x >= y
                 if op == 561: ok = party[x,y] >= z
@@ -218,9 +219,26 @@ def run(name,*args):
                        1541:lambda:arm_bag[z][0],1542:lambda:arm_bag[z][1],
                        2230:lambda:arm_prices[y],2100:lambda:x<<y,2114:lambda:x|y,2115:lambda:x&y}[op]()
                     (g if dest>>56==1 else loc)[dest]=v
+            elif name=='cc_ret_deliver' and op in (1610,1615):
+                entry=next((s for s in stacks[x] if s[0]==y),None)
+                if (op,x) in ret_fail:
+                    ret_fail.remove((op,x))
+                    g[1<<56]=0
+                else:
+                    if op==1615:
+                        assert entry and entry[1]-entry[2]>=z
+                        entry[1]-=z
+                        if not entry[1]: stacks[x].remove(entry)
+                    elif entry: entry[1]+=z
+                    else: stacks[x].append([y,z,0])
+                    size[x]+=z if op==1610 else -z
+                    g[1<<56]=z
+            elif name.startswith('cc_ret_') and op in (1694,1665,1631):
+                value_ret = shelter.get(y,-1) if op==1694 else ret_town if op==1665 else sum(n for t,n,w in cost_stacks.get(y,[]) if t==z)
+                (g if dest>>56==1 else loc)[dest]=value_ret
             elif name=='cc_hire_week' and op==1610:
                 cost_stacks.setdefault(x,[]).append((y,min(z,hire_limit),0))
-            elif name.startswith(('cc_cost_','cc_hire_','cc_ret_')) and op in (1630,2170,2230):
+            elif name.startswith(('cc_cost_','cc_hire_')) and op in (1630,2170,2230):
                 if op==1630: v=sum(n for t,n,w in cost_stacks.get(y,[]) if t==z)
                 elif op==2170:
                     assert y==(19<<56)+1 and z==0
@@ -4297,10 +4315,10 @@ for i,u in enumerate([1172,1148,1186,1199]):
     for j,v in enumerate(basic+[1]):slots[0,2000+i*12+j]=v
     run('cc_hire_info',i)
     assert quote_regs(13,14,15,16)==(u,15+7*i,[1,2,3,6][i],[99,169,299,559][i])
-    for horse in (225,0):
-        slots[0,2008+i*12]=horse
+    for mount_item in (225,0):
+        slots[0,2008+i*12]=mount_item
         run('cc_hire_mount',u)
-        assert g[R+17]==int(bool(horse))
+        assert g[R+17]==int(bool(mount_item))
 scripts['cc_arm_view_hire_open']=menu_ops('mno_cc_hire_open')
 start=next(i for i,line in enumerate(ui) if line.startswith('prsnt_cc_hire '))
 for j,event in enumerate(('load','click'),1):
@@ -4439,3 +4457,153 @@ assert start_calls.index('cc_ret_init')<start_calls.index('create_kingdom_hero_p
 assert spawn_calls.count('cc_ret_issue')==1 and spawn_calls.index('cc_ret_issue')<spawn_calls.index('hire_men_to_kingdom_hero_party')
 assert 'cc_ret_issue' not in calls_in('hire_men_to_kingdom_hero_party')
 print('Noble companies: 30 owners, caps, family allocation, mixed rosters, wound counts, capacity and no duplicate grants passed')
+# 5.6C. Real compiled recruitment/wage scripts, simulated party stacks and ideal size 100.
+for script in ('calculate_weekly_party_wage','npc_get_troop_wage','game_get_join_cost'):
+    scripts[script]=parse(lines[lines.index(script+' -1')+1])
+close_calls=calls_in('calculate_hero_weekly_net_income_and_add_to_wealth')
+assert close_calls[-2:]==['cc_ret_week','cc_week_close']
+assert start_calls.count('cc_ret_classes')==1
+paydate=global_id('g_next_pay_time')
+ret_fail=set()
+ret_town=opponent=-1
+cost_stacks=stacks
+def ret_setup(t=255,n=70):
+    global ret_town,opponent
+    ret_town=opponent=-1
+    ret_fail.clear()
+    slots.clear(); party.clear(); stacks.clear(); shelter.clear()
+    g[paydate]=336
+    for i in range(6):
+        realm[255+i]=23+i
+    run('cc_ret_init')
+    slots[t,2420],slots[t,10],slots[t,8],slots[t,2],slots[t,11]=1,600,-1,2,1000000
+    leaders[600]=t
+    sides[600]=sides[21]=realm[t]
+    party[600,0]=13
+    party[21,7],party[21,0],party[21,54],party[21,49]=t,3,-1,10000
+    stacks[600]=[[t,1,0],[50,n,0]]
+    size[600]=1+n
+    size[21]=0
+    shelter[600]=21
+    return slots[t,2410]
+def ret_roll(t,n):
+    slots[slots[t,2417],2422]=g[paydate]
+    slots[t,2423]=n
+    run('cc_ret_week',t)
+u=ret_setup()
+assert horse[u] and levels[u]==40
+for home,at,rel,expected in [(255,21,0,4),(261,21,0,3),(261,21,-1,2),(255,-1,0,2)]:
+    party[21,7],party[124,7],shelter[600],relations[23,23]=home,255,at,rel
+    run('cc_ret_rate',255)
+    assert regval(0)==expected
+ret_town=21
+run('cc_ret_rate',255)
+assert regval(0)==4
+for slot,bad in [(8,0),(2,0),(10,-1),(2420,0)]:
+    saved=slots[255,slot]; slots[255,slot]=bad
+    run('cc_ret_rate',255)
+    assert not regval(0)
+    slots[255,slot]=saved
+ret_setup()
+party[21,7]=-1
+ret_roll(255,2)
+assert slots[255,2427]==1 and slots[255,2424]==2 and size[600]==71
+run('cc_ret_week',255)
+assert slots[255,2424]==2
+g[paydate]+=168
+ret_roll(255,2)
+assert slots[255,2424]==0 and size[600]==72 and slots[255,2428]==1
+price=((45**2+40)//5)*3//2
+assert slots[255,2429]==slots[255,1621]==price and slots[255,11]==1000000-price
+run('cc_week_close',255,0,0)
+assert slots[255,1624]==price and slots[255,1621]==0
+ret_setup()
+party[21,7]=261; party[124,7]=255
+ret_roll(255,3)
+assert (slots[255,2428],slots[255,2424])==(2,1)
+ret_setup(n=59)
+ret_roll(255,3)
+assert size[600]==60 and slots[255,2425]==3
+g[paydate]+=168
+slots[255,8]=0
+ret_roll(255,3)
+assert slots[255,2426]==3 and slots[255,2425]==0
+g[paydate]+=168
+ret_roll(255,3)
+assert not slots[255,2426] and not slots[255,2425]
+ret_setup(n=60)
+stacks[21]=[[50,20,0]];size[21]=20
+run('npc_get_troop_wage',50,600)
+raw=regval(0)*60
+run('npc_get_troop_wage',u,600)
+raw+=regval(0)
+run('calculate_weekly_party_wage',21)
+reserve=2*(raw*75//100+regval(0))
+slots[255,11]=reserve+price-1
+run('cc_ret_buy',255,600,u)
+assert regval(0)==0 and size[600]==61
+slots[255,11]+=1
+ret_roll(255,3)
+assert slots[255,11]==reserve and slots[255,2428]==1 and slots[255,2425]==2
+ret_setup(n=99)
+stacks[600]=[[255,1,0],[50,2,2],[51,97,0]]
+ret_roll(255,2)
+assert size[600]==100 and stacks[21]==[[51,2,0]] and slots[255,2430]==2
+assert stacks[600][1]==[50,2,2] and slots[255,1621]==2*price
+for block in ('full','poor','siege','foreign','combat','dest_failure','remove_failure','army_failure'):
+    ret_setup(n=99)
+    if block=='full': size[21]=100
+    if block=='poor': party[21,49]=-1
+    if block=='siege': party[21,54]=700
+    if block=='foreign': party[21,7]=261
+    if block=='combat': opponent=742
+    if block=='dest_failure':ret_fail.add((1610,21))
+    if block=='remove_failure':ret_fail.add((1615,600))
+    if block=='army_failure':ret_fail.add((1610,600))
+    ret_roll(255,3)
+    assert stacks[600]==[[255,1,0],[50,99,0]] and not stacks[21],block
+    assert slots[255,11]==1000000 and not slots[255,1621],block
+ret_setup(260)
+first,second=slots[260,2410],slots[260,2411]
+stacks[600].append([first,4,4]); size[600]+=4
+ret_roll(260,2)
+assert stacks[600][-1]==[second,2,0]
+ret_setup(263)
+for date in range(400,440):
+    run('cc_ret_quota',275,date)
+    right=regval(0)
+    run('cc_ret_quota',263,date)
+    assert 3<=regval(0)+right<=5
+    run('cc_ret_quota',275,date)
+    assert right==regval(0)
+slots[275,10]=601; leaders[601]=275; sides[601]=23; size[601]=41
+stacks[601]=[[275,1,0],[slots[263,2410],40,20]]
+ret_roll(263,3)
+assert not slots[263,2428] and not slots[263,2425]
+# Losing the last fief overrides even an attached friendly fort. Do not count prisoners.
+ret_setup()
+party[21,7]=261
+prisoners[600]=[[u,40]]
+ret_roll(255,1)
+assert slots[255,2427]==1 and slots[255,2424]==1
+ret_setup()
+stacks[600].append([u,40,40]); size[600]+=40
+slots[255,2424]=slots[255,2425]=2
+ret_roll(255,3)
+assert size[600]==111 and slots[255,2424]==slots[255,2425]==0
+ret_setup()
+shelter[600]=-1
+ret_roll(255,3)
+assert size[600]==72 and slots[255,2424]==2
+ret_setup(n=99)
+stacks[600]=[[255,1,0],[50,99,99]]
+ret_roll(255,2)
+assert size[600]==100 and not stacks[21] and not slots[255,2428]
+for t in eligible:
+    unit=slots[t,2410]
+    base={40:1,36:2,32:3,30:4}[levels[unit]]
+    run('cc_ret_quota',t,9000)
+    a,b=slots[t,2417],slots[t,2418]
+    roll=slots[a,2423]+(slots[b,2423] if b else 0)
+    assert base<=roll<=base+2
+print('Weekly retinues: rates, fractional carry, expiry, family rolls, partial cost, reserve, replacement and rollback passed')

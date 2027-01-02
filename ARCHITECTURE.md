@@ -301,3 +301,8 @@ module_troops 末尾 trp_cc_hedge 至 trp_cc_gate_blade 共 27 个模板。cc_re
 [source/cc_retinue_start.py](source/cc_retinue_start.py) 在 game_start 分封后、城堡城镇建军前调用 cc_ret_init。人物槽 2410–2420 依次为两种模板、第一组比例分子与分母、最低与最高编制、身份类别、本人或父亲、儿子、首发计划与已发标记。计划按支抽一次百分数，乘总编制四舍五入，父子按份额拆分。普通领主无开局部队时等首次组军。宣称者无计划。
 
 create_kingdom_hero_party 在原生首次招兵循环之前调用 cc_ret_issue。核对领队和部队，消耗一次资格，再按理想人数剩余空间裁剪。原生 spawned_before 被重置也不重发。cc_ret_cap 输出 reg0 个人、reg1 总编制、reg2 首位份额。图鉴 cc_ret_status 输出 reg40 上限、reg41 现役，父子页先把父亲数据保存到 reg42、43 再取儿子。无周期触发器。docs/check_politics.py 用模拟的理想规模 100 检查编译指令，真实组军和战场表现仍需新档确认。
+### 贵族私兵周结（5.6C）
+
+game_start 在 cc_ret_init 前单次调用 cc_ret_classes。cc_ret_status 用 party_count_companions_of_type 统计非俘虏成员。原生 168 小时结算更新 g_next_pay_time，calculate_hero_weekly_net_income_and_add_to_wealth 写回净财富后、cc_week_close 前调用 [cc_ret_week](source/cc_retinue_week.py)。用 1621 合并实付招募费，原周账写 1624，工资仍由原小时累计。
+
+领主人物槽 2421–2430 依次为周结标记、整支抽量日期（首位成员）、个人基础补量、四分之一人余数、本周与上周未用整额、地点系数 0–4、实招、实付、转驻。图鉴 reg44–46 为最近周结百分比、人数、费用，父亲另存 reg47–49。cc_ret_rate 检查本人、领队、附着据点和直属领地。cc_ret_quota 在父亲处防止重复抽量。cc_ret_room 兼查家族总数。cc_ret_scan 找健康低级兵并统计工资，cc_ret_garrisons 核算驻军和可接收据点。cc_ret_buy 按原生价格和预计工资逐人核算，cc_ret_deliver 检查增删结果，失败撤回暂加成员并停止本周尝试。check_politics.py 模拟队伍操作、统御 5 和理想规模 100，执行编译后的价格、工资与补员指令。
