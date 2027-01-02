@@ -95,6 +95,10 @@ cc_muster_pack / fill 由相同 roster 生成。cc_muster_plan 输出 reg30–36
 | trp_player 与领主 | 玩家 1551–1570 契约，内含共用的 1561–1563 特权类型、授予人、期限。玩家 1600 已停用，1601–1605 邀约、消息与弹窗，NPC 1606–1607 军饷与最近补贴 |
 | faction | 乱军 316–325 筹备状态，常规王国 330 起失守记录，390–394 王室授予日期、评估、累计支付及授予数 |
 
+## 开局性格
+
+source/cc_politics.py 的 RULER_PROFILES 按人物 ID 定义特质偏移、方向、阈值和是否强制。ruler_profile_ops 在编译时展开到 cc_init_politics 的原抽签与写槽之间，沿用 troop 1200–1205、$cc_initialized 和突出项索引。docs/check_politics.py 的 ProfileRolls 控制编译指令的随机输入，检查各分支、原值保留和重复调用。历史离线模拟仍按当时的生成规则解读。
+
 ## 构建与验证
 
 贵族名册和中文名检查使用 Python 3 运行 [docs/check_nobles.py](docs/check_nobles.py)。脚本读取发布版物品、兵种、据点表及简繁语言包，核对同名编号、称号、姓名、固定封地与 [CSV](docs/nobles.csv)。家系、年龄和声望公式按源码手工转写，规则变化时先复查 [调查说明](docs/nobles.md)，再用 `--write` 重建名册。
